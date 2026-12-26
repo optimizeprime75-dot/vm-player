@@ -1,0 +1,116 @@
+# VM Player — Video Music Player
+
+An all-in-one Android player for your videos, your music, and online
+links/streams — in a single app, with no forced ads and no tracking.
+
+একটাই app-এ ফোনের ভিডিও, গান আর অনলাইন link/stream চালানোর player।
+কোনো জোর করে বিজ্ঞাপন নেই, কোনো tracking নেই, offline-friendly।
+
+**Latest release: v3.0** (versionCode 13) · Android 7.0 (API 24) or newer ·
+APK size ~44 MB · SHA-256 of `VMPlayer.apk`:
+`1956bc9420837c0923949520616cbbe4613ef3e22323c71c0d6d23da409ac7e7`
+
+## Download / Install
+
+Download `VMPlayer.apk` from the
+[Releases page](https://github.com/optimizeprime75-dot/vm-player/releases),
+then:
+
+1. Tap the downloaded `VMPlayer.apk` file.
+2. If Android says installing unknown apps is blocked, open
+   **Settings → Apps → (the app you downloaded with, e.g. Chrome/Files) →
+   Install unknown apps → Allow**, then tap the file again.
+3. If Play Protect warns about the app, choose **Install anyway** — this
+   warning appears because the app is distributed outside the Play Store.
+4. Open VM Player and allow the media permission so it can list your
+   videos and songs. Nothing is uploaded anywhere (see
+   [PRIVACY.md](PRIVACY.md)).
+
+Updating: install the new APK over the old one — settings, playlists and
+history are kept.
+
+ডাউনলোড করে ফাইলটায় tap করুন। Android বাধা দিলে Settings থেকে ওই
+app-কে "Install unknown apps" Allow করুন। Play Protect সতর্কতা দিলে
+"Install anyway" চাপুন। আগের version-এর ওপরেই update হবে, data থাকবে।
+
+## Features
+
+### Video
+- Two engines: **Power** (libVLC — MKV/AVI/FLV/MOV/TS/WebM, AC3/DTS audio,
+  software decoding) and **Built-in** (lightweight framework player),
+  with Auto fallback and in-player engine switching that keeps your place
+- Dual audio track switching, external subtitles (SRT/ASS/SSA/VTT) with
+  delay, size, color and position controls
+- **Subtitle dialogue list** (CloudStream-style): every line with its
+  timestamp, current line highlighted and auto-scrolling, tap a line to
+  jump to that dialogue, dialogue search
+- Speed 0.25x–4x, aspect ratio, pinch zoom/pan, frame stepping, A-B
+  repeat, bookmarks, sleep timer, screenshot, video info
+- Gestures: left side brightness bar, right side volume bar (MX/VLC
+  style), double-tap seek, long-press speed boost, customizable
+- Picture-in-picture, background audio, resume where you left off,
+  screen lock, manual rotate
+
+### Music
+- Library by song/album/artist/genre/folder, playlists, favorites,
+  queue with Play Next, recently played / most played / recently added
+- Equalizer with presets, bass boost, virtualizer, crossfade, gapless,
+  speed & pitch control, sleep timer, A-B repeat
+- Synced lyrics (.lrc), real tag editing and album-art editing inside
+  the file (MP3/FLAC/OGG/M4A, Android 8+)
+- Notification/lock-screen controls, home-screen widget, Android Auto
+
+### Online & network
+- Direct HTTP/HTTPS/HLS/RTSP/SMB/FTP links and streams, saved network
+  locations, SMB/FTP/DLNA folder browsing
+- Download from HTTP/HTTPS/FTP/DLNA links with progress and cancel
+- Cast to Chromecast/DLNA devices on your Wi-Fi
+
+### App
+- English and full Bangla interface, Dark/Light/AMOLED themes with accent
+  colors, grid/list views, sorting, folder hiding, PIN app lock
+- Backup/restore of settings and playlists, crash log you can share
+  yourself (never auto-uploaded)
+- No ads, no analytics, no accounts — see [PRIVACY.md](PRIVACY.md)
+
+Screenshots: coming soon.
+
+## Honest limits
+
+- No Android Automotive OS (Android Auto from the phone works).
+- Tag/album-art editing needs Android 8+; album art cannot be embedded
+  in WAV/WMA.
+- SMB files can be played but not downloaded; no network upload/delete.
+- YouTube/Facebook page links and DRM content do not play — direct
+  media/stream links are required.
+- The subtitle dialogue list works for external subtitle files, not
+  embedded subtitle tracks.
+
+## Build from source
+
+Pure Java, no Gradle. You need JDK 17+, Android SDK platform 34 and
+build-tools 34.0.0.
+
+```bash
+export JAVA_HOME=/path/to/jdk
+export ANDROID_SDK=/path/to/android-sdk
+./libs/fetch-libvlc.sh        # libVLC AAR from Maven Central, SHA-1 checked
+./libs/fetch-jaudiotagger.sh  # JAudioTagger jar, SHA-1 checked
+./build.sh
+```
+
+`build.sh` signs with a keystore you provide via `KEYSTORE`, `KEY_ALIAS`
+and `KEYSTORE_PASSWORD_FILE` environment variables. The official release
+keystore is private and not in this repository, so a self-built APK will
+not install as an update over the official release.
+
+Note: launcher icon PNGs and the logo image are binary assets and are not
+in this source snapshot; the vector drawables and layouts are.
+
+## License
+
+VM Player's own source code is published in this repository. Third-party
+libraries keep their own licenses — libVLC and JAudioTagger under the GNU
+Lesser General Public License, AndroidX under Apache 2.0. Full notices
+and license texts are in [`licenses/`](licenses/NOTICE.md), and the same
+notices are in the app under Settings → About VM Player.

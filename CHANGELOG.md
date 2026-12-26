@@ -1,0 +1,76 @@
+# Changelog
+
+## v3.0 — 2026-12-26
+- Fixed crashes when switching the video engine while a video is playing
+  (Power ↔ Built-in from the in-player Video engine menu, both ways).
+  Position, paused state, speed, external subtitle file and subtitle
+  delay now carry across the switch.
+- Subtitle dialogue list (CloudStream-style) for external subtitle files
+  (SRT/ASS/SSA/VTT): all lines with timestamps, current line highlighted
+  with auto-scroll, tap a line to seek to that dialogue, dialogue search.
+
+## v2.9
+- Brightness/volume gesture indicators moved to MX Player/VLC-style side
+  vertical bars (left = brightness, right = volume); center text pill
+  removed. Hardware volume keys show the in-app bar.
+
+## v2.8
+- Renamed from ZenPlay to **VM Player** (Video Music Player) with a new
+  neon-ring logo and launcher icon everywhere user-visible. Same package
+  and signing key, so it installs as an update keeping all data.
+  Downloads now go to `Download/VM Player`.
+
+## v2.7
+- Album-art editing inside audio files (MP3/FLAC/OGG/M4A, Android 8+):
+  set/change/remove cover art with verification before replacing.
+- Network download from HTTP/HTTPS/FTP/DLNA links with progress, cancel,
+  queue and a Downloads screen. SMB download is not supported.
+
+## v2.6
+- More menus open as right side panels with an icon per option; full
+  language purity (English mode all English, Bangla mode all Bangla);
+  modern grouped-card Settings.
+
+## v2.5
+- Bottom player controls: previous/next on the left; speed, audio,
+  subtitles, rotate and more on the right.
+
+## v2.4
+- Fixed Picture-in-Picture returning at small size; manual rotate button;
+  long-press tooltips naming each icon button.
+
+## v2.3
+- Fixed pause → play instantly re-pausing (audio focus reuse); clean
+  icon buttons everywhere; home section chips removed.
+
+## v2.2
+- Fixed local videos not playing in the Power engine (scoped storage:
+  media is now handed over via content file descriptor); crash fixes,
+  Power safe mode, Report a problem; clean organized UI, English default
+  with full Bangla switch.
+
+## v2.1
+- SMB/FTP/DLNA network folder browsing; Power background-audio
+  notification controls; real audio tag editing; custom gestures;
+  A-B repeat; home-screen widget; Android Auto queue; About/license
+  screen; crash log; history export.
+
+## v2.0
+- Power engine (libVLC): software decoding and broad format/codec support
+  (AVI/FLV/WMA/AC3/DTS…), Auto/Power/Built-in engine choice with fallback,
+  audio/subtitle sync delay, decoder/audio-output selection,
+  SMB/FTP/RTSP links, Chromecast/DLNA cast, Android Auto, crossfade.
+  APK grew to ~43 MB because of the native engine.
+
+## v1.1
+- Playlists, favorites, continue/recent/most-played, folder/album/artist/
+  genre browsing, grid/list, sorting, hidden folders; speed 0.25x–4x,
+  aspect ratio, pinch zoom, frame step, sleep timer, screenshot,
+  ASS/SSA/VTT subtitles with delay/style, bookmarks; equalizer, bass
+  boost, virtualizer, synced lyrics, queue, gapless, speed/pitch;
+  Dark/Light/AMOLED themes, PIN app lock, backup/restore.
+
+## v1.0
+- First release: video with dual-audio switching, external SRT subtitles,
+  gestures, speed, lock, PiP, background audio, resume; music with
+  notification controls, shuffle/repeat; online direct media/HLS links.

@@ -1,0 +1,18 @@
+# Signing material — NEVER commit
+keystore/
+*.keystore
+*.jks
+password.txt
+
+# Build output
+build/
+*.apk
+*.aab
+*.idsig
+
+# Downloaded third-party binaries (fetch with libs/fetch-*.sh)
+libs/*.aar
+libs/*.jar
+
+# Local notes / backups
+*.bak
