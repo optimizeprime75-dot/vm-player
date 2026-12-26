@@ -63,7 +63,7 @@ public class AboutActivity extends Activity {
         add(root, "• Power engine: libVLC " + vlc + Lang.tr(" (VLC-র engine) — software decoding, ")
                 + Lang.tr("MKV/AVI/FLV/WMA/AC3/DTSসহ প্রায় সব format, SMB/FTP/RTSP, Cast।\n")
                 + Lang.tr("• Built-in engine: ফোনের নিজের MediaPlayer — হালকা, ")
-                + Lang.tr("Power-এ না চললে Auto mode-এ নিজে চেষ্টা করে।\n")
+                + Lang.tr("এটাই ডিফল্ট; Auto mode-এ সমস্যা হলে নিজে Power engine-এ যাবে।\n")
                 + Lang.tr("• গান: নিজস্ব foreground service — equalizer, lyrics, ")
                 + "crossfade/gapless, Android Auto, home-screen widget।", 14, false);
         add(root, Lang.tr("License notice"), 17, true);

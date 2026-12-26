@@ -6,9 +6,9 @@ links/streams — in a single app, with no forced ads and no tracking.
 একটাই app-এ ফোনের ভিডিও, গান আর অনলাইন link/stream চালানোর player।
 কোনো জোর করে বিজ্ঞাপন নেই, কোনো tracking নেই, offline-friendly।
 
-**Latest release: v3.1** (versionCode 14) · Android 7.0 (API 24) or newer ·
+**Latest release: v3.2** (versionCode 15) · Android 7.0 (API 24) or newer ·
 APK size ~44 MB · SHA-256 of `VMPlayer.apk`:
-`ded5fabbc8e6f09196ade98519961148ad5c1aa0b291c7ba5d33ef46921cc830`
+`dc9caed1be988ac85e249470b939c534ff3a7daca124dd9ae8e1906310a72787`
 
 ## Download / Install
 
@@ -39,9 +39,10 @@ app-কে "Install unknown apps" Allow করুন। Play Protect সতর�
 ## Features
 
 ### Video
-- Two engines: **Power** (libVLC — MKV/AVI/FLV/MOV/TS/WebM, AC3/DTS audio,
-  software decoding) and **Built-in** (lightweight framework player),
-  with Auto fallback and in-player engine switching that keeps your place
+- Two engines: **Built-in** (lightweight framework player, the default)
+  and **Power** (libVLC — MKV/AVI/FLV/MOV/TS/WebM, AC3/DTS audio,
+  software decoding). In Auto mode a problem in Built-in switches to
+  Power by itself, keeping your place; in-player manual switching too
 - Dual audio track switching, external subtitles (SRT/ASS/SSA/VTT) with
   delay, size, color and position controls
 - **Subtitle dialogue list** (CloudStream-style): every line with its
@@ -50,7 +51,8 @@ app-কে "Install unknown apps" Allow করুন। Play Protect সতর�
 - Speed 0.25x–4x, aspect ratio, pinch zoom/pan, frame stepping, A-B
   repeat, bookmarks, sleep timer, screenshot, video info
 - Gestures: left side brightness bar, right side volume bar (MX/VLC
-  style), double-tap seek, long-press speed boost, customizable
+  style), double-tap seek with side indicator (+10s/+20s cumulative),
+  long-press speed boost, customizable
 - Picture-in-picture, background audio, resume where you left off,
   screen lock, manual rotate
 

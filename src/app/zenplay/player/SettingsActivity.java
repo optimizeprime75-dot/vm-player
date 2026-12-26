@@ -288,7 +288,7 @@ public class SettingsActivity extends Activity {
         LinearLayout engine = card();
         choiceRow(engine, R.drawable.ic_engine, "Video engine",
                 new String[][]{
-                        {"auto", Lang.tr("Auto — Power engine, না চললে Built-in (সেরা)")},
+                        {"auto", Lang.tr("Auto — Built-in আগে, সমস্যা হলে Power (VLC) (সেরা)")},
                         {"power", Lang.tr("Power — সব format/codec (VLC engine)")},
                         {"builtin", Lang.tr("Built-in — হালকা, ফোনের নিজের player")}},
                 "engine", "auto");
@@ -306,7 +306,8 @@ public class SettingsActivity extends Activity {
                         {"aaudio", Lang.tr("AAudio (নতুন ফোনে কম delay)")},
                         {"opensles", Lang.tr("OpenSL ES (পুরোনো ফোনে ভালো)")}},
                 "aout", "auto");
-        note(engine, "Power engine plays almost every format and network links. "
+        note(engine, "Built-in is the default player. In Auto, a problem "
+                + "switches to the Power engine (VLC) by itself. "
                 + "Music keeps equalizer and lyrics.");
 
         // Playback

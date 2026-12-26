@@ -87,6 +87,16 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
     private FrameLayout controls;
     private TextView titleView, curTime, totalTime, subtitleView, gestureLabel, audioArt;
     private SideIndicator brightBar, volumeBar;
+    private SeekSideIndicator seekIndicator;
+    // v3.2: Built-in is the default engine; Auto switches to Power
+    // (VLC) by itself when Built-in hits a problem, once per video.
+    private String engineMode = "auto";
+    private boolean autoSwitchDone = false;
+    private boolean safeModeLaunch = false;
+    private boolean bufferingNow = false;
+    private long bufferingSinceMs = 0;
+    private int lastTickPos = -1;
+    private long lastAdvanceAtMs = 0;
     private SeekBar seek;
     private android.widget.ImageButton playBtn, lockBtn, unlockBtn;
     private Button speedBtn;
@@ -140,25 +150,39 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         super.onCreate(savedInstanceState);
         CrashLog.install(this);
         Ui.init(this);
-        // Engine routing (v2.0): Auto/Power -> libVLC PowerPlayerActivity,
-        // Built-in (or explicit fallback) -> this framework player.
+        // Engine routing (v3.2): Built-in is the DEFAULT player.
+        // Auto = Built-in first, auto-switch to Power (VLC) on a
+        // problem (see problemDetected). Known Built-in-hostile
+        // formats/schemes pre-route straight to Power in Auto.
+        // Explicit Power always uses Power; explicit Built-in never
+        // auto-switches (error dialog still offers Power manually).
         boolean forceBuiltin = getIntent() != null
                 && getIntent().getBooleanExtra("forceBuiltin", false);
-        String engine = getSharedPreferences("settings", MODE_PRIVATE)
-                .getString("engine", "auto");
-        // Safe mode (v2.2): Power engine died during init/playback on a
-        // previous run (marker still set) -> use Built-in this time and
-        // tell the user; re-enable Power any time in Settings.
+        autoSwitchDone = getIntent() != null
+                && getIntent().getBooleanExtra("autoSwitchDone", false);
         android.content.SharedPreferences sp =
                 getSharedPreferences("settings", MODE_PRIVATE);
-        if (!forceBuiltin && "auto".equals(engine)
+        engineMode = sp.getString("engine", "auto");
+        // Safe mode (v2.2): Power died during init/playback on a
+        // previous run (marker still set) -> stay on Built-in this
+        // launch and do not auto-switch back into the crash.
+        if (!forceBuiltin && "auto".equals(engineMode)
                 && sp.getBoolean("powerInitInProgress", false)) {
             sp.edit().putBoolean("powerInitInProgress", false)
                     .putBoolean("powerSafeMode", true).apply();
-            forceBuiltin = true;
+            safeModeLaunch = true;
             Toast.makeText(this, Lang.t("safe_mode"), Toast.LENGTH_LONG).show();
         }
-        if (!forceBuiltin && !"builtin".equals(engine)) {
+        boolean toPower = false;
+        if (!forceBuiltin && !safeModeLaunch) {
+            if ("power".equals(engineMode)) {
+                toPower = true;
+            } else if ("auto".equals(engineMode) && !autoSwitchDone
+                    && needsPowerUpFront(peekItem())) {
+                toPower = true;
+            }
+        }
+        if (toPower) {
             Intent power = new Intent(this, PowerPlayerActivity.class);
             if (getIntent() != null) {
                 power.setAction(getIntent().getAction());
@@ -219,6 +243,60 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         immersive();
     }
 
+    /** The item that is about to play, for engine pre-routing. */
+    private MediaItem peekItem() {
+        Intent intent = getIntent();
+        if (intent != null && Intent.ACTION_VIEW.equals(intent.getAction())
+                && intent.getData() != null) {
+            String seg = null;
+            try { seg = intent.getData().getLastPathSegment(); } catch (Exception ignored) {}
+            return new MediaItem(intent.getData().toString(),
+                    seg == null ? "" : seg, "", 0, 0, 0, true);
+        }
+        if (!QueueHolder.videoQueue.isEmpty()) {
+            int i = Math.max(0, Math.min(QueueHolder.videoIndex,
+                    QueueHolder.videoQueue.size() - 1));
+            return QueueHolder.videoQueue.get(i);
+        }
+        return null;
+    }
+
+    /**
+     * Formats/schemes the framework player cannot handle, so Auto
+     * goes straight to Power instead of failing first (v3.2).
+     */
+    static boolean needsPowerUpFront(MediaItem it) {
+        if (it == null) return false;
+        String uri = it.uri == null ? "" : it.uri;
+        String scheme = "";
+        try {
+            String sc = Uri.parse(uri).getScheme();
+            if (sc != null) scheme = sc.toLowerCase(Locale.US);
+        } catch (Exception ignored) {}
+        if (scheme.equals("smb") || scheme.equals("ftp") || scheme.equals("rtsp")
+                || scheme.equals("mms") || scheme.equals("rtmp")) return true;
+        String mime = it.mime == null ? "" : it.mime.toLowerCase(Locale.US);
+        if (mime.equals("video/x-msvideo") || mime.equals("video/x-flv")
+                || mime.equals("video/x-ms-wmv") || mime.equals("video/x-ms-asf")
+                || mime.equals("video/mp2t") || mime.equals("audio/x-ms-wma")) return true;
+        String name = (it.path != null && !it.path.isEmpty()) ? it.path
+                : (it.title != null && it.title.contains(".") ? it.title : uri);
+        int q = name.indexOf('?');
+        if (q > 0) name = name.substring(0, q);
+        int dot = name.lastIndexOf('.');
+        if (dot < 0 || dot == name.length() - 1) return false;
+        String ext = name.substring(dot + 1).toLowerCase(Locale.US);
+        switch (ext) {
+            case "avi": case "flv": case "wmv": case "asf": case "rm":
+            case "rmvb": case "vob": case "ts": case "m2ts": case "mts":
+            case "divx": case "f4v": case "wma": case "ape": case "mka":
+            case "ac3": case "eac3": case "dts":
+                return true;
+            default:
+                return false;
+        }
+    }
+
     // ---------- UI ----------
     private void buildUi() {
         FrameLayout root = new FrameLayout(this);
@@ -272,6 +350,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         volumeBar = new SideIndicator(this);
         root.addView(volumeBar);
         layoutSideBars();
+        seekIndicator = new SeekSideIndicator(this, root);
 
         controls = new FrameLayout(this);
         // Top bar
@@ -529,6 +608,10 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
             externalSubUri = null;
         }
         historyRecordedFor = false;
+        bufferingNow = false;
+        bufferingSinceMs = 0;
+        lastTickPos = -1;
+        lastAdvanceAtMs = System.currentTimeMillis();
         resetZoom();
         selectedAudioTrack = -1;
         selectedSubTrack = -1;
@@ -587,6 +670,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                 }
             }
             restoreSwitchTracks(mp);
+            checkUnsupportedAudio();
             applySpeed();
             requestFocus();
             if (startPaused) {
@@ -615,14 +699,20 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         });
         player.setOnErrorListener((mp, what, extra) -> {
             buffering.setVisibility(View.GONE);
-            showError();
+            problemDetected("error what=" + what + " extra=" + extra);
             return true;
         });
         player.setOnInfoListener((mp, what, extra) -> {
             if (what == MediaPlayer.MEDIA_INFO_BUFFERING_START) {
                 buffering.setVisibility(View.VISIBLE);
+                if (!bufferingNow) {
+                    bufferingNow = true;
+                    bufferingSinceMs = System.currentTimeMillis();
+                }
             } else if (what == MediaPlayer.MEDIA_INFO_BUFFERING_END) {
                 buffering.setVisibility(View.GONE);
+                bufferingNow = false;
+                lastAdvanceAtMs = System.currentTimeMillis();
             }
             return false;
         });
@@ -642,16 +732,25 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
             player.prepareAsync();
         } catch (Exception e) {
             buffering.setVisibility(View.GONE);
-            showError();
+            problemDetected("setDataSource: " + e);
         }
-        // Prepared watchdog: never hang on a spinner forever.
+        // Prepared watchdog: never hang on a spinner forever. Local
+        // files get 8s, network streams 15s, then Auto switches to
+        // Power instead of showing an error (v3.2).
         final MediaPlayer mpRef = player;
+        String scheme0 = "";
+        try {
+            String sc = Uri.parse(item.uri).getScheme();
+            if (sc != null) scheme0 = sc;
+        } catch (Exception ignored) {}
+        boolean network0 = !scheme0.isEmpty() && !"content".equals(scheme0)
+                && !"file".equals(scheme0);
         ui.postDelayed(() -> {
             if (player == mpRef && !prepared && !isFinishing()) {
                 buffering.setVisibility(View.GONE);
-                showError();
+                problemDetected("prepare timeout");
             }
-        }, 10000);
+        }, network0 ? 15000 : 8000);
         ui.removeCallbacks(ticker);
         ui.post(ticker);
     }
@@ -700,6 +799,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         }
         saveResume();
         abA = -1; abB = -1;
+        autoSwitchDone = false; // new video: Auto may switch once again
         index = newIndex;
         item = queue.get(index);
         startPlayback(0);
@@ -736,7 +836,9 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         }
     }
 
-    private void seekBy(int deltaMs) {
+    private void seekBy(int deltaMs) { seekBy(deltaMs, false); }
+
+    private void seekBy(int deltaMs, boolean doubleTap) {
         if (player == null || !prepared) return;
         try {
             int pos = player.getCurrentPosition();
@@ -748,7 +850,12 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
             int target = Math.max(0, Math.min(dur > 0 ? dur : pos + deltaMs, pos + deltaMs));
             player.seekTo(target);
             int secs = Math.abs(deltaMs) / 1000;
-            showGestureLabel(deltaMs < 0 ? "-" + secs + "s" : secs + "s ");
+            if (doubleTap && seekIndicator != null && !locked) {
+                // v3.2: side indicator, cumulative, no centre text.
+                seekIndicator.show(deltaMs > 0, secs);
+            } else {
+                showGestureLabel(deltaMs < 0 ? "-" + secs + "s" : secs + "s ");
+            }
         } catch (Exception ignored) {}
     }
 
@@ -970,6 +1077,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
     }
 
     private void setLocked(boolean lock) {
+        if (lock && seekIndicator != null) seekIndicator.hide();
         locked = lock;
         unlockBtn.setVisibility(lock ? View.VISIBLE : View.GONE);
         if (lock) {
@@ -1174,6 +1282,81 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         ui.postDelayed(() -> gestureLabel.setVisibility(View.GONE), 700);
     }
 
+    /**
+     * Built-in hit a problem (v3.2). In Auto mode switch to Power
+     * (VLC) by itself, once per video, keeping position/state; in
+     * explicit Built-in (or after a switch already happened) show
+     * the error dialog, which still offers Power manually.
+     */
+    private void problemDetected(String why) {
+        if (isFinishing() || isDestroyed()) return;
+        CrashLog.note(this, "builtin problem (" + why + ") engine=" + engineMode
+                + " autoSwitchDone=" + autoSwitchDone);
+        if ("auto".equals(engineMode) && !autoSwitchDone && !safeModeLaunch) {
+            autoSwitchDone = true;
+            if (switchToPower()) {
+                Toast.makeText(this, Lang.t("auto_switched_power"),
+                        Toast.LENGTH_LONG).show();
+                return;
+            }
+        }
+        showError();
+    }
+
+    /**
+     * AC3/DTS/WMA-style audio the phone has no decoder for plays
+     * silently in Built-in; detect it from the container and let
+     * Auto switch to Power, which decodes it (v3.2). Local files
+     * only - network problems surface via error/buffering instead.
+     */
+    private void checkUnsupportedAudio() {
+        if (!"auto".equals(engineMode) || autoSwitchDone || safeModeLaunch) return;
+        if (item == null) return;
+        String scheme = "";
+        try {
+            String sc = Uri.parse(item.uri).getScheme();
+            if (sc != null) scheme = sc;
+        } catch (Exception ignored) {}
+        if (!"content".equals(scheme) && !"file".equals(scheme)
+                && !scheme.isEmpty()) return;
+        final String uriFor = item.uri;
+        new Thread(() -> {
+            MediaExtractor ex = new MediaExtractor();
+            try {
+                ex.setDataSource(this, Uri.parse(uriFor), null);
+                for (int i = 0; i < ex.getTrackCount(); i++) {
+                    MediaFormat f = ex.getTrackFormat(i);
+                    String mime = f.getString(MediaFormat.KEY_MIME);
+                    if (mime == null || !mime.startsWith("audio/")) continue;
+                    boolean risky = mime.equals("audio/ac3")
+                            || mime.equals("audio/eac3")
+                            || mime.equals("audio/vnd.dts")
+                            || mime.equals("audio/vnd.dts.hd")
+                            || mime.equals("audio/x-ms-wma")
+                            || mime.equals("audio/vnd.ape");
+                    if (!risky) continue;
+                    boolean hasDecoder = false;
+                    try {
+                        hasDecoder = new android.media.MediaCodecList(
+                                android.media.MediaCodecList.REGULAR_CODECS)
+                                .findDecoderForFormat(f) != null;
+                    } catch (Exception ignored) {}
+                    if (!hasDecoder) {
+                        ui.post(() -> {
+                            if (item != null && uriFor.equals(item.uri)) {
+                                problemDetected("unsupported audio " + mime);
+                            }
+                        });
+                        return;
+                    }
+                }
+            } catch (Exception ignored) {
+            } finally {
+                try { ex.release(); } catch (Exception ignored) {}
+            }
+        }).start();
+    }
+
     private void showError() {
         if (isFinishing()) return;
         new AlertDialog.Builder(this)
@@ -1198,9 +1381,9 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                 });
     }
 
-    private void switchToPower() {
-        if (isFinishing() || isDestroyed()) return;
-        if (!EngineSwitch.begin(this, "builtin", "power")) return;
+    private boolean switchToPower() {
+        if (isFinishing() || isDestroyed()) return false;
+        if (!EngineSwitch.begin(this, "builtin", "power")) return false;
         try {
             EngineSwitch.State st = new EngineSwitch.State();
             st.positionMs = (player != null && prepared)
@@ -1221,13 +1404,16 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
             QueueHolder.videoIndex = index;
             saveResume();
             Intent i = new Intent(this, PowerPlayerActivity.class);
+            i.putExtra("autoSwitchDone", true); // loop guard (v3.2)
             if (st.positionMs > 0) i.putExtra("startPos", (int) st.positionMs);
             startActivity(i);
             finish();
+            return true;
         } catch (Throwable t) {
             EngineSwitch.clear();
             CrashLog.note(this, "engine switch builtin->power failed: " + t);
             Toast.makeText(this, Lang.t("switch_failed"), Toast.LENGTH_LONG).show();
+            return false;
         }
     }
 
@@ -1311,6 +1497,29 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                 }
             }
             updatePlayIcon(player.isPlaying());
+            // v3.2 problem watchdog: playing but position frozen, or
+            // buffering continuously for a long stretch, means the
+            // Built-in engine is stuck - Auto switches to Power.
+            // Paused/seeking/buffering/near-end never count as frozen.
+            long nowMs = System.currentTimeMillis();
+            boolean playingNow = player.isPlaying();
+            if (pos != lastTickPos) {
+                lastTickPos = pos;
+                lastAdvanceAtMs = nowMs;
+            }
+            if (playingNow && !seeking && !bufferingNow
+                    && (dur <= 0 || pos < dur - 2000)
+                    && nowMs - lastAdvanceAtMs > 6000) {
+                lastAdvanceAtMs = nowMs;
+                problemDetected("frozen playback");
+                return;
+            }
+            if (bufferingNow && bufferingSinceMs > 0
+                    && nowMs - bufferingSinceMs > 20000) {
+                bufferingSinceMs = nowMs;
+                problemDetected("buffering too long");
+                return;
+            }
             saveCounter++;
             if (saveCounter >= 20) { // ~5s
                 saveCounter = 0;
@@ -1836,7 +2045,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                         if (zoomScale > 1.01f) { resetZoom(); return true; }
                         int w = surface.getWidth() > 0 ? surface.getWidth() : getResources().getDisplayMetrics().widthPixels;
                         seekBy(e.getX() < w / 2f
-                                ? -gestures.seekSec * 1000 : gestures.seekSec * 1000);
+                                ? -gestures.seekSec * 1000 : gestures.seekSec * 1000, true);
                         return true;
                     }
                     @Override

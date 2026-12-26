@@ -70,6 +70,7 @@ public class Lang {
         put("lines", "লাইন", "lines");
         put("no_dialogue_found", "কোনো ডায়লগ পাওয়া যায়নি", "No dialogue found");
         put("video_engine", "ভিডিও ইঞ্জিন", "Video engine");
+        put("auto_switched_power", "এই ভিডিও Built-in প্লেয়ারে চলল না, Power ইঞ্জিনে (VLC) যাওয়া হয়েছে", "This video would not play in the Built-in player, switched to the Power engine (VLC)");
         put("switch_failed", "ইঞ্জিন বদলানো গেল না, আগের প্লেয়ারেই থাকলো", "Could not switch engine, staying in this player");
         put("load_subtitle_first", "আগে সাবটাইটেল ফাইল লোড করুন", "Load a subtitle file first");
         put("audio_track", "অডিও ট্র্যাক", "Audio track");
@@ -193,7 +194,7 @@ public class Lang {
         EN.put("App খুললে প্রথমে:", "Open app on: ");
         EN.put("Auto (hardware আগে)", "Auto (hardware first)");
         EN.put("Auto (ভিডিও অনুযায়ী)", "Auto (match video)");
-        EN.put("Auto — Power engine, না চললে Built-in (সেরা)", "Auto — Power engine, Built-in if it fails (best)");
+        EN.put("Auto — Built-in আগে, সমস্যা হলে Power (VLC) (সেরা)", "Auto — Built-in first, Power (VLC) if there is a problem (best)");
         EN.put("B বসানো হয়নি", "B is not set");
         EN.put("B, A-এর পরে হতে হবে", "B must be after A");
         EN.put("Backup ও Restore", "Backup and Restore");
@@ -268,7 +269,7 @@ public class Lang {
         EN.put("Power engine-এ পাওয়া যায়নি — সরাসরি FTP দিয়ে চেষ্টা হচ্ছে…", "Not found via Power engine — trying direct FTP…");
         EN.put("Power engine-এও এই ফাইল/link চলল না। কারণ হতে পারে:\n", "This file/link did not play in Power engine either. Possible reasons:\n");
         EN.put("Power — সব format/codec (VLC engine)", "Power — all formats/codecs (VLC engine)");
-        EN.put("Power-এ না চললে Auto mode-এ নিজে চেষ্টা করে।\n", "In Auto mode it retries by itself if Power fails.\n");
+        EN.put("এটাই ডিফল্ট; Auto mode-এ সমস্যা হলে নিজে Power engine-এ যাবে।\n", "This is the default; in Auto mode a problem switches to the Power engine by itself.\n");
         EN.put("Preset বদল হলো — band দেখতে dialog আবার খুলুন", "Preset changed — reopen the dialog to see bands");
         EN.put("Queue (চাপ দিলে সেই গান, লম্বা চাপে সরান)", "Queue (tap to play, long-press to remove)");
         EN.put("Queue খালি", "Queue is empty");
@@ -709,7 +710,7 @@ public class Lang {
         SPECIAL_BN.put("Show again", "আবার দেখান");
         SPECIAL_BN.put("Music", "গান");
         SPECIAL_BN.put("Subtitles", "সাবটাইটেল");
-        SPECIAL_BN.put("Power engine plays almost every format and network links. Music keeps equalizer and lyrics.", "Power engine প্রায় সব format ও network link চালায়। গানে equalizer ও lyrics আগের মতোই থাকবে।");
+        SPECIAL_BN.put("Built-in is the default player. In Auto, a problem switches to the Power engine (VLC) by itself. Music keeps equalizer and lyrics.", "Built-in-ই ডিফল্ট প্লেয়ার। Auto-তে সমস্যা হলে নিজে নিজে Power ইঞ্জিনে (VLC) যাবে। গানে equalizer ও lyrics আগের মতোই থাকবে।");
         SPECIAL_BN.put("Songs blend into the next song. Off means gapless playback.", "এক গান পরের গানে মিশে যাবে। বন্ধ থাকলে ফাঁক ছাড়া চলবে।");
         SPECIAL_BN.put("Orange", "কমলা");
         SPECIAL_BN.put("Green", "সবুজ");

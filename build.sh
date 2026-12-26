@@ -51,7 +51,7 @@ VLC_JAR="$BUILD/vlc/classes.jar"
   --manifest AndroidManifest.xml \
   --java "$BUILD/gen" \
   --min-sdk-version 24 --target-sdk-version 34 \
-  --version-code 14 --version-name 3.1 \
+  --version-code 15 --version-name 3.2 \
   "$BUILD/compiled/res.zip"
 
 # 2. Compile Java (app + generated R, against android.jar + libVLC)

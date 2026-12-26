@@ -1,5 +1,18 @@
 # Changelog
 
+## v3.2 — 2026-12-26
+- Built-in player is now the default. In Auto mode, if Built-in hits a
+  problem (file will not play, unsupported codec such as silent
+  AC3/DTS audio, frozen playback, long buffering), the app switches
+  to the Power (VLC) engine by itself, once per video, keeping
+  position, pause state, speed and subtitles. Formats the Built-in
+  player cannot handle (AVI/FLV/WMV/TS and similar, SMB/FTP/RTSP
+  links) go straight to Power. Explicit Power/Built-in choices in
+  Settings are respected.
+- Double-tap seek indicator moved to the sides, MX Player/VLC style:
+  left side shows rewind -10s, right side forward +10s, accumulating
+  on repeated taps (+20s, +30s). No more centre text.
+
 ## v3.1 — 2026-12-26
 - In-app update check: Settings / About → Check for updates asks GitHub
   for the latest release; when a newer version exists it shows the

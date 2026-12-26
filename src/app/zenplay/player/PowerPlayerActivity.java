@@ -110,6 +110,11 @@ public class PowerPlayerActivity extends Activity {
     private FrameLayout controls;
     private TextView titleView, curTime, totalTime, gestureLabel, audioArt;
     private SideIndicator brightBar, volumeBar;
+    private SeekSideIndicator seekIndicator;
+    // v3.2 loop guard: true when this Power session came from an
+    // Auto switch out of Built-in (or a manual switch), so a Power
+    // failure shows the error dialog instead of bouncing back.
+    private boolean autoSwitchDone = false;
     private SeekBar seek;
     private android.widget.ImageButton playBtn, unlockBtn;
     private Button speedBtn;
@@ -156,6 +161,8 @@ public class PowerPlayerActivity extends Activity {
         speed = p.getFloat("speed", 1f);
         gestures = Gestures.load(this);
         engineMode = p.getString("engine", "auto");
+        autoSwitchDone = getIntent() != null
+                && getIntent().getBooleanExtra("autoSwitchDone", false);
         pendingStartPos = getIntent() == null ? 0 : getIntent().getIntExtra("startPos", 0);
 
         Intent intent = getIntent();
@@ -355,7 +362,7 @@ public class PowerPlayerActivity extends Activity {
                 && !"file".equals(scheme);
         ui.postDelayed(() -> {
             if (gen == generation && !everPlayed && !isFinishing() && !stopping) {
-                if ("auto".equals(engineMode)) {
+                if ("auto".equals(engineMode) && !autoSwitchDone) {
                     fallbackToBuiltin(Lang.tr("Power engine-এ চালু হলো না, Built-in player দিয়ে চেষ্টা হচ্ছে…"));
                 } else {
                     buffering.setVisibility(View.GONE);
@@ -459,7 +466,7 @@ public class PowerPlayerActivity extends Activity {
                 break;
             case MediaPlayer.Event.EncounteredError:
                 buffering.setVisibility(View.GONE);
-                if ("auto".equals(engineMode) && !everPlayed) {
+                if ("auto".equals(engineMode) && !autoSwitchDone && !everPlayed) {
                     fallbackToBuiltin(Lang.tr("Power engine-এ চলল না, Built-in player দিয়ে চেষ্টা হচ্ছে…"));
                 } else {
                     showError();
@@ -472,7 +479,7 @@ public class PowerPlayerActivity extends Activity {
 
     private void onEngineFailure(String msg) {
         buffering.setVisibility(View.GONE);
-        if ("auto".equals(engineMode)) {
+        if ("auto".equals(engineMode) && !autoSwitchDone) {
             fallbackToBuiltin(msg + Lang.tr("\nBuilt-in player দিয়ে চেষ্টা হচ্ছে…"));
         } else {
             new AlertDialog.Builder(this)
@@ -532,6 +539,7 @@ public class PowerPlayerActivity extends Activity {
             saveResume();
             Intent i = new Intent(this, PlayerActivity.class);
             i.putExtra("forceBuiltin", true);
+            i.putExtra("autoSwitchDone", true); // loop guard (v3.2)
             if (st.positionMs > 0) i.putExtra("startPos", (int) st.positionMs);
             startActivity(i);
             finish();
@@ -717,6 +725,7 @@ public class PowerPlayerActivity extends Activity {
         volumeBar = new SideIndicator(this);
         root.addView(volumeBar);
         layoutSideBars();
+        seekIndicator = new SeekSideIndicator(this, root);
 
         controls = new FrameLayout(this);
         LinearLayout top = new LinearLayout(this);
@@ -925,6 +934,7 @@ public class PowerPlayerActivity extends Activity {
             return;
         }
         saveResume();
+        autoSwitchDone = false; // new video: one Auto fallback allowed
         index = newIndex;
         item = queue.get(index);
         videoW = 0; videoH = 0;
@@ -967,14 +977,21 @@ public class PowerPlayerActivity extends Activity {
         PowerBgService.refresh(this);
     }
 
-    private void seekBy(int deltaMs) {
+    private void seekBy(int deltaMs) { seekBy(deltaMs, false); }
+
+    private void seekBy(int deltaMs, boolean doubleTap) {
         if (player == null) return;
         long pos = safeTime();
         long dur = safeLength();
         long target = Math.max(0, dur > 0 ? Math.min(dur, pos + deltaMs) : pos + deltaMs);
         try { player.setTime(target); } catch (Exception ignored) {}
         int secs = Math.abs(deltaMs) / 1000;
-        showGestureLabel(deltaMs < 0 ? "-" + secs + "s" : secs + "s ");
+        if (doubleTap && seekIndicator != null && !locked) {
+            // v3.2: side indicator, cumulative, no centre text.
+            seekIndicator.show(deltaMs > 0, secs);
+        } else {
+            showGestureLabel(deltaMs < 0 ? "-" + secs + "s" : secs + "s ");
+        }
     }
 
     private void applySpeed() {
@@ -1616,6 +1633,7 @@ public class PowerPlayerActivity extends Activity {
     }
 
     private void setLocked(boolean lock) {
+        if (lock && seekIndicator != null) seekIndicator.hide();
         locked = lock;
         unlockBtn.setVisibility(lock ? View.VISIBLE : View.GONE);
         if (lock) {
@@ -1909,7 +1927,7 @@ public class PowerPlayerActivity extends Activity {
                         if (zoomScale > 1.01f) { resetZoom(); return true; }
                         int w = getResources().getDisplayMetrics().widthPixels;
                         seekBy(e.getX() < w / 2f
-                                ? -gestures.seekSec * 1000 : gestures.seekSec * 1000);
+                                ? -gestures.seekSec * 1000 : gestures.seekSec * 1000, true);
                         return true;
                     }
                     @Override
