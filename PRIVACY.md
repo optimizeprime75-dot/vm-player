@@ -1,6 +1,6 @@
 # VM Player — Privacy Policy
 
-Last updated: 2026-12-26 (v3.0)
+Last updated: 2026-12-26 (v3.1)
 
 VM Player (Video Music Player) is an offline-first media player. It does
 not collect, transmit, sell, or share any personal data.
@@ -22,6 +22,13 @@ The internet permission is used only for actions you start yourself:
   or a direct link you choose to download.
 - Casting to a Chromecast/DLNA device on your own Wi-Fi network, and
   discovering those devices.
+- Checking for app updates: the app asks GitHub
+  (api.github.com/repos/optimizeprime75-dot/vm-player) whether a newer
+  release exists, and downloads the update APK from GitHub if you choose
+  to install it. This happens when you tap Check for updates, and —
+  unless you turn it off in Settings — at most once a day when the app
+  starts. No personal data is sent; GitHub sees only the request itself,
+  like any web request.
 
 Nothing is uploaded. If a network link you save contains a password, it is
 stored only in the app's private storage on your phone.
@@ -36,6 +43,7 @@ stored only in the app's private storage on your phone.
 | Post notifications | Playback and download controls in the notification shade |
 | Wake lock | Keep playback from being interrupted by sleep |
 | Modify audio settings | Volume and equalizer control |
+| Install packages (request) | Install a downloaded VM Player update; Android still asks you to allow it for this app first |
 
 ## Data stored on your device
 

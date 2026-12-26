@@ -18,6 +18,8 @@
     <!-- Cast / DLNA renderer discovery (multicast) -->
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <!-- In-app update install (v3.1); user must still allow it per-app -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <application
         android:label="@string/app_name"
@@ -148,5 +150,12 @@
             android:name=".DownloadService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
+
+        <!-- Serves only the downloaded update APK to the installer -->
+        <provider
+            android:name=".UpdateFileProvider"
+            android:authorities="app.zenplay.player.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true" />
     </application>
 </manifest>

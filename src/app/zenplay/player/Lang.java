@@ -140,6 +140,31 @@ public class Lang {
         put("download_delete_failed", "ফাইল মোছা গেল না", "Could not delete the file");
         put("download_file_missing", "ফাইলটি আর পাওয়া যাচ্ছে না", "The file is no longer available");
         put("download_channel_desc", "ডাউনলোডের অগ্রগতি ও ফলাফল", "Download progress and results");
+        // In-app update check (v3.1). Bangla side keeps only proper
+        // nouns (VM Player, GitHub, Android).
+        put("check_updates", "আপডেট চেক করুন", "Check for updates");
+        put("auto_update_check", "নিজে নিজে আপডেট চেক করুন", "Check updates automatically");
+        put("auto_update_summary", "দিনে একবার, নতুন সংস্করণ এলেই শুধু জানাবে", "Once a day, only tells you when a new version is out");
+        put("checking_updates", "আপডেট চেক করা হচ্ছে…", "Checking for updates…");
+        put("up_to_date", "আপনার কাছে সবচেয়ে নতুন সংস্করণটাই আছে", "You already have the latest version");
+        put("update_available", "নতুন সংস্করণ এসেছে", "Update available");
+        put("update_current", "এখনকার সংস্করণ: ", "Current version: ");
+        put("update_new", "নতুন সংস্করণ: ", "New version: ");
+        put("update_size", "আকার: ", "Size: ");
+        put("download_install", "ডাউনলোড করে বসান", "Download and install");
+        put("later", "পরে", "Later");
+        put("update_downloading", "নতুন সংস্করণ ডাউনলোড হচ্ছে…", "Downloading the update…");
+        put("update_verifying", "ডাউনলোড যাচাই করা হচ্ছে…", "Verifying the download…");
+        put("update_no_internet", "ইন্টারনেট পাওয়া যাচ্ছে না। সংযোগ দেখে আবার চেষ্টা করুন।", "No internet connection. Check your connection and try again.");
+        put("update_rate_limited", "অনেকবার চেক করা হয়েছে, কিছুক্ষণ পরে আবার চেষ্টা করুন।", "Too many checks for now, please try again later.");
+        put("update_check_failed", "আপডেট চেক করা গেল না। আবার চেষ্টা করুন।", "Could not check for updates. Please try again.");
+        put("update_no_apk", "নতুন সংস্করণের ফাইল পাওয়া গেল না।", "The update file was not found.");
+        put("update_download_failed", "আপডেট ডাউনলোড হয়নি। আবার চেষ্টা করুন।", "The update download failed. Please try again.");
+        put("update_verify_failed", "ডাউনলোড করা ফাইল যাচাই মেলেনি, তাই বসানো হয়নি। আবার চেষ্টা করুন।", "The downloaded file did not pass verification, so it was not installed. Please try again.");
+        put("update_install_permission", "আপডেট বসাতে Android-এর অনুমতি লাগবে। পরের পর্দায় VM Player-এর জন্য অনুমতি চালু করে ফিরে আসুন, তারপর আবার চেষ্টা করুন।", "Installing the update needs Android permission. Allow it for VM Player on the next screen, come back, and try again.");
+        put("open_settings", "সেটিংস খুলুন", "Open settings");
+        put("install_now", "এখন বসান", "Install now");
+        put("update_ready", "আপডেট তৈরি, বসানোর জন্য তৈরি", "Update downloaded and ready to install");
         EN.put("(VLC-র engine) — software decoding,", "(VLC engine) — software decoding, ");
         EN.put("(app-এর private জায়গায়)। অন্য কারো হাতে ফোন দিলে সাবধান।", "(in the app private storage). Be careful when handing your phone to someone else.");
         EN.put("(অন্য player-এও দেখা যাবে)। খালি রাখলে ওই তথ্য মুছে যাবে।", "(visible in other players too). Leave empty to clear that field. ");
@@ -585,6 +610,8 @@ public class Lang {
         EN.put("• ইন্টারনেট সংযোগ নেই", "• No internet connection");
         EN.put("• ইন্টারনেট সংযোগ নেই\n\n", "• No internet connection\n\n");
         EN.put("• কোনো account লাগে না, কোনো তথ্য কোথাও পাঠানো হয় না।\n", "• No account needed, no data is sent anywhere.\n");
+        EN.put("• আপডেট চেক শুধু GitHub-এ নতুন সংস্করণ আছে কিনা দেখে; ", "• The update check only asks GitHub whether a newer version exists; ");
+        EN.put("Settings থেকে বন্ধ করা যায়।\n", "it can be turned off in Settings.\n");
         EN.put("• গান: নিজস্ব foreground service — equalizer, lyrics,", "• Music: own foreground service — equalizer, lyrics, ");
         EN.put("• ফাইল নষ্ট বা অসম্পূর্ণ download\n", "• File is damaged or incomplete download\n");
         EN.put("• ফোল্ডার share করা আছে তো?\n", "• Is the folder shared?\n");

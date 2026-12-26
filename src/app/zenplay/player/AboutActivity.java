@@ -54,6 +54,11 @@ public class AboutActivity extends Activity {
         root.addView(full);
         add(root, "All-in-one Video + Music + Online Stream Player।\n"
                 + Lang.tr("কোনো জোর করে বিজ্ঞাপন নেই • Offline friendly • বাংলা UI"), 15, false);
+        Button checkUpdate = Ui.button(this, Lang.t("check_updates"), true);
+        checkUpdate.setOnClickListener(v -> UpdateManager.checkManually(this));
+        LinearLayout.LayoutParams cul = new LinearLayout.LayoutParams(-1, -2);
+        cul.topMargin = Ui.dp(this, 18);
+        root.addView(checkUpdate, cul);
         add(root, Lang.tr("Engine"), 17, true);
         add(root, "• Power engine: libVLC " + vlc + Lang.tr(" (VLC-র engine) — software decoding, ")
                 + Lang.tr("MKV/AVI/FLV/WMA/AC3/DTSসহ প্রায় সব format, SMB/FTP/RTSP, Cast।\n")
@@ -74,6 +79,8 @@ public class AboutActivity extends Activity {
                 14, false);
         add(root, Lang.tr("Privacy"), 17, true);
         add(root, Lang.tr("• কোনো account লাগে না, কোনো তথ্য কোথাও পাঠানো হয় না।\n")
+                + Lang.tr("• আপডেট চেক শুধু GitHub-এ নতুন সংস্করণ আছে কিনা দেখে; ")
+                + Lang.tr("Settings থেকে বন্ধ করা যায়।\n")
                 + Lang.tr("• Crash log শুধু এই ফোনেই থাকে — Settings থেকে আপনি নিজে ")
                 + Lang.tr("share করলেই কেবল বাইরে যাবে।\n")
                 + Lang.tr("• Network location-এর link-এ password থাকলে সেটা app-এর ")

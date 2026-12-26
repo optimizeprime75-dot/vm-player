@@ -1,5 +1,16 @@
 # Changelog
 
+## v3.1 — 2026-12-26
+- In-app update check: Settings / About → Check for updates asks GitHub
+  for the latest release; when a newer version exists it shows the
+  release notes and size, downloads the APK with progress and cancel,
+  verifies it (size, SHA-256 when provided, package, higher version,
+  same signing certificate) and opens the system installer.
+- Optional automatic check (Settings toggle, on by default): at most
+  once a day on app start, silent unless a new version is found.
+- Note: v3.0 users install v3.1 once manually; in-app updates work
+  from v3.1 onward.
+
 ## v3.0 — 2026-12-26
 - Fixed crashes when switching the video engine while a video is playing
   (Power ↔ Built-in from the in-player Video engine menu, both ways).

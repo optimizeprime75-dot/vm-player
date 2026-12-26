@@ -232,6 +232,8 @@ public class MainActivity extends Activity {
         else if ("last".equals(defTab)) startTab = p.getInt("lastTab", 0);
         if (startTab < 0 || startTab > 2) startTab = 0;
         selectTab(startTab);
+        // Silent update check, at most once a day (v3.1).
+        UpdateManager.maybeAutoCheck(this);
     }
 
     @Override

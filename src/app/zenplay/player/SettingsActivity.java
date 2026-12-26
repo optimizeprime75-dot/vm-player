@@ -598,6 +598,13 @@ public class SettingsActivity extends Activity {
                 "VM Player v" + CrashLog.versionName(this),
                 () -> startActivity(new Intent(this, AboutActivity.class)));
         divider(about);
+        actionRow(about, R.drawable.ic_update, Lang.t("check_updates"),
+                "VM Player v" + CrashLog.versionName(this),
+                () -> UpdateManager.checkManually(this));
+        divider(about);
+        switchRow(about, R.drawable.ic_refresh, Lang.t("auto_update_check"),
+                Lang.t("auto_update_summary"), "autoUpdateCheck", true);
+        divider(about);
         actionRow(about, R.drawable.ic_info, "Report a problem", null,
                 () -> startActivity(CrashLog.shareIntent(this)));
         String crash = CrashLog.read(this);
