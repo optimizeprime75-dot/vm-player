@@ -3,16 +3,22 @@ package app.zenplay.player;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.media.AudioManager;
-import android.media.audiofx.DynamicsProcessing;
 import android.media.audiofx.LoudnessEnhancer;
-import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 
 /**
- * Volume boost (v3.6): volume goes 0-200% like MX/VLC. The system
- * stream volume covers 0-100%; above that a software gain adds up
- * to another +100% (200% total = +6.02 dB, twice the amplitude).
+ * Volume boost (v3.6, strengthened v3.6.1): volume goes 0-200%
+ * like MX/VLC. The system stream volume covers 0-100%; above that
+ * a software gain adds up to +12 dB at 200% (150% = +6 dB), the
+ * MX-style perceived doubling. v3.6 used only +6.02 dB through a
+ * session LoudnessEnhancer plus a DynamicsProcessing limiter
+ * (ratio 20, -1 dB threshold); on the user's Samsung the effect
+ * was inaudible at 200% -- session effects can be ignored or
+ * attenuated by the device, and the limiter squashed what gain
+ * remained. v3.6.1 therefore applies Built-in gain inside the
+ * Media3 audio sink (BoostGainProcessor, cannot be ignored),
+ * drops the limiter, and doubles the gain curve.
  *
  * One shared state for both video engines and music, kept in the
  * settings preferences so an engine switch, PiP, background audio
@@ -21,11 +27,12 @@ import android.os.Looper;
  *   volBoostExtra 0..100, the part above 100%
  *   volBoostWarned distortion note shown once
  *
- * Built-in (ExoPlayer) and music (MediaPlayer) apply the extra gain
- * with a LoudnessEnhancer on their audio session, plus a
- * DynamicsProcessing limiter on Android 9+ to soften clipping.
- * Power (libVLC) takes setVolume(100..200) directly; VLC has its
- * own internal limiting.
+ * Built-in (ExoPlayer) applies gain in its own audio-sink
+ * processor with soft clipping. Music (MediaPlayer) uses a
+ * LoudnessEnhancer on its audio session at the same stronger
+ * curve, no limiter. Power (libVLC) takes setVolume(100..200)
+ * directly (VLC's own ceiling) and re-applies after Playing so a
+ * system-volume sync cannot silently reset it.
  */
 public final class VolumeBoost {
     private VolumeBoost() {}
@@ -70,13 +77,31 @@ public final class VolumeBoost {
         return clampPercent(Math.round(target), maxPercent);
     }
 
-    /** LoudnessEnhancer gain in millibels for an extra percent.
-     *  150% total = x1.5 amplitude = +3.52 dB; 200% = x2 = +6.02 dB. */
-    public static int gainMillibels(int extraPercent) {
+    /** Gain in dB for an extra percent (v3.6.1 stronger curve):
+     *  125% = +3 dB, 150% = +6 dB, 175% = +9 dB, 200% = +12 dB. */
+    public static double gainDb(int extraPercent) {
         int extra = Math.max(0, Math.min(100, extraPercent));
-        if (extra == 0) return 0;
-        double ratio = 1.0 + extra / 100.0;
-        return (int) Math.round(2000.0 * Math.log10(ratio));
+        return extra * 12.0 / 100.0;
+    }
+
+    /** Linear amplitude multiplier: 150% = x2.0, 200% = x3.98. */
+    public static float gainLinear(int extraPercent) {
+        return (float) Math.pow(10.0, gainDb(extraPercent) / 20.0);
+    }
+
+    /** LoudnessEnhancer gain in millibels (music route). */
+    public static int gainMillibels(int extraPercent) {
+        return (int) Math.round(gainDb(extraPercent) * 100.0);
+    }
+
+    /** Soft clipping for boosted samples: linear to 0.8, then a
+     *  smooth knee approaching 1.0, so loud parts saturate gently
+     *  instead of hard-clipping. Only used when gain > 1. */
+    public static float softClip(float x) {
+        float a = Math.abs(x);
+        if (a <= 0.8f) return x;
+        float y = 0.8f + 0.2f * (float) Math.tanh((a - 0.8f) / 0.2f);
+        return x < 0 ? -y : y;
     }
 
     // ---------- Shared state ----------
@@ -165,14 +190,13 @@ public final class VolumeBoost {
     // ---------- Audio-session effect (Built-in + music) ----------
 
     /**
-     * LoudnessEnhancer gain + limiter on one audio session. Gain
-     * ramps over ~300ms so crossing 100% or restoring a boosted
-     * level never blasts suddenly. Every call is defensive: a
-     * device without the effect simply plays at 100%.
+     * LoudnessEnhancer gain on one audio session (music route;
+     * Built-in uses BoostGainProcessor instead). No limiter since
+     * v3.6.1 -- the v3.6 limiter cancelled the boost. Gain ramps
+     * over ~300ms so crossing 100% never blasts suddenly.
      */
     public static final class Effect {
         private LoudnessEnhancer enhancer;
-        private DynamicsProcessing limiter;
         private int sessionId = 0;
         private int currentMb = 0;
         private final Handler handler = new Handler(Looper.getMainLooper());
@@ -188,22 +212,6 @@ public final class VolumeBoost {
                 enhancer.setEnabled(currentMb > 0);
             } catch (Throwable t) {
                 enhancer = null;
-            }
-            if (Build.VERSION.SDK_INT >= 28) {
-                try {
-                    DynamicsProcessing.Config config =
-                            new DynamicsProcessing.Config.Builder(
-                                    DynamicsProcessing.VARIANT_FAVOR_FREQUENCY_RESOLUTION,
-                                    2, false, 0, false, 0, false, 0, true)
-                                    .build();
-                    limiter = new DynamicsProcessing(0, audioSessionId, config);
-                    DynamicsProcessing.Limiter lim = new DynamicsProcessing.Limiter(
-                            true, true, 0, 1f, 100f, 20f, -1f, 0f);
-                    limiter.setLimiterAllChannelsTo(lim);
-                    limiter.setEnabled(currentMb > 0);
-                } catch (Throwable t) {
-                    limiter = null;
-                }
             }
         }
 
@@ -235,18 +243,13 @@ public final class VolumeBoost {
                     enhancer.setEnabled(mb > 0);
                 }
             } catch (Throwable ignored) {}
-            try {
-                if (limiter != null) limiter.setEnabled(mb > 0);
-            } catch (Throwable ignored) {}
         }
 
         public void release() {
             if (ramp != null) handler.removeCallbacks(ramp);
             ramp = null;
             try { if (enhancer != null) enhancer.release(); } catch (Throwable ignored) {}
-            try { if (limiter != null) limiter.release(); } catch (Throwable ignored) {}
             enhancer = null;
-            limiter = null;
             sessionId = 0;
         }
     }

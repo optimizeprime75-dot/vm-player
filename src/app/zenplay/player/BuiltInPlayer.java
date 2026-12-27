@@ -22,7 +22,10 @@ import androidx.media3.common.text.CueGroup;
 import androidx.media3.datasource.DefaultDataSource;
 import androidx.media3.datasource.DefaultHttpDataSource;
 import androidx.media3.exoplayer.DefaultLoadControl;
+import androidx.media3.common.audio.AudioProcessor;
 import androidx.media3.exoplayer.DefaultRenderersFactory;
+import androidx.media3.exoplayer.audio.AudioSink;
+import androidx.media3.exoplayer.audio.DefaultAudioSink;
 import androidx.media3.exoplayer.ExoPlayer;
 import androidx.media3.exoplayer.analytics.AnalyticsListener;
 import androidx.media3.exoplayer.mediacodec.MediaCodecInfo;
@@ -74,8 +77,10 @@ public class BuiltInPlayer {
     private final ExoPlayer exo;
     private final DefaultTrackSelector trackSelector;
     private Listener listener;
-    // Sound boost (v3.6): gain+limiter on the ExoPlayer audio session.
-    private final VolumeBoost.Effect boostEffect = new VolumeBoost.Effect();
+    // Sound boost (v3.6.1): gain inside the audio sink itself.
+    // v3.6's session LoudnessEnhancer was inaudible on the user's
+    // Samsung; PCM gain here cannot be ignored by the device.
+    private final BoostGainProcessor boostGain = new BoostGainProcessor();
     private boolean preparedFired = false;
     private boolean released = false;
     private int videoW = 0, videoH = 0;
@@ -97,7 +102,21 @@ public class BuiltInPlayer {
         final String perfMode = p.getString("perf4k", "auto");
         final boolean boost = !"off".equals(perfMode);
 
-        DefaultRenderersFactory renderers = new DefaultRenderersFactory(ctx)
+        boostGain.setTargetGain(VolumeBoost.gainLinear(VolumeBoost.extra(ctx)));
+        DefaultRenderersFactory renderers = new DefaultRenderersFactory(ctx) {
+                    @Override
+                    protected AudioSink buildAudioSink(Context context,
+                            boolean enableFloatOutput,
+                            boolean enableAudioTrackPlaybackParams) {
+                        return new DefaultAudioSink.Builder(context)
+                                .setEnableFloatOutput(enableFloatOutput)
+                                .setEnableAudioTrackPlaybackParams(
+                                        enableAudioTrackPlaybackParams)
+                                .setAudioProcessors(
+                                        new AudioProcessor[]{boostGain})
+                                .build();
+                    }
+                }
                 .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_OFF)
                 .setEnableDecoderFallback(true)
                 .forceEnableMediaCodecAsynchronousQueueing()
@@ -146,7 +165,11 @@ public class BuiltInPlayer {
                         // Embedded subtitles stay off until the user (or a
                         // saved default language) picks one, as before.
                         .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true);
-        if (tunneling) params.setTunnelingEnabled(true);
+        // Tunneling bypasses the audio sink, so boost gain would
+        // not apply; keep it off while a boosted level is stored.
+        if (tunneling && VolumeBoost.extra(ctx) == 0) {
+            params.setTunnelingEnabled(true);
+        }
         trackSelector.setParameters(params.build());
 
         PerfCore.BufferProfile buf = PerfCore.bufferProfile(network, boost);
@@ -259,12 +282,6 @@ public class BuiltInPlayer {
                     EventTime eventTime, Format format,
                     androidx.media3.exoplayer.DecoderReuseEvaluation reuse) {
                 audioFormat = format;
-            }
-
-            @Override public void onAudioSessionIdChanged(
-                    EventTime eventTime, int audioSessionId) {
-                boostEffect.attach(audioSessionId);
-                applyVolumeBoost();
             }
 
             @Override public void onDroppedVideoFrames(
@@ -388,10 +405,11 @@ public class BuiltInPlayer {
     public void setSpeed(float speed) { exo.setPlaybackSpeed(speed); }
     public void setVolume(float volume) { exo.setVolume(volume); }
 
-    /** Apply the shared boost level (v3.6). Ramped inside the
-     *  effect, so restoring a boosted level never blasts. */
+    /** Apply the shared boost level (v3.6.1). Ramped per-sample
+     *  inside the processor, so restoring a boosted level or
+     *  crossing 100% never blasts suddenly. */
     public void applyVolumeBoost() {
-        boostEffect.setExtra(VolumeBoost.extra(ctx));
+        boostGain.setTargetGain(VolumeBoost.gainLinear(VolumeBoost.extra(ctx)));
     }
 
     public List<Track> getTracks() { return tracks; }
@@ -432,7 +450,6 @@ public class BuiltInPlayer {
     public void release() {
         if (released) return;
         released = true;
-        boostEffect.release();
         try { exo.release(); } catch (Exception ignored) {}
     }
 }

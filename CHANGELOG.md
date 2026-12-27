@@ -1,5 +1,16 @@
 # Changelog
 
+## v3.6.1 — 2026-12-27
+- Sound boost hotfix: 200% sounded like 100% on device. Root
+  cause was the session LoudnessEnhancer + DynamicsProcessing
+  limiter route (device can ignore/attenuate session effects;
+  limiter squashed the rest; +6 dB too subtle). Built-in engine
+  now gains PCM inside the Media3 audio sink (BoostGainProcessor:
+  150% = +6 dB, 200% = +12 dB, per-sample ramp, soft clipping,
+  exact passthrough at 100%); tunneling stays off while boosted.
+  Music: limiter removed, stronger LoudnessEnhancer curve.
+  Power: libVLC volume re-asserted after playback settles.
+
 ## v3.6 — 2026-12-27
 - Sound boost: volume 0-200%. System volume to 100%, software
   gain above it (150% = +3.52 dB, 200% = +6.02 dB) with a limiter

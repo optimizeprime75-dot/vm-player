@@ -2088,10 +2088,26 @@ public class PowerPlayerActivity extends Activity {
     /** Push the shared boost level into libVLC (100 = normal,
      *  up to 200). Safe before playback starts; re-applied on the
      *  Playing event so engine switches keep the level. */
-    private void applyVolumeBoost() {
+    private boolean boostDucked = false;
+    private final Runnable boostReapply = () -> {
+        // v3.6.1: libVLC/Android can sync volume back to the system
+        // level shortly after the audio output opens, silently
+        // cancelling a boost set on the Playing event. Re-assert
+        // the level once the output has settled (unless ducked).
+        if (!boostDucked && !isFinishing()) applyVolumeBoostNow();
+    };
+
+    private void applyVolumeBoostNow() {
         try {
             if (player != null) player.setVolume(100 + VolumeBoost.extra(this));
         } catch (Exception ignored) {}
+    }
+
+    private void applyVolumeBoost() {
+        boostDucked = false;
+        applyVolumeBoostNow();
+        ui.removeCallbacks(boostReapply);
+        ui.postDelayed(boostReapply, 700);
     }
 
     /** Volume 0-200% (v3.6): system volume to 100%, software
@@ -2124,6 +2140,8 @@ public class PowerPlayerActivity extends Activity {
                 updatePlayIcon(false);
             }
         } else if (change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK) {
+            boostDucked = true;
+            ui.removeCallbacks(boostReapply);
             try { if (player != null) player.setVolume(Math.round((100 + VolumeBoost.extra(this)) * 0.3f)); } catch (Exception ignored) {}
         } else if (change == AudioManager.AUDIOFOCUS_GAIN) {
             focusHeld = true;

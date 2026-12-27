@@ -6,9 +6,21 @@ links/streams — in a single app, with no forced ads and no tracking.
 একটাই app-এ ফোনের ভিডিও, গান আর অনলাইন link/stream চালানোর player।
 কোনো জোর করে বিজ্ঞাপন নেই, কোনো tracking নেই, offline-friendly।
 
-**Latest release: v3.6** (versionCode 21) · Android 7.0 (API 24) or newer ·
+**Latest release: v3.6.1** (versionCode 22) · Android 7.0 (API 24) or newer ·
 APK size ~47 MB · SHA-256 of `VMPlayer.apk`:
-`9c3944f991f03bb2d240e5560dd1e3d36da34775263e3eb5c4e23fcf0dd17f12`
+`5422f0f030ad2ea957527ba82df6dedffdf2274f39f2bb011ffb56d021e3367b`
+
+## What's new in v3.6.1
+
+- **Sound boost hotfix** — in v3.6, 200% could sound like 100%:
+  the boost ran through a device audio-session effect that some
+  phones ignore, with a limiter squashing what was left. The
+  Built-in engine now applies gain directly to the audio inside
+  the player (150% = +6 dB, 200% = +12 dB, MX-style) with soft
+  clipping, so it is clearly audible; music boost is stronger
+  with the limiter removed, and the Power (VLC) level is
+  re-asserted so system volume sync cannot cancel it. Honest
+  note: stronger gain can distort already-loud parts more.
 
 ## What's new in v3.6
 
