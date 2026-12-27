@@ -645,3 +645,40 @@ Tonalità
 Saturazione
 Luminosità
 Informazioni non disponibili
+Rinomina
+Eliminare questo file?
+Eliminare i file selezionati?
+verrà eliminato dal tuo telefono. Questa operazione non può essere annullata.
+file selezionati
+Dimensione totale
+File eliminato
+file eliminati
+non è stato possibile eliminare
+Impossibile eliminare questo file
+Autorizzazione negata, il file non è stato eliminato
+Seleziona
+Seleziona tutto
+selezionato
+Apri cartella
+Scegli una cartella
+Questa cartella è vuota
+Nessun video o brano in questa cartella
+Archiviazione interna
+Rinomina file
+Nome file
+Rinominato
+Impossibile rinominare questo file
+Il nome non può essere vuoto
+Il nome non può contenere questi caratteri: / \ : * ? " < > |
+Un file con questo nome esiste già
+Il nome è invariato
+L'estensione resta la stessa così il file continua a funzionare
+Gli elementi online non possono essere eliminati dal server
+Rimuovi dalla cronologia
+Rimosso dalla cronologia
+Concedi una cartella per sfogliare i file che la libreria non può vedere
+elementi
+Elimina tutti i media in questa cartella
+Video
+Brani
+Autorizzazione negata, il nome non è stato modificato

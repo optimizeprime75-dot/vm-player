@@ -645,3 +645,40 @@ Teinte
 Saturation
 Luminosité
 Informations non disponibles
+Renommer
+Supprimer ce fichier ?
+Supprimer les fichiers sélectionnés ?
+sera supprimé de votre téléphone. Cette action est irréversible.
+fichiers sélectionnés
+Taille totale
+Fichier supprimé
+fichiers supprimés
+n'ont pas pu être supprimés
+Impossible de supprimer ce fichier
+Autorisation refusée, le fichier n'a pas été supprimé
+Sélectionner
+Tout sélectionner
+sélectionnés
+Ouvrir le dossier
+Choisissez un dossier
+Ce dossier est vide
+Aucune vidéo ni chanson dans ce dossier
+Stockage interne
+Renommer le fichier
+Nom du fichier
+Renommé
+Impossible de renommer ce fichier
+Le nom ne peut pas être vide
+Le nom ne peut pas contenir ces caractères : / \ : * ? " < > |
+Un fichier portant ce nom existe déjà
+Le nom est inchangé
+L'extension reste la même pour que le fichier continue de fonctionner
+Les éléments en ligne ne peuvent pas être supprimés du serveur
+Retirer de l'historique
+Retiré de l'historique
+Autorisez un dossier pour parcourir les fichiers que la bibliothèque ne peut pas voir
+éléments
+Supprimer tous les médias de ce dossier
+Vidéos
+Chansons
+Autorisation refusée, le nom n'a pas été modifié

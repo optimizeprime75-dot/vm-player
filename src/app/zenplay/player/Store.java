@@ -322,6 +322,79 @@ public class Store {
         } catch (Exception ignored) {}
     }
 
+    // ---------- File management cleanup (v3.5) ----------
+    /** Remove deleted items everywhere they were remembered. */
+    public void removeItems(Set<String> uris) {
+        if (uris == null || uris.isEmpty()) return;
+        Set<String> fav = favorites();
+        fav.removeAll(uris);
+        p.edit().putStringSet("favorites", fav).apply();
+        ArrayList<HistoryEntry> hist = history();
+        for (int i = hist.size() - 1; i >= 0; i--)
+            if (uris.contains(hist.get(i).item.uri)) hist.remove(i);
+        saveHistory(hist);
+        ArrayList<Playlist> pls = playlists();
+        for (Playlist pl : pls)
+            for (int i = pl.items.size() - 1; i >= 0; i--)
+                if (uris.contains(pl.items.get(i).uri)) pl.items.remove(i);
+        savePlaylists(pls);
+        try {
+            JSONObject resume = new JSONObject(p.getString("resume2", "{}"));
+            JSONObject counts = new JSONObject(p.getString("counts", "{}"));
+            JSONObject marks = new JSONObject(p.getString("bookmarks", "{}"));
+            for (String u : uris) {
+                resume.remove(u);
+                counts.remove(u);
+                marks.remove(u);
+            }
+            p.edit().putString("resume2", resume.toString())
+                    .putString("counts", counts.toString())
+                    .putString("bookmarks", marks.toString()).apply();
+        } catch (Exception ignored) {}
+        for (String u : uris) removeDownload(u);
+    }
+
+    /** Reflect a file rename in remembered snapshots (uri unchanged). */
+    public void renameItem(String uri, String newTitle, String newDisplayName,
+                           String newPath) {
+        ArrayList<HistoryEntry> hist = history();
+        for (HistoryEntry e : hist) if (e.item.uri.equals(uri)) {
+            e.item.title = newTitle;
+            e.item.displayName = newDisplayName;
+            if (newPath != null && !newPath.isEmpty()) e.item.path = newPath;
+        }
+        saveHistory(hist);
+        ArrayList<Playlist> pls = playlists();
+        for (Playlist pl : pls) for (MediaItem m : pl.items)
+            if (m.uri.equals(uri)) {
+                m.title = newTitle;
+                m.displayName = newDisplayName;
+                if (newPath != null && !newPath.isEmpty()) m.path = newPath;
+            }
+        savePlaylists(pls);
+        try {
+            JSONObject resume = new JSONObject(p.getString("resume2", "{}"));
+            JSONObject o = resume.optJSONObject(uri);
+            if (o != null) {
+                JSONObject item = o.optJSONObject("item");
+                if (item != null) {
+                    item.put("title", newTitle);
+                    item.put("displayName", newDisplayName);
+                    if (newPath != null && !newPath.isEmpty()) item.put("path", newPath);
+                }
+                p.edit().putString("resume2", resume.toString()).apply();
+            }
+        } catch (Exception ignored) {}
+        ArrayList<DownloadRecord> dls = downloads();
+        boolean changed = false;
+        for (DownloadRecord r : dls) if (r.uri.equals(uri)) {
+            r.name = newDisplayName;
+            if (newPath != null && !newPath.isEmpty()) r.path = newPath;
+            changed = true;
+        }
+        if (changed) saveDownloads(dls);
+    }
+
     // ---------- Completed downloads (v2.7) ----------
     // Source URLs are deliberately not persisted (they may carry a
     // password); only the saved file's identity is kept.

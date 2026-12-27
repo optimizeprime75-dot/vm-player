@@ -1,5 +1,27 @@
 # Changelog
 
+## v3.5 — 2026-12-27
+- File management: delete your own videos and songs from inside
+  the app. Long-press starts multi-select (select all, count bar),
+  delete from the long-press menu, both video players' More panel
+  and music now-playing, with a confirm dialog showing name/count/
+  total size. Other apps' files ask Android's system consent
+  (Android 11+); deleting the playing song advances to the next.
+  Playlists/favorites/history are cleaned up. Online items can
+  only be removed from history, with a clear message.
+- Open folders: browse storage folders and subfolders with a
+  breadcrumb, mixed video+music with All/Videos/Songs filters and
+  sort, Downloads/VM Player quick entry, "Open folder" from any
+  file, and a SAF folder grant (persisted) for folders the library
+  cannot see.
+- Rename files from the long-press menu, player More and
+  Downloads. The extension stays locked so files keep working;
+  empty/invalid/duplicate names are blocked; Android may ask
+  consent for other apps' files.
+- 37 new UI strings translated in all 44 languages.
+- Honest limit: some SD-card/protected files may refuse delete or
+  rename; the app reports that instead of pretending success.
+
 ## v3.4.1 — 2026-12-27
 - Removed the small black rectangle above the seekbar in every
   video: it was the empty subtitle view's background. The subtitle

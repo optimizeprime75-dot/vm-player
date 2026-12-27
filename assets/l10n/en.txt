@@ -645,3 +645,40 @@ Hue
 Saturation
 Brightness
 Information not available
+Rename
+Delete this file?
+Delete selected files?
+will be deleted from your phone. This cannot be undone.
+selected files
+Total size
+File deleted
+files deleted
+could not be deleted
+Could not delete this file
+Permission denied, file was not deleted
+Select
+Select all
+selected
+Open folder
+Choose a folder
+This folder is empty
+No videos or songs in this folder
+Internal storage
+Rename file
+File name
+Renamed
+Could not rename this file
+Name cannot be empty
+Name cannot contain these characters: / \ : * ? " < > |
+A file with this name already exists
+Name is unchanged
+The extension stays the same so the file keeps working
+Online items cannot be deleted from the server
+Remove from history
+Removed from history
+Grant a folder to browse files the library cannot see
+items
+Delete all media in this folder
+Videos
+Songs
+Permission denied, name was not changed

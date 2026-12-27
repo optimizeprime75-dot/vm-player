@@ -645,3 +645,40 @@ Sắc độ
 Độ bão hòa
 Độ sáng
 Thông tin không khả dụng
+Đổi tên
+Xóa tệp này?
+Xóa các tệp đã chọn?
+sẽ bị xóa khỏi điện thoại của bạn. Không thể hoàn tác.
+tệp đã chọn
+Tổng dung lượng
+Đã xóa tệp
+tệp đã xóa
+không thể xóa
+Không thể xóa tệp này
+Quyền bị từ chối, tệp chưa bị xóa
+Chọn
+Chọn tất cả
+đã chọn
+Mở thư mục
+Chọn một thư mục
+Thư mục này trống
+Không có video hoặc bài hát trong thư mục này
+Bộ nhớ trong
+Đổi tên tệp
+Tên tệp
+Đã đổi tên
+Không thể đổi tên tệp này
+Tên không được để trống
+Tên không được chứa các ký tự này: / \ : * ? " < > |
+Đã có tệp với tên này
+Tên không thay đổi
+Phần mở rộng giữ nguyên để tệp tiếp tục hoạt động
+Không thể xóa mục trực tuyến khỏi máy chủ
+Xóa khỏi lịch sử
+Đã xóa khỏi lịch sử
+Cấp quyền thư mục để duyệt các tệp mà thư viện không thể thấy
+mục
+Xóa tất cả phương tiện trong thư mục này
+Video
+Bài hát
+Quyền bị từ chối, tên chưa được thay đổi

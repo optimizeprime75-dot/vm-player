@@ -262,6 +262,24 @@ public class DownloadsActivity extends Activity {
             title = r.name;
             items.add(new Ui.PanelItem(R.drawable.ic_play, Lang.t("play"),
                     () -> playRecord(r)));
+            items.add(new Ui.PanelItem(R.drawable.ic_rename, Lang.t("rename"),
+                    () -> {
+                        MediaItem m = new MediaItem(r.uri, r.name, "", 0,
+                                r.size, 0, r.isVideo);
+                        m.displayName = r.name;
+                        m.path = r.path == null ? "" : r.path;
+                        FileOps.showRename(this, m,
+                                (ok, name, path, uri) -> refresh());
+                    }));
+            items.add(new Ui.PanelItem(R.drawable.ic_folder, Lang.t("open_folder"),
+                    () -> {
+                        MediaItem m = new MediaItem(r.uri, r.name, "", 0,
+                                r.size, 0, r.isVideo);
+                        m.displayName = r.name;
+                        m.path = r.path == null ? "" : r.path;
+                        m.folder = "VM Player";
+                        FileOps.openFolder(this, m);
+                    }));
             items.add(new Ui.PanelItem(R.drawable.ic_delete, Lang.t("delete"),
                     () -> confirmDelete(r)));
         }
@@ -285,6 +303,12 @@ public class DownloadsActivity extends Activity {
         QueueHolder.videoQueue = queue;
         QueueHolder.videoIndex = 0;
         startActivity(new Intent(this, PlayerActivity.class));
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (FileOps.handleResult(this, requestCode, resultCode)) refresh();
     }
 
     private void confirmDelete(Store.DownloadRecord r) {

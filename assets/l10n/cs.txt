@@ -645,3 +645,40 @@ Odstín
 Sytost
 Jas
 Informace nejsou k dispozici
+Přejmenovat
+Smazat tento soubor?
+Smazat vybrané soubory?
+bude smazán z vašeho telefonu. Tuto akci nelze vrátit zpět.
+vybraných souborů
+Celková velikost
+Soubor smazán
+souborů smazáno
+se nepodařilo smazat
+Nepodařilo se smazat tento soubor
+Přístup odepřen, soubor nebyl smazán
+Vybrat
+Vybrat vše
+vybráno
+Otevřít složku
+Vyberte složku
+Tato složka je prázdná
+V této složce nejsou žádná videa ani písně
+Interní úložiště
+Přejmenovat soubor
+Název souboru
+Přejmenováno
+Nepodařilo se přejmenovat tento soubor
+Název nemůže být prázdný
+Název nemůže obsahovat tyto znaky: / \ : * ? " < > |
+Soubor s tímto názvem již existuje
+Název je nezměněn
+Přípona zůstává stejná, aby soubor dál fungoval
+Online položky nelze smazat ze serveru
+Odebrat z historie
+Odebráno z historie
+Udělte přístup ke složce, abyste mohli procházet soubory, které knihovna nevidí
+položek
+Smazat všechna média v této složce
+Videa
+Písně
+Přístup odepřen, název nebyl změněn

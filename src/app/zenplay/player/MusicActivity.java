@@ -349,6 +349,25 @@ public class MusicActivity extends Activity {
         items.add(new Ui.PanelItem(R.drawable.ic_image,
                 Lang.t("set_album_art"), null, false, false,
                 () -> artEditor().showStandalone(item)));
+        if (!FileOps.isNetwork(item.uri)) {
+            items.add(new Ui.PanelItem(R.drawable.ic_rename, Lang.t("rename"),
+                    null, false, false,
+                    () -> FileOps.showRename(this, item,
+                            (ok, name, path, uri) -> refresh())));
+            items.add(new Ui.PanelItem(R.drawable.ic_folder, Lang.t("open_folder"),
+                    null, false, false, () -> FileOps.openFolder(this, item)));
+            items.add(new Ui.PanelItem(R.drawable.ic_delete, Lang.t("delete"),
+                    null, false, false, () -> {
+                        PlaybackService sv = PlaybackService.get();
+                        if (sv != null) sv.pause();
+                        ArrayList<MediaItem> one = new ArrayList<>();
+                        one.add(item);
+                        // FileOps advances playback if the playing
+                        // song was deleted.
+                        FileOps.confirmDelete(this, one,
+                                (deleted, failed) -> refresh());
+                    }));
+        }
         Ui.showSidePanel(this, Lang.t("more"), items);
     }
 
@@ -481,6 +500,10 @@ public class MusicActivity extends Activity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (FileOps.handleResult(this, requestCode, resultCode)) {
+            refresh();
+            return;
+        }
         if (artEditor != null && artEditor.handleResult(requestCode, resultCode, data)) {
             return;
         }

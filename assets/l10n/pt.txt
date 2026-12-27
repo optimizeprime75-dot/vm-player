@@ -645,3 +645,40 @@ Matiz
 Saturação
 Brilho
 Informação não disponível
+Renomear
+Excluir este arquivo?
+Excluir os arquivos selecionados?
+será excluído do seu celular. Isso não pode ser desfeito.
+arquivos selecionados
+Tamanho total
+Arquivo excluído
+arquivos excluídos
+não puderam ser excluídos
+Não foi possível excluir este arquivo
+Permissão negada, o arquivo não foi excluído
+Selecionar
+Selecionar tudo
+selecionados
+Abrir pasta
+Escolha uma pasta
+Esta pasta está vazia
+Não há vídeos nem músicas nesta pasta
+Armazenamento interno
+Renomear arquivo
+Nome do arquivo
+Renomeado
+Não foi possível renomear este arquivo
+O nome não pode ficar vazio
+O nome não pode conter estes caracteres: / \ : * ? " < > |
+Já existe um arquivo com este nome
+O nome não foi alterado
+A extensão permanece a mesma para o arquivo continuar funcionando
+Itens online não podem ser excluídos do servidor
+Remover do histórico
+Removido do histórico
+Conceda uma pasta para navegar por arquivos que a biblioteca não consegue ver
+itens
+Excluir toda a mídia desta pasta
+Vídeos
+Músicas
+Permissão negada, o nome não foi alterado

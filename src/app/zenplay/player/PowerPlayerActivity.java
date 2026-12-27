@@ -1106,6 +1106,7 @@ public class PowerPlayerActivity extends Activity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (FileOps.handleResult(this, requestCode, resultCode)) return;
         if (requestCode == REQ_SUB && resultCode == RESULT_OK && data != null
                 && data.getData() != null && player != null) {
             loadExternalSubtitle(data.getData(), false);
@@ -1224,7 +1225,41 @@ public class PowerPlayerActivity extends Activity {
                 Lang.tr("ভিডিওর তথ্য"), this::showInfo));
         items.add(new Ui.PanelItem(R.drawable.ic_engine, Lang.t("video_engine"),
                 "Power", true, false, this::showEngineDialog));
+        if (item != null && !FileOps.isNetwork(item.uri)) {
+            items.add(new Ui.PanelItem(R.drawable.ic_rename, Lang.t("rename"),
+                    () -> FileOps.showRename(this, item, (ok, name, path, uri) -> {
+                        if (ok && titleView != null) titleView.setText(item.title);
+                        scheduleHide();
+                    })));
+            items.add(new Ui.PanelItem(R.drawable.ic_folder, Lang.t("open_folder"),
+                    () -> FileOps.openFolder(this, item)));
+            items.add(new Ui.PanelItem(R.drawable.ic_delete, Lang.t("delete"),
+                    this::deleteCurrent));
+        }
         Ui.showSidePanel(this, Lang.tr("আরো option"), items);
+    }
+
+    private void deleteCurrent() {
+        if (item == null) return;
+        final MediaItem target = item;
+        wantPlaying = false;
+        try { if (player != null) player.pause(); } catch (Exception ignored) {}
+        updatePlayIcon(false);
+        java.util.ArrayList<MediaItem> one = new java.util.ArrayList<>();
+        one.add(target);
+        FileOps.confirmDelete(this, one, (deleted, failed) -> {
+            if (!deleted.contains(target.uri)) { scheduleHide(); return; }
+            queue.remove(target);
+            QueueHolder.videoQueue = new java.util.ArrayList<>(queue);
+            if (queue.isEmpty()) { finish(); return; }
+            if (index >= queue.size()) index = queue.size() - 1;
+            QueueHolder.videoIndex = index;
+            item = queue.get(index);
+            autoSwitchDone = false;
+            videoW = 0; videoH = 0;
+            wantPlaying = true;
+            startPlayback(0);
+        });
     }
 
     private void showFrameDialog() {

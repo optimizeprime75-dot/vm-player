@@ -645,3 +645,40 @@ Saját színed
 Telítettség
 Fényerő
 Az információ nem elérhető
+Átnevezés
+Törlöd ezt a fájlt?
+Törlöd a kijelölt fájlokat?
+törlődik a telefonodról. Ez nem vonható vissza.
+kijelölt fájl
+Teljes méret
+Fájl törölve
+fájl törölve
+nem sikerült törölni
+Nem sikerült törölni ezt a fájlt
+Engedély megtagadva, a fájl nem lett törölve
+Kijelölés
+Összes kijelölése
+kijelölve
+Mappa megnyitása
+Válassz egy mappát
+Ez a mappa üres
+Nincsenek videók vagy dalok ebben a mappában
+Belső tárhely
+Fájl átnevezése
+Fájlnév
+Átnevezve
+Nem sikerült átnevezni ezt a fájlt
+A név nem lehet üres
+A név nem tartalmazhatja ezeket a karaktereket: / \ : * ? " < > |
+Már létezik ilyen nevű fájl
+A név változatlan
+A kiterjesztés ugyanaz marad, hogy a fájl továbbra is működjön
+Az online elemek nem törölhetők a szerverről
+Eltávolítás az előzményekből
+Eltávolítva az előzményekből
+Adj hozzá egy mappát azoknak a fájloknak a böngészéséhez, amelyeket a könyvtár nem lát
+elem
+Az összes média törlése ebben a mappában
+Videók
+Dalok
+Engedély megtagadva, a név nem változott

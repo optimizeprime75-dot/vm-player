@@ -645,3 +645,40 @@ Tono
 Saturación
 Brillo
 Información no disponible
+Cambiar nombre
+¿Eliminar este archivo?
+¿Eliminar los archivos seleccionados?
+se eliminará de tu teléfono. Esto no se puede deshacer.
+archivos seleccionados
+Tamaño total
+Archivo eliminado
+archivos eliminados
+no se pudieron eliminar
+No se pudo eliminar este archivo
+Permiso denegado, el archivo no se eliminó
+Seleccionar
+Seleccionar todo
+seleccionados
+Abrir carpeta
+Elige una carpeta
+Esta carpeta está vacía
+No hay videos ni canciones en esta carpeta
+Almacenamiento interno
+Cambiar nombre del archivo
+Nombre del archivo
+Nombre cambiado
+No se pudo cambiar el nombre de este archivo
+El nombre no puede estar vacío
+El nombre no puede contener estos caracteres: / \ : * ? " < > |
+Ya existe un archivo con este nombre
+El nombre no ha cambiado
+La extensión se mantiene igual para que el archivo siga funcionando
+Los elementos en línea no se pueden eliminar del servidor
+Eliminar del historial
+Eliminado del historial
+Concede una carpeta para explorar archivos que la biblioteca no puede ver
+elementos
+Eliminar todo el contenido multimedia de esta carpeta
+Videos
+Canciones
+Permiso denegado, el nombre no se cambió

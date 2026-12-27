@@ -645,3 +645,40 @@ Rona
 Ketepuan
 Kecerahan
 Maklumat tidak tersedia
+Namakan semula
+Padam fail ini?
+Padam fail yang dipilih?
+akan dipadamkan daripada telefon anda. Ini tidak boleh dibuat asal.
+fail dipilih
+Saiz keseluruhan
+Fail dipadamkan
+fail dipadamkan
+tidak dapat dipadamkan
+Tidak dapat memadam fail ini
+Kebenaran ditolak, fail tidak dipadamkan
+Pilih
+Pilih semua
+dipilih
+Buka folder
+Pilih folder
+Folder ini kosong
+Tiada video atau lagu dalam folder ini
+Storan dalaman
+Namakan semula fail
+Nama fail
+Dinamakan semula
+Tidak dapat menamakan semula fail ini
+Nama tidak boleh kosong
+Nama tidak boleh mengandungi aksara ini: / \ : * ? " < > |
+Fail dengan nama ini sudah wujud
+Nama tidak berubah
+Sambungan kekal sama supaya fail terus berfungsi
+Item dalam talian tidak dapat dipadamkan daripada pelayan
+Alih keluar daripada sejarah
+Dialih keluar daripada sejarah
+Benarkan folder untuk menyemak imbas fail yang tidak dapat dilihat oleh pustaka
+item
+Padam semua media dalam folder ini
+Video
+Lagu
+Kebenaran ditolak, nama tidak diubah

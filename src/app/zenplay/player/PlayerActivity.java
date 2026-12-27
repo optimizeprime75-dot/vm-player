@@ -1019,6 +1019,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (FileOps.handleResult(this, requestCode, resultCode)) return;
         if (requestCode == REQ_SRT && resultCode == RESULT_OK && data != null
                 && data.getData() != null) {
             loadSubtitleFile(data.getData());
@@ -1926,10 +1927,42 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                 "Built-in", true, false, this::showEngineDialog));
         items.add(new Ui.PanelItem(R.drawable.ic_info,
                 Lang.tr("ভিডিওর তথ্য"), this::showVideoInfo));
+        if (item != null && !FileOps.isNetwork(item.uri)) {
+            items.add(new Ui.PanelItem(R.drawable.ic_rename, Lang.t("rename"),
+                    () -> FileOps.showRename(this, item, (ok, name, path, uri) -> {
+                        if (ok && titleView != null) titleView.setText(item.title);
+                        scheduleHide();
+                    })));
+            items.add(new Ui.PanelItem(R.drawable.ic_folder, Lang.t("open_folder"),
+                    () -> FileOps.openFolder(this, item)));
+            items.add(new Ui.PanelItem(R.drawable.ic_delete, Lang.t("delete"),
+                    this::deleteCurrent));
+        }
         Ui.showSidePanel(this, Lang.tr("আরো option"), items);
     }
 
     private void resetZoomAndHide() { resetZoom(); scheduleHide(); }
+
+    private void deleteCurrent() {
+        if (item == null) return;
+        final MediaItem target = item;
+        try { if (player != null) player.pause(); } catch (Exception ignored) {}
+        wasPlaying = false;
+        updatePlayIcon(false);
+        java.util.ArrayList<MediaItem> one = new java.util.ArrayList<>();
+        one.add(target);
+        FileOps.confirmDelete(this, one, (deleted, failed) -> {
+            if (!deleted.contains(target.uri)) { scheduleHide(); return; }
+            queue.remove(target);
+            QueueHolder.videoQueue = new java.util.ArrayList<>(queue);
+            if (queue.isEmpty()) { finish(); return; }
+            if (index >= queue.size()) index = queue.size() - 1;
+            QueueHolder.videoIndex = index;
+            item = queue.get(index);
+            autoSwitchDone = false;
+            startPlayback(0);
+        });
+    }
 
     private String aspectLabel() {
         switch (aspectMode) {

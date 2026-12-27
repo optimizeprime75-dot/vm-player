@@ -224,6 +224,24 @@ public class PlaybackService extends Service {
         notifyChanged();
     }
 
+    /** v3.5: current song file was deleted; drop it and advance. */
+    public void deleteCurrentAndAdvance() {
+        if (index < 0 || index >= queue.size()) return;
+        queue.remove(index);
+        cancelCrossfade();
+        cancelNext();
+        if (queue.isEmpty()) {
+            index = 0;
+            stopAll();
+            notifyChanged();
+            return;
+        }
+        if (index >= queue.size()) index = queue.size() - 1;
+        preparePaused = false;
+        playAt(index, 0);
+        notifyChanged();
+    }
+
     public void removeFromQueue(int i) {
         if (i < 0 || i >= queue.size() || i == index) return;
         queue.remove(i);

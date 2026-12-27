@@ -645,3 +645,40 @@ Ton
 Doygunluk
 Parlaklık
 Bilgi mevcut değil
+Yeniden adlandır
+Bu dosya silinsin mi?
+Seçilen dosyalar silinsin mi?
+telefonunuzdan silinecek. Bu işlem geri alınamaz.
+seçilen dosya
+Toplam boyut
+Dosya silindi
+dosya silindi
+silinemedi
+Bu dosya silinemedi
+İzin reddedildi, dosya silinmedi
+Seç
+Tümünü seç
+seçildi
+Klasörü aç
+Bir klasör seçin
+Bu klasör boş
+Bu klasörde video veya şarkı yok
+Dahili depolama
+Dosyayı yeniden adlandır
+Dosya adı
+Yeniden adlandırıldı
+Bu dosya yeniden adlandırılamadı
+Ad boş olamaz
+Ad şu karakterleri içeremez: / \ : * ? " < > |
+Bu adda bir dosya zaten var
+Ad değişmedi
+Dosyanın çalışmaya devam etmesi için uzantı aynı kalır
+Çevrimiçi öğeler sunucudan silinemez
+Geçmişten kaldır
+Geçmişten kaldırıldı
+Kitaplığın göremediği dosyalara göz atmak için bir klasöre izin verin
+öğe
+Bu klasördeki tüm medyayı sil
+Videolar
+Şarkılar
+İzin reddedildi, ad değiştirilmedi

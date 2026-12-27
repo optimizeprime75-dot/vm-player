@@ -645,3 +645,40 @@ Kulay
 Saturasyon
 Liwanag
 Hindi available ang impormasyon
+Palitan ang pangalan
+Tanggalin ang file na ito?
+Tanggalin ang mga napiling file?
+ay tatanggalin mula sa iyong telepono. Hindi ito maaaring i-undo.
+mga napiling file
+Kabuuang laki
+Natanggal ang file
+mga file na natanggal
+hindi matanggal
+Hindi matanggal ang file na ito
+Tinanggihan ang pahintulot, hindi natanggal ang file
+Piliin
+Piliin lahat
+napili
+Buksan ang folder
+Pumili ng folder
+Walang laman ang folder na ito
+Walang video o kanta sa folder na ito
+Internal storage
+Palitan ang pangalan ng file
+Pangalan ng file
+Napalitan ang pangalan
+Hindi mapalitan ang pangalan ng file na ito
+Hindi maaaring walang laman ang pangalan
+Hindi maaaring maglaman ang pangalan ng mga character na ito: / \ : * ? " < > |
+May file na may ganitong pangalan na
+Hindi nagbago ang pangalan
+Nananatiling pareho ang extension upang patuloy na gumana ang file
+Hindi matatanggal ang mga online na item mula sa server
+Alisin sa history
+Naalis sa history
+Magbigay ng folder upang mag-browse ng mga file na hindi nakikita ng library
+mga item
+Tanggalin ang lahat ng media sa folder na ito
+Mga Video
+Mga Kanta
+Tinanggihan ang pahintulot, hindi napalitan ang pangalan

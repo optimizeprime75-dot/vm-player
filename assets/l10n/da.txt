@@ -645,3 +645,40 @@ Farvetone
 Mætning
 Lysstyrke
 Information ikke tilgængelig
+Omdøb
+Slet denne fil?
+Slet valgte filer?
+vil blive slettet fra din telefon. Dette kan ikke fortrydes.
+valgte filer
+Samlet størrelse
+Filen er slettet
+filer slettet
+kunne ikke slettes
+Kunne ikke slette denne fil
+Tilladelse nægtet, filen blev ikke slettet
+Vælg
+Vælg alle
+valgt
+Åbn mappe
+Vælg en mappe
+Denne mappe er tom
+Ingen videoer eller sange i denne mappe
+Intern lagring
+Omdøb fil
+Filnavn
+Omdøbt
+Kunne ikke omdøbe denne fil
+Navnet kan ikke være tomt
+Navnet må ikke indeholde disse tegn: / \ : * ? " < > |
+En fil med dette navn findes allerede
+Navnet er uændret
+Filtypen forbliver den samme, så filen fortsætter med at virke
+Onlineelementer kan ikke slettes fra serveren
+Fjern fra historikken
+Fjernet fra historikken
+Giv adgang til en mappe for at gennemse filer, som biblioteket ikke kan se
+elementer
+Slet alle medier i denne mappe
+Videoer
+Sange
+Tilladelse nægtet, navnet blev ikke ændret

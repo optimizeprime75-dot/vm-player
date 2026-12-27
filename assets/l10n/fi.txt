@@ -645,3 +645,40 @@ Sävy
 Kylläisyys
 Kirkkaus
 Tietoja ei ole saatavilla
+Nimeä uudelleen
+Poistetaanko tämä tiedosto?
+Poistetaanko valitut tiedostot?
+poistetaan puhelimestasi. Tätä ei voi kumota.
+valittua tiedostoa
+Koko yhteensä
+Tiedosto poistettu
+tiedostoa poistettu
+ei voitu poistaa
+Tätä tiedostoa ei voitu poistaa
+Käyttöoikeus evätty, tiedostoa ei poistettu
+Valitse
+Valitse kaikki
+valittu
+Avaa kansio
+Valitse kansio
+Tämä kansio on tyhjä
+Tässä kansiossa ei ole videoita tai kappaleita
+Sisäinen tallennustila
+Nimeä tiedosto uudelleen
+Tiedoston nimi
+Nimetty uudelleen
+Tätä tiedostoa ei voitu nimetä uudelleen
+Nimi ei voi olla tyhjä
+Nimi ei voi sisältää näitä merkkejä: / \ : * ? " < > |
+Tämän niminen tiedosto on jo olemassa
+Nimi on ennallaan
+Tiedostopääte pysyy samana, jotta tiedosto toimii edelleen
+Verkkokohteita ei voi poistaa palvelimelta
+Poista historiasta
+Poistettu historiasta
+Myönnä kansio selataksesi tiedostoja, joita kirjasto ei näe
+kohdetta
+Poista kaikki media tästä kansiosta
+Videot
+Kappaleet
+Käyttöoikeus evätty, nimeä ei muutettu

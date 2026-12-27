@@ -645,3 +645,40 @@ Nuanță
 Saturație
 Luminozitate
 Informații indisponibile
+Redenumește
+Ștergi acest fișier?
+Ștergi fișierele selectate?
+va fi șters de pe telefonul tău. Această acțiune nu poate fi anulată.
+fișiere selectate
+Dimensiune totală
+Fișier șters
+fișiere șterse
+nu au putut fi șterse
+Nu s-a putut șterge acest fișier
+Permisiune refuzată, fișierul nu a fost șters
+Selectează
+Selectează tot
+selectate
+Deschide folderul
+Alege un folder
+Acest folder este gol
+Nu există videoclipuri sau melodii în acest folder
+Stocare internă
+Redenumește fișierul
+Numele fișierului
+Redenumit
+Nu s-a putut redenumi acest fișier
+Numele nu poate fi gol
+Numele nu poate conține aceste caractere: / \ : * ? " < > |
+Un fișier cu acest nume există deja
+Numele este neschimbat
+Extensia rămâne aceeași pentru ca fișierul să funcționeze în continuare
+Elementele online nu pot fi șterse de pe server
+Elimină din istoric
+Eliminat din istoric
+Acordă acces la un folder pentru a răsfoi fișierele pe care biblioteca nu le poate vedea
+elemente
+Șterge toate fișierele media din acest folder
+Videoclipuri
+Melodii
+Permisiune refuzată, numele nu a fost schimbat

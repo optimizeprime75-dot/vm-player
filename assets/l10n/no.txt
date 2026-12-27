@@ -645,3 +645,40 @@ Fargetone
 Metning
 Lysstyrke
 Informasjon ikke tilgjengelig
+Gi nytt navn
+Slette denne filen?
+Slette valgte filer?
+vil bli slettet fra telefonen din. Dette kan ikke angres.
+valgte filer
+Total størrelse
+Filen er slettet
+filer slettet
+kunne ikke slettes
+Kunne ikke slette denne filen
+Tillatelse nektet, filen ble ikke slettet
+Velg
+Velg alle
+valgt
+Åpne mappe
+Velg en mappe
+Denne mappen er tom
+Ingen videoer eller sanger i denne mappen
+Intern lagring
+Gi filen nytt navn
+Filnavn
+Navnet er endret
+Kunne ikke gi denne filen nytt navn
+Navnet kan ikke være tomt
+Navnet kan ikke inneholde disse tegnene: / \ : * ? " < > |
+En fil med dette navnet finnes allerede
+Navnet er uendret
+Filtypen forblir den samme slik at filen fortsetter å fungere
+Nettobjekter kan ikke slettes fra serveren
+Fjern fra historikken
+Fjernet fra historikken
+Gi tilgang til en mappe for å bla gjennom filer som biblioteket ikke kan se
+objekter
+Slett alle medier i denne mappen
+Videoer
+Sanger
+Tillatelse nektet, navnet ble ikke endret

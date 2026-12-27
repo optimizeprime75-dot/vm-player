@@ -645,3 +645,40 @@ Farbton
 Sättigung
 Helligkeit
 Informationen nicht verfügbar
+Umbenennen
+Diese Datei löschen?
+Ausgewählte Dateien löschen?
+wird von deinem Handy gelöscht. Dies kann nicht rückgängig gemacht werden.
+ausgewählte Dateien
+Gesamtgröße
+Datei gelöscht
+Dateien gelöscht
+konnten nicht gelöscht werden
+Diese Datei konnte nicht gelöscht werden
+Berechtigung verweigert, Datei wurde nicht gelöscht
+Auswählen
+Alle auswählen
+ausgewählt
+Ordner öffnen
+Wähle einen Ordner
+Dieser Ordner ist leer
+Keine Videos oder Songs in diesem Ordner
+Interner Speicher
+Datei umbenennen
+Dateiname
+Umbenannt
+Diese Datei konnte nicht umbenannt werden
+Der Name darf nicht leer sein
+Der Name darf diese Zeichen nicht enthalten: / \ : * ? " < > |
+Eine Datei mit diesem Namen existiert bereits
+Der Name ist unverändert
+Die Erweiterung bleibt gleich, damit die Datei weiterhin funktioniert
+Online-Elemente können nicht vom Server gelöscht werden
+Aus Verlauf entfernen
+Aus Verlauf entfernt
+Gib einen Ordner frei, um Dateien zu durchsuchen, die die Bibliothek nicht sehen kann
+Elemente
+Alle Medien in diesem Ordner löschen
+Videos
+Songs
+Berechtigung verweigert, Name wurde nicht geändert

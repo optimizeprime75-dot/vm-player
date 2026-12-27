@@ -645,3 +645,40 @@ Nyans
 Mättnad
 Ljusstyrka
 Information inte tillgänglig
+Byt namn
+Ta bort den här filen?
+Ta bort valda filer?
+kommer att tas bort från din telefon. Detta kan inte ångras.
+valda filer
+Total storlek
+Filen har tagits bort
+filer har tagits bort
+kunde inte tas bort
+Det gick inte att ta bort den här filen
+Behörighet nekad, filen togs inte bort
+Välj
+Välj alla
+valda
+Öppna mapp
+Välj en mapp
+Den här mappen är tom
+Inga videor eller låtar i den här mappen
+Intern lagring
+Byt namn på fil
+Filnamn
+Namnet har ändrats
+Det gick inte att byta namn på den här filen
+Namnet kan inte vara tomt
+Namnet kan inte innehålla dessa tecken: / \ : * ? " < > |
+En fil med det här namnet finns redan
+Namnet är oförändrat
+Filändelsen förblir densamma så att filen fortsätter att fungera
+Onlineobjekt kan inte tas bort från servern
+Ta bort från historiken
+Borttaget från historiken
+Ge åtkomst till en mapp för att bläddra bland filer som biblioteket inte kan se
+objekt
+Ta bort alla medier i den här mappen
+Videor
+Låtar
+Behörighet nekad, namnet ändrades inte

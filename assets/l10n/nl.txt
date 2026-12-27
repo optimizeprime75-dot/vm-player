@@ -645,3 +645,40 @@ Tint
 Verzadiging
 Helderheid
 Informatie niet beschikbaar
+Hernoemen
+Dit bestand verwijderen?
+Geselecteerde bestanden verwijderen?
+wordt van je telefoon verwijderd. Dit kan niet ongedaan worden gemaakt.
+geselecteerde bestanden
+Totale grootte
+Bestand verwijderd
+bestanden verwijderd
+kon niet worden verwijderd
+Kan dit bestand niet verwijderen
+Toestemming geweigerd, bestand is niet verwijderd
+Selecteren
+Alles selecteren
+geselecteerd
+Map openen
+Kies een map
+Deze map is leeg
+Geen video's of nummers in deze map
+Interne opslag
+Bestand hernoemen
+Bestandsnaam
+Hernoemd
+Kan dit bestand niet hernoemen
+Naam mag niet leeg zijn
+Naam mag deze tekens niet bevatten: / \ : * ? " < > |
+Er bestaat al een bestand met deze naam
+Naam is ongewijzigd
+De extensie blijft hetzelfde zodat het bestand blijft werken
+Online items kunnen niet van de server worden verwijderd
+Verwijderen uit geschiedenis
+Verwijderd uit geschiedenis
+Geef toegang tot een map om bestanden te bekijken die de bibliotheek niet kan zien
+items
+Alle media in deze map verwijderen
+Video's
+Nummers
+Toestemming geweigerd, naam is niet gewijzigd

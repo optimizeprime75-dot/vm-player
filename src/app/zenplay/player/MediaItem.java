@@ -17,6 +17,7 @@ public class MediaItem {
     public String album = "";
     public long dateAdded = 0;
     public String mime = "";
+    public String displayName = ""; // real file name incl. extension (v3.5)
 
     public MediaItem(String uri, String title, String artist, long durationMs,
                      long sizeBytes, long albumId, boolean isVideo) {
@@ -37,6 +38,7 @@ public class MediaItem {
             o.put("albumId", albumId); o.put("video", isVideo);
             o.put("id", id); o.put("path", path); o.put("folder", folder);
             o.put("album", album); o.put("date", dateAdded); o.put("mime", mime);
+            o.put("displayName", displayName);
         } catch (Exception ignored) {}
         return o;
     }
@@ -52,6 +54,7 @@ public class MediaItem {
         m.album = o.optString("album");
         m.dateAdded = o.optLong("date");
         m.mime = o.optString("mime");
+        m.displayName = o.optString("displayName");
         return m.uri.isEmpty() ? null : m;
     }
 }

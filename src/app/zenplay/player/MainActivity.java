@@ -100,6 +100,11 @@ public class MainActivity extends Activity {
     private TextView nowTitle;
     private android.widget.ImageButton nowToggle;
     private ArrayList<String> history = new ArrayList<>();
+    // v3.5 multi-select
+    private boolean selectionMode = false;
+    private final java.util.HashSet<String> selectedUris = new java.util.HashSet<>();
+    private LinearLayout videoSelBar, musicSelBar;
+    private TextView videoSelCount, musicSelCount;
     private LinearLayout savedBox;
     private MediaItem pendingEditItem;
     private String pendingEditTitle, pendingEditArtist;
@@ -371,6 +376,7 @@ public class MainActivity extends Activity {
         styleNav(navMusic, navMusicIcon, navMusicLabel, index == 1);
         styleNav(navOnline, navOnlineIcon, navOnlineLabel, index == 2);
         if (index != 2) refreshDisplay();
+        updateSelectionBar();
     }
 
     private void styleNav(LinearLayout b, android.widget.ImageView icon,
@@ -431,6 +437,7 @@ public class MainActivity extends Activity {
             defs.add(new String[]{"genres", Lang.t("genres")});
         }
         defs.add(new String[]{"folders", Lang.t("folders")});
+        defs.add(new String[]{"__browse", Lang.t("browse")});
         defs.add(new String[]{"playlists", Lang.t("playlists")});
         defs.add(new String[]{"__create", Lang.t("create_playlist")});
         String current = video ? videoSection : musicSection;
@@ -445,7 +452,10 @@ public class MainActivity extends Activity {
                 .setSingleChoiceItems(labels, checked, (d, which) -> {
                     String sec = defs.get(which)[0];
                     d.dismiss();
-                    if ("__create".equals(sec)) {
+                    if ("__browse".equals(sec)) {
+                        startActivity(new Intent(MainActivity.this,
+                                FolderActivity.class));
+                    } else if ("__create".equals(sec)) {
                         setSection(video, "playlists");
                         createPlaylistDialog(null);
                     } else {
@@ -507,6 +517,7 @@ public class MainActivity extends Activity {
         moreBtn.setOnClickListener(v -> showSectionMenu(video));
         addRowIcon(row, moreBtn);
         p.addView(row);
+        p.addView(buildSelectionBar(video));
 
         TextView empty = Ui.text(this, video ? Lang.t("no_video") : Lang.t("no_music"),
                 15, Ui.MUTED, false);
@@ -541,6 +552,106 @@ public class MainActivity extends Activity {
             p.addView(videoGrid, new LinearLayout.LayoutParams(-1, 0, 1));
         }
         return p;
+    }
+
+    private LinearLayout buildSelectionBar(boolean video) {
+        LinearLayout bar = new LinearLayout(this);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        bar.setPadding(Ui.dp(this, 8), Ui.dp(this, 4),
+                Ui.dp(this, 8), Ui.dp(this, 4));
+        bar.setBackground(Ui.card(this, Ui.tint(Ui.ACCENT, 30), 16));
+        android.widget.ImageButton close = Ui.iconButton(this,
+                R.drawable.ic_close, Lang.t("cancel"));
+        close.setOnClickListener(v -> exitSelection());
+        bar.addView(close, new LinearLayout.LayoutParams(
+                Ui.dp(this, 48), Ui.dp(this, 48)));
+        TextView count = Ui.text(this, "", 15, Ui.TEXT, true);
+        count.setPadding(Ui.dp(this, 8), 0, 0, 0);
+        bar.addView(count, new LinearLayout.LayoutParams(0, -2, 1));
+        android.widget.ImageButton all = Ui.iconButton(this,
+                R.drawable.ic_select, Lang.t("select_all"));
+        all.setOnClickListener(v -> {
+            for (MediaItem m : display) selectedUris.add(m.uri);
+            updateSelectionBar();
+            refreshDisplay();
+        });
+        bar.addView(all, new LinearLayout.LayoutParams(
+                Ui.dp(this, 48), Ui.dp(this, 48)));
+        android.widget.ImageButton more = Ui.iconButton(this,
+                R.drawable.ic_more, Lang.t("more"));
+        more.setOnClickListener(v -> {
+            ArrayList<MediaItem> sel = selectedItems();
+            if (sel.size() == 1) mediaMenu(sel.get(0));
+            else Toast.makeText(this, Lang.t("select"), Toast.LENGTH_SHORT).show();
+        });
+        bar.addView(more, new LinearLayout.LayoutParams(
+                Ui.dp(this, 48), Ui.dp(this, 48)));
+        android.widget.ImageButton del = Ui.iconButton(this,
+                R.drawable.ic_delete, Lang.t("delete"));
+        del.setColorFilter(android.graphics.Color.parseColor("#E53935"));
+        del.setOnClickListener(v -> {
+            ArrayList<MediaItem> sel = selectedItems();
+            if (!sel.isEmpty())
+                FileOps.confirmDelete(this, sel, (deleted, failed) -> {
+                    exitSelection();
+                    loadLibraries();
+                });
+        });
+        bar.addView(del, new LinearLayout.LayoutParams(
+                Ui.dp(this, 48), Ui.dp(this, 48)));
+        bar.setVisibility(View.GONE);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+        lp.bottomMargin = Ui.dp(this, 6);
+        bar.setLayoutParams(lp);
+        if (video) { videoSelBar = bar; videoSelCount = count; }
+        else { musicSelBar = bar; musicSelCount = count; }
+        return bar;
+    }
+
+    private ArrayList<MediaItem> selectedItems() {
+        ArrayList<MediaItem> out = new ArrayList<>();
+        for (MediaItem m : display)
+            if (selectedUris.contains(m.uri)) out.add(m);
+        // Items selected then filtered out by search still count.
+        if (out.size() < selectedUris.size()) {
+            for (MediaItem m : allVideos)
+                if (selectedUris.contains(m.uri) && !out.contains(m)) out.add(m);
+            for (MediaItem m : allMusic)
+                if (selectedUris.contains(m.uri) && !out.contains(m)) out.add(m);
+        }
+        return out;
+    }
+
+    private void updateSelectionBar() {
+        String label = selectedUris.size() + " " + Lang.t("selected");
+        if (videoSelBar != null) {
+            videoSelBar.setVisibility(selectionMode && tab == 0
+                    ? View.VISIBLE : View.GONE);
+            if (videoSelCount != null) videoSelCount.setText(label);
+        }
+        if (musicSelBar != null) {
+            musicSelBar.setVisibility(selectionMode && tab == 1
+                    ? View.VISIBLE : View.GONE);
+            if (musicSelCount != null) musicSelCount.setText(label);
+        }
+    }
+
+    private void exitSelection() {
+        selectionMode = false;
+        selectedUris.clear();
+        updateSelectionBar();
+        refreshDisplay();
+    }
+
+    private void toggleSelect(MediaItem item) {
+        if (!selectedUris.remove(item.uri)) selectedUris.add(item.uri);
+        if (selectedUris.isEmpty()) {
+            exitSelection();
+            return;
+        }
+        updateSelectionBar();
+        refreshDisplay();
     }
 
     private void showSortDialog() {
@@ -799,6 +910,10 @@ public class MainActivity extends Activity {
         }
         if (pos < 0 || pos >= display.size()) return;
         MediaItem item = display.get(pos);
+        if (selectionMode) {
+            toggleSelect(item);
+            return;
+        }
         if (item.isVideo) playVideoFrom(display, pos);
         else playMusicFrom(display, pos);
     }
@@ -891,6 +1006,10 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
+        if (selectionMode) {
+            exitSelection();
+            return;
+        }
         if (tab != 2 && (selectedGroup != null || selectedPlaylistId != null)) {
             selectedGroup = null;
             selectedPlaylistId = null;
@@ -911,7 +1030,16 @@ public class MainActivity extends Activity {
             return;
         }
         if (pos < 0 || pos >= display.size()) return;
-        mediaMenu(display.get(pos));
+        MediaItem item = display.get(pos);
+        if (!selectionMode) {
+            selectionMode = true;
+            selectedUris.clear();
+            selectedUris.add(item.uri);
+            updateSelectionBar();
+            refreshDisplay();
+        } else {
+            toggleSelect(item);
+        }
     }
 
     private void mediaMenu(final MediaItem item) {
@@ -966,6 +1094,28 @@ public class MainActivity extends Activity {
         actions.add(() -> shareItem(item));
         labels.add(Lang.tr("তথ্য (Info)"));
         actions.add(() -> showInfo(item));
+        labels.add(Lang.t("rename"));
+        actions.add(() -> FileOps.showRename(this, item,
+                (ok, name, path, uri) -> { if (ok) loadLibraries(); }));
+        labels.add(Lang.t("open_folder"));
+        actions.add(() -> FileOps.openFolder(this, item));
+        labels.add(Lang.t("select"));
+        actions.add(() -> {
+            selectionMode = true;
+            selectedUris.clear();
+            selectedUris.add(item.uri);
+            updateSelectionBar();
+            refreshDisplay();
+        });
+        labels.add(Lang.t("delete"));
+        actions.add(() -> {
+            ArrayList<MediaItem> one = new ArrayList<>();
+            one.add(item);
+            FileOps.confirmDelete(this, one, (deleted, failed) -> {
+                exitSelection();
+                loadLibraries();
+            });
+        });
         if (item.folder != null && !item.folder.isEmpty()) {
             labels.add(Lang.tr("এই ফোল্ডার লুকান (") + item.folder + ")");
             actions.add(() -> {
@@ -1040,10 +1190,23 @@ public class MainActivity extends Activity {
     private void folderMenu(final Group g) {
         Ui.dialog(this)
                 .setTitle(g.name)
-                .setItems(new String[]{Lang.tr("খুলুন"), Lang.tr("এই ফোল্ডার লুকান")}, (d, which) -> {
+                .setItems(new String[]{Lang.tr("খুলুন"), Lang.t("open_folder"),
+                        Lang.t("delete_folder_media"),
+                        Lang.tr("এই ফোল্ডার লুকান")}, (d, which) -> {
                     if (which == 0) {
                         selectedGroup = g.key;
                         refreshDisplay();
+                    } else if (which == 1) {
+                        Intent i = new Intent(this, FolderActivity.class);
+                        i.putExtra("bucket", g.key);
+                        startActivity(i);
+                    } else if (which == 2) {
+                        ArrayList<MediaItem> under = new ArrayList<>();
+                        for (MediaItem m : baseList())
+                            if (g.key.equals(groupKey(m, "folders"))) under.add(m);
+                        if (!under.isEmpty())
+                            FileOps.confirmDelete(this, under,
+                                    (deleted, failed) -> loadLibraries());
                     } else {
                         store.setFolderHidden(g.key, true);
                         Toast.makeText(this,
@@ -1841,6 +2004,10 @@ public class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (FileOps.handleResult(this, requestCode, resultCode)) {
+            loadLibraries();
+            return;
+        }
         if (artEditor != null && artEditor.handleResult(requestCode, resultCode, data)) {
             return;
         }
@@ -1952,7 +2119,8 @@ public class MainActivity extends Activity {
         String[] proj = {MediaStore.Video.Media._ID, MediaStore.Video.Media.TITLE,
                 MediaStore.Video.Media.DURATION, MediaStore.Video.Media.SIZE,
                 MediaStore.Video.Media.DATE_ADDED, MediaStore.Video.Media.BUCKET_DISPLAY_NAME,
-                MediaStore.Video.Media.DATA, MediaStore.Video.Media.MIME_TYPE};
+                MediaStore.Video.Media.DATA, MediaStore.Video.Media.MIME_TYPE,
+                MediaStore.Video.Media.DISPLAY_NAME};
         Cursor c = null;
         try {
             c = getContentResolver().query(MediaStore.Video.Media.EXTERNAL_CONTENT_URI,
@@ -1969,6 +2137,7 @@ public class MainActivity extends Activity {
                     m.folder = c.isNull(5) ? "" : c.getString(5);
                     m.path = c.isNull(6) ? "" : c.getString(6);
                     m.mime = c.isNull(7) ? "" : c.getString(7);
+                    m.displayName = c.isNull(8) ? "" : c.getString(8);
                     out.add(m);
                 }
             }
@@ -1986,7 +2155,8 @@ public class MainActivity extends Activity {
                 MediaStore.Audio.Media.ALBUM_ID, MediaStore.Audio.Media.SIZE,
                 MediaStore.Audio.Media.ALBUM, MediaStore.Audio.Media.DATE_ADDED,
                 MediaStore.Audio.Media.BUCKET_DISPLAY_NAME, MediaStore.Audio.Media.DATA,
-                MediaStore.Audio.Media.MIME_TYPE};
+                MediaStore.Audio.Media.MIME_TYPE,
+                MediaStore.Audio.Media.DISPLAY_NAME};
         Cursor c = null;
         try {
             c = getContentResolver().query(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
@@ -2008,6 +2178,7 @@ public class MainActivity extends Activity {
                     m.folder = c.isNull(8) ? "" : c.getString(8);
                     m.path = c.isNull(9) ? "" : c.getString(9);
                     m.mime = c.isNull(10) ? "" : c.getString(10);
+                    m.displayName = c.isNull(11) ? "" : c.getString(11);
                     out.add(m);
                 }
             }
@@ -2106,6 +2277,7 @@ public class MainActivity extends Activity {
             thumb.setLayoutParams(tlp);
 
             if (groupMode) {
+                row.setBackground(Ui.card(MainActivity.this, Ui.SURFACE, 14));
                 if (pos >= groups.size()) return row;
                 Group g = groups.get(pos);
                 title.setText(g.name);
@@ -2117,6 +2289,9 @@ public class MainActivity extends Activity {
             }
             if (pos >= display.size()) return row;
             MediaItem item = display.get(pos);
+            boolean selected = selectionMode && selectedUris.contains(item.uri);
+            row.setBackground(Ui.card(MainActivity.this,
+                    selected ? Ui.tint(Ui.ACCENT, 44) : Ui.SURFACE, 14));
             boolean fav = store.isFavorite(item.uri);
             title.setText(item.title);
             if (item.isVideo) {
@@ -2165,6 +2340,10 @@ public class MainActivity extends Activity {
             }
             if (pos < display.size()) {
                 MediaItem item = display.get(pos);
+                boolean selected = selectionMode && selectedUris.contains(item.uri);
+                cell.setBackground(selected
+                        ? Ui.rounded(Ui.tint(Ui.ACCENT, 44), 12, MainActivity.this)
+                        : null);
                 title.setText(item.title);
                 loadThumb(thumb, item);
             }

@@ -522,6 +522,7 @@ public class Ui {
         private CharSequence posText, negText, neuText;
         private android.content.DialogInterface.OnClickListener posListener, negListener, neuListener;
         private boolean cancelable = true;
+        private boolean destructive = false;
         private int iconRes = R.drawable.ic_info;
 
         public DialogBuilder(Activity act) { this.act = act; }
@@ -530,6 +531,8 @@ public class Ui {
         public DialogBuilder setView(View v) { contentView = v; return this; }
         public DialogBuilder setIcon(int res) { iconRes = res; return this; }
         public DialogBuilder setCancelable(boolean c) { cancelable = c; return this; }
+        /** Primary button in danger red (delete confirms, v3.5). */
+        public DialogBuilder setDestructive(boolean d) { destructive = d; return this; }
         public DialogBuilder setItems(CharSequence[] it,
                 android.content.DialogInterface.OnClickListener l) {
             items = it; itemListener = l; singleChoice = false; return this;
@@ -726,10 +729,10 @@ public class Ui {
             b.setTextSize(15);
             b.setAllCaps(false);
             b.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-            b.setTextColor(primary ? ON_ACCENT : TEXT);
+            b.setTextColor(primary ? (destructive ? Color.WHITE : ON_ACCENT) : TEXT);
             b.setStateListAnimator(null);
             GradientDrawable bg = new GradientDrawable();
-            bg.setColor(primary ? ACCENT : SURFACE2);
+            bg.setColor(primary ? (destructive ? Color.parseColor("#D32F2F") : ACCENT) : SURFACE2);
             bg.setCornerRadius(dp(act, 24));
             if (!primary) bg.setStroke(Math.max(1, dp(act, 1) / 2), BORDER);
             b.setBackground(bg);

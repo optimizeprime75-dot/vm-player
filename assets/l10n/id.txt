@@ -645,3 +645,40 @@ Rona
 Saturasi
 Kecerahan
 Informasi tidak tersedia
+Ganti nama
+Hapus file ini?
+Hapus file yang dipilih?
+akan dihapus dari ponsel Anda. Ini tidak dapat dibatalkan.
+file dipilih
+Ukuran total
+File dihapus
+file dihapus
+tidak dapat dihapus
+Tidak dapat menghapus file ini
+Izin ditolak, file tidak dihapus
+Pilih
+Pilih semua
+dipilih
+Buka folder
+Pilih folder
+Folder ini kosong
+Tidak ada video atau lagu di folder ini
+Penyimpanan internal
+Ganti nama file
+Nama file
+Nama diganti
+Tidak dapat mengganti nama file ini
+Nama tidak boleh kosong
+Nama tidak boleh berisi karakter ini: / \ : * ? " < > |
+File dengan nama ini sudah ada
+Nama tidak berubah
+Ekstensi tetap sama agar file tetap berfungsi
+Item online tidak dapat dihapus dari server
+Hapus dari riwayat
+Dihapus dari riwayat
+Berikan folder untuk menelusuri file yang tidak dapat dilihat pustaka
+item
+Hapus semua media di folder ini
+Video
+Lagu
+Izin ditolak, nama tidak diubah

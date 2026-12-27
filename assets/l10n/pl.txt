@@ -645,3 +645,40 @@ Odcień
 Nasycenie
 Jasność
 Informacje niedostępne
+Zmień nazwę
+Usunąć ten plik?
+Usunąć wybrane pliki?
+zostanie usunięty z telefonu. Tej operacji nie można cofnąć.
+wybranych plików
+Całkowity rozmiar
+Plik usunięty
+plików usunięto
+nie udało się usunąć
+Nie udało się usunąć tego pliku
+Brak uprawnień, plik nie został usunięty
+Wybierz
+Wybierz wszystko
+wybrano
+Otwórz folder
+Wybierz folder
+Ten folder jest pusty
+Brak filmów lub utworów w tym folderze
+Pamięć wewnętrzna
+Zmień nazwę pliku
+Nazwa pliku
+Zmieniono nazwę
+Nie udało się zmienić nazwy tego pliku
+Nazwa nie może być pusta
+Nazwa nie może zawierać tych znaków: / \ : * ? " < > |
+Plik o tej nazwie już istnieje
+Nazwa jest niezmieniona
+Rozszerzenie pozostaje takie samo, aby plik nadal działał
+Elementów online nie można usunąć z serwera
+Usuń z historii
+Usunięto z historii
+Udostępnij folder, aby przeglądać pliki, których biblioteka nie widzi
+elementów
+Usuń wszystkie multimedia w tym folderze
+Filmy
+Utwory
+Brak uprawnień, nazwa nie została zmieniona
