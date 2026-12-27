@@ -108,6 +108,9 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
     // (frames rendering = not stuck, however ExoPlayer labels it).
     private long lastRenderedCount = 0;
     private long lastRenderedAtMs = 0;
+    // v4.2.2: one internal render-path recovery (GL->RGBA)
+    // before Power/dialog on a stuck HEVC picture.
+    private boolean hevcRecoveryTried = false;
     // v3.6.2 no-frame watchdog: when playing started (pushed
     // forward while paused/buffering) for the HEVC black-screen
     // fallback.
@@ -923,7 +926,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         }
         saveResume();
         abA = -1; abB = -1;
-        autoSwitchDone = false; // new video: Auto may switch once again
+        autoSwitchDone = false; hevcRecoveryTried = false; // new video
         index = newIndex;
         item = queue.get(index);
         startPlayback(0);
@@ -1958,11 +1961,14 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
             }
             boolean hevcSoftware = HevcRenderer.NAME.equals(
                     player.videoDecoderName);
-            // v4.2.1 stuck-picture watchdog: first frame rendered,
-            // audio/position advancing, but no new frame for
-            // 2.5s = video frozen with audio playing. Never sit
-            // on that: Auto switches to Power, explicit Built-in
-            // gets the error dialog offering Power.
+            // v4.2.1 stuck-picture watchdog, v4.2.2 recovery:
+            // first frame rendered, audio/position advancing, but
+            // no new frame for 2.5s = video frozen with audio
+            // playing. First recover internally once (render path
+            // GL->RGBA, skipNonRef reset, position untouched) -
+            // explicit Built-in must not get the dialog first.
+            // Only if still stuck after that: Auto switches to
+            // Power, explicit Built-in gets the dialog.
             if (hevcSoftware && playingNow && !bufferingNow
                     && !seeking && hasVideo && prepared
                     && player.firstFrameRendered
@@ -1970,6 +1976,14 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                     && nowMs - lastRenderedAtMs > 2500
                     && (dur <= 0 || pos < dur - 2000)) {
                 lastRenderedAtMs = nowMs;
+                if (!hevcRecoveryTried) {
+                    hevcRecoveryTried = true;
+                    HevcRenderer.recoveryRequested = true;
+                    CrashLog.note(this,
+                            "hevc stuck: internal render-path recovery"
+                            + " diag: " + player.hevcDiagnostic());
+                    return;
+                }
                 problemDetected("hevc video stuck, audio playing");
                 return;
             }

@@ -6,9 +6,28 @@ links/streams — in a single app, with no forced ads and no tracking.
 একটাই app-এ ফোনের ভিডিও, গান আর অনলাইন link/stream চালানোর player।
 কোনো জোর করে বিজ্ঞাপন নেই, কোনো tracking নেই, offline-friendly।
 
-**Latest release: v4.2.1** (versionCode 37) · Android 7.0 (API 24) or newer ·
+**Latest release: v4.2.2** (versionCode 38) · Android 7.0 (API 24) or newer ·
 APK size ~49 MB · SHA-256 of `VMPlayer.apk`:
-`123762416f38dff02a5cb1c612f85395c3e7dfe1235f8788c220117448f25c71`
+`7afef82b7c97ed9ea156fb20d708bdbf4911a8da638636e2fdc5f5bc813826c5`
+
+## What's new in v4.2.2
+
+- Built-in HEVC GL stall fix, decisive: on weak/mid phones
+  (under 6GB RAM, Galaxy A04s class) the GL NV12 renderer
+  stalled forever after ~8 frames (device diag rendered=8,
+  lastFrameAgeMs=15334, decoder starved). Weak tier now uses
+  the proven RGBA blit path directly; GL only on high/
+  flagship tier.
+- Internal recovery: a rendered stall over 2.5s first
+  switches the render path once (GL to RGBA, position
+  untouched) - explicit Built-in recovers internally instead
+  of showing the error dialog first. Only if still stuck
+  does Auto switch to Power / explicit Built-in get dialog.
+  A slow GL swap (>1.5s) also recovers to RGBA immediately.
+- skipNonRef hard-capped at 3s on the decode thread, so it
+  can never stay on and starve the picture. Weak-tier decode
+  threads capped at 4, leaving cores for RGBA conversion,
+  blit and audio. Diag shows path + recovery reason.
 
 ## What's new in v4.2.1
 

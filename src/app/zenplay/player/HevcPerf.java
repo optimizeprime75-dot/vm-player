@@ -26,6 +26,7 @@ final class HevcPerf {
     static volatile String hwName = null;
     static volatile String decoderPref = "auto";
     static volatile String diagPath = "software";
+    static volatile String diagRecovery = "none";
 
     static void configure(int coresIn, long ramMbIn, String pref) {
         cores = Math.max(1, coresIn);
@@ -41,6 +42,10 @@ final class HevcPerf {
         else if (coresIn <= 8) t = 6;
         else t = 8;
         if (ramMbIn < 3072) t = Math.min(t, 4);
+        // v4.2.2: weak tier renders via CPU RGBA conversion+blit;
+        // leave cores for that + audio instead of 6 decode threads
+        // contending on 8xA55 (A04s class).
+        if (ramMbIn < 6144) t = Math.min(t, 4);
         return Math.max(2, t);
     }
 
@@ -115,6 +120,21 @@ final class HevcPerf {
         return windowMs >= 8000 && renderedFps > 0 && renderedFps < 12.0;
     }
 
+    /**
+     * v4.2.2 decisive: GL NV12 rendering stalls forever on the
+     * weak tier (SM-A047F device diag: rendered=8, then
+     * lastFrameAgeMs=15334, inputs starved at 50 because the
+     * blocked eglSwapBuffers never releases the output buffer).
+     * Weak/mid phones use the proven RGBA blit path (rendered
+     * before, just slower; late-drop keeps it moving). GL only
+     * on high/flagship tier, with stall recovery to RGBA.
+     */
+    static boolean useGlRender(long ramMbIn) {
+        return ramMbIn >= 6144;
+    }
+
+    static boolean useGlRender() { return useGlRender(ramMb); }
+
     static String tierLabel() {
         if (ramMb >= 8192) return "flagship";
         if (ramMb >= 6144) return "high";
@@ -124,6 +144,7 @@ final class HevcPerf {
 
     static String diagnostic() {
         return "path=" + diagPath
+                + ", recovery=" + diagRecovery
                 + ", tier=" + tierLabel()
                 + ", cores=" + cores
                 + ", ramMb=" + ramMb

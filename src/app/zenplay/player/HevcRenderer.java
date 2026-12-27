@@ -32,7 +32,16 @@ final class HevcRenderer extends DecoderVideoRenderer {
     static final String NAME = "VMHevcSoftwareDecoder";
     private HevcDecoder decoder;
     private final HevcGlRenderer gl = new HevcGlRenderer();
-    private boolean glFailed = false;
+    // v4.2.2: GL only on high/flagship tier. On weak phones
+    // (A04s) eglSwapBuffers stalls forever after ~8 frames,
+    // the output buffer never releases, decoder starves and
+    // picture freezes while audio plays. Weak tier starts on
+    // the proven RGBA blit path directly.
+    private boolean glFailed = !HevcPerf.useGlRender();
+    // Watchdog (PlayerActivity) requests one internal render-
+    // path recovery before giving up to Power/dialog.
+    static volatile boolean recoveryRequested = false;
+    private boolean recoveryDone = false;
     private int consecutiveBlitFailures = 0;
     private int colorSpace = 1; // BT709 default for HD
     private boolean fullRange = false;
@@ -82,8 +91,12 @@ final class HevcRenderer extends DecoderVideoRenderer {
             return RendererCapabilities.create(
                     C.FORMAT_EXCEEDS_CAPABILITIES);
         }
+        if (!HevcPerf.useGlRender()) glFailed = true;
         HevcPerf.diagPath = glFailed
-                ? "software-RGBA-fallback" : "software-GPU-NV12";
+                ? (HevcPerf.useGlRender()
+                        ? "software-RGBA-fallback"
+                        : "software-RGBA-weak-tier")
+                : "software-GPU-NV12";
         return RendererCapabilities.create(
                 C.FORMAT_HANDLED,
                 RendererCapabilities.ADAPTIVE_NOT_SEAMLESS,
@@ -111,8 +124,12 @@ final class HevcRenderer extends DecoderVideoRenderer {
             colorSpace = format.width >= 1280 ? 1 : 0;
             fullRange = false;
         }
+        if (!HevcPerf.useGlRender()) glFailed = true;
+        recoveryRequested = false;
+        recoveryDone = false;
         decoder = new HevcDecoder(format);
-        if (glFailed) decoder.outputFormat = HevcNative.OUT_RGBA;
+        decoder.outputFormat = glFailed
+                ? HevcNative.OUT_RGBA : HevcNative.OUT_NV12;
         return decoder;
     }
 
@@ -184,18 +201,55 @@ final class HevcRenderer extends DecoderVideoRenderer {
                 || !surface.isValid()) {
             return; // transient surface swap; next frame renders
         }
+        // v4.2.2 internal recovery: watchdog saw a rendered
+        // stall >2.5s. Switch GL->RGBA once, in place, position
+        // untouched; only if that also stalls does the watchdog
+        // escalate to Power (Auto) / dialog (explicit Built-in).
+        if (recoveryRequested && !recoveryDone) {
+            recoveryRequested = false;
+            recoveryDone = true;
+            if (!glFailed) {
+                glFailed = true;
+                gl.release();
+                if (decoder != null) {
+                    decoder.outputFormat = HevcNative.OUT_RGBA;
+                    decoder.setSkipNonRef(false);
+                }
+                HevcPerf.diagPath = "software-RGBA-recovery";
+                HevcPerf.diagRecovery = "GL->RGBA stall watchdog";
+                return; // drop this NV12 frame; next are RGBA
+            }
+            HevcPerf.diagRecovery = "already-RGBA stall watchdog";
+            if (decoder != null) decoder.setSkipNonRef(false);
+        }
         boolean ok;
         if (!glFailed
                 && out.frameFormat == HevcNative.OUT_NV12) {
+            long glStartMs = System.currentTimeMillis();
             ok = gl.render(out.frameBuf, out.frameWidth,
                     out.frameHeight, surface, out.timeUs,
                     colorSpace, fullRange);
+            long glMs = System.currentTimeMillis() - glStartMs;
+            if (ok && glMs > 1500) {
+                // Swap nearly stalled: do not gamble the next
+                // frame on GL again - recover to RGBA now.
+                glFailed = true;
+                gl.release();
+                if (decoder != null) {
+                    decoder.outputFormat = HevcNative.OUT_RGBA;
+                    decoder.setSkipNonRef(false);
+                }
+                HevcPerf.diagPath = "software-RGBA-recovery";
+                HevcPerf.diagRecovery =
+                        "GL->RGBA slow swap " + glMs + "ms";
+            }
             if (!ok) {
                 // GL unavailable on this device: future frames
                 // come out as RGBA for the CPU blit fallback.
                 glFailed = true;
                 HevcPerf.diagPath = "software-RGBA-fallback (GL: "
                         + gl.lastError + ")";
+                HevcPerf.diagRecovery = "GL->RGBA error";
                 if (decoder != null) {
                     decoder.outputFormat = HevcNative.OUT_RGBA;
                 }

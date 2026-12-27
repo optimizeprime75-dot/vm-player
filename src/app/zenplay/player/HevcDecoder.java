@@ -168,6 +168,8 @@ final class HevcDecoder extends SimpleDecoder<DecoderInputBuffer,
         diagLastError = null;
         diagLateDropped = 0;
         diagSkipNonRef = false;
+        diagLastRenderAtMs = 0;
+        HevcPerf.diagRecovery = "none";
         dropBeforePtsUs = 0;
         renderTimeIdx = 0;
         firstRenderAtMs = 0;
@@ -357,6 +359,15 @@ final class HevcDecoder extends SimpleDecoder<DecoderInputBuffer,
     protected DecoderException decode(DecoderInputBuffer input,
                                       VideoDecoderOutputBuffer output,
                                       boolean reset) {
+        // v4.2.2: skipNonRef must never stay on and starve the
+        // picture (device diag showed skipNonRef=true with a
+        // frozen frame). Hard cap 3s, checked on the decode
+        // thread so it expires even when nothing renders.
+        if (diagSkipNonRef && skipNonRefSinceMs > 0
+                && System.currentTimeMillis() - skipNonRefSinceMs
+                        > 3000) {
+            setSkipNonRef(false);
+        }
         try {
             if (reset) {
                 HevcNative.flush(handle);
@@ -462,7 +473,12 @@ final class HevcDecoder extends SimpleDecoder<DecoderInputBuffer,
         diagOutputMode = outputMode;
     }
 
+    private volatile long skipNonRefSinceMs = 0;
+
     void setSkipNonRef(boolean enable) {
+        if (enable && !diagSkipNonRef) {
+            skipNonRefSinceMs = System.currentTimeMillis();
+        }
         if (handle != 0 && diagSkipNonRef != enable) {
             diagSkipNonRef = enable;
             HevcNative.setSkipNonRef(handle, enable);

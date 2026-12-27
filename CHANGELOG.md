@@ -1,5 +1,18 @@
 # Changelog
 
+## v4.2.2 — 2026-12-27
+- Built-in HEVC GL stall decisive fix (device diag: rendered=8,
+  lastFrameAgeMs=15334, inputs starved, skipNonRef=true,
+  path=software-GPU-NV12 on SM-A047F). Weak/mid tier (<6GB)
+  defaults to proven RGBA blit; GL NV12 only high/flagship.
+  Stall >2.5s recovers internally once GL->RGBA preserving
+  position (explicit Built-in no dialog first), then Power/
+  dialog if still stuck; slow GL swap >1.5s also recovers.
+  skipNonRef hard cap 3s on decode thread; weak threads cap 4.
+  Diag path+recovery. HevcPerf logic tests 8/8. Compile x2,
+  dex 0 missing (8954 types), versionCode 38, APK 50,935,039
+  bytes, SHA-256 7afef82b7c97ed9ea156fb20d708bdbf4911a8da638636e2fdc5f5bc813826c5.
+
 ## v4.2.1 — 2026-12-27
 - Built-in HEVC stuck picture (audio playing) fix: removed
   eglPresentationTimeANDROID fed with media pts (wrong clock
