@@ -1,5 +1,29 @@
 # Changelog
 
+## v3.3 — 2026-12-27
+- Built-in player big upgrade for lag-free 4K: the engine internals
+  are now AndroidX Media3 ExoPlayer with hardware-decoder-first
+  selection (vendor decoder preferred, software only as last
+  resort), direct SurfaceView rendering, async MediaCodec queueing,
+  buffer tuning for local files vs network streams, fast keyframe
+  seek, HDR window mode and frame-rate matching where the phone
+  supports them.
+- New Settings: 4K performance mode (Auto/On/Off, Auto default —
+  reduces UI work on 1440p/4K/high-bitrate video) and an
+  experimental Tunneling toggle (off by default).
+- Video info now shows codec, FPS, bitrate, HDR, the actual decoder
+  (hardware or software, with name), dropped frames and buffered
+  position.
+- Smarter Auto fallback: if the chip has no hardware decoder for a
+  4K video, or high-res video is software-decoding, or frames drop
+  heavily for a sustained stretch, Auto switches to the Power (VLC)
+  engine once, keeping position/speed/subtitles, with a notice.
+  Honest limit: lag-free 4K depends on the phone chipset's hardware
+  codec; software-decoding 4K on a weak phone will lag in any app.
+- All previous features preserved: dual audio, subtitle dialogue
+  list, PiP, gestures, A-B repeat, bookmarks, background audio,
+  in-app updates. APK grows to ~47 MB (ExoPlayer).
+
 ## v3.2 — 2026-12-26
 - Built-in player is now the default. In Auto mode, if Built-in hits a
   problem (file will not play, unsupported codec such as silent

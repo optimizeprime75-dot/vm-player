@@ -306,6 +306,17 @@ public class SettingsActivity extends Activity {
                         {"aaudio", Lang.tr("AAudio (নতুন ফোনে কম delay)")},
                         {"opensles", Lang.tr("OpenSL ES (পুরোনো ফোনে ভালো)")}},
                 "aout", "auto");
+        divider(engine);
+        choiceRow(engine, R.drawable.ic_speed, "4K performance mode",
+                new String[][]{
+                        {"auto", Lang.t("perf4k_auto")},
+                        {"on", Lang.t("perf4k_on")},
+                        {"off", Lang.t("perf4k_off")}},
+                "perf4k", "auto");
+        divider(engine);
+        switchRow(engine, R.drawable.ic_engine, "Tunneling (4K, experimental)",
+                "Smoother 4K on some phones; keep off if problems appear",
+                "tunneling", false);
         note(engine, "Built-in is the default player. In Auto, a problem "
                 + "switches to the Power engine (VLC) by itself. "
                 + "Music keeps equalizer and lyrics.");

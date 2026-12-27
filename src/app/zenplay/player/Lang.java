@@ -70,6 +70,19 @@ public class Lang {
         put("lines", "লাইন", "lines");
         put("no_dialogue_found", "কোনো ডায়লগ পাওয়া যায়নি", "No dialogue found");
         put("video_engine", "ভিডিও ইঞ্জিন", "Video engine");
+        // Built-in 4K upgrade (v3.3). Bangla side keeps only proper
+        // nouns / format names (4K, HDR, decoder names).
+        put("perf4k", "4K পারফরম্যান্স মোড", "4K performance mode");
+        put("perf4k_auto", "Auto (4K ভিডিওতে নিজে চালু)", "Auto (on for 4K video)");
+        put("perf4k_on", "সবসময় চালু", "Always on");
+        put("perf4k_off", "বন্ধ", "Off");
+        put("tunneling", "টানেলিং (4K, পরীক্ষামূলক)", "Tunneling (4K, experimental)");
+        put("tunneling_summary", "কিছু ফোনে 4K আরও মসৃণ হয়; সমস্যা হলে বন্ধ রাখুন", "Smoother 4K on some phones; keep off if problems appear");
+        put("decoder_hw", "হার্ডওয়্যার ডিকোডার", "Hardware decoder");
+        put("decoder_sw", "সফটওয়্যার ডিকোডার", "Software decoder");
+        put("dropped_frames", "বাদ পড়া ফ্রেম", "Dropped frames");
+        put("buffered", "বাফার হয়েছে", "Buffered");
+        put("engine_builtin_exo", "Built-in ইঞ্জিন (Media3 ExoPlayer, হার্ডওয়্যার ডিকোডিং)", "Built-in engine (Media3 ExoPlayer, hardware decoding)");
         put("auto_switched_power", "এই ভিডিও Built-in প্লেয়ারে চলল না, Power ইঞ্জিনে (VLC) যাওয়া হয়েছে", "This video would not play in the Built-in player, switched to the Power engine (VLC)");
         put("switch_failed", "ইঞ্জিন বদলানো গেল না, আগের প্লেয়ারেই থাকলো", "Could not switch engine, staying in this player");
         put("load_subtitle_first", "আগে সাবটাইটেল ফাইল লোড করুন", "Load a subtitle file first");
@@ -599,7 +612,9 @@ public class Lang {
         EN.put("— আবার দেখান", "— Show again");
         EN.put("— এবার B বসান", "— now set B");
         EN.put("— কোনো crash log নেই।", "— no crash log.");
-        EN.put("• Built-in engine: ফোনের নিজের MediaPlayer — হালকা,", "• Built-in engine: phone system MediaPlayer — light, ");
+        EN.put("• Built-in engine: Media3 ExoPlayer — ফোনের hardware", "• Built-in engine: Media3 ExoPlayer — phone hardware ");
+        EN.put("decoder দিয়ে 4K পর্যন্ত মসৃণ; এটাই ডিফল্ট, Auto mode-এ", "decoder, smooth up to 4K; this is the default, in Auto mode ");
+        EN.put("সমস্যা হলে নিজে Power engine-এ যাবে।", "a problem switches to the Power engine by itself.");
         EN.put("• Crash log শুধু এই ফোনেই থাকে — Settings থেকে আপনি নিজে", "• Crash log stays only on this phone — from Settings you yourself ");
         EN.put("• JAudioTagger (গানের tag editing) — GNU Lesser General", "• JAudioTagger (song tag editing) — GNU Lesser General ");
         EN.put("• Network location-এর link-এ password থাকলে সেটা app-এর", "• If a network location link contains a password, it stays in the app ");
@@ -675,6 +690,9 @@ public class Lang {
         SPECIAL_BN.put("Dark", "গাঢ়");
         SPECIAL_BN.put("Light", "হালকা");
         SPECIAL_BN.put("Video engine", "ভিডিও ইঞ্জিন");
+        SPECIAL_BN.put("4K performance mode", "4K পারফরম্যান্স মোড");
+        SPECIAL_BN.put("Tunneling (4K, experimental)", "টানেলিং (4K, পরীক্ষামূলক)");
+        SPECIAL_BN.put("Smoother 4K on some phones; keep off if problems appear", "কিছু ফোনে 4K আরও মসৃণ হয়; সমস্যা হলে বন্ধ রাখুন");
         SPECIAL_BN.put("Audio output", "অডিও আউটপুট");
         SPECIAL_BN.put("Default speed", "ডিফল্ট গতি");
         SPECIAL_BN.put("Resume where you stopped", "যেখানে থামিয়েছিলেন সেখান থেকে চালু");

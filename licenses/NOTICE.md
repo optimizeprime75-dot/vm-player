@@ -27,10 +27,24 @@ licenses:
   (`LGPL-2.1.txt` in this folder)
 - Corresponding source: https://bitbucket.org/ijabz/jaudiotagger
 
-## AndroidX annotation 1.9.1 / collection 1.4.5
+## AndroidX Media3 ExoPlayer 1.4.1 (Built-in engine) and friends
 
+- Artifacts: `androidx.media3:media3-*:1.4.1` (exoplayer, common,
+  container, datasource, decoder, extractor, database,
+  exoplayer-hls), `androidx.core:core:1.8.0`,
+  `androidx.exifinterface:exifinterface:1.3.6`,
+  `androidx.lifecycle:lifecycle-*:2.3.1`,
+  `androidx.versionedparcelable:versionedparcelable:1.1.1`,
+  `androidx.annotation:annotation-experimental:1.3.1`,
+  `androidx.concurrent:concurrent-futures:1.0.0`,
+  `androidx.annotation:annotation:1.9.1`,
+  `androidx.collection:collection:1.4.5` from Google Maven, and
+  Guava `com.google.guava:guava:33.0.0-android` with its annotation
+  jars from Maven Central (fetch + SHA-256 verify with
+  `libs/fetch-media3.sh`)
 - License: Apache License 2.0 (`Apache-2.0.txt` in this folder)
-- Source: https://github.com/androidx/androidx
+- Source: https://github.com/androidx/media,
+  https://github.com/androidx/androidx, https://github.com/google/guava
 
 The in-app About screen (Settings → About VM Player) carries the same
 license notices.

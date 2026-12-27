@@ -1,4 +1,24 @@
-# ZenPlay third-party libraries
+# VM Player third-party libraries
+
+## AndroidX Media3 ExoPlayer 1.4.1 (Built-in engine, v3.3+)
+
+- Artifacts: `androidx.media3:media3-{exoplayer,common,container,
+  datasource,decoder,extractor,database,exoplayer-hls}:1.4.1` from
+  Google Maven, plus `androidx.core:core:1.8.0`,
+  `androidx.exifinterface:exifinterface:1.3.6`,
+  `androidx.lifecycle:lifecycle-{runtime,common}:2.3.1`,
+  `androidx.versionedparcelable:versionedparcelable:1.1.1`,
+  `androidx.annotation:annotation-experimental:1.3.1`,
+  `androidx.concurrent:concurrent-futures:1.0.0` and Guava
+  `com.google.guava:guava:33.0.0-android` (+ failureaccess, jsr305,
+  checker-qual, error_prone_annotations, j2objc-annotations,
+  JetBrains annotations) from Maven Central.
+- Re-fetch + SHA-256 verify all: `./fetch-media3.sh`
+- License: **Apache License 2.0** for all of the above.
+- Build packaging: AAR `classes.jar` dexed; resources of
+  media3-exoplayer / androidx.core / lifecycle-runtime linked with
+  aapt2 `--extra-packages`; `CoreComponentFactory` declared in the
+  app manifest (merged by hand, no Gradle).
 
 ## libVLC 3.7.8 (Power engine, v2.0+)
 

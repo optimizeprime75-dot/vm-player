@@ -17,8 +17,6 @@ import android.media.AudioManager;
 import android.media.MediaExtractor;
 import android.media.MediaFormat;
 import android.media.MediaMetadataRetriever;
-import android.media.MediaPlayer;
-import android.media.TimedText;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -57,7 +55,8 @@ import java.util.ArrayList;
 import java.util.Locale;
 
 /**
- * Video + online stream player (MediaPlayer + SurfaceView).
+ * Video + online stream player (Built-in engine: Media3 ExoPlayer
+ * since v3.3 for hardware-decoded 4K, + SurfaceView).
  * Dual-audio track switching, embedded/external subtitles, gestures,
  * PiP, background audio hand-off, resume.
  */
@@ -65,7 +64,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
     private static final int REQ_SRT = 42;
 
     private final Handler ui = new Handler(Looper.getMainLooper());
-    private MediaPlayer player;
+    private BuiltInPlayer player;
     private SurfaceView surface;
     private boolean surfaceReady = false;
     private boolean prepared = false;
@@ -96,6 +95,14 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
     private boolean bufferingNow = false;
     private long bufferingSinceMs = 0;
     private int lastTickPos = -1;
+    // v3.3 4K: boost state, dropped-frame watchdog window, tick caches
+    private boolean boost4k = false;
+    private long dropWindowStartMs = 0;
+    private long dropWindowStartCount = 0;
+    private boolean software4kChecked = false;
+    private int lastShownPosSec = -1;
+    private Boolean lastShownPlaying = null;
+    private String lastShownSub = null;
     private long lastAdvanceAtMs = 0;
     private SeekBar seek;
     private android.widget.ImageButton playBtn, lockBtn, unlockBtn;
@@ -140,7 +147,8 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
     private final Runnable ticker = new Runnable() {
         @Override public void run() {
             tick();
-            ui.postDelayed(this, 250);
+            // 4K boost: half the UI wake-ups while the decoder works.
+            ui.postDelayed(this, boost4k ? 500 : 250);
         }
     };
     private final Runnable hideControls = () -> setControlsVisible(false);
@@ -522,7 +530,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
             int startPos = getIntent() == null ? 0 : getIntent().getIntExtra("startPos", 0);
             startPlayback(startPos);
         } else {
-            try { player.setDisplay(holder); } catch (Exception ignored) {}
+            player.setSurfaceView(surface);
         }
     }
 
@@ -536,9 +544,8 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
     @Override
     public void surfaceDestroyed(SurfaceHolder holder) {
         surfaceReady = false;
-        if (player != null) {
-            try { player.setDisplay(null); } catch (Exception ignored) {}
-        }
+        // ExoPlayer's own SurfaceView listener detaches/reattaches the
+        // surface (PiP, rotate, background) without losing playback.
     }
 
     private void adjustSurfaceSize() {
@@ -616,119 +623,136 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         selectedAudioTrack = -1;
         selectedSubTrack = -1;
 
-        player = new MediaPlayer();
-        player.setWakeMode(getApplicationContext(), PowerManager.PARTIAL_WAKE_LOCK);
-        player.setAudioAttributes(new AudioAttributes.Builder()
-                .setUsage(AudioAttributes.USAGE_MEDIA)
-                .setContentType(AudioAttributes.CONTENT_TYPE_MOVIE)
-                .build());
-        if (surfaceReady) {
-            try { player.setDisplay(surface.getHolder()); } catch (Exception ignored) {}
-        }
-        player.setOnVideoSizeChangedListener((mp, w, h) -> {
-            videoW = w; videoH = h;
-            if (w > 0 && h > 0) {
-                hasVideo = true;
-                audioArt.setVisibility(View.GONE);
-                surface.setVisibility(View.VISIBLE);
-                if (!isInPip()) applyOrientation(w, h);
-                ui.post(this::adjustSurfaceSize);
-            }
-        });
-        player.setOnPreparedListener(mp -> {
-            prepared = true;
-            buffering.setVisibility(View.GONE);
-            int dur = 0;
-            try { dur = Math.max(0, mp.getDuration()); } catch (Exception ignored) {}
-            seek.setMax(Math.max(1, dur));
-            totalTime.setText(Ui.fmtTime(dur));
-            scanTracks(mp);
-            applyDefaultTracks(mp);
-            if (!historyRecordedFor) {
-                historyRecordedFor = true;
-                store.addHistory(item);
-            }
-            try {
-                videoW = mp.getVideoWidth();
-                videoH = mp.getVideoHeight();
-            } catch (Exception ignored) {}
-            if (videoW <= 0 || videoH <= 0) {
-                hasVideo = false;
-                surface.setVisibility(View.GONE);
-                audioArt.setVisibility(View.VISIBLE);
-                if (!isInPip()) applyOrientation(0, 1);
-            } else {
-                adjustSurfaceSize();
-            }
-            int startPos = startPosOverride;
-            if (startPos <= 0) startPos = resumePosition(dur);
-            if (startPos > 0) {
-                try { mp.seekTo(startPos); } catch (Exception ignored) {}
-                if (startPosOverride <= 0) {
-                    Toast.makeText(this, Lang.tr("যেখানে থামিয়েছিলেন সেখান থেকে চালু হলো (")
-                            + Ui.fmtTime(startPos) + ")", Toast.LENGTH_SHORT).show();
-                }
-            }
-            restoreSwitchTracks(mp);
-            checkUnsupportedAudio();
-            applySpeed();
-            requestFocus();
-            if (startPaused) {
-                // Engine switch while paused stays paused (v3.0).
-                startPaused = false;
-                wasPlaying = false;
-                updatePlayIcon(false);
-                setControlsVisible(true);
-            } else {
-                mp.start();
-                wasPlaying = true;
-                updatePlayIcon(true);
-                setControlsVisible(true);
-                scheduleHide();
-            }
-        });
-        player.setOnCompletionListener(mp -> {
-            clearResume();
-            if (index + 1 < queue.size()) {
-                playIndex(index + 1);
-            } else {
-                wasPlaying = false;
-                updatePlayIcon(false);
-                setControlsVisible(true);
-            }
-        });
-        player.setOnErrorListener((mp, what, extra) -> {
-            buffering.setVisibility(View.GONE);
-            problemDetected("error what=" + what + " extra=" + extra);
-            return true;
-        });
-        player.setOnInfoListener((mp, what, extra) -> {
-            if (what == MediaPlayer.MEDIA_INFO_BUFFERING_START) {
-                buffering.setVisibility(View.VISIBLE);
-                if (!bufferingNow) {
-                    bufferingNow = true;
-                    bufferingSinceMs = System.currentTimeMillis();
-                }
-            } else if (what == MediaPlayer.MEDIA_INFO_BUFFERING_END) {
+        // v3.3 Built-in engine: Media3 ExoPlayer, hardware decoder
+        // first, direct SurfaceView, buffers tuned local vs network.
+        String scheme0 = "";
+        try {
+            String sc = Uri.parse(item.uri).getScheme();
+            if (sc != null) scheme0 = sc;
+        } catch (Exception ignored) {}
+        boolean network0 = !scheme0.isEmpty() && !"content".equals(scheme0)
+                && !"file".equals(scheme0);
+        boost4k = false;
+        software4kChecked = false;
+        dropWindowStartMs = 0;
+        dropWindowStartCount = 0;
+        lastShownPosSec = -1;
+        lastShownPlaying = null;
+        lastShownSub = null;
+        player = new BuiltInPlayer(this, surface, network0);
+        final BuiltInPlayer playerRef = player;
+        player.setListener(new BuiltInPlayer.Listener() {
+            @Override public void onPrepared() {
+                if (player != playerRef) return;
+                prepared = true;
                 buffering.setVisibility(View.GONE);
-                bufferingNow = false;
-                lastAdvanceAtMs = System.currentTimeMillis();
+                int dur = Math.max(0, playerRef.getDuration());
+                seek.setMax(Math.max(1, dur));
+                totalTime.setText(Ui.fmtTime(dur));
+                scanTracks(playerRef);
+                applyDefaultTracks(playerRef);
+                if (!historyRecordedFor) {
+                    historyRecordedFor = true;
+                    store.addHistory(item);
+                }
+                videoW = playerRef.getVideoWidth();
+                videoH = playerRef.getVideoHeight();
+                if (videoW <= 0 || videoH <= 0) {
+                    hasVideo = false;
+                    surface.setVisibility(View.GONE);
+                    audioArt.setVisibility(View.VISIBLE);
+                    if (!isInPip()) applyOrientation(0, 1);
+                } else {
+                    hasVideo = true;
+                    adjustSurfaceSize();
+                    applyDisplayMode();
+                }
+                int startPos = startPosOverride;
+                if (startPos <= 0) startPos = resumePosition(dur);
+                if (startPos > 0) {
+                    playerRef.seekTo(startPos);
+                    if (startPosOverride <= 0) {
+                        Toast.makeText(PlayerActivity.this,
+                                Lang.tr("যেখানে থামিয়েছিলেন সেখান থেকে চালু হলো (")
+                                + Ui.fmtTime(startPos) + ")", Toast.LENGTH_SHORT).show();
+                    }
+                }
+                restoreSwitchTracks(playerRef);
+                checkCapability();
+                applySpeed();
+                requestFocus();
+                if (startPaused) {
+                    startPaused = false;
+                    wasPlaying = false;
+                    updatePlayIcon(false);
+                    setControlsVisible(true);
+                } else {
+                    playerRef.start();
+                    wasPlaying = true;
+                    updatePlayIcon(true);
+                    setControlsVisible(true);
+                    scheduleHide();
+                }
             }
-            return false;
-        });
-        player.setOnTimedTextListener((mp, text) -> {
-            if (subEnabled && !externalSub && text != null) {
-                subtitleView.setText(text.getText() == null ? "" : text.getText());
+
+            @Override public void onCompletion() {
+                if (player != playerRef) return;
+                clearResume();
+                if (index + 1 < queue.size()) {
+                    playIndex(index + 1);
+                } else {
+                    wasPlaying = false;
+                    updatePlayIcon(false);
+                    setControlsVisible(true);
+                }
+            }
+
+            @Override public void onError(String why) {
+                if (player != playerRef) return;
+                buffering.setVisibility(View.GONE);
+                problemDetected(why);
+            }
+
+            @Override public void onBuffering(boolean bufferingNow2) {
+                if (player != playerRef) return;
+                if (bufferingNow2) {
+                    buffering.setVisibility(View.VISIBLE);
+                    if (!bufferingNow) {
+                        bufferingNow = true;
+                        bufferingSinceMs = System.currentTimeMillis();
+                    }
+                } else {
+                    buffering.setVisibility(View.GONE);
+                    bufferingNow = false;
+                    lastAdvanceAtMs = System.currentTimeMillis();
+                }
+            }
+
+            @Override public void onVideoSize(int w, int h) {
+                if (player != playerRef) return;
+                videoW = w; videoH = h;
+                if (w > 0 && h > 0) {
+                    hasVideo = true;
+                    audioArt.setVisibility(View.GONE);
+                    surface.setVisibility(View.VISIBLE);
+                    if (!isInPip()) applyOrientation(w, h);
+                    ui.post(PlayerActivity.this::adjustSurfaceSize);
+                    applyDisplayMode();
+                }
+            }
+
+            @Override public void onTimedText(String text) {
+                if (subEnabled && !externalSub) {
+                    subtitleView.setText(text == null ? "" : text);
+                }
+            }
+
+            @Override public void onTracksChanged() {
+                if (player == playerRef && prepared) scanTracks(playerRef);
             }
         });
         try {
-            Uri u = Uri.parse(item.uri);
-            String scheme = u.getScheme();
-            if ("http".equals(scheme) || "https".equals(scheme)) {
-                player.setDataSource(item.uri);
-            } else {
-                player.setDataSource(this, u);
-            }
+            player.setDataSource(Uri.parse(item.uri));
             player.prepareAsync();
         } catch (Exception e) {
             buffering.setVisibility(View.GONE);
@@ -737,14 +761,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         // Prepared watchdog: never hang on a spinner forever. Local
         // files get 8s, network streams 15s, then Auto switches to
         // Power instead of showing an error (v3.2).
-        final MediaPlayer mpRef = player;
-        String scheme0 = "";
-        try {
-            String sc = Uri.parse(item.uri).getScheme();
-            if (sc != null) scheme0 = sc;
-        } catch (Exception ignored) {}
-        boolean network0 = !scheme0.isEmpty() && !"content".equals(scheme0)
-                && !"file".equals(scheme0);
+        final BuiltInPlayer mpRef = player;
         ui.postDelayed(() -> {
             if (player == mpRef && !prepared && !isFinishing()) {
                 buffering.setVisibility(View.GONE);
@@ -755,40 +772,51 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         ui.post(ticker);
     }
 
-    private void scanTracks(MediaPlayer mp) {
+    private void scanTracks(BuiltInPlayer mp) {
+        // Preserve the user's picks across track-list refreshes.
+        int prevAudio = selectedAudioTrack, prevSub = selectedSubTrack;
         audioTrackIdx.clear();
         audioTrackLabels.clear();
         subTrackIdx.clear();
         subTrackLabels.clear();
         audioTrackLangs.clear();
         subTrackLangs.clear();
-        try {
-            MediaPlayer.TrackInfo[] tracks = mp.getTrackInfo();
-            if (tracks == null) return;
-            int aNum = 0, sNum = 0;
-            for (int i = 0; i < tracks.length; i++) {
-                int type = tracks[i].getTrackType();
-                String lang = tracks[i].getLanguage();
-                String langLabel = "";
-                if (lang != null && !lang.isEmpty() && !"und".equals(lang)) {
-                    String display = new Locale(lang).getDisplayLanguage(Locale.ENGLISH);
-                    langLabel = " — " + (display.isEmpty() ? lang : display) + " (" + lang + ")";
-                }
-                if (type == MediaPlayer.TrackInfo.MEDIA_TRACK_TYPE_AUDIO) {
-                    aNum++;
-                    audioTrackIdx.add(i);
-                    audioTrackLabels.add(Lang.tr("অডিও ") + aNum + langLabel);
-                    audioTrackLangs.add(lang == null ? "" : lang.toLowerCase());
-                    if (selectedAudioTrack < 0) selectedAudioTrack = i;
-                } else if (type == MediaPlayer.TrackInfo.MEDIA_TRACK_TYPE_TIMEDTEXT
-                        || type == MediaPlayer.TrackInfo.MEDIA_TRACK_TYPE_SUBTITLE) {
-                    sNum++;
-                    subTrackIdx.add(i);
-                    subTrackLabels.add("Subtitle " + sNum + langLabel);
-                    subTrackLangs.add(lang == null ? "" : lang.toLowerCase());
-                }
+        int aNum = 0, sNum = 0;
+        for (BuiltInPlayer.Track track : mp.getTracks()) {
+            String lang = track.language;
+            String langLabel = "";
+            if (lang != null && !lang.isEmpty() && !"und".equals(lang)) {
+                String display = new Locale(lang).getDisplayLanguage(Locale.ENGLISH);
+                langLabel = " \u2014 " + (display.isEmpty() ? lang : display)
+                        + " (" + lang + ")";
             }
-        } catch (Exception ignored) {}
+            if (track.type == androidx.media3.common.C.TRACK_TYPE_AUDIO) {
+                aNum++;
+                audioTrackIdx.add(track.index);
+                String extra = "";
+                if (track.channels > 0) extra += " " + track.channels + "ch";
+                if (track.mime != null && track.mime.contains("ac3")) extra += " AC3";
+                else if (track.mime != null && track.mime.contains("dts")) extra += " DTS";
+                audioTrackLabels.add(Lang.tr("অডিও ") + aNum + langLabel + extra);
+                audioTrackLangs.add(lang == null ? "" : lang.toLowerCase());
+                if (track.selected) selectedAudioTrack = track.index;
+            } else if (track.type == androidx.media3.common.C.TRACK_TYPE_TEXT) {
+                sNum++;
+                subTrackIdx.add(track.index);
+                subTrackLabels.add("Subtitle " + sNum + langLabel);
+                subTrackLangs.add(lang == null ? "" : lang.toLowerCase());
+                if (track.selected) selectedSubTrack = track.index;
+            }
+        }
+        if (prevAudio >= 0 && audioTrackIdx.contains(prevAudio)) {
+            selectedAudioTrack = prevAudio;
+        } else if (!audioTrackIdx.isEmpty()
+                && !audioTrackIdx.contains(selectedAudioTrack)) {
+            selectedAudioTrack = audioTrackIdx.get(0);
+        }
+        if (prevSub >= 0 && subTrackIdx.contains(prevSub)) {
+            selectedSubTrack = prevSub;
+        }
     }
 
     private void playIndex(int newIndex) {
@@ -861,14 +889,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
 
     private void applySpeed() {
         if (player == null || !prepared) return;
-        try {
-            boolean playing = player.isPlaying();
-            player.setPlaybackParams(player.getPlaybackParams().setSpeed(speed));
-            if (!playing) {
-                // setPlaybackParams can start playback on some devices; restore pause
-                try { player.pause(); } catch (Exception ignored) {}
-            }
-        } catch (Exception ignored) {}
+        try { player.setSpeed(speed); } catch (Exception ignored) {}
         speedBtn.setText(speed + "x");
     }
 
@@ -1309,7 +1330,14 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
      * Auto switch to Power, which decodes it (v3.2). Local files
      * only - network problems surface via error/buffering instead.
      */
-    private void checkUnsupportedAudio() {
+    /**
+     * Capability gate (v3.2 audio + v3.3 4K video): if the chip has
+     * no hardware decoder for this video's size/rate, or no decoder
+     * at all for its AC3/DTS-style audio, Auto switches to Power
+     * instead of software-decoding 4K into lag. Explicit Built-in
+     * and an explicit Software decoder choice are respected.
+     */
+    private void checkCapability() {
         if (!"auto".equals(engineMode) || autoSwitchDone || safeModeLaunch) return;
         if (item == null) return;
         String scheme = "";
@@ -1350,11 +1378,131 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                         return;
                     }
                 }
+                // 4K video: need a hardware decoder that advertises
+                // this size and frame rate.
+                String decoderPref = getSharedPreferences("settings", MODE_PRIVATE)
+                        .getString("decoder", "auto");
+                if (!"software".equals(decoderPref)) {
+                    for (int i = 0; i < ex.getTrackCount(); i++) {
+                        MediaFormat f = ex.getTrackFormat(i);
+                        String mime = f.getString(MediaFormat.KEY_MIME);
+                        if (mime == null || !mime.startsWith("video/")) continue;
+                        int w = f.containsKey(MediaFormat.KEY_WIDTH)
+                                ? f.getInteger(MediaFormat.KEY_WIDTH) : 0;
+                        int h = f.containsKey(MediaFormat.KEY_HEIGHT)
+                                ? f.getInteger(MediaFormat.KEY_HEIGHT) : 0;
+                        int br = f.containsKey(MediaFormat.KEY_BIT_RATE)
+                                ? f.getInteger(MediaFormat.KEY_BIT_RATE) : 0;
+                        if (!PerfCore.isHighRes(w, h, br)) continue;
+                        double fps = f.containsKey(MediaFormat.KEY_FRAME_RATE)
+                                ? f.getInteger(MediaFormat.KEY_FRAME_RATE) : 30;
+                        if (fps <= 0) fps = 30;
+                        boolean hwOk = false;
+                        try {
+                            for (android.media.MediaCodecInfo info
+                                    : new android.media.MediaCodecList(
+                                            android.media.MediaCodecList.REGULAR_CODECS)
+                                            .getCodecInfos()) {
+                                if (info.isEncoder()) continue;
+                                if (Build.VERSION.SDK_INT >= 29
+                                        && !info.isHardwareAccelerated()) continue;
+                                if (PerfCore.looksSoftwareDecoder(info.getName())) continue;
+                                boolean supports = false;
+                                for (String t : info.getSupportedTypes()) {
+                                    if (t.equalsIgnoreCase(mime)) supports = true;
+                                }
+                                if (!supports) continue;
+                                android.media.MediaCodecInfo.VideoCapabilities vc =
+                                        info.getCapabilitiesForType(mime)
+                                                .getVideoCapabilities();
+                                if (vc != null && vc.areSizeAndRateSupported(w, h, fps)) {
+                                    hwOk = true;
+                                    break;
+                                }
+                            }
+                        } catch (Exception ignored) { hwOk = true; }
+                        if (!hwOk) {
+                            final double ffps = fps;
+                            ui.post(() -> {
+                                if (item != null && uriFor.equals(item.uri)) {
+                                    problemDetected("no hardware decoder for "
+                                            + w + "x" + h + "@" + ffps + " " + mime);
+                                }
+                            });
+                            return;
+                        }
+                    }
+                }
             } catch (Exception ignored) {
             } finally {
                 try { ex.release(); } catch (Exception ignored) {}
             }
         }).start();
+    }
+
+    /**
+     * v3.3 display tuning: HDR window color mode when the video is
+     * HDR and the panel supports it, frame-rate matching so 24/30/60
+     * fps video does not judder on a 90/120 Hz screen, and the 4K
+     * boost flag that halves UI wake-ups.
+     */
+    private void applyDisplayMode() {
+        if (player == null) return;
+        String perfMode = getSharedPreferences("settings", MODE_PRIVATE)
+                .getString("perf4k", "auto");
+        int br = player.videoFormat != null ? player.videoFormat.bitrate : 0;
+        boost4k = PerfCore.boostActive(perfMode, videoW, videoH, br);
+        try {
+            if (Build.VERSION.SDK_INT >= 26) {
+                boolean hdrPanel = false;
+                try {
+                    android.view.Display display = getWindowManager().getDefaultDisplay();
+                    if (display != null && display.getHdrCapabilities() != null) {
+                        hdrPanel = display.getHdrCapabilities()
+                                .getSupportedHdrTypes().length > 0;
+                    }
+                } catch (Exception ignored) {}
+                getWindow().setColorMode(player.isHdr() && hdrPanel
+                        ? ActivityInfo.COLOR_MODE_HDR
+                        : ActivityInfo.COLOR_MODE_DEFAULT);
+            }
+            float fps = player.getFps();
+            if (fps > 1f && surface != null && surface.getHolder() != null
+                    && surface.getHolder().getSurface() != null
+                    && surface.getHolder().getSurface().isValid()) {
+                if (Build.VERSION.SDK_INT >= 31) {
+                    surface.getHolder().getSurface().setFrameRate(fps,
+                            android.view.Surface.FRAME_RATE_COMPATIBILITY_FIXED_SOURCE,
+                            android.view.Surface.CHANGE_FRAME_RATE_ALWAYS);
+                } else if (Build.VERSION.SDK_INT >= 30) {
+                    surface.getHolder().getSurface().setFrameRate(fps,
+                            android.view.Surface.FRAME_RATE_COMPATIBILITY_FIXED_SOURCE);
+                }
+            }
+            if (fps > 1f && Build.VERSION.SDK_INT >= 23) {
+                android.view.Display display = getWindowManager().getDefaultDisplay();
+                if (display != null) {
+                    android.view.Display.Mode current = display.getMode();
+                    android.view.Display.Mode best = null;
+                    for (android.view.Display.Mode mode : display.getSupportedModes()) {
+                        if (mode.getPhysicalWidth() != current.getPhysicalWidth()
+                                || mode.getPhysicalHeight() != current.getPhysicalHeight()) {
+                            continue;
+                        }
+                        if (!PerfCore.refreshMatches(fps, mode.getRefreshRate())) continue;
+                        if (best == null
+                                || mode.getRefreshRate() < best.getRefreshRate()) {
+                            best = mode;
+                        }
+                    }
+                    if (best != null && best.getModeId() != current.getModeId()) {
+                        WindowManager.LayoutParams lp = getWindow().getAttributes();
+                        lp.preferredDisplayModeId = best.getModeId();
+                        getWindow().setAttributes(lp);
+                    }
+                }
+            }
+        } catch (Exception ignored) {}
     }
 
     private void showError() {
@@ -1417,7 +1565,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         }
     }
 
-    private void restoreSwitchTracks(MediaPlayer mp) {
+    private void restoreSwitchTracks(BuiltInPlayer mp) {
         if (pendingAudioLang != null && !pendingAudioLang.isEmpty()) {
             for (int i = 0; i < audioTrackLangs.size(); i++) {
                 if (audioTrackLangs.get(i).startsWith(pendingAudioLang)) {
@@ -1480,29 +1628,49 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
             int pos = player.getCurrentPosition();
             int dur = Math.max(0, player.getDuration());
             if (!seeking) {
-                if (dur > 0) seek.setMax(dur);
-                seek.setProgress(pos);
-                curTime.setText(Ui.fmtTime(pos));
-                if (dur > 0) totalTime.setText(Ui.fmtTime(dur));
+                // v3.3: only touch views when the shown value changes,
+                // so the UI thread stays out of the decoder's way.
+                int posSec = pos / 1000;
+                if (posSec != lastShownPosSec) {
+                    lastShownPosSec = posSec;
+                    if (dur > 0) seek.setMax(dur);
+                    seek.setProgress(pos);
+                    curTime.setText(Ui.fmtTime(pos));
+                    if (dur > 0) totalTime.setText(Ui.fmtTime(dur));
+                }
             }
             if (subEnabled && externalSub) {
-                String text = "";
+                // Binary search the cue list (was a linear scan).
                 long eff = pos - subDelayMs;
-                for (Subtitles.Cue c : cues) {
-                    if (eff >= c.start && eff <= c.end) { text = c.text; break; }
-                    if (c.start > eff) break;
+                String text = "";
+                int lo = 0, hi = cues.size() - 1, found = -1;
+                while (lo <= hi) {
+                    int mid = (lo + hi) >>> 1;
+                    if (cues.get(mid).start <= eff) { found = mid; lo = mid + 1; }
+                    else hi = mid - 1;
                 }
-                if (!text.equals(subtitleView.getText().toString())) {
+                if (found >= 0 && eff <= cues.get(found).end) {
+                    text = cues.get(found).text;
+                }
+                if (!text.equals(lastShownSub)) {
+                    lastShownSub = text;
                     subtitleView.setText(text);
                 }
             }
-            updatePlayIcon(player.isPlaying());
+            // A-B repeat loop.
+            if (abA >= 0 && abB > abA && pos >= abB && player.isPlaying()) {
+                player.seekTo(abA);
+            }
+            boolean playingNow = player.isPlaying();
+            if (lastShownPlaying == null || lastShownPlaying != playingNow) {
+                lastShownPlaying = playingNow;
+                updatePlayIcon(playingNow);
+            }
             // v3.2 problem watchdog: playing but position frozen, or
             // buffering continuously for a long stretch, means the
             // Built-in engine is stuck - Auto switches to Power.
             // Paused/seeking/buffering/near-end never count as frozen.
             long nowMs = System.currentTimeMillis();
-            boolean playingNow = player.isPlaying();
             if (pos != lastTickPos) {
                 lastTickPos = pos;
                 lastAdvanceAtMs = nowMs;
@@ -1520,10 +1688,48 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                 problemDetected("buffering too long");
                 return;
             }
+            // v3.3: software-decoding high-res video, or sustained
+            // heavy frame dropping, means this chip cannot keep up in
+            // Built-in - Auto switches to Power once, with a notice.
+            // An explicit Software decoder choice is respected.
+            boolean autoMode = "auto".equals(engineMode) && !autoSwitchDone
+                    && !safeModeLaunch;
+            if (autoMode && playingNow && !bufferingNow) {
+                String decoderPref = getSharedPreferences("settings", MODE_PRIVATE)
+                        .getString("decoder", "auto");
+                if (!software4kChecked && !"software".equals(decoderPref)) {
+                    Boolean hw = player.videoDecoderIsHardware();
+                    int br = player.videoFormat != null
+                            ? player.videoFormat.bitrate : 0;
+                    if (hw != null) {
+                        software4kChecked = true;
+                        if (!hw && PerfCore.isHighRes(videoW, videoH, br)) {
+                            problemDetected("software decoder for high-res video");
+                            return;
+                        }
+                    }
+                }
+                if (dropWindowStartMs == 0) {
+                    dropWindowStartMs = nowMs;
+                    dropWindowStartCount = player.droppedFrames;
+                } else if (nowMs - dropWindowStartMs >= 10000) {
+                    long dropped = player.droppedFrames - dropWindowStartCount;
+                    long window = nowMs - dropWindowStartMs;
+                    dropWindowStartMs = nowMs;
+                    dropWindowStartCount = player.droppedFrames;
+                    if (PerfCore.heavyDropping(dropped, window, player.getFps())) {
+                        problemDetected("heavy frame dropping " + dropped
+                                + " in " + window + "ms");
+                        return;
+                    }
+                }
+            } else {
+                dropWindowStartMs = 0;
+            }
             saveCounter++;
-            if (saveCounter >= 20) { // ~5s
+            if (saveCounter >= (boost4k ? 10 : 20)) { // ~5s
                 saveCounter = 0;
-                if (player.isPlaying()) saveResume();
+                if (playingNow) saveResume();
             }
         } catch (Exception ignored) {}
     }
@@ -1546,7 +1752,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         }
     }
 
-    private void applyDefaultTracks(MediaPlayer mp) {
+    private void applyDefaultTracks(BuiltInPlayer mp) {
         SharedPreferences p = getSharedPreferences("settings", MODE_PRIVATE);
         String defAudio = p.getString("defAudioLang", "none");
         if (defAudio != null && !"none".equals(defAudio)) {
@@ -1735,8 +1941,10 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                 updatePlayIcon(false);
             }
             int pos = player.getCurrentPosition();
-            int target = Math.max(0, pos + dir * 33); // ~1 frame at 30fps
-            player.seekTo(target);
+            float fps = player.getFps();
+            int step = fps > 1f ? Math.max(1, Math.round(1000f / fps)) : 33;
+            int target = Math.max(0, pos + dir * step);
+            player.seekExact(target);
             showGestureLabel(dir < 0 ? Lang.tr("ফ্রেম") : Lang.tr("ফ্রেম "));
         } catch (Exception ignored) {}
     }
@@ -1957,6 +2165,37 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                 sb.append("Format: ").append(it.mime).append("\n");
             sb.append(Lang.tr("অডিও track: ")).append(audioTrackIdx.size())
                     .append(Lang.tr("টি, Subtitle track: ")).append(subTrackIdx.size()).append(Lang.tr("টি\n"));
+            // v3.3 live engine statistics (verify HW decoding here).
+            if (player != null) {
+                sb.append(Lang.t("engine_builtin_exo")).append("\n");
+                if (player.videoFormat != null) {
+                    androidx.media3.common.Format vf = player.videoFormat;
+                    if (vf.sampleMimeType != null) {
+                        sb.append("Codec: ").append(vf.sampleMimeType);
+                        if (vf.codecs != null) sb.append(" (").append(vf.codecs).append(")");
+                        sb.append("\n");
+                    }
+                    if (vf.frameRate > 0) {
+                        sb.append("FPS: ").append(String.format(Locale.US,
+                                "%.3f", vf.frameRate)).append("\n");
+                    }
+                    if (vf.bitrate > 0) {
+                        sb.append("Bitrate: ").append(vf.bitrate / 1000)
+                                .append(" kbps\n");
+                    }
+                    if (player.isHdr()) sb.append("HDR\n");
+                }
+                if (player.videoDecoderName != null) {
+                    Boolean hw = player.videoDecoderIsHardware();
+                    sb.append(hw != null && hw ? Lang.t("decoder_hw")
+                            : Lang.t("decoder_sw"))
+                            .append(": ").append(player.videoDecoderName).append("\n");
+                }
+                sb.append(Lang.t("dropped_frames")).append(": ")
+                        .append(player.droppedFrames).append("\n");
+                sb.append(Lang.t("buffered")).append(": ")
+                        .append(Ui.fmtTime(player.getBufferedPosition())).append("\n");
+            }
             MediaMetadataRetriever r = new MediaMetadataRetriever();
             try {
                 String scheme = Uri.parse(it.uri).getScheme();
@@ -2191,10 +2430,10 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                 } catch (Exception ignored) {}
             }
         } else if (change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK) {
-            try { if (player != null) player.setVolume(0.3f, 0.3f); } catch (Exception ignored) {}
+            try { if (player != null) player.setVolume(0.3f); } catch (Exception ignored) {}
         } else if (change == AudioManager.AUDIOFOCUS_GAIN) {
             focusHeld = true;
-            try { if (player != null) player.setVolume(1f, 1f); } catch (Exception ignored) {}
+            try { if (player != null) player.setVolume(1f); } catch (Exception ignored) {}
         }
     };
 
@@ -2281,7 +2520,6 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
 
     private void releasePlayer() {
         if (player != null) {
-            try { player.stop(); } catch (Exception ignored) {}
             try { player.release(); } catch (Exception ignored) {}
             player = null;
         }

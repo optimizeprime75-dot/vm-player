@@ -6,9 +6,9 @@ links/streams — in a single app, with no forced ads and no tracking.
 একটাই app-এ ফোনের ভিডিও, গান আর অনলাইন link/stream চালানোর player।
 কোনো জোর করে বিজ্ঞাপন নেই, কোনো tracking নেই, offline-friendly।
 
-**Latest release: v3.2** (versionCode 15) · Android 7.0 (API 24) or newer ·
-APK size ~44 MB · SHA-256 of `VMPlayer.apk`:
-`dc9caed1be988ac85e249470b939c534ff3a7daca124dd9ae8e1906310a72787`
+**Latest release: v3.3** (versionCode 16) · Android 7.0 (API 24) or newer ·
+APK size ~47 MB · SHA-256 of `VMPlayer.apk`:
+`63db4e1b1693d61dc4bb46499356cb803d516167327d3f1928c6fa292a39ced2`
 
 ## Download / Install
 
@@ -39,10 +39,16 @@ app-কে "Install unknown apps" Allow করুন। Play Protect সতর�
 ## Features
 
 ### Video
-- Two engines: **Built-in** (lightweight framework player, the default)
-  and **Power** (libVLC — MKV/AVI/FLV/MOV/TS/WebM, AC3/DTS audio,
-  software decoding). In Auto mode a problem in Built-in switches to
-  Power by itself, keeping your place; in-player manual switching too
+- Two engines: **Built-in** (AndroidX Media3 ExoPlayer, the default —
+  hardware decoding first, tuned for smooth 4K, HDR and frame-rate
+  matching) and **Power** (libVLC — MKV/AVI/FLV/MOV/TS/WebM, AC3/DTS
+  audio, software decoding). In Auto mode a problem in Built-in
+  (unsupported codec, no hardware decoder for 4K, heavy frame
+  dropping, frozen playback) switches to Power by itself, keeping
+  your place; in-player manual switching too
+- **4K performance mode** (Settings, Auto by default) and a video-info
+  panel showing codec, FPS, bitrate, hardware/software decoder name,
+  dropped frames and buffered position, so you can verify playback
 - Dual audio track switching, external subtitles (SRT/ASS/SSA/VTT) with
   delay, size, color and position controls
 - **Subtitle dialogue list** (CloudStream-style): every line with its

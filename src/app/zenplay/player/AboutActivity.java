@@ -62,8 +62,9 @@ public class AboutActivity extends Activity {
         add(root, Lang.tr("Engine"), 17, true);
         add(root, "• Power engine: libVLC " + vlc + Lang.tr(" (VLC-র engine) — software decoding, ")
                 + Lang.tr("MKV/AVI/FLV/WMA/AC3/DTSসহ প্রায় সব format, SMB/FTP/RTSP, Cast।\n")
-                + Lang.tr("• Built-in engine: ফোনের নিজের MediaPlayer — হালকা, ")
-                + Lang.tr("এটাই ডিফল্ট; Auto mode-এ সমস্যা হলে নিজে Power engine-এ যাবে।\n")
+                + Lang.tr("• Built-in engine: Media3 ExoPlayer — ফোনের hardware ")
+                + Lang.tr("decoder দিয়ে 4K পর্যন্ত মসৃণ; এটাই ডিফল্ট, Auto mode-এ ")
+                + Lang.tr("সমস্যা হলে নিজে Power engine-এ যাবে।\n")
                 + Lang.tr("• গান: নিজস্ব foreground service — equalizer, lyrics, ")
                 + "crossfade/gapless, Android Auto, home-screen widget।", 14, false);
         add(root, Lang.tr("License notice"), 17, true);
@@ -72,6 +73,8 @@ public class AboutActivity extends Activity {
                 + Lang.tr("এই license-এর অধীনে ব্যবহৃত।\n")
                 + Lang.tr("• JAudioTagger (গানের tag editing) — GNU Lesser General ")
                 + "Public License (LGPL)।\n"
+                + "• AndroidX Media3 ExoPlayer, AndroidX Core, Guava — "
+                + "Apache License 2.0।\n"
                 + Lang.tr("• VM Player-এর নিজের code এই app-এর অংশ।\n\n")
                 + Lang.tr("এই app কখনো public করা হলে (Play Store / public download / বিক্রি) ")
                 + Lang.tr("আগে LGPL-এর শর্ত (license notice রাখা, library-র source পাওয়ার ")
