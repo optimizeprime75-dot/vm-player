@@ -1951,8 +1951,28 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                 lastRenderedCount = HevcDecoder.diagRendered;
                 lastRenderedAtMs = nowMs;
             }
+            if (!playingNow || bufferingNow || seeking) {
+                // Pause/buffer/seek is not a stuck picture; the
+                // 2.5s clock starts when playback resumes.
+                if (lastRenderedAtMs > 0) lastRenderedAtMs = nowMs;
+            }
             boolean hevcSoftware = HevcRenderer.NAME.equals(
                     player.videoDecoderName);
+            // v4.2.1 stuck-picture watchdog: first frame rendered,
+            // audio/position advancing, but no new frame for
+            // 2.5s = video frozen with audio playing. Never sit
+            // on that: Auto switches to Power, explicit Built-in
+            // gets the error dialog offering Power.
+            if (hevcSoftware && playingNow && !bufferingNow
+                    && !seeking && hasVideo && prepared
+                    && player.firstFrameRendered
+                    && lastRenderedAtMs > 0
+                    && nowMs - lastRenderedAtMs > 2500
+                    && (dur <= 0 || pos < dur - 2000)) {
+                lastRenderedAtMs = nowMs;
+                problemDetected("hevc video stuck, audio playing");
+                return;
+            }
             if (bufferingNow && bufferingSinceMs > 0
                     && nowMs - bufferingSinceMs > 20000) {
                 boolean framesMoving = hevcSoftware

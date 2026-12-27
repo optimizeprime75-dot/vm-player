@@ -6,9 +6,25 @@ links/streams — in a single app, with no forced ads and no tracking.
 একটাই app-এ ফোনের ভিডিও, গান আর অনলাইন link/stream চালানোর player।
 কোনো জোর করে বিজ্ঞাপন নেই, কোনো tracking নেই, offline-friendly।
 
-**Latest release: v4.2.0** (versionCode 36) · Android 7.0 (API 24) or newer ·
+**Latest release: v4.2.1** (versionCode 37) · Android 7.0 (API 24) or newer ·
 APK size ~49 MB · SHA-256 of `VMPlayer.apk`:
-`188812efba731e7a70b000a6029342c6d1777b211b87ae87f9e196da383db74d`
+`123762416f38dff02a5cb1c612f85395c3e7dfe1235f8788c220117448f25c71`
+
+## What's new in v4.2.1
+
+- Built-in HEVC stuck-picture fix: video froze while audio
+  kept playing. Root cause: the GL renderer fed a MEDIA
+  timestamp to eglPresentationTimeANDROID, which expects a
+  CLOCK_MONOTONIC time - frames were held for a wrong-clock
+  moment and swap blocked. Removed; ExoPlayer already times
+  rendering, frames swap immediately.
+- Late-frame dropping can no longer drop everything: if no
+  frame rendered for 600ms the latest frame renders however
+  late. Non-reference skipping capped at 3 seconds.
+- Stuck-picture watchdog: no new frame for 2.5s while audio
+  advances switches Auto to Power (explicit Built-in gets
+  the Power dialog) instead of sitting frozen.
+- Video info diag adds lastFrameAgeMs.
 
 ## What's new in v4.2.0
 

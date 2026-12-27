@@ -39,6 +39,7 @@ final class HevcRenderer extends DecoderVideoRenderer {
     private int dropStreak = 0;
     private long dropWindowStartMs = 0;
     private long lastRenderOkMs = 0;
+    private long skipNonRefSinceMs = 0;
 
     HevcRenderer(long allowedJoiningTimeMs, Handler handler,
                  VideoRendererEventListener listener,
@@ -120,6 +121,16 @@ final class HevcRenderer extends DecoderVideoRenderer {
                                              long elapsedRealtimeUs) {
         boolean drop = super.shouldDropOutputBuffer(earlyUs,
                 elapsedRealtimeUs);
+        // v4.2.1: never drop EVERYTHING. If decode runs slower
+        // than realtime every frame is "late" and Media3 would
+        // drop them all - frozen picture, audio playing. If no
+        // frame has rendered for 600ms, render this latest one
+        // however late it is; a moving picture at low fps beats
+        // a stuck one.
+        if (drop && lastRenderOkMs > 0
+                && System.currentTimeMillis() - lastRenderOkMs > 600) {
+            return false;
+        }
         if (drop) noteDropped();
         return drop;
     }
@@ -150,6 +161,7 @@ final class HevcRenderer extends DecoderVideoRenderer {
         }
         if (++dropStreak >= 3 && decoder != null) {
             decoder.setSkipNonRef(true);
+            skipNonRefSinceMs = now;
         }
     }
 
@@ -202,8 +214,11 @@ final class HevcRenderer extends DecoderVideoRenderer {
             long now = System.currentTimeMillis();
             if (lastRenderOkMs == 0) lastRenderOkMs = now;
             // Smooth for a while: stop skipping non-ref frames.
+            // v4.2.1: also cap skip at 3s - left on, only
+            // reference frames render and picture looks stuck.
             if (decoder != null && HevcDecoder.diagSkipNonRef
-                    && now - dropWindowStartMs > 5000) {
+                    && (now - dropWindowStartMs > 5000
+                        || now - skipNonRefSinceMs > 3000)) {
                 decoder.setSkipNonRef(false);
                 dropStreak = 0;
             }

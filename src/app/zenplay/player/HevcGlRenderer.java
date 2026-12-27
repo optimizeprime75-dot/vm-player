@@ -4,7 +4,6 @@ import android.opengl.EGL14;
 import android.opengl.EGLConfig;
 import android.opengl.EGLContext;
 import android.opengl.EGLDisplay;
-import android.opengl.EGLExt;
 import android.opengl.EGLSurface;
 import android.opengl.GLES20;
 import android.view.Surface;
@@ -136,12 +135,14 @@ final class HevcGlRenderer {
             GLES20.glDisableVertexAttribArray(aPos);
             GLES20.glDisableVertexAttribArray(aTex);
 
-            if (ptsUs > 0) {
-                try {
-                    EGLExt.eglPresentationTimeANDROID(display,
-                            eglSurface, ptsUs * 1000L);
-                } catch (Throwable ignored) {}
-            }
+            // v4.2.1: NO eglPresentationTimeANDROID here.
+            // That API expects a CLOCK_MONOTONIC timestamp, but
+            // ptsUs is a MEDIA timestamp - feeding it made
+            // SurfaceFlinger hold frames for a wrong-clock time
+            // and eglSwapBuffers block on a full queue: picture
+            // froze while audio (separate renderer) played on.
+            // ExoPlayer already calls render at the right time;
+            // swap immediately.
             if (!EGL14.eglSwapBuffers(display, eglSurface)) {
                 // Surface died mid-swap (rotate/PiP): rebuild next
                 // frame instead of failing the whole GL path.

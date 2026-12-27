@@ -1,5 +1,15 @@
 # Changelog
 
+## v4.2.1 — 2026-12-27
+- Built-in HEVC stuck picture (audio playing) fix: removed
+  eglPresentationTimeANDROID fed with media pts (wrong clock
+  domain, swap blocked); never drop all frames (render latest
+  after 600ms without a frame); skip-nonref capped 3s;
+  stuck-picture watchdog 2.5s -> Auto Power / dialog;
+  diag lastFrameAgeMs. Compile x2, dex 0 missing,
+  versionCode 37, APK 50,935,039 bytes, SHA-256
+  123762416f38dff02a5cb1c612f85395c3e7dfe1235f8788c220117448f25c71.
+
 ## v4.2.0 — 2026-12-27
 - Built-in HEVC performance (user plan: GPU rendering,
   optimized decoder, silently drop late frames). NV12

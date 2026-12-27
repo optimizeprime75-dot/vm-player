@@ -66,10 +66,12 @@ final class HevcDecoder extends SimpleDecoder<DecoderInputBuffer,
     private static final long[] renderTimes = new long[180];
     private static volatile int renderTimeIdx = 0;
     private static volatile long firstRenderAtMs = 0;
+    static volatile long diagLastRenderAtMs = 0;
 
     static void noteRendered() {
         long now = System.currentTimeMillis();
         if (firstRenderAtMs == 0) firstRenderAtMs = now;
+        diagLastRenderAtMs = now;
         renderTimes[renderTimeIdx % renderTimes.length] = now;
         renderTimeIdx++;
         diagRendered++;
@@ -107,6 +109,9 @@ final class HevcDecoder extends SimpleDecoder<DecoderInputBuffer,
                 + String.format(java.util.Locale.US, "%.1f",
                         recentRenderedFps())
                 + ", lateDropped=" + diagLateDropped
+                + ", lastFrameAgeMs=" + (diagLastRenderAtMs > 0
+                        ? System.currentTimeMillis() - diagLastRenderAtMs
+                        : -1)
                 + ", skipNonRef=" + diagSkipNonRef
                 + ", " + HevcPerf.diagnostic()
                 + ", skipped=" + diagSkipped
