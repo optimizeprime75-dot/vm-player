@@ -6,9 +6,21 @@ links/streams — in a single app, with no forced ads and no tracking.
 একটাই app-এ ফোনের ভিডিও, গান আর অনলাইন link/stream চালানোর player।
 কোনো জোর করে বিজ্ঞাপন নেই, কোনো tracking নেই, offline-friendly।
 
-**Latest release: v4.0.9** (versionCode 34) · Android 7.0 (API 24) or newer ·
+**Latest release: v4.1.0** (versionCode 35) · Android 7.0 (API 24) or newer ·
 APK size ~49 MB · SHA-256 of `VMPlayer.apk`:
-`a2061b62ea8e5cf01a39e443fd216805b587fcde781687a464982b2843e7fa06`
+`fa50994275a13a1793ce7a93646dea04286144c79890223fde49f8ed5c018a54`
+
+## What's new in v4.1.0
+
+- Full screen with correct aspect — never stretched.
+  Landscape video width equals screen width, centred,
+  only small equal top/bottom bars, no left/right black
+  bar. Player now draws into the display cutout area.
+- Aspect modes: Auto (default, original ratio) / Fit
+  (whole picture) / Fill (same ratio, slight crop to
+  cover). Stretch/16:9/4:3 removed (they distorted the
+  picture); choice remembered across both engines.
+- APK size 50,926,847 bytes, SHA-256 fa50994275a13a1793ce7a93646dea04286144c79890223fde49f8ed5c018a54.
 
 ## What's new in v4.0.9
 

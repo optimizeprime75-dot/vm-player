@@ -763,3 +763,5 @@ Ondertitelpositie resetten
 GitHub beperkt updatecontroles nu. Probeer het over ongeveer %d minuten opnieuw, of open de releasepagina.
 Releasepagina openen
 Houd de ondertitel 3 seconden ingedrukt in de speler om hem overal naartoe te slepen
+Auto (volledig scherm)
+Auto — volledig scherm in landschap

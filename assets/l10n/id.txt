@@ -763,3 +763,5 @@ Atur ulang posisi subtitle
 GitHub sedang membatasi pemeriksaan pembaruan. Coba lagi dalam sekitar %d menit, atau buka halaman rilis.
 Buka halaman rilis
 Tekan lama subtitle selama 3 detik di pemutar untuk menyeretnya ke mana saja
+Otomatis (layar penuh)
+Otomatis — layar penuh di lanskap

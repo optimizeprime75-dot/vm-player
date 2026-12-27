@@ -763,3 +763,5 @@ Resetați poziția subtitrării
 GitHub limitează acum verificările de actualizare. Încercați din nou în aproximativ %d minute sau deschideți pagina de lansări.
 Deschideți pagina de lansări
 Țineți apăsată subtitrarea 3 secunde în player pentru a o trage oriunde
+Auto (ecran complet)
+Auto — ecran complet în peisaj

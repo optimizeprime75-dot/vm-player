@@ -363,6 +363,8 @@ public class Lang {
         EN.put("Engine এখনো তৈরি হয়নি", "Engine is not ready yet");
         EN.put("Equalizer চালু", "Equalizer on");
         EN.put("FTP-তেও ফোল্ডার পড়া গেল না", "Could not read the folder over FTP either");
+        EN.put("Auto (full screen)", "Auto (full screen)");
+        EN.put("Auto — landscape-এ full screen", "Auto — full screen in landscape");
         EN.put("Fill (screen ভরাট)", "Fill (cover screen)");
         EN.put("Fill — screen ভরাট (কিনারা কাটতে পারে)", "Fill — cover screen (edges may crop)");
         EN.put("Fit (আসল অনুপাত)", "Fit (original ratio)");
@@ -959,6 +961,7 @@ public class Lang {
         SPECIAL_BN.put("battery", "ব্যাটারি");
         SPECIAL_BN.put("Home", "হোম");
         SPECIAL_BN.put("History", "ইতিহাস");
+        SPECIAL_BN.put("Auto (full screen)", "অটো (ফুল স্ক্রিন)");
         SPECIAL_BN.put("Fit", "ফিট");
         SPECIAL_BN.put("Fill", "ভরাট");
         SPECIAL_BN.put("Engine", "ইঞ্জিন");

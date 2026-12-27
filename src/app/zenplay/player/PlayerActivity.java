@@ -135,7 +135,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
 
     private AudioManager audioManager;
     private Store store;
-    private String aspectMode = "fit"; // fit, fill, stretch, 16:9, 4:3
+    private String aspectMode = AspectMode.AUTO; // auto, fit, fill, stretch, 16:9, 4:3
     private float zoomScale = 1f;
     private float panX = 0f, panY = 0f;
     private long subDelayMs = 0;
@@ -165,6 +165,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         super.onCreate(savedInstanceState);
         CrashLog.install(this);
         Ui.init(this);
+        aspectMode = AspectMode.get(this);
         Ui.applyDirection(this);
         // Engine routing (v3.2): Built-in is the DEFAULT player.
         // Auto = Built-in first, auto-switch to Power (VLC) on a
@@ -568,7 +569,17 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
     }
 
     private void immersive() {
+        // v4.1.0: draw into display cutout area too, otherwise
+        // landscape leaves a black bar on the camera side.
+        if (android.os.Build.VERSION.SDK_INT >= 28) {
+            android.view.WindowManager.LayoutParams lp =
+                    getWindow().getAttributes();
+            lp.layoutInDisplayCutoutMode = android.view.WindowManager
+                    .LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            getWindow().setAttributes(lp);
+        }
         View decor = getWindow().getDecorView();
+        decor.setFitsSystemWindows(false);
         decor.setSystemUiVisibility(
                 View.SYSTEM_UI_FLAG_FULLSCREEN
                         | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
@@ -608,35 +619,8 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         View parent = (View) surface.getParent();
         int pw = parent.getWidth(), ph = parent.getHeight();
         if (pw <= 0 || ph <= 0) return;
-        if ("stretch".equals(aspectMode) || videoW <= 0 || videoH <= 0) {
-            surface.setLayoutParams(new FrameLayout.LayoutParams(pw, ph, Gravity.CENTER));
-            return;
-        }
-        float videoRatio;
-        if ("16:9".equals(aspectMode)) videoRatio = 16f / 9f;
-        else if ("4:3".equals(aspectMode)) videoRatio = 4f / 3f;
-        else videoRatio = (float) videoW / videoH;
-        float screenRatio = (float) pw / ph;
-        int w, h;
-        if ("fill".equals(aspectMode)) {
-            // Cover the screen, cropping overflow.
-            if (videoRatio > screenRatio) {
-                h = ph;
-                w = Math.round(ph * videoRatio);
-            } else {
-                w = pw;
-                h = Math.round(pw / videoRatio);
-            }
-        } else {
-            if (videoRatio > screenRatio) {
-                w = pw;
-                h = Math.round(pw / videoRatio);
-            } else {
-                h = ph;
-                w = Math.round(ph * videoRatio);
-            }
-        }
-        surface.setLayoutParams(new FrameLayout.LayoutParams(w, h, Gravity.CENTER));
+        int[] wh = AspectMode.size(aspectMode, pw, ph, videoW, videoH, isInPip());
+        surface.setLayoutParams(new FrameLayout.LayoutParams(wh[0], wh[1], Gravity.CENTER));
     }
 
     private void applyZoom() {
@@ -2314,19 +2298,16 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
 
     private String aspectLabel() {
         switch (aspectMode) {
+            case "auto": return Lang.tr("Auto (full screen)");
             case "fill": return Lang.tr("Fill (screen ভরাট)");
-            case "stretch": return Lang.tr("Stretch");
-            case "16:9": return "16:9";
-            case "4:3": return "4:3";
             default: return Lang.tr("Fit (আসল অনুপাত)");
         }
     }
 
     private void showAspectDialog() {
-        final String[][] modes = {{"fit", Lang.tr("Fit — আসল অনুপাত")},
-                {"fill", Lang.tr("Fill — screen ভরাট (কিনারা কাটতে পারে)")},
-                {"stretch", Lang.tr("Stretch — টেনে ভরাট")},
-                {"16:9", "16:9"}, {"4:3", "4:3"}};
+        final String[][] modes = {{"auto", Lang.tr("Auto — landscape-এ full screen")},
+                {"fit", Lang.tr("Fit — আসল অনুপাত")},
+                {"fill", Lang.tr("Fill — screen ভরাট (কিনারা কাটতে পারে)")}};
         String[] labels = new String[modes.length];
         int checked = 0;
         for (int i = 0; i < modes.length; i++) {
@@ -2336,6 +2317,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         Ui.showSideChoice(this, Lang.tr("Aspect ratio"), R.drawable.ic_aspect,
                         labels, checked, which -> {
                     aspectMode = modes[which][0];
+                    AspectMode.set(this, aspectMode);
                     resetZoom();
                     adjustSurfaceSize();
                     

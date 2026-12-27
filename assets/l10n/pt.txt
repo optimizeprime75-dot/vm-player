@@ -763,3 +763,5 @@ Redefinir posição da legenda
 O GitHub está limitando as verificações de atualização agora. Tente novamente em cerca de %d minutos ou abra a página de versões.
 Abrir página de versões
 Pressione e segure a legenda por 3 segundos no player para arrastá-la para qualquer lugar
+Auto (tela cheia)
+Auto — tela cheia na horizontal

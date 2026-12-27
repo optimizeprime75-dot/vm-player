@@ -763,3 +763,5 @@ Reset subtitle position
 GitHub is limiting update checks right now. Try again in about %d minutes, or open the releases page.
 Open releases page
 Long-press the subtitle for 3 seconds in the player to drag it anywhere
+Auto (full screen)
+Auto — full screen in landscape

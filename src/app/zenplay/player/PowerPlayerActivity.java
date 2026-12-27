@@ -179,7 +179,7 @@ public class PowerPlayerActivity extends Activity {
     private AudioFocusRequest focusRequest;
     private boolean focusHeld = false;
     private PowerManager.WakeLock wakeLock;
-    private String aspectMode = "fit";
+    private String aspectMode = AspectMode.AUTO;
     private float zoomScale = 1f, panX = 0f, panY = 0f;
     private final Handler sleepHandler = new Handler(Looper.getMainLooper());
     private Runnable sleepRunnable;
@@ -208,6 +208,7 @@ public class PowerPlayerActivity extends Activity {
         super.onCreate(savedInstanceState);
         CrashLog.install(this);
         Ui.init(this);
+        aspectMode = AspectMode.get(this);
         Ui.applyDirection(this);
         store = new Store(this);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -1670,6 +1671,14 @@ public class PowerPlayerActivity extends Activity {
     }
 
     private void immersive() {
+        if (android.os.Build.VERSION.SDK_INT >= 28) {
+            android.view.WindowManager.LayoutParams lp =
+                    getWindow().getAttributes();
+            lp.layoutInDisplayCutoutMode = android.view.WindowManager
+                    .LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            getWindow().setAttributes(lp);
+        }
+        getWindow().getDecorView().setFitsSystemWindows(false);
         getWindow().getDecorView().setSystemUiVisibility(
                 View.SYSTEM_UI_FLAG_FULLSCREEN
                         | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
@@ -1679,28 +1688,24 @@ public class PowerPlayerActivity extends Activity {
     }
 
     private void adjustSurfaceSize() {
+        if (videoSurface == null || subSurface == null) return;
         View parent = (View) videoSurface.getParent();
+        if (parent == null) return;
         int pw = parent.getWidth(), ph = parent.getHeight();
         if (pw <= 0 || ph <= 0) return;
-        int w = pw, h = ph;
-        if (videoW > 0 && videoH > 0 && !"stretch".equals(aspectMode)) {
-            float videoRatio;
-            if ("16:9".equals(aspectMode)) videoRatio = 16f / 9f;
-            else if ("4:3".equals(aspectMode)) videoRatio = 4f / 3f;
-            else videoRatio = (float) videoW / videoH;
-            float screenRatio = (float) pw / ph;
-            if ("fill".equals(aspectMode)) {
-                if (videoRatio > screenRatio) { h = ph; w = Math.round(ph * videoRatio); }
-                else { w = pw; h = Math.round(pw / videoRatio); }
-            } else {
-                if (videoRatio > screenRatio) { w = pw; h = Math.round(pw / videoRatio); }
-                else { h = ph; w = Math.round(ph * videoRatio); }
-            }
-        }
-        videoSurface.setLayoutParams(new FrameLayout.LayoutParams(w, h, Gravity.CENTER));
-        subSurface.setLayoutParams(new FrameLayout.LayoutParams(w, h, Gravity.CENTER));
+        int[] wh = AspectMode.size(aspectMode, pw, ph, videoW, videoH, isInPip());
+        videoSurface.setLayoutParams(new FrameLayout.LayoutParams(wh[0], wh[1], Gravity.CENTER));
+        subSurface.setLayoutParams(new FrameLayout.LayoutParams(wh[0], wh[1], Gravity.CENTER));
         if (player != null) {
-            try { player.getVLCVout().setWindowSize(w, h); } catch (Exception ignored) {}
+            try {
+                String eff = AspectMode.effective(aspectMode, pw, ph, isInPip());
+                if ("fill".equals(eff))
+                    player.setVideoScale(MediaPlayer.ScaleType.SURFACE_FILL);
+                else
+                    player.setVideoScale(MediaPlayer.ScaleType.SURFACE_BEST_FIT);
+                player.setAspectRatio(null);
+                player.getVLCVout().setWindowSize(wh[0], wh[1]);
+            } catch (Exception ignored) {}
         }
     }
 
@@ -2163,10 +2168,8 @@ public class PowerPlayerActivity extends Activity {
 
     private String aspectLabel() {
         switch (aspectMode) {
+            case "auto": return Lang.tr("Auto (full screen)");
             case "fill": return Lang.tr("Fill (screen ভরাট)");
-            case "stretch": return Lang.tr("Stretch");
-            case "16:9": return "16:9";
-            case "4:3": return "4:3";
             default: return Lang.tr("Fit (আসল অনুপাত)");
         }
     }
@@ -2257,10 +2260,9 @@ public class PowerPlayerActivity extends Activity {
     }
 
     private void showAspectDialog() {
-        final String[][] modes = {{"fit", Lang.tr("Fit — আসল অনুপাত")},
-                {"fill", Lang.tr("Fill — screen ভরাট (কিনারা কাটতে পারে)")},
-                {"stretch", Lang.tr("Stretch — টেনে ভরাট")},
-                {"16:9", "16:9"}, {"4:3", "4:3"}};
+        final String[][] modes = {{"auto", Lang.tr("Auto — landscape-এ full screen")},
+                {"fit", Lang.tr("Fit — আসল অনুপাত")},
+                {"fill", Lang.tr("Fill — screen ভরাট (কিনারা কাটতে পারে)")}};
         String[] labels = new String[modes.length];
         int checked = 0;
         for (int i = 0; i < modes.length; i++) {
@@ -2270,20 +2272,8 @@ public class PowerPlayerActivity extends Activity {
         Ui.showSideChoice(this, Lang.tr("Aspect ratio"), R.drawable.ic_aspect,
                         labels, checked, which -> {
                     aspectMode = modes[which][0];
+                    AspectMode.set(this, aspectMode);
                     resetZoom();
-                    if (player != null) {
-                        try {
-                            if ("fill".equals(aspectMode))
-                                player.setVideoScale(MediaPlayer.ScaleType.SURFACE_FILL);
-                            else if ("16:9".equals(aspectMode))
-                                player.setVideoScale(MediaPlayer.ScaleType.SURFACE_16_9);
-                            else if ("4:3".equals(aspectMode))
-                                player.setVideoScale(MediaPlayer.ScaleType.SURFACE_4_3);
-                            else
-                                player.setVideoScale(MediaPlayer.ScaleType.SURFACE_BEST_FIT);
-                            player.setAspectRatio(null);
-                        } catch (Exception ignored) {}
-                    }
                     adjustSurfaceSize();
                     
                     scheduleHide();

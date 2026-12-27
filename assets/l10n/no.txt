@@ -763,3 +763,5 @@ Tilbakestill undertekstposisjon
 GitHub begrenser oppdateringssjekker akkurat nå. Prøv igjen om cirka %d minutter, eller åpne utgivelsessiden.
 Åpne utgivelsessiden
 Trykk lenge på underteksten i 3 sekunder i spilleren for å dra den hvor som helst
+Auto (fullskjerm)
+Auto — fullskjerm i liggende

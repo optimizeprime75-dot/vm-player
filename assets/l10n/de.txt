@@ -763,3 +763,5 @@ Untertitelposition zurücksetzen
 GitHub begrenzt Update-Prüfungen gerade. Versuchen Sie es in etwa %d Minuten erneut oder öffnen Sie die Release-Seite.
 Release-Seite öffnen
 Halten Sie den Untertitel im Player 3 Sekunden lang gedrückt, um ihn überallhin zu ziehen
+Auto (Vollbild)
+Auto — Vollbild im Querformat

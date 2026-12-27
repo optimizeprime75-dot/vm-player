@@ -763,3 +763,5 @@ Altyazı konumunu sıfırla
 GitHub şu anda güncelleme kontrollerini sınırlıyor. Yaklaşık %d dakika sonra tekrar deneyin veya sürümler sayfasını açın.
 Sürümler sayfasını aç
 Oynatıcıda altyazıyı 3 saniye basılı tutarak istediğiniz yere sürükleyin
+Otomatik (tam ekran)
+Otomatik — yatayda tam ekran

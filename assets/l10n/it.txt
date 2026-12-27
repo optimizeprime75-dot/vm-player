@@ -763,3 +763,5 @@ Ripristina posizione sottotitolo
 GitHub sta limitando i controlli degli aggiornamenti. Riprova tra circa %d minuti o apri la pagina delle versioni.
 Apri pagina delle versioni
 Tieni premuto il sottotitolo per 3 secondi nel lettore per trascinarlo ovunque
+Auto (schermo intero)
+Auto — schermo intero in orizzontale

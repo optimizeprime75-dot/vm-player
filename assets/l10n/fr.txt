@@ -763,3 +763,5 @@ Réinitialiser la position du sous-titre
 GitHub limite les vérifications de mise à jour pour le moment. Réessayez dans environ %d minutes, ou ouvrez la page des versions.
 Ouvrir la page des versions
 Appuyez longuement sur le sous-titre pendant 3 secondes dans le lecteur pour le déplacer n'importe où
+Auto (plein écran)
+Auto — plein écran en paysage

@@ -763,3 +763,5 @@ Palauta tekstityksen sijainti
 GitHub rajoittaa päivitystarkistuksia juuri nyt. Yritä uudelleen noin %d minuutin kuluttua tai avaa julkaisusivu.
 Avaa julkaisusivu
 Paina tekstitystä pitkään 3 sekuntia soittimessa vetääksesi sen minne tahansa
+Auto (koko näyttö)
+Auto — koko näyttö vaakatasossa

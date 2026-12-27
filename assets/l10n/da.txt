@@ -763,3 +763,5 @@ Nulstil undertekstens position
 GitHub begrænser opdateringstjek lige nu. Prøv igen om cirka %d minutter, eller åbn udgivelsessiden.
 Åbn udgivelsessiden
 Tryk længe på underteksten i 3 sekunder i afspilleren for at trække den hvor som helst
+Auto (fuld skærm)
+Auto — fuld skærm i landskab

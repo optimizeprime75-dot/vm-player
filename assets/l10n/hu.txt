@@ -763,3 +763,5 @@ Felirat helyzetének visszaállítása
 A GitHub jelenleg korlátozza a frissítés-ellenőrzést. Próbálja újra körülbelül %d perc múlva, vagy nyissa meg a kiadások oldalát.
 Kiadások oldal megnyitása
 Tartsa nyomva a feliratot 3 másodpercig a lejátszóban, hogy bárhová húzhassa
+Auto (teljes képernyő)
+Auto — teljes képernyő fekvőben

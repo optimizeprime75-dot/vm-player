@@ -1,5 +1,14 @@
 # Changelog
 
+## v4.1.0 — 2026-12-27
+- Fullscreen correct aspect, no stretch: Auto default
+  Fit (width=screen width landscape, centred, equal
+  top/bottom bars, no side bars), Fill same-ratio crop,
+  stretch modes removed, choice persisted both engines,
+  display cutout SHORT_EDGES. Aspect tests 5/5.
+  Compile x2, dex 0 missing (8951 types). APK 50,926,847
+  bytes, SHA-256 fa50994275a13a1793ce7a93646dea04286144c79890223fde49f8ed5c018a54.
+
 ## v4.0.9 — 2026-12-27
 - Subtitle drag position: hold subtitle text 3 seconds
   (progress border, early release cancels), drag anywhere,

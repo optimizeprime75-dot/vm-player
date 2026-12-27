@@ -763,3 +763,5 @@ Kéo phụ đề để di chuyển
 GitHub đang giới hạn kiểm tra cập nhật lúc này. Thử lại sau khoảng %d phút, hoặc mở trang phát hành.
 Mở trang phát hành
 Nhấn giữ phụ đề 3 giây trong trình phát để kéo đến bất cứ đâu
+Tự động (toàn màn hình)
+Tự động — toàn màn hình khi ngang

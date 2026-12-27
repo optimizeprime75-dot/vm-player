@@ -763,3 +763,5 @@ Restablecer posición del subtítulo
 GitHub está limitando las comprobaciones de actualización ahora. Inténtalo de nuevo en unos %d minutos o abre la página de versiones.
 Abrir página de versiones
 Mantén presionado el subtítulo durante 3 segundos en el reproductor para arrastrarlo a cualquier lugar
+Auto (pantalla completa)
+Auto — pantalla completa en horizontal

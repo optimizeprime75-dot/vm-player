@@ -763,3 +763,5 @@ Obnovit polohu titulků
 GitHub nyní omezuje kontroly aktualizací. Zkuste to znovu asi za %d minut, nebo otevřete stránku vydání.
 Otevřít stránku vydání
 Dlouze stiskněte titulky na 3 sekundy v přehrávači a přetáhněte je kamkoli
+Auto (celá obrazovka)
+Auto — celá obrazovka na šířku

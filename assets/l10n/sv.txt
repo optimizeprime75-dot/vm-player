@@ -763,3 +763,5 @@ Dra undertexten för att flytta den
 GitHub begränsar uppdateringskontroller just nu. Försök igen om cirka %d minuter, eller öppna utgåvesidan.
 Öppna utgåvesidan
 Håll undertexten intryckt i 3 sekunder i spelaren för att dra den var som helst
+Auto (helskärm)
+Auto — helskärm i liggande
