@@ -688,3 +688,4 @@ Do 150%
 Wyłączone (maks. 100%)
 Głośność może przekraczać 100% aż do 200%. Ciche filmy i utwory będą głośniejsze.
 Powyżej 100% dźwięk jest wzmacniany. Głośne fragmenty mogą być lekko zniekształcone.
+Wideo HEVC — odtwarzanie w silniku Power (VLC)

@@ -688,3 +688,4 @@ Up to 150%
 Off (maximum 100%)
 Volume can go past 100% up to 200%. Quiet videos and songs get louder.
 Above 100% the sound is boosted. Loud parts may distort a little.
+HEVC video — playing in the Power engine (VLC)

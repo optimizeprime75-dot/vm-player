@@ -14,6 +14,9 @@ import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.media.MediaMetadataRetriever;
 import android.media.MediaScannerConnection;
 import android.net.Uri;
@@ -252,6 +255,13 @@ public class MainActivity extends Activity {
         }
         refreshDisplay();
         ui.post(nowTicker);
+        // v3.6.2: pre-warm libVLC while browsing so opening an
+        // HEVC/Power video (or switching engines) starts fast.
+        String eng = getSharedPreferences("settings", MODE_PRIVATE)
+                .getString("engine", "auto");
+        if ("auto".equals(eng) || "power".equals(eng)) {
+            ui.postDelayed(() -> VlcPrewarm.warm(this), 1200);
+        }
     }
 
     @Override
@@ -2377,6 +2387,59 @@ public class MainActivity extends Activity {
         }
     }
 
+    private Bitmap retrieverFrame(MediaItem item) {
+        MediaMetadataRetriever r = new MediaMetadataRetriever();
+        try {
+            r.setDataSource(this, Uri.parse(item.uri));
+            Bitmap f = r.getFrameAtTime(1000000,
+                    MediaMetadataRetriever.OPTION_CLOSEST_SYNC);
+            if (f == null) {
+                f = r.getFrameAtTime(0,
+                        MediaMetadataRetriever.OPTION_CLOSEST_SYNC);
+            }
+            if (f != null && (f.getWidth() != 320 || f.getHeight() != 180)) {
+                Bitmap scaled = Bitmap.createScaledBitmap(f, 320, 180, true);
+                if (scaled != f) f.recycle();
+                return scaled;
+            }
+            return f;
+        } catch (Throwable t) {
+            return null;
+        } finally {
+            try { r.release(); } catch (Exception ignored) {}
+        }
+    }
+
+    /** Styled placeholder: surface, play mark, format badge. */
+    private Bitmap placeholderThumb(MediaItem item) {
+        try {
+            Bitmap b = Bitmap.createBitmap(320, 180, Bitmap.Config.ARGB_8888);
+            Canvas c = new Canvas(b);
+            Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            paint.setColor(Ui.SURFACE2);
+            c.drawRect(0, 0, 320, 180, paint);
+            paint.setColor(Ui.ACCENT);
+            Path tri = new Path();
+            tri.moveTo(140, 62);
+            tri.lineTo(140, 118);
+            tri.lineTo(188, 90);
+            tri.close();
+            c.drawPath(tri, paint);
+            String name = item.displayName == null || item.displayName.isEmpty()
+                    ? item.title : item.displayName;
+            String badge = HevcRoute.nameHintsHevc(name) ? "HEVC"
+                    : HevcRoute.extension(name).toUpperCase(java.util.Locale.US);
+            if (badge.isEmpty()) badge = "VIDEO";
+            paint.setColor(Ui.MUTED);
+            paint.setTextSize(26f);
+            paint.setTextAlign(Paint.Align.CENTER);
+            c.drawText(badge, 160, 158, paint);
+            return b;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     private void loadThumb(final ImageView iv, final MediaItem item) {
         String key = item.uri;
         iv.setTag(key);
@@ -2391,9 +2454,16 @@ public class MainActivity extends Activity {
             try {
                 if (item.isVideo) {
                     if (Build.VERSION.SDK_INT >= 29) {
-                        b = getContentResolver().loadThumbnail(Uri.parse(item.uri),
-                                new Size(320, 180), null);
+                        try {
+                            b = getContentResolver().loadThumbnail(Uri.parse(item.uri),
+                                    new Size(320, 180), null);
+                        } catch (Exception ignored) { b = null; }
                     }
+                    // v3.6.2: HEVC MKV often has no system thumbnail.
+                    // Try a real frame, else a styled placeholder -
+                    // never the broken-image look.
+                    if (b == null) b = retrieverFrame(item);
+                    if (b == null) b = placeholderThumb(item);
                 } else if (item.albumId > 0) {
                     Uri art = Uri.parse("content://media/external/audio/albumart/" + item.albumId);
                     InputStream in = getContentResolver().openInputStream(art);

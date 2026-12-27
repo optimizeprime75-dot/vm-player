@@ -688,3 +688,4 @@ Până la 150%
 Oprit (maximum 100%)
 Volumul poate depăși 100% până la 200%. Videoclipurile și melodiile liniștite devin mai puternice.
 Peste 100%, sunetul este amplificat. Părțile puternice se pot distorsiona puțin.
+Video HEVC — redare în motorul Power (VLC)

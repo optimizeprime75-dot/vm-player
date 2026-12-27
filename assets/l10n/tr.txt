@@ -688,3 +688,4 @@ Ses yükseltme
 Kapalı (en fazla 100%)
 Ses, 100%'ün üzerine çıkarak 200%'e kadar ulaşabilir. Sessiz videolar ve şarkılar daha yüksek sesli olur.
 100%'ün üzerinde ses yükseltilir. Yüksek sesli kısımlar biraz bozulabilir.
+HEVC video — Power motorunda (VLC) oynatılıyor

@@ -688,3 +688,4 @@ Akár 150%
 Ki (legfeljebb 100%)
 A hangerő 100% fölé, akár 200%-ig is mehet. A halk videók és dalok hangosabbak lesznek.
 100% felett a hang erősítve van. A hangos részek kissé torzulhatnak.
+HEVC-videó — lejátszás a Power motorban (VLC)

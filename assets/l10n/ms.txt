@@ -688,3 +688,4 @@ Sehingga 150%
 Mati (maksimum 100%)
 Kelantangan boleh melebihi 100% sehingga 200%. Video dan lagu yang perlahan menjadi lebih kuat.
 Melebihi 100% bunyi dikuatkan. Bahagian kuat mungkin sedikit herot.
+Video HEVC — dimainkan dalam enjin Power (VLC)

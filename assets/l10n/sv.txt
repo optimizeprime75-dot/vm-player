@@ -688,3 +688,4 @@ Upp till 150%
 Av (max 100%)
 Volymen kan gå över 100% upp till 200%. Tysta videor och låtar blir högre.
 Över 100% förstärks ljudet. Höga delar kan förvrängas lite.
+HEVC-video — spelas upp i Power-motorn (VLC)

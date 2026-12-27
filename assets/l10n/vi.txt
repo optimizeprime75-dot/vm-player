@@ -688,3 +688,4 @@ Lên đến 150%
 Tắt (tối đa 100%)
 Âm lượng có thể vượt quá 100% lên đến 200%. Video và bài hát nhỏ sẽ to hơn.
 Trên 100%, âm thanh được tăng cường. Những đoạn lớn có thể bị méo một chút.
+Video HEVC — đang phát trong công cụ Power (VLC)

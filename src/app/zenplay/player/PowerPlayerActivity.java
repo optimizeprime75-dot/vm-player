@@ -116,6 +116,8 @@ public class PowerPlayerActivity extends Activity {
     private boolean autoSwitchDone = false;
     private SeekBar seek;
     private android.widget.ImageButton playBtn, unlockBtn;
+    private TextView topAudioBadge; // v3.6.2 top-right audio switch
+    private int lastAudioTrackCount = -1;
     private Button speedBtn;
     private ProgressBar buffering;
 
@@ -208,6 +210,33 @@ public class PowerPlayerActivity extends Activity {
     // ---------- Engine ----------
     private void initEngine() {
         buffering.setVisibility(View.VISIBLE);
+        final long switchT0 = EngineSwitch.switchStartedAtMs;
+        // v3.6.2 fast switch: a pre-warmed LibVLC skips the cold
+        // native init entirely - straight to MediaPlayer + play.
+        LibVLC warm = VlcPrewarm.take(this);
+        if (warm != null) {
+            getSharedPreferences("settings", MODE_PRIVATE).edit()
+                    .putBoolean("powerInitInProgress", true).apply();
+            libVlc = warm;
+            try {
+                player = new MediaPlayer(libVlc);
+                player.setEventListener(event -> ui.post(() -> {
+                    try { onPlayerEvent(event); } catch (Throwable ignored) {}
+                }));
+                attachViews();
+                startPlayback(pendingStartPos);
+                pendingStartPos = 0;
+                if (switchT0 > 0) {
+                    CrashLog.note(this, "power switch (prewarmed) play called in "
+                            + (System.currentTimeMillis() - switchT0) + "ms");
+                }
+                return;
+            } catch (Throwable t) {
+                libVlc = null;
+                player = null;
+                // fall through to the cold path below
+            }
+        }
         // Safe-mode marker: if the process dies while the Power engine
         // is starting/playing, the next launch falls back to Built-in.
         getSharedPreferences("settings", MODE_PRIVATE).edit()
@@ -227,15 +256,8 @@ public class PowerPlayerActivity extends Activity {
                         "vlc init: previous teardown slow, proceeding");
             } catch (InterruptedException ignored) {}
             try {
-                ArrayList<String> options = new ArrayList<>();
-                options.add("--no-video-title-show");
-                options.add("--network-caching=2000");
-                options.add("--subsdec-encoding=UTF-8");
-                String aout = getSharedPreferences("settings", MODE_PRIVATE)
-                        .getString("aout", "auto");
-                if ("aaudio".equals(aout)) options.add("--aout=aaudio");
-                else if ("opensles".equals(aout)) options.add("--aout=opensles");
-                vlc = new LibVLC(getApplicationContext(), options);
+                vlc = new LibVLC(getApplicationContext(),
+                        VlcPrewarm.options(getApplicationContext()));
             } catch (Throwable t) {
                 error = String.valueOf(t);
             } finally {
@@ -342,7 +364,19 @@ public class PowerPlayerActivity extends Activity {
             if ("software".equals(decoder)) media.setHWDecoderEnabled(false, false);
             else if ("hardware".equals(decoder)) media.setHWDecoderEnabled(true, true);
             else media.setHWDecoderEnabled(true, false);
-            media.addOption(":network-caching=2000");
+            String scheme2 = Uri.parse(item.uri).getScheme();
+            boolean local2 = scheme2 == null || "content".equals(scheme2)
+                    || "file".equals(scheme2);
+            // v3.6.2: local files need almost no cache - start fast.
+            media.addOption(local2 ? ":file-caching=300"
+                    : ":network-caching=2000");
+            // Switch/resume position goes in as start-time so VLC
+            // begins there directly instead of play-then-seek.
+            if (startPosOverride > 0) {
+                media.addOption(":start-time="
+                        + (startPosOverride / 1000));
+                resumeApplied = true;
+            }
             player.setMedia(media);
             requestFocus();
             player.play();
@@ -434,6 +468,8 @@ public class PowerPlayerActivity extends Activity {
                 }
                 applyDefaultTracks();
                 applySwitchState();
+                lastAudioTrackCount = -1;
+                updateTopAudioBadge();
                 if (startPaused) {
                     startPaused = false;
                     try { player.pause(); } catch (Exception ignored) {}
@@ -741,6 +777,9 @@ public class PowerPlayerActivity extends Activity {
         titleView.setSingleLine(true);
         titleView.setPadding(Ui.dp(this, 10), 0, Ui.dp(this, 10), 0);
         top.addView(titleView, new LinearLayout.LayoutParams(0, -2, 1));
+        // v3.6.2: audio-track switch at top-right (user circled
+        // this spot) - dual-audio Hindi/English must be one tap.
+        top.addView(makeTopAudioButton());
         android.widget.ImageButton cast = Ui.playerIcon(this, R.drawable.ic_cast, Lang.t("cast"));
         cast.setOnClickListener(v -> showCastDialog());
         top.addView(cast);
@@ -1020,6 +1059,41 @@ public class PowerPlayerActivity extends Activity {
                 });
     }
 
+    /** Top-right audio button with a track-count badge. */
+    private FrameLayout makeTopAudioButton() {
+        FrameLayout wrap = new FrameLayout(this);
+        android.widget.ImageButton btn = Ui.playerIcon(this,
+                R.drawable.ic_audio, Lang.t("audio_track"));
+        btn.setOnClickListener(v -> showAudioDialog());
+        wrap.addView(btn, new FrameLayout.LayoutParams(
+                Ui.dp(this, 48), Ui.dp(this, 48)));
+        topAudioBadge = Ui.text(this, "", 11, Color.WHITE, true);
+        topAudioBadge.setGravity(Gravity.CENTER);
+        topAudioBadge.setBackground(Ui.rounded(Ui.ACCENT, 10, this));
+        topAudioBadge.setVisibility(View.GONE);
+        FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(
+                Ui.dp(this, 20), Ui.dp(this, 20), Gravity.TOP | Gravity.END);
+        wrap.addView(topAudioBadge, blp);
+        return wrap;
+    }
+
+    private void updateTopAudioBadge() {
+        if (topAudioBadge == null || player == null) return;
+        int n = 0;
+        try {
+            MediaPlayer.TrackDescription[] t = player.getAudioTracks();
+            if (t != null) n = t.length;
+        } catch (Exception ignored) {}
+        if (n == lastAudioTrackCount) return;
+        lastAudioTrackCount = n;
+        if (n > 1) {
+            topAudioBadge.setText(String.valueOf(n));
+            topAudioBadge.setVisibility(View.VISIBLE);
+        } else {
+            topAudioBadge.setVisibility(View.GONE);
+        }
+    }
+
     private void showAudioDialog() {
         if (player == null) return;
         MediaPlayer.TrackDescription[] tracks;
@@ -1038,7 +1112,9 @@ public class PowerPlayerActivity extends Activity {
         int current = -1;
         try { current = player.getAudioTrack(); } catch (Exception ignored) {}
         for (int i = 0; i < tracks.length; i++) {
-            labels[i] = tracks[i].name;
+            String nm = tracks[i].name == null ? "" : tracks[i].name.trim();
+            labels[i] = nm.isEmpty()
+                    ? Lang.tr("অডিও ") + (i + 1) : nm;
             if (tracks[i].id == current) checked = i;
         }
         final MediaPlayer.TrackDescription[] ft = tracks;
@@ -1915,6 +1991,9 @@ public class PowerPlayerActivity extends Activity {
     // ---------- Ticker ----------
     private void tick() {
         if (player == null) return;
+        // v3.6.2: VLC enumerates audio tracks asynchronously;
+        // refresh the top-right badge when the count changes.
+        if (everPlayed) updateTopAudioBadge();
         long pos = safeTime();
         long dur = safeLength();
         if (abA >= 0 && abB > abA && pos >= abB && safePlaying()) {

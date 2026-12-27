@@ -93,6 +93,10 @@ public class BuiltInPlayer {
     public long droppedFrames = 0;
     public Format videoFormat = null;
     public Format audioFormat = null;
+    // v3.6.2: true once a real video frame reached the surface.
+    // The Auto watchdog switches to Power when playback advances
+    // but no frame ever renders (HEVC the chip cannot decode).
+    public volatile boolean firstFrameRendered = false;
 
     public BuiltInPlayer(Context context, SurfaceView surface, boolean network) {
         ctx = context.getApplicationContext();
@@ -242,6 +246,10 @@ public class BuiltInPlayer {
                 if (listener != null && w > 0 && h > 0) listener.onVideoSize(w, h);
             }
 
+            @Override public void onRenderedFirstFrame() {
+                firstFrameRendered = true;
+            }
+
             @Override public void onTracksChanged(Tracks t) {
                 rebuildTracks(t);
                 if (listener != null) listener.onTracksChanged();
@@ -318,7 +326,15 @@ public class BuiltInPlayer {
 
     public void setListener(Listener l) { listener = l; }
 
+    public boolean hasVideoTrack() {
+        for (Track t : tracks) {
+            if (t.type == C.TRACK_TYPE_VIDEO) return true;
+        }
+        return videoFormat != null;
+    }
+
     public void setDataSource(Uri uri) {
+        firstFrameRendered = false;
         MediaItem.Builder item = new MediaItem.Builder().setUri(uri);
         String s = uri == null ? "" : uri.toString().toLowerCase(java.util.Locale.US);
         int q = s.indexOf('?');

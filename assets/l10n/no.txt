@@ -688,3 +688,4 @@ Opptil 150 %
 Av (maks. 100 %)
 Lyden kan gå over 100 % opptil 200 %. Stille videoer og sanger blir høyere.
 Over 100 % forsterkes lyden. Høye deler kan bli litt forvrengt.
+HEVC-video — spilles av i Power-motoren (VLC)

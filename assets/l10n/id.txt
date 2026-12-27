@@ -688,3 +688,4 @@ Hingga 150%
 Mati (maksimum 100%)
 Volume dapat melampaui 100% hingga 200%. Video dan lagu yang pelan jadi lebih keras.
 Di atas 100% suara diperkuat. Bagian yang keras mungkin sedikit terdistorsi.
+Video HEVC — diputar di mesin Power (VLC)

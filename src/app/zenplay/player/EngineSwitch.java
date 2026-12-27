@@ -38,6 +38,8 @@ public class EngineSwitch {
     }
 
     private static State pending;
+    /** When the current switch began (switch-time debug log). */
+    public static volatile long switchStartedAtMs = 0;
     private static long lastSwitchAtMs = 0;
     private static boolean switching = false;
 
@@ -59,6 +61,7 @@ public class EngineSwitch {
         }
         switching = true;
         lastSwitchAtMs = now;
+        switchStartedAtMs = now;
         CrashLog.note(ctx, "engine switch: " + from + " -> " + to);
         return true;
     }

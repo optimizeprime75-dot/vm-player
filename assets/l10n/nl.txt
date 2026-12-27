@@ -688,3 +688,4 @@ Tot 150%
 Uit (maximaal 100%)
 Het volume kan boven 100% tot 200% gaan. Stille video's en liedjes worden luider.
 Boven 100% wordt het geluid versterkt. Harde delen kunnen een beetje vervormen.
+HEVC-video — afspelen in de Power-engine (VLC)

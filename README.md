@@ -6,9 +6,30 @@ links/streams — in a single app, with no forced ads and no tracking.
 একটাই app-এ ফোনের ভিডিও, গান আর অনলাইন link/stream চালানোর player।
 কোনো জোর করে বিজ্ঞাপন নেই, কোনো tracking নেই, offline-friendly।
 
-**Latest release: v3.6.1** (versionCode 22) · Android 7.0 (API 24) or newer ·
+**Latest release: v3.6.2** (versionCode 23) · Android 7.0 (API 24) or newer ·
 APK size ~47 MB · SHA-256 of `VMPlayer.apk`:
-`5422f0f030ad2ea957527ba82df6dedffdf2274f39f2bb011ffb56d021e3367b`
+`cf6cce72ffda807f3a00fe84fa806c9495a87ae0a815728ca96f9ad52d4593ce`
+
+## What's new in v3.6.2
+
+- **HEVC hotfix** — HEVC/H.265 MKV files (e.g. a 1080p HEVC movie)
+  would not play in the Built-in engine on some phones. In Auto
+  mode they now open directly in the Power (VLC) engine, detected
+  from the filename or the real codec, with a notice. HEVC in MP4
+  is still tried in Built-in first when the phone has a decoder.
+  A new watchdog also switches to Power if sound plays but no
+  picture ever appears. H.264/AV1/VP9 are unchanged.
+- **Fast Power switch** — libVLC is pre-warmed in the background
+  while you browse or watch in Auto mode, so switching engines
+  no longer waits for a cold start. Local files use a smaller
+  cache and resume positions start directly at the right time.
+- HEVC thumbnails fall back to a real frame or a styled
+  placeholder instead of a broken image.
+- **Top-right audio button** in both players, with a track-count
+  badge on dual-audio files: one tap opens the Hindi/English
+  track list and switching is instant, position kept.
+- Honest note: Built-in HEVC depends on your phone's codec; the
+  Power (VLC) engine plays HEVC.
 
 ## What's new in v3.6.1
 

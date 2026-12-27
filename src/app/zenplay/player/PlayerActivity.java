@@ -103,8 +103,15 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
     private Boolean lastShownPlaying = null;
     private String lastShownSub = null;
     private long lastAdvanceAtMs = 0;
+    // v3.6.2 no-frame watchdog: when playing started (pushed
+    // forward while paused/buffering) for the HEVC black-screen
+    // fallback.
+    private long playingSinceMs = 0;
+    private static final java.util.concurrent.ConcurrentHashMap<String, Boolean>
+            hevcProbeCache = new java.util.concurrent.ConcurrentHashMap<>();
     private SeekBar seek;
     private android.widget.ImageButton playBtn, lockBtn, unlockBtn;
+    private TextView topAudioBadge; // v3.6.2 top-right audio switch
     private Button speedBtn;
     private ProgressBar buffering;
 
@@ -191,6 +198,13 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
             }
         }
         if (toPower) {
+            // v3.6.2: tell the user why an HEVC file opened in Power.
+            MediaItem peek = peekItem();
+            if ("auto".equals(engineMode) && peek != null
+                    && HevcRoute.powerUpFrontByName(itemName(peek))) {
+                Toast.makeText(this, Lang.t("hevc_power"),
+                        Toast.LENGTH_LONG).show();
+            }
             Intent power = new Intent(this, PowerPlayerActivity.class);
             if (getIntent() != null) {
                 power.setAction(getIntent().getAction());
@@ -202,6 +216,11 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
             return;
         }
         store = new Store(this);
+        // v3.6.2: warm libVLC in the background during Built-in
+        // playback in Auto, so a fallback/manual switch is fast.
+        if ("auto".equals(engineMode) && !safeModeLaunch) {
+            VlcPrewarm.warm(this);
+        }
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         audioManager = (AudioManager) getSystemService(AUDIO_SERVICE);
         speed = getSharedPreferences("settings", MODE_PRIVATE).getFloat("speed", 1f);
@@ -273,6 +292,17 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
      * Formats/schemes the framework player cannot handle, so Auto
      * goes straight to Power instead of failing first (v3.2).
      */
+    /** Best real filename for routing: displayName, path, title, uri. */
+    static String itemName(MediaItem it) {
+        if (it == null) return "";
+        if (it.displayName != null && !it.displayName.isEmpty()) {
+            return it.displayName;
+        }
+        if (it.path != null && !it.path.isEmpty()) return it.path;
+        if (it.title != null && it.title.contains(".")) return it.title;
+        return it.uri == null ? "" : it.uri;
+    }
+
     static boolean needsPowerUpFront(MediaItem it) {
         if (it == null) return false;
         String uri = it.uri == null ? "" : it.uri;
@@ -287,8 +317,12 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         if (mime.equals("video/x-msvideo") || mime.equals("video/x-flv")
                 || mime.equals("video/x-ms-wmv") || mime.equals("video/x-ms-asf")
                 || mime.equals("video/mp2t") || mime.equals("audio/x-ms-wma")) return true;
-        String name = (it.path != null && !it.path.isEmpty()) ? it.path
-                : (it.title != null && it.title.contains(".") ? it.title : uri);
+        String name = itemName(it);
+        // v3.6.2: HEVC outside MP4 goes straight to Power in Auto.
+        // The real filename (displayName) carries the HEVC/x265
+        // hint; the display title often has no extension at all,
+        // which is why Black Panther HEVC MKV reached Built-in.
+        if (HevcRoute.powerUpFrontByName(name)) return true;
         int q = name.indexOf('?');
         if (q > 0) name = name.substring(0, q);
         int dot = name.lastIndexOf('.');
@@ -379,6 +413,9 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         titleView.setSingleLine(true);
         titleView.setPadding(Ui.dp(this, 10), 0, Ui.dp(this, 10), 0);
         top.addView(titleView, new LinearLayout.LayoutParams(0, -2, 1));
+        // v3.6.2: audio-track switch at top-right (user circled
+        // this spot) - dual-audio Hindi/English must be one tap.
+        top.addView(makeTopAudioButton());
         lockBtn = Ui.playerIcon(this, R.drawable.ic_lock, Lang.t("lock"));
         lockBtn.setOnClickListener(v -> setLocked(true));
         top.addView(lockBtn);
@@ -607,6 +644,18 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
 
     // ---------- Playback ----------
     private void startPlayback(final int startPosOverride) {
+        // v3.6.2: next/previous inside Built-in must pre-route an
+        // HEVC-risk file to Power too, not only the first open.
+        if ("auto".equals(engineMode) && !autoSwitchDone && !safeModeLaunch
+                && item != null && needsPowerUpFront(item)) {
+            autoSwitchDone = true;
+            if (HevcRoute.powerUpFrontByName(itemName(item))) {
+                Toast.makeText(this, Lang.t("hevc_power"),
+                        Toast.LENGTH_LONG).show();
+            }
+            if (switchToPowerFresh()) return;
+        }
+        playingSinceMs = 0;
         releasePlayer();
         prepared = false;
         hasVideo = true;
@@ -816,7 +865,12 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                 if (track.channels > 0) extra += " " + track.channels + "ch";
                 if (track.mime != null && track.mime.contains("ac3")) extra += " AC3";
                 else if (track.mime != null && track.mime.contains("dts")) extra += " DTS";
-                audioTrackLabels.add(Lang.tr("অডিও ") + aNum + langLabel + extra);
+                String trackLabel = track.label == null ? ""
+                        : track.label.trim();
+                audioTrackLabels.add(Lang.tr("অডিও ") + aNum
+                        + (langLabel.isEmpty() && !trackLabel.isEmpty()
+                                ? " \u2014 " + trackLabel : langLabel)
+                        + extra);
                 audioTrackLangs.add(lang == null ? "" : lang.toLowerCase());
                 if (track.selected) selectedAudioTrack = track.index;
             } else if (track.type == androidx.media3.common.C.TRACK_TYPE_TEXT) {
@@ -836,6 +890,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         if (prevSub >= 0 && subTrackIdx.contains(prevSub)) {
             selectedSubTrack = prevSub;
         }
+        updateTopAudioBadge();
     }
 
     private void playIndex(int newIndex) {
@@ -927,6 +982,35 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                     
                     scheduleHide();
                 });
+    }
+
+    /** Top-right audio button with a track-count badge. */
+    private FrameLayout makeTopAudioButton() {
+        FrameLayout wrap = new FrameLayout(this);
+        android.widget.ImageButton btn = Ui.playerIcon(this,
+                R.drawable.ic_audio, Lang.t("audio_track"));
+        btn.setOnClickListener(v -> showAudioDialog());
+        wrap.addView(btn, new FrameLayout.LayoutParams(
+                Ui.dp(this, 48), Ui.dp(this, 48)));
+        topAudioBadge = Ui.text(this, "", 11, Color.WHITE, true);
+        topAudioBadge.setGravity(Gravity.CENTER);
+        topAudioBadge.setBackground(Ui.rounded(Ui.ACCENT, 10, this));
+        topAudioBadge.setVisibility(View.GONE);
+        FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(
+                Ui.dp(this, 20), Ui.dp(this, 20), Gravity.TOP | Gravity.END);
+        wrap.addView(topAudioBadge, blp);
+        return wrap;
+    }
+
+    private void updateTopAudioBadge() {
+        if (topAudioBadge == null) return;
+        int n = audioTrackIdx.size();
+        if (n > 1) {
+            topAudioBadge.setText(String.valueOf(n));
+            topAudioBadge.setVisibility(View.VISIBLE);
+        } else {
+            topAudioBadge.setVisibility(View.GONE);
+        }
     }
 
     private void showAudioDialog() {
@@ -1343,7 +1427,9 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         if ("auto".equals(engineMode) && !autoSwitchDone && !safeModeLaunch) {
             autoSwitchDone = true;
             if (switchToPower()) {
-                Toast.makeText(this, Lang.t("auto_switched_power"),
+                Toast.makeText(this, Lang.t(why != null
+                                && why.toLowerCase(Locale.US).contains("hevc")
+                                ? "hevc_power" : "auto_switched_power"),
                         Toast.LENGTH_LONG).show();
                 return;
             }
@@ -1379,6 +1465,52 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
             MediaExtractor ex = new MediaExtractor();
             try {
                 ex.setDataSource(this, Uri.parse(uriFor), null);
+                // v3.6.2 HEVC probe: filename had no hint, so read
+                // the real video codec. HEVC in MKV/other non-MP4
+                // container switches to Power; MP4 HEVC only when
+                // no decoder exists for the format. Cached per uri.
+                Boolean cachedHevcSwitch = hevcProbeCache.get(uriFor);
+                if (cachedHevcSwitch != null) {
+                    if (cachedHevcSwitch) {
+                        ui.post(() -> {
+                            if (item != null && uriFor.equals(item.uri)) {
+                                problemDetected("hevc container (cached)");
+                            }
+                        });
+                        return;
+                    }
+                } else {
+                    boolean hevcSwitch = false;
+                    for (int i = 0; i < ex.getTrackCount(); i++) {
+                        MediaFormat f = ex.getTrackFormat(i);
+                        String mime = f.getString(MediaFormat.KEY_MIME);
+                        if (mime == null || !mime.startsWith("video/")) continue;
+                        boolean hasDecoder = true;
+                        if ("video/hevc".equalsIgnoreCase(mime)
+                                && HevcRoute.isMp4Family(HevcRoute.extension(
+                                        itemName(item)))) {
+                            try {
+                                hasDecoder = new android.media.MediaCodecList(
+                                        android.media.MediaCodecList.REGULAR_CODECS)
+                                        .findDecoderForFormat(f) != null;
+                            } catch (Exception ignored) { hasDecoder = true; }
+                        }
+                        if (HevcRoute.powerAfterProbe(mime,
+                                itemName(item), hasDecoder)) {
+                            hevcSwitch = true;
+                        }
+                        break; // first video track decides
+                    }
+                    hevcProbeCache.put(uriFor, hevcSwitch);
+                    if (hevcSwitch) {
+                        ui.post(() -> {
+                            if (item != null && uriFor.equals(item.uri)) {
+                                problemDetected("hevc container");
+                            }
+                        });
+                        return;
+                    }
+                }
                 for (int i = 0; i < ex.getTrackCount(); i++) {
                     MediaFormat f = ex.getTrackFormat(i);
                     String mime = f.getString(MediaFormat.KEY_MIME);
@@ -1556,24 +1688,43 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                 });
     }
 
+    /** Switch for a not-yet-started item (next/prev pre-route):
+     *  position 0, playing, no stale track picks from the last
+     *  video. */
+    private boolean switchToPowerFresh() {
+        prepared = false;
+        boolean ok = switchToPowerInternal(true);
+        return ok;
+    }
+
     private boolean switchToPower() {
+        return switchToPowerInternal(false);
+    }
+
+    private boolean switchToPowerInternal(boolean fresh) {
         if (isFinishing() || isDestroyed()) return false;
         if (!EngineSwitch.begin(this, "builtin", "power")) return false;
+        // Immediate switching indicator: UI never looks frozen.
+        try { buffering.setVisibility(View.VISIBLE); } catch (Exception ignored) {}
         try {
             EngineSwitch.State st = new EngineSwitch.State();
-            st.positionMs = (player != null && prepared)
+            st.positionMs = (!fresh && player != null && prepared)
                     ? Math.max(0, player.getCurrentPosition()) : 0;
-            boolean playing = false;
-            try { playing = player != null && prepared && player.isPlaying(); }
-            catch (Exception ignored) {}
+            boolean playing = fresh;
+            if (!fresh) {
+                try { playing = player != null && prepared && player.isPlaying(); }
+                catch (Exception ignored) {}
+            }
             st.paused = !playing;
             st.speed = speed;
-            st.subtitleUri = externalSub ? externalSubUri : null;
+            st.subtitleUri = (!fresh && externalSub) ? externalSubUri : null;
             st.subtitleDelayMs = subDelayMs;
-            int ai = audioTrackIdx.indexOf(selectedAudioTrack);
-            if (ai >= 0 && ai < audioTrackLangs.size()) st.audioTrackName = audioTrackLangs.get(ai);
-            int si = subTrackIdx.indexOf(selectedSubTrack);
-            if (si >= 0 && si < subTrackLangs.size()) st.subTrackName = subTrackLangs.get(si);
+            if (!fresh) {
+                int ai = audioTrackIdx.indexOf(selectedAudioTrack);
+                if (ai >= 0 && ai < audioTrackLangs.size()) st.audioTrackName = audioTrackLangs.get(ai);
+                int si = subTrackIdx.indexOf(selectedSubTrack);
+                if (si >= 0 && si < subTrackLangs.size()) st.subTrackName = subTrackLangs.get(si);
+            }
             EngineSwitch.put(st);
             QueueHolder.videoQueue = new ArrayList<>(queue);
             QueueHolder.videoIndex = index;
@@ -1701,6 +1852,24 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
             if (pos != lastTickPos) {
                 lastTickPos = pos;
                 lastAdvanceAtMs = nowMs;
+            }
+            // v3.6.2 no-frame watchdog: position advances (audio
+            // plays) but no video frame ever rendered - the HEVC
+            // black-screen case. Auto switches once to Power
+            // carrying position/tracks/speed/boost; explicit
+            // Built-in gets the error dialog offering Power.
+            if (!playingNow || bufferingNow) {
+                playingSinceMs = nowMs;
+            } else if (playingSinceMs == 0) {
+                playingSinceMs = nowMs;
+            }
+            if (playingNow && !bufferingNow && hasVideo && prepared
+                    && player.hasVideoTrack() && !player.firstFrameRendered
+                    && playingSinceMs > 0 && nowMs - playingSinceMs > 6000
+                    && pos > 1000) {
+                playingSinceMs = nowMs;
+                problemDetected("hevc/no video frames rendered");
+                return;
             }
             if (playingNow && !seeking && !bufferingNow
                     && (dur <= 0 || pos < dur - 2000)

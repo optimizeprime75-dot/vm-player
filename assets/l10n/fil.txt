@@ -688,3 +688,4 @@ Hanggang 150%
 Off (maximum 100%)
 Puwedeng lumampas ang volume sa 100% hanggang 200%. Lalakas ang mahihinang video at kanta.
 Lampas 100%, pinapalakas ang tunog. Maaaring bahagyang masira ang malalakas na bahagi.
+HEVC video — pinapatugtog sa Power engine (VLC)

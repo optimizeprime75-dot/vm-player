@@ -128,6 +128,7 @@ public class Lang {
         put("dropped_frames", "বাদ পড়া ফ্রেম", "Dropped frames");
         put("buffered", "বাফার হয়েছে", "Buffered");
         put("engine_builtin_exo", "Built-in ইঞ্জিন (Media3 ExoPlayer, হার্ডওয়্যার ডিকোডিং)", "Built-in engine (Media3 ExoPlayer, hardware decoding)");
+        put("hevc_power", "HEVC ভিডিও — Power ইঞ্জিনে (VLC) চালানো হচ্ছে", "HEVC video — playing in the Power engine (VLC)");
         put("auto_switched_power", "এই ভিডিও Built-in প্লেয়ারে চলল না, Power ইঞ্জিনে (VLC) যাওয়া হয়েছে", "This video would not play in the Built-in player, switched to the Power engine (VLC)");
         put("switch_failed", "ইঞ্জিন বদলানো গেল না, আগের প্লেয়ারেই থাকলো", "Could not switch engine, staying in this player");
         put("load_subtitle_first", "আগে সাবটাইটেল ফাইল লোড করুন", "Load a subtitle file first");

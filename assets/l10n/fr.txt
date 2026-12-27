@@ -688,3 +688,4 @@ Jusqu'à 150 %
 Désactivé (maximum 100 %)
 Le volume peut dépasser 100 % jusqu'à 200 %. Les vidéos et chansons calmes deviennent plus fortes.
 Au-dessus de 100 %, le son est amplifié. Les passages forts peuvent être légèrement déformés.
+Vidéo HEVC — lecture dans le moteur Power (VLC)

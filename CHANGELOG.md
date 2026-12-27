@@ -1,5 +1,24 @@
 # Changelog
 
+## v3.6.2 — 2026-12-27
+- HEVC hotfix: HEVC/H.265 MKV would not play in Built-in on the
+  user's phone (routing never saw the real filename's HEVC hint;
+  no watchdog for audio-without-picture). Auto now pre-routes
+  HEVC outside MP4-family containers to Power (filename hint or
+  cached MediaExtractor codec probe), tries HEVC MP4 in Built-in
+  when a decoder exists, and a 6s no-frame watchdog auto-switches
+  once carrying position/tracks/speed/boost. Explicit Built-in
+  still respected. H.264/AV1/VP9 unchanged.
+- Fast Power switch: background libVLC pre-warm (library open /
+  Auto Built-in playback, lock-serialised, expiring), synchronous
+  take-over in Power, local file-caching=300, resume as
+  :start-time, immediate switching indicator, switch time logged.
+- HEVC thumbnail frame fallback + styled placeholder.
+- Top-right audio-track button with count badge in both players
+  (dual-audio discoverability, user screenshot); track labels
+  fall back to metadata label / Audio N.
+- 1 new string in all 44 languages (l10n 691 lines).
+
 ## v3.6.1 — 2026-12-27
 - Sound boost hotfix: 200% sounded like 100% on device. Root
   cause was the session LoudnessEnhancer + DynamicsProcessing

@@ -5,6 +5,7 @@ import android.content.ContentUris;
 import android.content.Intent;
 import android.database.Cursor;
 import android.graphics.Bitmap;
+import android.media.MediaMetadataRetriever;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -959,14 +960,36 @@ public class FolderActivity extends Activity {
         if (!item.isVideo || Build.VERSION.SDK_INT < 29) return;
         new Thread(() -> {
             try {
-                Bitmap b = getContentResolver().loadThumbnail(
-                        Uri.parse(item.uri), new Size(160, 160), null);
-                if (b != null) ui.post(() -> {
-                    if (item.uri.equals(iv.getTag())) {
-                        iv.setColorFilter(null);
-                        iv.setImageBitmap(b);
+                Bitmap b = null;
+                try {
+                    b = getContentResolver().loadThumbnail(
+                            Uri.parse(item.uri), new Size(160, 160), null);
+                } catch (Throwable ignored) { b = null; }
+                // v3.6.2: HEVC MKV frame fallback; the styled icon
+                // stays as placeholder if no frame can be read.
+                if (b == null) {
+                    MediaMetadataRetriever r = new MediaMetadataRetriever();
+                    try {
+                        r.setDataSource(this, Uri.parse(item.uri));
+                        b = r.getFrameAtTime(1000000,
+                                MediaMetadataRetriever.OPTION_CLOSEST_SYNC);
+                        if (b != null) {
+                            b = Bitmap.createScaledBitmap(b, 160, 160, true);
+                        }
+                    } catch (Throwable ignored) { b = null; }
+                    finally {
+                        try { r.release(); } catch (Exception ignored) {}
                     }
-                });
+                }
+                if (b != null) {
+                    final Bitmap fb = b;
+                    ui.post(() -> {
+                        if (item.uri.equals(iv.getTag())) {
+                            iv.setColorFilter(null);
+                            iv.setImageBitmap(fb);
+                        }
+                    });
+                }
             } catch (Throwable ignored) {}
         }).start();
     }
