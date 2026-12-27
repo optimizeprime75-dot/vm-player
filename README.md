@@ -6,9 +6,29 @@ links/streams — in a single app, with no forced ads and no tracking.
 একটাই app-এ ফোনের ভিডিও, গান আর অনলাইন link/stream চালানোর player।
 কোনো জোর করে বিজ্ঞাপন নেই, কোনো tracking নেই, offline-friendly।
 
-**Latest release: v4.2.4** (versionCode 40) · Android 7.0 (API 24) or newer ·
+**Latest release: v4.2.5** (versionCode 41) · Android 7.0 (API 24) or newer ·
 APK size ~49 MB · SHA-256 of `VMPlayer.apk`:
-`09c7136c5747ad2b39de1c708fe611a1954237fad310c574ffeee37db5784bcc`
+`5200080baedd5067e2a9d6d28fbb69bc59162a25619e24ad1baaf73ecdb21fda`
+
+## What's new in v4.2.5
+
+- Built-in HEVC one-frame-then-stuck fix: audio+video
+  started, one frame appeared, then the picture froze.
+  The RGBA blit ran on the playback thread, where a
+  stalled surface lock could block indefinitely and stall
+  audio rendering, output-buffer release and decoding.
+  Blitting now runs on a dedicated latest-frame mailbox
+  thread - playback copies the frame and returns at once,
+  the output buffer is released immediately, overwritten
+  frames drop instead of queueing into lag, and a stuck
+  surface only stalls the blit thread (watchdog still
+  escalates Auto to Power).
+- Native decoder: FFmpeg parser removed, samples sent as
+  direct packets with exact timestamps (host-verified
+  240/240 frames, presentation order, Main10 B-frames);
+  blit window cache keeps its reference (was a dangling
+  pointer); HEVC diag adds queueDepth, mailboxDropped,
+  blitMs, blitStuckMs.
 
 ## What's new in v4.2.4
 

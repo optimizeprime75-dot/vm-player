@@ -1,5 +1,23 @@
 # Changelog
 
+## v4.2.5 — 2026-12-27
+- Built-in HEVC one-frame-then-stuck fix (audio+video start,
+  one frame, freeze). RGBA blit moved off the playback
+  thread to a latest-frame mailbox thread (double-buffered
+  copy, output buffer released immediately, latest wins,
+  rendered counted on actual post, watchdog escalation
+  kept). Native parser removed - direct packets
+  pts=sample pts, dts=AV_NOPTS (host Main10 B-frame
+  harness: parser 239/240, direct 240/240, monotonic
+  presentation pts); blit window cache holds its
+  ANativeWindow reference (dangling-pointer geometry-skip
+  fixed); meta[4]=queueDepth; diag queueDepth/
+  mailboxDropped/blitMs/blitStuckMs. Mailbox host sim
+  stuck-lock producer unblocked, normal 24/24 posted.
+  Native rebuilt both ABI. Compile x2, dex 0 missing
+  (8955 types), versionCode 41, APK 50,926,847 bytes,
+  SHA-256 5200080baedd5067e2a9d6d28fbb69bc59162a25619e24ad1baaf73ecdb21fda.
+
 ## v4.2.4 — 2026-12-27
 - Built-in black screen fix (audio playing, screen black,
   RGBA weak-tier). Alpha forced 255 post-conversion, blit

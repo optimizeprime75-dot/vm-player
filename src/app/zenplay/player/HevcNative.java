@@ -62,7 +62,8 @@ final class HevcNative {
      * Feed one Annex B access unit and try to take one decoded
      * frame out into outBuf (direct buffer): NV12 for GPU
      * conversion (v4.2.0 default) or packed RGBA fallback.
-     * meta is long[4]: width, height, ptsUs, lateDroppedTotal.
+     * meta is long[5]: width, height, ptsUs, lateDroppedTotal,
+     * native queue depth after the take (v4.2.5 diag).
      * Queued frames older than dropBeforePtsUs are discarded
      * before conversion (late-frame drop). Returns 1 = frame
      * written, 0 = need more input, -1 = decode error,

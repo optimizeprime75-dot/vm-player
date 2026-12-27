@@ -5,6 +5,18 @@
  * (no GPL/nonfree components enabled); see licenses/.
  * This file is part of VM Player.
  *
+ * v4.2.5 one-frame-then-stuck fix: the parser is gone. Media3
+ * extractor samples are already complete access units with exact
+ * presentation timestamps; feeding them through av_parser_parse2
+ * (pos=0, pts=dts) added a one-AU lag and a re-scan loop for no
+ * benefit. Packets now go straight to the decoder with
+ * pts=sample pts, dts=AV_NOPTS (host harness: 240/240 frames,
+ * monotonic presentation pts, Main10 B-frames). The blit window
+ * cache also held a dangling ANativeWindow pointer (reference
+ * released after every frame, address could be reused by a
+ * different window and geometry then never set); the cached
+ * window now keeps its reference until replaced.
+ *
  * v4.0.1 prepare-timeout hardening. On the user's phone v4.0
  * sat in STATE_BUFFERING until the 8s prepare watchdog fired:
  * no first frame, no error. The v4.0 native path had three
@@ -15,9 +27,9 @@
  *  2. Only one receive_frame per input packet, so any frame
  *     backlog (B-frame reorder + frame threading) starved the
  *     renderer while inputs kept being consumed as "skipped".
- *  3. No parser: samples were handed to the decoder raw, so
- *     any access-unit boundary surprise was fatal-silently.
- * Now: samples go through the HEVC parser, packets are retained
+ *  3. (v4.0.1 added a parser; v4.2.5 removed it again - samples
+ *     are complete AUs, direct packets host-verified.)
+ * Packets are retained
  * and resent after draining on EAGAIN, decoded frames queue
  * (bounded) and are returned one per call, and counters are
  * exposed for diagnostics instead of failing silently.
@@ -38,7 +50,6 @@
 
 typedef struct {
     AVCodecContext *ctx;
-    AVCodecParserContext *parser;
     AVPacket *pkt;
     AVFrame *frame;                 /* scratch receive frame */
     AVFrame *queue[FRAME_QUEUE_MAX];/* decoded, waiting to take */
@@ -172,7 +183,7 @@ static void send_packet_retained(HevcDec *d, AVPacket *pkt) {
             if (d->qCount == before && d->qCount >= FRAME_QUEUE_MAX) {
                 /* Queue full of untaken frames; Java takes one
                  * per decode call, so this packet waits in the
-                 * parser output only if we keep it - we cannot.
+                 * input packet only if we keep it - we cannot.
                  * Drop the oldest queued frame instead of the
                  * packet: a late frame is worth less than the
                  * reference chain. */
@@ -205,13 +216,12 @@ Java_app_zenplay_player_HevcNative_create(JNIEnv *env, jclass cls,
     d->ctx = avcodec_alloc_context3(codec);
     d->pkt = av_packet_alloc();
     d->frame = av_frame_alloc();
-    d->parser = av_parser_init(AV_CODEC_ID_HEVC);
     int queueOk = 1;
     for (int i = 0; i < FRAME_QUEUE_MAX; i++) {
         d->queue[i] = av_frame_alloc();
         if (!d->queue[i]) queueOk = 0;
     }
-    if (!d->ctx || !d->pkt || !d->frame || !d->parser || !queueOk) goto fail;
+    if (!d->ctx || !d->pkt || !d->frame || !queueOk) goto fail;
     d->ctx->thread_count = threads > 0 ? threads : 4;
     /* Frame threading only. FRAME|SLICE together (v4.0) is not
      * a combination the HEVC decoder schedules well. */
@@ -239,7 +249,6 @@ Java_app_zenplay_player_HevcNative_create(JNIEnv *env, jclass cls,
     if (avcodec_open2(d->ctx, codec, NULL) < 0) goto fail;
     return (jlong) (intptr_t) d;
 fail:
-    if (d->parser) av_parser_close(d->parser);
     if (d->ctx) avcodec_free_context(&d->ctx);
     if (d->pkt) av_packet_free(&d->pkt);
     if (d->frame) av_frame_free(&d->frame);
@@ -257,7 +266,6 @@ Java_app_zenplay_player_HevcNative_destroy(JNIEnv *env, jclass cls,
     HevcDec *d = (HevcDec *) (intptr_t) handle;
     if (!d) return;
     if (d->sws) sws_freeContext(d->sws);
-    if (d->parser) av_parser_close(d->parser);
     avcodec_free_context(&d->ctx);
     av_packet_free(&d->pkt);
     av_frame_free(&d->frame);
@@ -274,10 +282,6 @@ Java_app_zenplay_player_HevcNative_flush(JNIEnv *env, jclass cls,
     HevcDec *d = (HevcDec *) (intptr_t) handle;
     if (!d) return;
     avcodec_flush_buffers(d->ctx);
-    if (d->parser) {
-        av_parser_close(d->parser);
-        d->parser = av_parser_init(AV_CODEC_ID_HEVC);
-    }
     queue_clear(d);
     d->eos = 0;
 }
@@ -293,7 +297,7 @@ Java_app_zenplay_player_HevcNative_decode(JNIEnv *env, jclass cls,
     (void) cls;
     HevcDec *d = (HevcDec *) (intptr_t) handle;
     if (!d) return -1;
-    jlong meta[4] = {0, 0, ptsUs, 0};
+    jlong meta[5] = {0, 0, ptsUs, 0, 0};
     uint8_t *out = outBuf ? (*env)->GetDirectBufferAddress(env, outBuf)
                            : NULL;
     if (!out) return -1;
@@ -304,57 +308,24 @@ Java_app_zenplay_player_HevcNative_decode(JNIEnv *env, jclass cls,
             d->statErrors++;
             return -1;
         }
-        /* Through the parser: correct access-unit boundaries
-         * and parameter-set handling whatever the container
-         * handed us, instead of raw packet guesswork. */
-        const uint8_t *p = inPtr;
-        int remaining = inLen;
-        int guard = 0;
-        while (remaining > 0 && guard++ < 64) {
-            uint8_t *pktData = NULL;
-            int pktSize = 0;
-            int consumed = av_parser_parse2(
-                    d->parser, d->ctx, &pktData, &pktSize,
-                    p, remaining, ptsUs, ptsUs, 0);
-            if (consumed < 0) {
-                d->statErrors++;
-                d->statLastErr = consumed;
-                break;
-            }
-            if (pktSize > 0 && pktData) {
-                av_packet_unref(d->pkt);
-                if (av_new_packet(d->pkt, pktSize) < 0) break;
-                memcpy(d->pkt->data, pktData, pktSize);
-                d->pkt->pts = d->parser->pts != AV_NOPTS_VALUE
-                        ? d->parser->pts : ptsUs;
-                d->pkt->dts = d->parser->dts != AV_NOPTS_VALUE
-                        ? d->parser->dts : ptsUs;
-                send_packet_retained(d, d->pkt);
-                av_packet_unref(d->pkt);
-            }
-            if (consumed == 0) break;
-            p += consumed;
-            remaining -= consumed;
+        /* v4.2.5: direct packet, no parser. The sample is one
+         * complete access unit (Annex B normalised in Java) with
+         * an exact presentation timestamp. dts stays AV_NOPTS:
+         * the decoder reorders by POC and frame pts comes from
+         * pkt pts (host-verified monotonic presentation order). */
+        av_packet_unref(d->pkt);
+        if (av_new_packet(d->pkt, inLen) < 0) {
+            d->statErrors++;
+            return -1;
         }
+        memcpy(d->pkt->data, inPtr, inLen);
+        d->pkt->pts = ptsUs;
+        d->pkt->dts = AV_NOPTS_VALUE;
+        send_packet_retained(d, d->pkt);
+        av_packet_unref(d->pkt);
         drain_frames(d);
     } else if (!d->eos) {
         d->eos = 1;
-        /* Flush the parser first so a trailing access unit is
-         * not lost, then drain the decoder. */
-        uint8_t *pktData = NULL;
-        int pktSize = 0;
-        av_parser_parse2(d->parser, d->ctx, &pktData, &pktSize,
-                         NULL, 0, ptsUs, ptsUs, 0);
-        if (pktSize > 0 && pktData) {
-            av_packet_unref(d->pkt);
-            if (av_new_packet(d->pkt, pktSize) == 0) {
-                memcpy(d->pkt->data, pktData, pktSize);
-                d->pkt->pts = ptsUs;
-                d->pkt->dts = ptsUs;
-                send_packet_retained(d, d->pkt);
-                av_packet_unref(d->pkt);
-            }
-        }
         avcodec_send_packet(d->ctx, NULL);
         drain_frames(d);
     } else {
@@ -380,7 +351,8 @@ Java_app_zenplay_player_HevcNative_decode(JNIEnv *env, jclass cls,
     }
     if (d->qCount == 0) {
         meta[3] = d->statLateDropped;
-        (*env)->SetLongArrayRegion(env, metaArr, 0, 4, meta);
+        meta[4] = 0;
+        (*env)->SetLongArrayRegion(env, metaArr, 0, 5, meta);
         return 0;
     }
     AVFrame *f = d->queue[d->qHead];
@@ -393,7 +365,8 @@ Java_app_zenplay_player_HevcNative_decode(JNIEnv *env, jclass cls,
     /* r == -2: frame stays queued; Java grows the buffer and
      * calls again with no input, which returns it above. */
     meta[3] = d->statLateDropped;
-    (*env)->SetLongArrayRegion(env, metaArr, 0, 4, meta);
+    meta[4] = d->qCount;
+    (*env)->SetLongArrayRegion(env, metaArr, 0, 5, meta);
     return r;
 }
 
@@ -433,16 +406,19 @@ Java_app_zenplay_player_HevcNative_blit(JNIEnv *env, jclass cls,
     ANativeWindow *win = ANativeWindow_fromSurface(env, surface);
     if (!win) return JNI_FALSE;
     /* v4.2.4: RGBX (alpha ignored by compositor, cannot blend
-     * to transparent black) and geometry only on change -
-     * calling setBuffersGeometry every frame reallocates the
-     * buffer queue on some drivers and posted frames can stay
-     * black. Cache per window+size. */
-    static ANativeWindow *lastWin = NULL;
-    static int lastW = 0, lastH = 0;
-    if (win != lastWin || width != lastW || height != lastH) {
+     * to transparent black) and geometry only on change.
+     * v4.2.5: the cache keeps its window reference. Before, the
+     * reference was released after every frame and lastWin was a
+     * dangling pointer - a new window reusing that address with
+     * the same size skipped setBuffersGeometry entirely. */
+    static ANativeWindow *cachedWin = NULL;
+    static int cachedW = 0, cachedH = 0;
+    if (win != cachedWin || width != cachedW || height != cachedH) {
         ANativeWindow_setBuffersGeometry(win, width, height,
                                          WINDOW_FORMAT_RGBX_8888);
-        lastWin = win; lastW = width; lastH = height;
+        if (cachedWin) ANativeWindow_release(cachedWin);
+        ANativeWindow_acquire(win);
+        cachedWin = win; cachedW = width; cachedH = height;
     }
     ANativeWindow_Buffer buf;
     if (ANativeWindow_lock(win, &buf, NULL) != 0) {

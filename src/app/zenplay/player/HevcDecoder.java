@@ -61,6 +61,14 @@ final class HevcDecoder extends SimpleDecoder<DecoderInputBuffer,
     static volatile String diagFirstSampleHead = null;
     static volatile long diagLateDropped = 0;
     static volatile String diagCenterPixel = "none";
+    // v4.2.5 one-frame-then-stuck diag: native queue depth,
+    // async-blit mailbox overwrites, last blit duration and
+    // when the current blit started (stuck surface lock shows
+    // as a growing blitStuckMs while audio keeps playing).
+    static volatile long diagQueueDepth = 0;
+    static volatile long diagMailboxDropped = 0;
+    static volatile long diagBlitMs = 0;
+    static volatile long diagBlitStartMs = 0;
     // Rendered-frame timestamps (ring) for live fps diag +
     // watchdog decisions. Written on playback thread.
     private static final long[] renderTimes = new long[180];
@@ -115,6 +123,12 @@ final class HevcDecoder extends SimpleDecoder<DecoderInputBuffer,
                 + ", skipNonRef=false" // removed v4.2.3, see below
                 + ", " + HevcPerf.diagnostic()
                 + ", centerPixel=" + diagCenterPixel
+                + ", queueDepth=" + diagQueueDepth
+                + ", mailboxDropped=" + diagMailboxDropped
+                + ", blitMs=" + diagBlitMs
+                + ", blitStuckMs=" + (diagBlitStartMs > 0
+                        ? System.currentTimeMillis() - diagBlitStartMs
+                        : 0)
                 + ", skipped=" + diagSkipped
                 + ", errors=" + diagErrors
                 + (diagLastError != null
@@ -128,7 +142,7 @@ final class HevcDecoder extends SimpleDecoder<DecoderInputBuffer,
     static final int OUTPUT_MODE_SURFACE = 1;
     private volatile int outputMode = OUTPUT_MODE_SURFACE;
     private long handle = 0;
-    private final long[] meta = new long[4];
+    private final long[] meta = new long[5];
     // Set by HevcRenderer: NV12/GPU default, RGBA fallback.
     volatile int outputFormat = HevcNative.OUT_NV12;
     // Frames older than this are dropped pre-conversion.
@@ -168,6 +182,10 @@ final class HevcDecoder extends SimpleDecoder<DecoderInputBuffer,
         diagErrors = 0;
         diagLastError = null;
         diagLateDropped = 0;
+        diagQueueDepth = 0;
+        diagMailboxDropped = 0;
+        diagBlitMs = 0;
+        diagBlitStartMs = 0;
         diagLastRenderAtMs = 0;
         HevcPerf.diagRecovery = "none";
         dropBeforePtsUs = 0;
@@ -417,6 +435,7 @@ final class HevcDecoder extends SimpleDecoder<DecoderInputBuffer,
                     out.frameBuf, out.frameBuf.capacity(), meta,
                     outputFormat, dropBeforePtsUs);
             diagLateDropped = meta[3];
+            diagQueueDepth = meta[4];
             if (r == -2) {
                 long need = meta[0] * meta[1]
                         * (outputFormat == HevcNative.OUT_RGBA ? 4L : 3L)
@@ -428,6 +447,7 @@ final class HevcDecoder extends SimpleDecoder<DecoderInputBuffer,
                             out.frameBuf, out.frameBuf.capacity(), meta,
                             outputFormat, 0);
                     diagLateDropped = meta[3];
+            diagQueueDepth = meta[4];
                 }
             }
             if (r == 1) {
