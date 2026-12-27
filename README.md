@@ -8,7 +8,7 @@ links/streams — in a single app, with no forced ads and no tracking.
 
 **Latest release: v3.3.1** (versionCode 17) · Android 7.0 (API 24) or newer ·
 APK size ~47 MB · SHA-256 of `VMPlayer.apk`:
-`63db4e1b1693d61dc4bb46499356cb803d516167327d3f1928c6fa292a39ced2`
+`b0c45dc27f5c3c982302d45fe6bda9f114954b2a036794b2aa4c0ebb22d7cd30`
 
 ## Download / Install
 
