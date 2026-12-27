@@ -379,20 +379,20 @@ public class SettingsActivity extends Activity {
         LinearLayout subs = card();
         final int[] sizes = TrackChoice.SUB_SIZES;
         LinearLayout sizeRow = rowBase(subs, R.drawable.ic_subtitles,
-                "Subtitle text size", String.valueOf(p.getInt("subSize", 18)));
+                "Subtitle text size", String.valueOf(SubSize.get(this)));
         ImageView sizeCh = new ImageView(this);
         sizeCh.setImageResource(R.drawable.ic_chevron);
         sizeCh.setColorFilter(Ui.MUTED);
         sizeRow.addView(sizeCh, new LinearLayout.LayoutParams(Ui.dp(this, 20), Ui.dp(this, 20)));
         sizeRow.setOnClickListener(v -> {
             String[] labels = new String[sizes.length];
-            int checked = TrackChoice.subSizeIndex(p.getInt("subSize", 18));
+            int checked = TrackChoice.subSizeIndex(SubSize.get(this));
             for (int i = 0; i < sizes.length; i++) {
                 labels[i] = String.valueOf(sizes[i]);
             }
             Ui.showSideChoice(this, Lang.tr("Subtitle text size"),
                     R.drawable.ic_subtitles, labels, checked, which -> {
-                        p.edit().putInt("subSize", sizes[which]).apply();
+                        SubSize.set(this, sizes[which], "settings");
                         build();
                     });
         });
@@ -402,7 +402,7 @@ public class SettingsActivity extends Activity {
                 "Subtitle preview — সাবটাইটেল", 18, Ui.TEXT, true);
         subPreview.setGravity(android.view.Gravity.CENTER);
         subPreview.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP,
-                p.getInt("subSize", 18));
+                SubSize.get(this));
         subPreview.setBackground(Ui.rounded(0x99000000, 10, this));
         subPreview.setPadding(Ui.dp(this, 12), Ui.dp(this, 6),
                 Ui.dp(this, 12), Ui.dp(this, 6));

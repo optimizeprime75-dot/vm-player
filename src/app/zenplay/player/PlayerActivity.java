@@ -2105,7 +2105,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         // the change was barely visible). Embedded cues and
         // external files both render through this same view.
         subtitleView.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP,
-                p.getInt("subSize", 18));
+                SubSize.get(this));
         subtitleView.requestLayout();
         subtitleView.invalidate();
         String color = p.getString("subColor", "white");
@@ -2148,24 +2148,35 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         Ui.showSideChoice(this, Lang.tr("Subtitle style"), R.drawable.ic_subtitles,
                         labels, -1, which -> {
                     if (which == 0) {
+                        // v4.0.4: explicit list, synchronous save.
                         int[] sizes = TrackChoice.SUB_SIZES;
-                        int cur = p.getInt("subSize", 18);
-                        int idx = TrackChoice.subSizeIndex(cur);
-                        int next = sizes[(idx + 1) % sizes.length];
-                        p.edit().putInt("subSize", next).apply();
-                        Toast.makeText(this, Lang.tr("Subtitle size: ") + next, Toast.LENGTH_SHORT).show();
-                        // Live preview so the change is visible
-                        // even between cues.
-                        applySubtitleStyle();
-                        setSubtitleText("Subtitle " + next);
-                        ui.postDelayed(() -> {
-                            if (subtitleView != null
-                                    && ("Subtitle " + next).equals(
-                                            subtitleView.getText()
-                                                    .toString())) {
-                                setSubtitleText("");
-                            }
-                        }, 1500);
+                        String[] sizeLabels = new String[sizes.length];
+                        for (int i = 0; i < sizes.length; i++) {
+                            sizeLabels[i] = String.valueOf(sizes[i]);
+                        }
+                        int checked = TrackChoice.subSizeIndex(
+                                SubSize.get(this));
+                        Ui.showSideChoice(this,
+                                Lang.tr("Subtitle text size"),
+                                R.drawable.ic_subtitles, sizeLabels,
+                                checked, pick -> {
+                            int saved = SubSize.set(this,
+                                    sizes[pick], "builtin-player");
+                            Toast.makeText(this,
+                                    Lang.tr("Subtitle size: ") + saved,
+                                    Toast.LENGTH_SHORT).show();
+                            applySubtitleStyle();
+                            setSubtitleText("Subtitle " + saved);
+                            ui.postDelayed(() -> {
+                                if (subtitleView != null
+                                        && ("Subtitle " + saved).equals(
+                                                subtitleView.getText()
+                                                        .toString())) {
+                                    setSubtitleText("");
+                                }
+                            }, 1500);
+                            scheduleHide();
+                        });
                     } else if (which == 1) {
                         String[] colors = {"white", "yellow", "green", "cyan"};
                         String cur = p.getString("subColor", "white");

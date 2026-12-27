@@ -29,18 +29,25 @@ public final class VlcPrewarm {
     private VlcPrewarm() {}
 
     public static ArrayList<String> options(Context ctx) {
+        return options(ctx, false);
+    }
+
+    /** plain=true: no subtitle-size options at all (v4.0.4
+     *  Power-regression retry - playback first, size second). */
+    public static ArrayList<String> options(Context ctx, boolean plain) {
         ArrayList<String> options = new ArrayList<>();
         options.add("--no-video-title-show");
         options.add("--network-caching=2000");
         options.add("--subsdec-encoding=UTF-8");
         // v4.0.2: VLC renders subtitles itself; without this the
         // app subtitle-size setting did nothing in Power engine.
-        int subSize = ctx.getSharedPreferences("settings",
-                Context.MODE_PRIVATE).getInt("subSize", 18);
-        options.add("--freetype-rel-fontsize="
-                + TrackChoice.freetypeRelFontSize(subSize));
-        options.add("--sub-text-scale="
-                + TrackChoice.subTextScale(subSize));
+        if (!plain) {
+            int subSize = SubSize.get(ctx);
+            options.add("--freetype-rel-fontsize="
+                    + TrackChoice.freetypeRelFontSize(subSize));
+            options.add("--sub-text-scale="
+                    + TrackChoice.subTextScale(subSize));
+        }
         String aout = ctx.getSharedPreferences("settings", Context.MODE_PRIVATE)
                 .getString("aout", "auto");
         if ("aaudio".equals(aout)) options.add("--aout=aaudio");
@@ -55,7 +62,7 @@ public final class VlcPrewarm {
         android.content.SharedPreferences p = ctx.getSharedPreferences(
                 "settings", Context.MODE_PRIVATE);
         return p.getString("aout", "auto")
-                + "|" + p.getInt("subSize", 18);
+                + "|" + SubSize.get(ctx);
     }
 
     /** Start warming in the background if not already warm/warming. */

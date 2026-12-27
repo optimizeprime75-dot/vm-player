@@ -101,6 +101,20 @@ public class PowerPlayerActivity extends Activity {
     private String pendingAudioName = null, pendingSubName = null;
     private boolean switchStateApplied = false;
     private boolean savedTracksApplied = false; // v4.0.2 per-video choice
+    // v4.0.4 subtitle size: freetype options bake into the LibVLC
+    // instance when its text renderer module first loads, so a
+    // size change must recreate the instance (media options on a
+    // live instance are ignored - user at 26 still saw small).
+    private int appliedSubSize = -1;
+    private boolean instanceRecreated = false;
+    private boolean recreatingEngine = false;
+    private String measuredUri = null;
+    // v4.0.4 Power regression guard: if playback never starts,
+    // retry once with plain LibVLC options (no subtitle-size
+    // options) before any fallback - playing beats font size.
+    private boolean plainMode = false;
+    private boolean plainRetryDone = false;
+    private boolean playingDiagDone = false;
 
     private ArrayList<MediaItem> queue = new ArrayList<>();
     private int index = 0;
@@ -208,11 +222,12 @@ public class PowerPlayerActivity extends Activity {
 
     // ---------- Engine ----------
     private void initEngine() {
+        appliedSubSize = SubSize.get(this);
         buffering.setVisibility(View.VISIBLE);
         final long switchT0 = EngineSwitch.switchStartedAtMs;
         // v3.6.2 fast switch: a pre-warmed LibVLC skips the cold
         // native init entirely - straight to MediaPlayer + play.
-        LibVLC warm = VlcPrewarm.take(this);
+        LibVLC warm = plainMode ? null : VlcPrewarm.take(this);
         if (warm != null) {
             getSharedPreferences("settings", MODE_PRIVATE).edit()
                     .putBoolean("powerInitInProgress", true).apply();
@@ -223,6 +238,8 @@ public class PowerPlayerActivity extends Activity {
                     try { onPlayerEvent(event); } catch (Throwable ignored) {}
                 }));
                 attachViews();
+                CrashLog.note(this, "vlc init ok: warm plain=" + plainMode
+                        + " subSize=" + appliedSubSize);
                 startPlayback(pendingStartPos);
                 pendingStartPos = 0;
                 if (switchT0 > 0) {
@@ -256,7 +273,7 @@ public class PowerPlayerActivity extends Activity {
             } catch (InterruptedException ignored) {}
             try {
                 vlc = new LibVLC(getApplicationContext(),
-                        VlcPrewarm.options(getApplicationContext()));
+                        VlcPrewarm.options(getApplicationContext(), plainMode));
             } catch (Throwable t) {
                 error = String.valueOf(t);
             } finally {
@@ -286,6 +303,8 @@ public class PowerPlayerActivity extends Activity {
                         try { onPlayerEvent(event); } catch (Throwable ignored) {}
                     }));
                     attachViews();
+                    CrashLog.note(this, "vlc init ok: cold plain="
+                            + plainMode + " subSize=" + appliedSubSize);
                     startPlayback(pendingStartPos);
                 } catch (Throwable t) {
                     onEngineFailure(Lang.tr("Power engine চালু করা গেল না: ") + t);
@@ -305,6 +324,7 @@ public class PowerPlayerActivity extends Activity {
                 if (width > 0 && height > 0) {
                     videoW = width;
                     videoH = height;
+                    measuredUri = item == null ? null : item.uri;
                     ui.post(() -> {
                         videoSurface.setVisibility(View.VISIBLE);
                         subSurface.setVisibility(View.VISIBLE);
@@ -321,6 +341,80 @@ public class PowerPlayerActivity extends Activity {
         if (player == null || !viewsAttached) return;
         try { player.getVLCVout().detachViews(); } catch (Exception ignored) {}
         viewsAttached = false;
+    }
+
+    /**
+     * v4.0.4: subtitle size change while playing. The freetype
+     * text renderer reads its config once when the module loads
+     * inside a LibVLC instance; restarting only the media on the
+     * same instance (v4.0.2/v4.0.3) left the old size in place -
+     * user selected 26 and subtitles stayed small. Tear the
+     * whole instance down (background, VLC_LOCK, like onDestroy)
+     * and build a fresh one with the new options, preserving
+     * position, pause state, speed and saved track choices.
+     */
+    private void recreateEngineForSubtitleSize() {
+        plainMode = false;
+        plainRetryDone = false;
+        recreateEngine(false);
+    }
+
+    private void recreateEngine(boolean plain) {
+        plainMode = plain;
+        if (recreatingEngine || isFinishing()) return;
+        recreatingEngine = true;
+        instanceRecreated = true;
+        final int pos = (int) Math.max(0, safeTime());
+        startPaused = !safePlaying();
+        pendingStartPos = pos;
+        generation++;
+        stopping = true;
+        buffering.setVisibility(View.VISIBLE);
+        final MediaPlayer deadPlayer = player;
+        final Media deadMedia = media;
+        final LibVLC deadVlc = libVlc;
+        final ParcelFileDescriptor deadFd = mediaFd;
+        player = null;
+        media = null;
+        libVlc = null;
+        mediaFd = null;
+        if (deadPlayer != null) {
+            try { deadPlayer.setEventListener(null); } catch (Exception ignored) {}
+            if (viewsAttached) {
+                try { deadPlayer.getVLCVout().detachViews(); }
+                catch (Exception ignored) {}
+                viewsAttached = false;
+            }
+        }
+        CrashLog.note(this, "subtitle size: recreating LibVLC instance"
+                + " subSize=" + SubSize.get(this)
+                + " wasApplied=" + appliedSubSize + " pos=" + pos);
+        new Thread(() -> {
+            EngineSwitch.VLC_LOCK.lock();
+            try {
+                if (deadPlayer != null) {
+                    try { deadPlayer.stop(); } catch (Exception ignored) {}
+                    try { deadPlayer.release(); } catch (Exception ignored) {}
+                }
+                if (deadMedia != null) {
+                    try { deadMedia.release(); } catch (Exception ignored) {}
+                }
+                if (deadFd != null) {
+                    try { deadFd.close(); } catch (Exception ignored) {}
+                }
+                if (deadVlc != null) {
+                    try { deadVlc.release(); } catch (Exception ignored) {}
+                }
+            } finally {
+                EngineSwitch.VLC_LOCK.unlock();
+            }
+            ui.post(() -> {
+                recreatingEngine = false;
+                if (isFinishing() || isDestroyed()) return;
+                stopping = false;
+                initEngine();
+            });
+        }, "vlc-recreate-subtitle").start();
     }
 
     private void startPlayback(int startPosOverride) {
@@ -370,17 +464,32 @@ public class PowerPlayerActivity extends Activity {
                     : ":network-caching=2000");
             // v4.0.2: subtitle size for VLC-rendered subtitles
             // (embedded + external), from the shared setting.
-            int subSize = getSharedPreferences("settings", MODE_PRIVATE)
-                    .getInt("subSize", 18);
-            media.addOption(":freetype-rel-fontsize="
-                    + TrackChoice.freetypeRelFontSize(subSize));
-            media.addOption(":sub-text-scale="
-                    + TrackChoice.subTextScale(subSize));
+            int subSize = SubSize.get(this);
+            if (!plainMode) {
+                media.addOption(":freetype-rel-fontsize="
+                        + TrackChoice.freetypeRelFontSize(subSize));
+                media.addOption(":sub-text-scale="
+                        + TrackChoice.subTextScale(subSize));
+            }
+            // v4.0.4: absolute pixel size (overrides relative in
+            // libVLC) when this file's frame height is known, so
+            // the proportion is exact for this video.
+            int fontPx = 0;
+            if (!plainMode && videoH > 0 && item.uri != null
+                    && item.uri.equals(measuredUri)) {
+                fontPx = TrackChoice.freetypeFontSizePx(subSize, videoH);
+                media.addOption(":freetype-fontsize=" + fontPx);
+            }
             CrashLog.note(this, "subtitle size diag: subSize=" + subSize
+                    + " appliedSubSize=" + appliedSubSize
                     + " freetypeRel="
                     + TrackChoice.freetypeRelFontSize(subSize)
+                    + " freetypeFontPx=" + fontPx
+                    + " videoH=" + videoH
                     + " subTextScale="
-                    + TrackChoice.subTextScale(subSize));
+                    + TrackChoice.subTextScale(subSize)
+                    + " instanceRecreated=" + instanceRecreated
+                    + " plainMode=" + plainMode);
             // Switch/resume position goes in as start-time so VLC
             // begins there directly instead of play-then-seek.
             if (startPosOverride > 0) {
@@ -389,6 +498,8 @@ public class PowerPlayerActivity extends Activity {
                 resumeApplied = true;
             }
             player.setMedia(media);
+            CrashLog.note(this, "vlc media set: plain=" + plainMode
+                    + " startPos=" + startPosOverride);
             requestFocus();
             player.play();
             applySpeed();
@@ -407,7 +518,11 @@ public class PowerPlayerActivity extends Activity {
                 && !"file".equals(scheme);
         ui.postDelayed(() -> {
             if (gen == generation && !everPlayed && !isFinishing() && !stopping) {
-                if ("auto".equals(engineMode) && !autoSwitchDone) {
+                if (!plainRetryDone && !plainMode) {
+                    plainRetryDone = true;
+                    CrashLog.note(this, "power watchdog: retry plain options");
+                    recreateEngine(true);
+                } else if ("auto".equals(engineMode) && !autoSwitchDone) {
                     fallbackToBuiltin(Lang.tr("Power engine-এ চালু হলো না, Built-in player দিয়ে চেষ্টা হচ্ছে…"));
                 } else {
                     buffering.setVisibility(View.GONE);
@@ -455,6 +570,11 @@ public class PowerPlayerActivity extends Activity {
         if (isFinishing()) return;
         switch (event.type) {
             case MediaPlayer.Event.Playing:
+                if (!playingDiagDone) {
+                    playingDiagDone = true;
+                    CrashLog.note(this, "vlc playing event: plain="
+                            + plainMode + " subSize=" + SubSize.get(this));
+                }
                 everPlayed = true;
                 applyVolumeBoost();
                 getSharedPreferences("settings", MODE_PRIVATE).edit()
@@ -505,7 +625,12 @@ public class PowerPlayerActivity extends Activity {
                 break;
             case MediaPlayer.Event.EncounteredError:
                 buffering.setVisibility(View.GONE);
-                if ("auto".equals(engineMode) && !autoSwitchDone && !everPlayed) {
+                CrashLog.note(this, "vlc encountered error: plain="
+                        + plainMode + " everPlayed=" + everPlayed);
+                if (!everPlayed && !plainRetryDone && !plainMode) {
+                    plainRetryDone = true;
+                    recreateEngine(true);
+                } else if ("auto".equals(engineMode) && !autoSwitchDone && !everPlayed) {
                     fallbackToBuiltin(Lang.tr("Power engine-এ চলল না, Built-in player দিয়ে চেষ্টা হচ্ছে…"));
                 } else {
                     showError();
@@ -1103,6 +1228,29 @@ public class PowerPlayerActivity extends Activity {
                 });
     }
 
+    /** v4.0.4: explicit size list (was a confusing cycle);
+     *  tap 26 saves 26 synchronously, then the LibVLC instance
+     *  is recreated so the freetype size really applies. */
+    private void showSubSizeChoice() {
+        int[] sizes = TrackChoice.SUB_SIZES;
+        String[] labels = new String[sizes.length];
+        for (int i = 0; i < sizes.length; i++) {
+            labels[i] = String.valueOf(sizes[i]);
+        }
+        int checked = TrackChoice.subSizeIndex(SubSize.get(this));
+        Ui.showSideChoice(this, Lang.tr("Subtitle text size"),
+                R.drawable.ic_subtitles, labels, checked, which -> {
+                    int saved = SubSize.set(this, sizes[which],
+                            "power-player");
+                    Toast.makeText(this, Lang.tr("Subtitle size: ")
+                            + saved, Toast.LENGTH_SHORT).show();
+                    if (saved != appliedSubSize) {
+                        recreateEngineForSubtitleSize();
+                    }
+                    scheduleHide();
+                });
+    }
+
     private void showSubtitleDialog() {
         if (player == null) return;
         MediaPlayer.TrackDescription[] tracks;
@@ -1144,21 +1292,7 @@ public class PowerPlayerActivity extends Activity {
                     } else if (which == delayIdx) {
                         showDelayDialog(false);
                     } else if (which == sizeIdx) {
-                        // v4.0.2: cycle size, persist, restart at
-                        // the same position so VLC re-renders
-                        // subtitles at the new scale immediately;
-                        // saved audio/subtitle choices re-apply.
-                        android.content.SharedPreferences p =
-                                getSharedPreferences("settings",
-                                        MODE_PRIVATE);
-                        int cur = p.getInt("subSize", 18);
-                        int idx = TrackChoice.subSizeIndex(cur);
-                        int next = TrackChoice.SUB_SIZES[
-                                (idx + 1) % TrackChoice.SUB_SIZES.length];
-                        p.edit().putInt("subSize", next).apply();
-                        Toast.makeText(this, Lang.tr("Subtitle size: ")
-                                + next, Toast.LENGTH_SHORT).show();
-                        startPlayback((int) Math.max(0, safeTime()));
+                        showSubSizeChoice();
                     } else {
                         boolean ok = false;
                         externalSubUri = null;

@@ -192,7 +192,24 @@ public final class TrackChoice {
      */
     public static int subTextScale(int sizeSp) {
         int s = sizeSp <= 0 ? 18 : sizeSp;
-        return Math.max(50, Math.min(300, Math.round(s * 100f / 18f)));
+        // v4.0.4: stronger - 18 is already medium-large, so it
+        // maps past 100%; 26 must read clearly BIG, 40 huge.
+        return Math.max(60, Math.min(350, Math.round(s * 100f / 14f)));
+    }
+
+    /**
+     * VLC freetype-fontsize: ABSOLUTE font size in video-frame
+     * pixels. Bundled libVLC help (strings in libvlc.so):
+     * "If set to something different than 0 this option will
+     * override the relative font size." Scaled by frame height
+     * so the on-screen proportion is resolution independent:
+     * at 808p (Black Panther) 18->48px, 26->70px, 40->108px,
+     * i.e. roughly 6% / 8.6% / 13% of frame height.
+     */
+    public static int freetypeFontSizePx(int sizeSp, int videoHeight) {
+        int s = sizeSp <= 0 ? 18 : sizeSp;
+        int h = videoHeight > 0 ? videoHeight : 808;
+        return Math.max(24, Math.min(288, Math.round(h * s / 300f)));
     }
 
     /**
@@ -202,17 +219,19 @@ public final class TrackChoice {
      * subtitles, so 40 stayed tiny (user screenshot). The option
      * VLC Android itself uses is freetype-rel-fontsize, where
      * SMALLER means BIGGER (19 small, 16 normal, 13 big, 10
-     * huge). Map our sizes past huge so max is really big:
-     * 14->19, 18->16, 22->13, 26->11, 32->9, 40->7.
+     * huge). v4.0.4: user at 26 still saw small text, so the
+     * whole ladder shifts much stronger - 18 is already past
+     * VLC "big", 26 is well past "huge", 40 is enormous:
+     * 14->16, 18->12, 22->9, 26->7, 32->6, 40->5.
      */
     public static int freetypeRelFontSize(int sizeSp) {
         int s = sizeSp <= 0 ? 18 : sizeSp;
-        if (s <= 14) return 19;
-        if (s <= 18) return 16;
-        if (s <= 22) return 13;
-        if (s <= 26) return 11;
-        if (s <= 32) return 9;
-        return 7;
+        if (s <= 14) return 16;
+        if (s <= 18) return 12;
+        if (s <= 22) return 9;
+        if (s <= 26) return 7;
+        if (s <= 32) return 6;
+        return 5;
     }
 
     /**

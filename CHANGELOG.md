@@ -1,5 +1,19 @@
 # Changelog
 
+## v4.0.4 — 2026-12-27
+- Subtitle size still small at 26; device diag showed
+  subSize=18 reaching Power start. Single source of truth
+  (SubSize), synchronous commit + read-back + selection
+  diag, explicit in-player size list in both engines.
+- Stronger mapping 14->16, 18->12, 22->9, 26->7, 32->6,
+  40->5 (freetype-rel-fontsize) plus absolute
+  freetype-fontsize pixels by frame height; size change
+  recreates the LibVLC instance (media restart kept the
+  old freetype config).
+- Power guard: watchdog/error before first Playing retries
+  once with plain LibVLC options; vlc init/media/playing
+  diag notes. Mapping tests 31/31.
+
 ## v4.0.3 — 2026-12-27
 - Subtitle size urgent fix: Power engine used VLC
   --sub-text-scale, ignored for embedded subtitles (40
