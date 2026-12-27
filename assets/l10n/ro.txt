@@ -644,3 +644,4 @@ Culoarea ta
 Nuanță
 Saturație
 Luminozitate
+Informații indisponibile

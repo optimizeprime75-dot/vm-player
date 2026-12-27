@@ -1,7 +1,6 @@
 package app.zenplay.player;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.app.PictureInPictureParams;
 import android.content.Context;
 import android.content.Intent;
@@ -483,7 +482,7 @@ public class PowerPlayerActivity extends Activity {
         if ("auto".equals(engineMode) && !autoSwitchDone) {
             fallbackToBuiltin(msg + Lang.tr("\nBuilt-in player দিয়ে চেষ্টা হচ্ছে…"));
         } else {
-            new AlertDialog.Builder(this)
+            Ui.dialog(this)
                     .setTitle(Lang.tr("Power engine সমস্যা "))
                     .setMessage(msg)
                     .setPositiveButton(Lang.tr("Built-in player দিয়ে চালান"), (d, w) -> fallbackToBuiltin(null))
@@ -783,6 +782,7 @@ public class PowerPlayerActivity extends Activity {
         curTime = Ui.text(this, "0:00", 14, Color.WHITE, false);
         totalTime = Ui.text(this, "0:00", 14, Color.WHITE, false);
         seek = new SeekBar(this);
+        Ui.styleSeek(seek);
         seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override public void onProgressChanged(SeekBar sb, int p, boolean fromUser) {
                 if (fromUser) curTime.setText(Ui.fmtTime(p));
@@ -1493,8 +1493,10 @@ public class PowerPlayerActivity extends Activity {
                     sb.append("\n");
                 }
             }
-        } catch (Exception ignored) {}
-        new AlertDialog.Builder(this)
+        } catch (Throwable ignored) {}
+        if (isFinishing() || isDestroyed()) return;
+        Ui.dialog(this)
+                .setIcon(R.drawable.ic_info)
                 .setTitle(Lang.tr("ভিডিওর তথ্য"))
                 .setMessage(sb.toString().trim())
                 .setPositiveButton(Lang.tr("ঠিক আছে"), null)
@@ -1831,6 +1833,10 @@ public class PowerPlayerActivity extends Activity {
     }
 
     private void showGestureLabel(String text) {
+        if (text == null || text.trim().isEmpty()) {
+            gestureLabel.setVisibility(View.GONE);
+            return;
+        }
         gestureLabel.setText(text);
         gestureLabel.setVisibility(View.VISIBLE);
         ui.postDelayed(() -> gestureLabel.setVisibility(View.GONE), 700);
@@ -1838,7 +1844,7 @@ public class PowerPlayerActivity extends Activity {
 
     private void showError() {
         if (isFinishing()) return;
-        new AlertDialog.Builder(this)
+        Ui.dialog(this)
                 .setTitle(Lang.tr("চালানো গেল না "))
                 .setMessage(Lang.tr("Power engine-এও এই ফাইল/link চলল না। কারণ হতে পারে:\n")
                         + Lang.tr("• ফাইল নষ্ট বা অসম্পূর্ণ download\n")

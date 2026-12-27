@@ -644,3 +644,4 @@ A sua própria cor
 Matiz
 Saturação
 Brilho
+Informação não disponível

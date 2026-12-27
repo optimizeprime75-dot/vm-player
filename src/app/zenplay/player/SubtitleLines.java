@@ -77,6 +77,7 @@ public class SubtitleLines {
 
         // Search box
         final EditText search = new EditText(act);
+        Ui.styleInput(search);
         search.setHint(Lang.t("search_dialogue"));
         search.setSingleLine(true);
         search.setTextSize(15);

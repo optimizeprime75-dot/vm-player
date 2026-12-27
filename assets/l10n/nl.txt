@@ -644,3 +644,4 @@ Je eigen kleur
 Tint
 Verzadiging
 Helderheid
+Informatie niet beschikbaar

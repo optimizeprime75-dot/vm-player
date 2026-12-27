@@ -307,7 +307,13 @@ public class BuiltInPlayer {
 
     public void start() { exo.play(); }
     public void pause() { exo.pause(); }
-    public boolean isPlaying() { return exo.isPlaying(); }
+    // ExoPlayer must be accessed from its application (main) thread;
+    // a wrong-thread call throws IllegalStateException. These
+    // getters are defensive so no caller can crash the app (the
+    // v3.4 video-info crash was getBufferedPosition off-thread).
+    public boolean isPlaying() {
+        try { return exo.isPlaying(); } catch (Throwable t) { return false; }
+    }
     public boolean isPrepared() { return preparedFired; }
 
     public void seekTo(long posMs) {
@@ -322,19 +328,25 @@ public class BuiltInPlayer {
     }
 
     public int getCurrentPosition() {
-        long pos = exo.getCurrentPosition();
-        return (int) Math.max(0, Math.min(Integer.MAX_VALUE, pos));
+        try {
+            long pos = exo.getCurrentPosition();
+            return (int) Math.max(0, Math.min(Integer.MAX_VALUE, pos));
+        } catch (Throwable t) { return 0; }
     }
 
     public int getDuration() {
-        long dur = exo.getDuration();
-        if (dur == C.TIME_UNSET || dur < 0) return 0;
-        return (int) Math.min(Integer.MAX_VALUE, dur);
+        try {
+            long dur = exo.getDuration();
+            if (dur == C.TIME_UNSET || dur < 0) return 0;
+            return (int) Math.min(Integer.MAX_VALUE, dur);
+        } catch (Throwable t) { return 0; }
     }
 
     public int getBufferedPosition() {
-        long pos = exo.getBufferedPosition();
-        return (int) Math.max(0, Math.min(Integer.MAX_VALUE, pos));
+        try {
+            long pos = exo.getBufferedPosition();
+            return (int) Math.max(0, Math.min(Integer.MAX_VALUE, pos));
+        } catch (Throwable t) { return 0; }
     }
 
     public int getVideoWidth() {

@@ -1,7 +1,6 @@
 package app.zenplay.player;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.app.RecoverableSecurityException;
 import android.content.Intent;
 import android.graphics.Bitmap;
@@ -228,7 +227,7 @@ public class AlbumArtEditor {
     }
 
     private void confirmRemove() {
-        new AlertDialog.Builder(act)
+        Ui.dialog(act)
                 .setTitle(Lang.t("art_remove_title"))
                 .setMessage(Lang.t("art_remove_msg"))
                 .setPositiveButton(Lang.t("remove_picture"), (d, w) -> {
@@ -390,7 +389,7 @@ public class AlbumArtEditor {
                 box.addView(row);
                 android.widget.ScrollView scroll = new android.widget.ScrollView(act);
                 scroll.addView(box);
-                AlertDialog dialog = new AlertDialog.Builder(act)
+                android.app.Dialog dialog = Ui.dialog(act)
                         .setTitle(Lang.t("set_album_art"))
                         .setView(scroll)
                         .create();

@@ -644,3 +644,4 @@ Kendi renginiz
 Ton
 Doygunluk
 Parlaklık
+Bilgi mevcut değil

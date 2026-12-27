@@ -1,5 +1,19 @@
 # Changelog
 
+## v3.4.1 — 2026-12-27
+- Removed the small black rectangle above the seekbar in every
+  video: it was the empty subtitle view's background. The subtitle
+  pill now hides completely when there is no cue text.
+- Fixed a crash when opening Video info: ExoPlayer state was read
+  from a background thread (IllegalStateException). All player
+  state is now captured on the main thread; missing values show as
+  unavailable instead of crashing.
+- New dialog UI everywhere: rounded theme surface, accent icon
+  header with close button, card option rows with check circle,
+  pill buttons, styled inputs and sliders. Replaces the plain gray
+  default dialogs in all 12 themes. Color-picker labels are now
+  translated in Bangla mode too.
+
 ## v3.4 — 2026-12-27
 - Customization update: 44 languages (English, Bangla + 42 new,
   searchable picker with native names, RTL for Arabic/Urdu/Persian/

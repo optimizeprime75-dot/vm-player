@@ -644,3 +644,4 @@ Màu riêng của bạn
 Sắc độ
 Độ bão hòa
 Độ sáng
+Thông tin không khả dụng

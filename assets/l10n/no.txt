@@ -644,3 +644,4 @@ Din egen farge
 Fargetone
 Metning
 Lysstyrke
+Informasjon ikke tilgjengelig

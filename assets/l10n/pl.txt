@@ -644,3 +644,4 @@ Twój własny kolor
 Odcień
 Nasycenie
 Jasność
+Informacje niedostępne

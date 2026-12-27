@@ -644,3 +644,4 @@ Your own color
 Hue
 Saturation
 Brightness
+Information not available

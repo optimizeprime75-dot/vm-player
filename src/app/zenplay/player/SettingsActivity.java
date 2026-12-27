@@ -1,7 +1,6 @@
 package app.zenplay.player;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
@@ -576,7 +575,7 @@ public class SettingsActivity extends Activity {
         } else {
             divider(about);
             actionRow(about, R.drawable.ic_list, "View crash log", null,
-                    () -> new AlertDialog.Builder(this)
+                    () -> Ui.dialog(this)
                             .setTitle(Lang.tr("View crash log"))
                             .setMessage(CrashLog.read(this))
                             .setPositiveButton(Lang.t("ok"), null)
@@ -648,11 +647,29 @@ public class SettingsActivity extends Activity {
                 l2.topMargin = Ui.dp(this, 5);
                 mock.addView(line2, l2);
                 cell.addView(mock);
-                TextView name = Ui.text(this, Lang.tr(t[1])
-                       , 14,
+                LinearLayout nameRow = new LinearLayout(this);
+                nameRow.setOrientation(LinearLayout.HORIZONTAL);
+                nameRow.setGravity(Gravity.CENTER_VERTICAL);
+                nameRow.setPadding(0, Ui.dp(this, 8), 0, 0);
+                TextView name = Ui.text(this, Lang.tr(t[1]), 14,
                         Color.parseColor(t[5]), true);
-                name.setPadding(0, Ui.dp(this, 8), 0, 0);
-                cell.addView(name);
+                nameRow.addView(name, new LinearLayout.LayoutParams(0, -2, 1));
+                if (t[0].equals(Ui.themeName)) {
+                    LinearLayout badge = new LinearLayout(this);
+                    badge.setGravity(Gravity.CENTER);
+                    GradientDrawable bc = new GradientDrawable();
+                    bc.setShape(GradientDrawable.OVAL);
+                    bc.setColor(Ui.ACCENT);
+                    badge.setBackground(bc);
+                    ImageView chk = new ImageView(this);
+                    chk.setImageResource(R.drawable.ic_check);
+                    chk.setColorFilter(Ui.ON_ACCENT);
+                    badge.addView(chk, new LinearLayout.LayoutParams(
+                            Ui.dp(this, 14), Ui.dp(this, 14)));
+                    nameRow.addView(badge, new LinearLayout.LayoutParams(
+                            Ui.dp(this, 24), Ui.dp(this, 24)));
+                }
+                cell.addView(nameRow);
                 cell.setOnClickListener(v -> {
                     if (dlg[0] != null) dlg[0].dismiss();
                     setThemePref("theme", t[0]);
@@ -664,7 +681,8 @@ public class SettingsActivity extends Activity {
             }
             grid.addView(row);
         }
-        dlg[0] = new AlertDialog.Builder(this)
+        dlg[0] = Ui.dialog(this)
+                .setIcon(R.drawable.ic_palette)
                 .setTitle(Lang.tr("Choose theme"))
                 .setView(scroll)
                 .setNegativeButton(Lang.t("cancel"), null)
@@ -681,9 +699,14 @@ public class SettingsActivity extends Activity {
         TextView hint = Ui.text(this, Lang.tr("Tap a color to apply it"), 13, Ui.MUTED, false);
         box.addView(hint);
         for (int g = 0; g < Customize.COLOR_GROUPS.length; g++) {
-            TextView head = Ui.text(this, Lang.tr(Customize.COLOR_GROUPS[g]), 13, Ui.MUTED, true);
-            head.setPadding(0, Ui.dp(this, 14), 0, Ui.dp(this, 6));
-            box.addView(head);
+            TextView head = Ui.text(this, Lang.tr(Customize.COLOR_GROUPS[g]), 13, Ui.ACCENT, true);
+            head.setPadding(Ui.dp(this, 10), Ui.dp(this, 4), Ui.dp(this, 10), Ui.dp(this, 4));
+            head.setBackground(Ui.rounded(Ui.tint(Ui.ACCENT, 30), 12, this));
+            LinearLayout.LayoutParams headLp = new LinearLayout.LayoutParams(-2, -2);
+            headLp.topMargin = Ui.dp(this, 14);
+            headLp.bottomMargin = Ui.dp(this, 8);
+            headLp.gravity = Gravity.START;
+            box.addView(head, headLp);
             LinearLayout row = null;
             for (int i = 0; i < Customize.COLOR_HEX[g].length; i++) {
                 if (i % 6 == 0) {
@@ -730,6 +753,7 @@ public class SettingsActivity extends Activity {
         Color.colorToHSV(Ui.ACCENT, hsv);
         final android.view.View preview = new android.view.View(this);
         final EditText hexField = new EditText(this);
+        Ui.styleInput(hexField);
         hexField.setText(Ui.accentName);
         hexField.setSingleLine(true);
         hexField.setHint("#FF7A1A");
@@ -755,6 +779,8 @@ public class SettingsActivity extends Activity {
             lab.setPadding(0, Ui.dp(this, 8), 0, 0);
             box.addView(lab);
             android.widget.SeekBar seek = new android.widget.SeekBar(this);
+            Ui.styleSeek(seek);
+            Ui.styleSeek(seek);
             seek.setMax(1000);
             float val = idx == 0 ? hsv[0] / 360f : hsv[idx];
             seek.setProgress(Math.round(val * 1000));
@@ -785,7 +811,8 @@ public class SettingsActivity extends Activity {
             setThemePref("accent", Customize.hexOf(parsed));
         });
         box.addView(apply);
-        dlg[0] = new AlertDialog.Builder(this)
+        dlg[0] = Ui.dialog(this)
+                .setIcon(R.drawable.ic_palette)
                 .setTitle(Lang.tr("Accent color"))
                 .setView(scroll)
                 .setNegativeButton(Lang.t("cancel"), null)
@@ -797,6 +824,7 @@ public class SettingsActivity extends Activity {
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(Ui.dp(this, 14), Ui.dp(this, 10), Ui.dp(this, 14), Ui.dp(this, 8));
         EditText search = new EditText(this);
+        Ui.styleInput(search);
         search.setHint(Lang.tr("Search language"));
         search.setSingleLine(true);
         box.addView(search);
@@ -819,7 +847,14 @@ public class SettingsActivity extends Activity {
                 row.setOrientation(LinearLayout.HORIZONTAL);
                 row.setGravity(Gravity.CENTER_VERTICAL);
                 row.setMinimumHeight(Ui.dp(this, 54));
-                row.setPadding(Ui.dp(this, 10), Ui.dp(this, 6), Ui.dp(this, 10), Ui.dp(this, 6));
+                row.setPadding(Ui.dp(this, 12), Ui.dp(this, 8), Ui.dp(this, 12), Ui.dp(this, 8));
+                boolean current = lang[0].equals(Lang.lang);
+                GradientDrawable rowBg = new GradientDrawable();
+                rowBg.setColor(current ? Ui.tint(Ui.ACCENT, 34) : Ui.SURFACE2);
+                rowBg.setCornerRadius(Ui.dp(this, 16));
+                rowBg.setStroke(Ui.dp(this, current ? 2 : 1),
+                        current ? Ui.ACCENT : Ui.BORDER);
+                row.setBackground(rowBg);
                 row.setClickable(true);
                 LinearLayout texts = new LinearLayout(this);
                 texts.setOrientation(LinearLayout.VERTICAL);
@@ -837,7 +872,9 @@ public class SettingsActivity extends Activity {
                     if (dlg[0] != null) dlg[0].dismiss();
                     setThemePref("language", code);
                 });
-                list.addView(row);
+                LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(-1, -2);
+                rowLp.bottomMargin = Ui.dp(this, 8);
+                list.addView(row, rowLp);
             }
         };
         search.addTextChangedListener(new android.text.TextWatcher() {
@@ -846,7 +883,8 @@ public class SettingsActivity extends Activity {
             @Override public void afterTextChanged(android.text.Editable s) {}
         });
         rebuild[0].run();
-        dlg[0] = new AlertDialog.Builder(this)
+        dlg[0] = Ui.dialog(this)
+                .setIcon(R.drawable.ic_language)
                 .setTitle(Lang.tr("Choose language"))
                 .setView(box)
                 .setNegativeButton(Lang.t("cancel"), null)
@@ -863,6 +901,7 @@ public class SettingsActivity extends Activity {
     // ---------- PIN ----------
     private EditText pinField(String hint) {
         EditText e = new EditText(this);
+        Ui.styleInput(e);
         e.setHint(Lang.tr(hint));
         e.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD);
         e.setSingleLine(true);
@@ -879,7 +918,7 @@ public class SettingsActivity extends Activity {
         final EditText confirm = setOrChange ? pinField("নতুন PIN আবার দিন") : null;
         if (newPin != null) box.addView(newPin);
         if (confirm != null) box.addView(confirm);
-        new AlertDialog.Builder(this)
+        Ui.dialog(this)
                 .setTitle(setOrChange ? Lang.tr("PIN সেট করুন") : Lang.tr("App Lock বন্ধ করুন"))
                 .setView(box)
                 .setPositiveButton(Lang.t("ok"), (d, w) -> {

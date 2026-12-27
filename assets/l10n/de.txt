@@ -644,3 +644,4 @@ Deine eigene Farbe
 Farbton
 Sättigung
 Helligkeit
+Informationen nicht verfügbar

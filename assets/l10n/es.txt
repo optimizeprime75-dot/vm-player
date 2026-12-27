@@ -644,3 +644,4 @@ Tu propio color
 Tono
 Saturación
 Brillo
+Información no disponible

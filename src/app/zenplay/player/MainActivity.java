@@ -2,7 +2,6 @@ package app.zenplay.player;
 
 import android.Manifest;
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.ContentValues;
@@ -187,6 +186,7 @@ public class MainActivity extends Activity {
         msg.setPadding(0, Ui.dp(this, 14), 0, Ui.dp(this, 18));
         root.addView(msg);
         final EditText pin = new EditText(this);
+        Ui.styleInput(pin);
         pin.setHint("PIN");
         pin.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD);
         pin.setGravity(Gravity.CENTER);
@@ -383,6 +383,7 @@ public class MainActivity extends Activity {
 
     private EditText searchBox(String hint) {
         EditText e = new EditText(this);
+        Ui.styleInput(e);
         e.setHint(hint);
         e.setHintTextColor(Ui.MUTED);
         e.setTextColor(Ui.TEXT);
@@ -439,7 +440,7 @@ public class MainActivity extends Activity {
             labels[i] = defs.get(i)[1];
             if (defs.get(i)[0].equals(current)) checked = i;
         }
-        new AlertDialog.Builder(this)
+        Ui.dialog(this)
                 .setTitle(video ? Lang.t("video") : Lang.t("music"))
                 .setSingleChoiceItems(labels, checked, (d, which) -> {
                     String sec = defs.get(which)[0];
@@ -553,7 +554,7 @@ public class MainActivity extends Activity {
             labels[i] = modes[i][1];
             if (modes[i][0].equals(sortMode)) checked = i;
         }
-        new AlertDialog.Builder(this)
+        Ui.dialog(this)
                 .setTitle(Lang.t("sort"))
                 .setSingleChoiceItems(labels, checked, (d, which) -> {
                     sortMode = modes[which][0];
@@ -974,7 +975,7 @@ public class MainActivity extends Activity {
                 refreshDisplay();
             });
         }
-        new AlertDialog.Builder(this)
+        Ui.dialog(this)
                 .setTitle(item.title)
                 .setItems(labels.toArray(new String[0]),
                         (d, which) -> actions.get(which).run())
@@ -1003,7 +1004,7 @@ public class MainActivity extends Activity {
 
     private void playlistMenu(final Group g) {
         String[] labels = {Lang.tr("Playlist চালাও"), Lang.tr("নাম বদলান"), Lang.tr("Playlist মুছুন")};
-        new AlertDialog.Builder(this)
+        Ui.dialog(this)
                 .setTitle(g.name)
                 .setItems(labels, (d, which) -> {
                     if (which == 0) {
@@ -1018,7 +1019,7 @@ public class MainActivity extends Activity {
                     } else if (which == 1) {
                         renamePlaylistDialog(g.key);
                     } else {
-                        new AlertDialog.Builder(this)
+                        Ui.dialog(this)
                                 .setTitle(Lang.tr("Playlist মুছবেন?"))
                                 .setMessage(g.name + Lang.tr(" মুছে যাবে। গান/ভিডিও ফাইল মুছবে না।"))
                                 .setPositiveButton(Lang.t("delete"), (dd, w) -> {
@@ -1037,7 +1038,7 @@ public class MainActivity extends Activity {
     }
 
     private void folderMenu(final Group g) {
-        new AlertDialog.Builder(this)
+        Ui.dialog(this)
                 .setTitle(g.name)
                 .setItems(new String[]{Lang.tr("খুলুন"), Lang.tr("এই ফোল্ডার লুকান")}, (d, which) -> {
                     if (which == 0) {
@@ -1056,9 +1057,10 @@ public class MainActivity extends Activity {
 
     private void createPlaylistDialog(final MediaItem pendingItem) {
         final EditText input = new EditText(this);
+        Ui.styleInput(input);
         input.setHint(Lang.tr("Playlist-এর নাম"));
         input.setSingleLine(true);
-        new AlertDialog.Builder(this)
+        Ui.dialog(this)
                 .setTitle(Lang.tr("নতুন Playlist"))
                 .setView(input)
                 .setPositiveButton(Lang.tr("বানান"), (d, w) -> {
@@ -1077,11 +1079,12 @@ public class MainActivity extends Activity {
 
     private void renamePlaylistDialog(final String playlistId) {
         final EditText input = new EditText(this);
+        Ui.styleInput(input);
         input.setSingleLine(true);
         for (Store.Playlist pl : store.playlists()) {
             if (pl.id.equals(playlistId)) input.setText(pl.name);
         }
-        new AlertDialog.Builder(this)
+        Ui.dialog(this)
                 .setTitle(Lang.tr("Playlist-এর নাম"))
                 .setView(input)
                 .setPositiveButton(Lang.t("ok"), (d, w) -> {
@@ -1104,7 +1107,7 @@ public class MainActivity extends Activity {
         ArrayList<String> labels = new ArrayList<>();
         for (Store.Playlist pl : list) labels.add(pl.name + " (" + pl.items.size() + ")");
         labels.add(Lang.t("create_playlist"));
-        new AlertDialog.Builder(this)
+        Ui.dialog(this)
                 .setTitle(Lang.tr("কোন playlist-এ যোগ করবেন?"))
                 .setItems(labels.toArray(new String[0]), (d, which) -> {
                     if (which < list.size()) {
@@ -1156,16 +1159,23 @@ public class MainActivity extends Activity {
                 }
                 String fps = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_CAPTURE_FRAMERATE);
                 if (fps != null) sb.append("FPS: ").append(fps).append("\n");
-            } catch (Exception ignored) {
+            } catch (Throwable ignored) {
             } finally {
-                try { r.release(); } catch (Exception ignored) {}
+                try { r.release(); } catch (Throwable ignored) {}
             }
             final String msg = sb.toString().trim();
-            ui.post(() -> new AlertDialog.Builder(this)
-                    .setTitle(Lang.tr("তথ্য"))
-                    .setMessage(msg)
-                    .setPositiveButton(Lang.t("ok"), null)
-                    .show());
+            ui.post(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                try {
+                    Ui.dialog(this)
+                            .setIcon(R.drawable.ic_info)
+                            .setTitle(Lang.tr("তথ্য"))
+                            .setMessage(msg.isEmpty()
+                                    ? Lang.tr("তথ্য পাওয়া গেল না") : msg)
+                            .setPositiveButton(Lang.t("ok"), null)
+                            .show();
+                } catch (Throwable ignored) {}
+            });
         }).start();
     }
 
@@ -1271,7 +1281,7 @@ public class MainActivity extends Activity {
         historyList.setAdapter(new HistoryAdapter());
         historyList.setOnItemClickListener((parent, view, pos, id) -> playOnline(history.get(pos)));
         historyList.setOnItemLongClickListener((parent, view, pos, id) -> {
-            new AlertDialog.Builder(this)
+            Ui.dialog(this)
                     .setTitle(Lang.tr("link মুছবেন?"))
                     .setMessage(history.get(pos))
                     .setPositiveButton(Lang.t("delete"), (d, w) -> {
@@ -1447,7 +1457,7 @@ public class MainActivity extends Activity {
                 else playOnline(entry[1]);
             });
             b.setOnLongClickListener(v -> {
-                new AlertDialog.Builder(this)
+                Ui.dialog(this)
                         .setTitle(entry[0])
                         .setMessage(entry[1])
                         .setItems(new String[]{Lang.tr("ফোল্ডার ঘুরে দেখুন"), Lang.tr("সরাসরি চালান"),
@@ -1477,9 +1487,10 @@ public class MainActivity extends Activity {
             return;
         }
         final EditText nameInput = new EditText(this);
+        Ui.styleInput(nameInput);
         nameInput.setHint(Lang.tr("নাম দিন, যেমন: বাড়ির PC / NAS"));
         nameInput.setSingleLine(true);
-        new AlertDialog.Builder(this)
+        Ui.dialog(this)
                 .setTitle(Lang.tr("Network location সেভ করুন"))
                 .setMessage(url + Lang.tr("\n\n link-এর ভেতরে password থাকলে সেটা এই ফোনেই সেভ থাকবে ")
                         + Lang.tr("(app-এর private জায়গায়)। অন্য কারো হাতে ফোন দিলে সাবধান।"))
@@ -1507,18 +1518,20 @@ public class MainActivity extends Activity {
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(Ui.dp(this, 20), Ui.dp(this, 8), Ui.dp(this, 20), Ui.dp(this, 8));
         final EditText titleInput = new EditText(this);
+        Ui.styleInput(titleInput);
         titleInput.setHint(Lang.tr("নাম (Title)"));
         titleInput.setText(item.title);
         titleInput.setSingleLine(true);
         box.addView(titleInput);
         final EditText artistInput = new EditText(this);
+        Ui.styleInput(artistInput);
         if (!item.isVideo) {
             artistInput.setHint(Lang.tr("শিল্পী (Artist)"));
             artistInput.setText(item.artist);
             artistInput.setSingleLine(true);
             box.addView(artistInput);
         }
-        new AlertDialog.Builder(this)
+        Ui.dialog(this)
                 .setTitle(Lang.tr("নাম/তথ্য বদলান"))
                 .setMessage(Lang.tr("শুধু ফোনের media তথ্য (নাম/শিল্পী) বদলাবে, ফাইলের ভেতরের tag নয়। ")
                         + Lang.tr("Android অনুমতি চাইলে Allow করুন।"))
@@ -1581,6 +1594,7 @@ public class MainActivity extends Activity {
                 HashMap<String, EditText> inputs = new HashMap<>();
                 for (String[] f : fields) {
                     EditText e = new EditText(this);
+                    Ui.styleInput(e);
                     e.setHint(f[1]);
                     String v = fcurrent.get(f[0]);
                     if ((v == null || v.isEmpty()) && "title".equals(f[0])) v = item.title;
@@ -1592,7 +1606,7 @@ public class MainActivity extends Activity {
                     box.addView(e);
                 }
                 ScrollViewWrap wrap = new ScrollViewWrap(this, box);
-                new AlertDialog.Builder(this)
+                Ui.dialog(this)
                         .setTitle(Lang.tr("গানের tag বদলান"))
                         .setMessage(Lang.tr("এবার ফাইলের ভেতরের আসল tag-ই বদলাবে ")
                                 + Lang.tr("(অন্য player-এও দেখা যাবে)। খালি রাখলে ওই তথ্য মুছে যাবে। ")

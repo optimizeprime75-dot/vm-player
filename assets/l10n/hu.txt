@@ -644,3 +644,4 @@ Saját színed
 Árnyalat
 Telítettség
 Fényerő
+Az információ nem elérhető

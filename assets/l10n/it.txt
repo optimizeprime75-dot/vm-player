@@ -644,3 +644,4 @@ Il tuo colore
 Tonalità
 Saturazione
 Luminosità
+Informazioni non disponibili

@@ -644,3 +644,4 @@ Vaše vlastní barva
 Odstín
 Sytost
 Jas
+Informace nejsou k dispozici

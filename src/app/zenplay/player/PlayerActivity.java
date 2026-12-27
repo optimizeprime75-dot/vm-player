@@ -1,7 +1,6 @@
 package app.zenplay.player;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.app.PictureInPictureParams;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -332,8 +331,13 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
 
         subtitleView = Ui.text(this, "", 18, Color.WHITE, true);
         subtitleView.setGravity(Gravity.CENTER);
-        subtitleView.setBackgroundColor(0x99000000);
+        // v3.4.1: rounded pill behind actual subtitle text only.
+        // Empty text must be GONE - a padded empty view with a dark
+        // background showed as a small black rectangle above the
+        // seekbar in every video (user screenshot).
+        subtitleView.setBackground(Ui.rounded(0x99000000, 10, this));
         subtitleView.setPadding(Ui.dp(this, 12), Ui.dp(this, 4), Ui.dp(this, 12), Ui.dp(this, 4));
+        subtitleView.setVisibility(View.GONE);
         root.addView(subtitleView, new FrameLayout.LayoutParams(-2, -2,
                 Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL));
         applySubtitleStyle();
@@ -416,6 +420,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         curTime = Ui.text(this, "0:00", 14, Color.WHITE, false);
         totalTime = Ui.text(this, "0:00", 14, Color.WHITE, false);
         seek = new SeekBar(this);
+        Ui.styleSeek(seek);
         seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override public void onProgressChanged(SeekBar sb, int p, boolean fromUser) {
                 if (fromUser) curTime.setText(Ui.fmtTime(p));
@@ -609,7 +614,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         surface.setVisibility(View.VISIBLE);
         titleView.setText(item.title);
         buffering.setVisibility(View.VISIBLE);
-        subtitleView.setText("");
+        setSubtitleText("");
         if (item == null || !item.uri.equals(cuesForItemUri)) {
             cues.clear();
             externalSub = false;
@@ -756,7 +761,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
 
             @Override public void onTimedText(String text) {
                 if (subEnabled && !externalSub) {
-                    subtitleView.setText(text == null ? "" : text);
+                    setSubtitleText(text);
                 }
             }
 
@@ -968,7 +973,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                     if (which == 0) {
                         subEnabled = false;
                         externalSub = false;
-                        subtitleView.setText("");
+                        setSubtitleText("");
                         if (selectedSubTrack >= 0 && player != null) {
                             try { player.deselectTrack(selectedSubTrack); }
                             catch (Exception ignored) {}
@@ -1193,7 +1198,8 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
             // restored window bounds - immediately, after layout, and
             // once more shortly after (some devices report the new
             // bounds late). The root layout-change listener also fires.
-            subtitleView.setVisibility(View.VISIBLE);
+            setSubtitleText(subtitleView.getText() == null
+                    ? "" : subtitleView.getText().toString());
             setControlsVisible(true);
             scheduleHide();
             immersive();
@@ -1310,6 +1316,10 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
     }
 
     private void showGestureLabel(String text) {
+        if (text == null || text.trim().isEmpty()) {
+            gestureLabel.setVisibility(View.GONE);
+            return;
+        }
         gestureLabel.setText(text);
         gestureLabel.setVisibility(View.VISIBLE);
         ui.removeCallbacksAndMessages(null);
@@ -1521,7 +1531,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
 
     private void showError() {
         if (isFinishing()) return;
-        new AlertDialog.Builder(this)
+        Ui.dialog(this)
                 .setTitle(Lang.tr("চালানো গেল না "))
                 .setMessage(Lang.tr("এই ফাইল/link এই ফোনে চলছে না। কারণ হতে পারে:\n")
                         + Lang.tr("• ভিডিওর codec (যেমন কিছু MKV / AC3-DTS অডিও) ফোনে সমর্থিত নয়\n")
@@ -1668,7 +1678,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                 }
                 if (!text.equals(lastShownSub)) {
                     lastShownSub = text;
-                    subtitleView.setText(text);
+                    setSubtitleText(text);
                 }
             }
             // A-B repeat loop.
@@ -1793,6 +1803,19 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                     break;
                 }
             }
+        }
+    }
+
+    /** Show subtitle text, or hide the pill completely when empty. */
+    private void setSubtitleText(String text) {
+        if (subtitleView == null) return;
+        String t = text == null ? "" : text.trim();
+        if (t.isEmpty()) {
+            subtitleView.setText("");
+            subtitleView.setVisibility(View.GONE);
+        } else {
+            subtitleView.setText(t);
+            if (!isInPip()) subtitleView.setVisibility(View.VISIBLE);
         }
     }
 
@@ -2165,100 +2188,134 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
     }
 
     private void showVideoInfo() {
-        Toast.makeText(this, Lang.tr("তথ্য পড়া হচ্ছে…"), Toast.LENGTH_SHORT).show();
+        // v3.4.1 crash fix: ExoPlayer state (duration, buffered
+        // position, format, decoder, dropped frames) is captured
+        // HERE on the main thread. The background thread below only
+        // reads file metadata - touching the player from it threw
+        // IllegalStateException ("Player accessed on wrong thread")
+        // and crashed the app when opening Video info.
         final MediaItem it = item;
-        new Thread(() -> {
-            StringBuilder sb = new StringBuilder();
-            sb.append(Lang.tr("নাম: ")).append(it.title).append("\n");
-            if (videoW > 0) sb.append("Resolution: ").append(videoW).append("×").append(videoH).append("\n");
+        final StringBuilder head = new StringBuilder();
+        try {
+            head.append(Lang.tr("নাম: ")).append(it == null ? "" : it.title).append("\n");
+            if (videoW > 0) head.append("Resolution: ").append(videoW)
+                    .append("×").append(videoH).append("\n");
             int dur = 0;
-            try { dur = player == null ? 0 : player.getDuration(); } catch (Exception ignored) {}
-            if (dur > 0) sb.append(Lang.tr("সময়: ")).append(Ui.fmtTime(dur)).append("\n");
-            if (it.sizeBytes > 0) sb.append("Size: ").append(Ui.fmtSize(it.sizeBytes)).append("\n");
-            if (it.mime != null && !it.mime.isEmpty())
-                sb.append("Format: ").append(it.mime).append("\n");
-            sb.append(Lang.tr("অডিও track: ")).append(audioTrackIdx.size())
-                    .append(Lang.tr("টি, Subtitle track: ")).append(subTrackIdx.size()).append(Lang.tr("টি\n"));
-            // v3.3 live engine statistics (verify HW decoding here).
+            try { dur = player == null ? 0 : player.getDuration(); }
+            catch (Throwable ignored) {}
+            if (dur > 0) head.append(Lang.tr("সময়: "))
+                    .append(Ui.fmtTime(dur)).append("\n");
+            if (it != null && it.sizeBytes > 0)
+                head.append("Size: ").append(Ui.fmtSize(it.sizeBytes)).append("\n");
+            if (it != null && it.mime != null && !it.mime.isEmpty())
+                head.append("Format: ").append(it.mime).append("\n");
+            head.append(Lang.tr("অডিও track: ")).append(audioTrackIdx.size())
+                    .append(Lang.tr("টি, Subtitle track: "))
+                    .append(subTrackIdx.size()).append(Lang.tr("টি\n"));
             if (player != null) {
-                sb.append(Lang.t("engine_builtin_exo")).append("\n");
-                if (player.videoFormat != null) {
-                    androidx.media3.common.Format vf = player.videoFormat;
+                head.append(Lang.t("engine_builtin_exo")).append("\n");
+                androidx.media3.common.Format vf = player.videoFormat;
+                if (vf != null) {
                     if (vf.sampleMimeType != null) {
-                        sb.append("Codec: ").append(vf.sampleMimeType);
-                        if (vf.codecs != null) sb.append(" (").append(vf.codecs).append(")");
-                        sb.append("\n");
+                        head.append("Codec: ").append(vf.sampleMimeType);
+                        if (vf.codecs != null)
+                            head.append(" (").append(vf.codecs).append(")");
+                        head.append("\n");
                     }
-                    if (vf.frameRate > 0) {
-                        sb.append("FPS: ").append(String.format(Locale.US,
-                                "%.3f", vf.frameRate)).append("\n");
-                    }
-                    if (vf.bitrate > 0) {
-                        sb.append("Bitrate: ").append(vf.bitrate / 1000)
-                                .append(" kbps\n");
-                    }
-                    if (player.isHdr()) sb.append("HDR\n");
+                    if (vf.frameRate > 0) head.append("FPS: ")
+                            .append(String.format(Locale.US, "%.3f", vf.frameRate))
+                            .append("\n");
+                    if (vf.bitrate > 0) head.append("Bitrate: ")
+                            .append(vf.bitrate / 1000).append(" kbps\n");
+                    if (player.isHdr()) head.append("HDR\n");
                 }
                 if (player.videoDecoderName != null) {
                     Boolean hw = player.videoDecoderIsHardware();
-                    sb.append(hw != null && hw ? Lang.t("decoder_hw")
+                    head.append(hw != null && hw ? Lang.t("decoder_hw")
                             : Lang.t("decoder_sw"))
                             .append(": ").append(player.videoDecoderName).append("\n");
                 }
-                sb.append(Lang.t("dropped_frames")).append(": ")
+                head.append(Lang.t("dropped_frames")).append(": ")
                         .append(player.droppedFrames).append("\n");
-                sb.append(Lang.t("buffered")).append(": ")
+                head.append(Lang.t("buffered")).append(": ")
                         .append(Ui.fmtTime(player.getBufferedPosition())).append("\n");
             }
-            MediaMetadataRetriever r = new MediaMetadataRetriever();
+        } catch (Throwable ignored) {
+            // Video info must never crash; show what we have.
+        }
+        Toast.makeText(this, Lang.tr("তথ্য পড়া হচ্ছে…"), Toast.LENGTH_SHORT).show();
+        new Thread(() -> {
+            StringBuilder sb = new StringBuilder(head);
             try {
-                String scheme = Uri.parse(it.uri).getScheme();
-                if ("http".equals(scheme) || "https".equals(scheme)) {
-                    r.setDataSource(it.uri, new java.util.HashMap<>());
-                } else {
-                    r.setDataSource(this, Uri.parse(it.uri));
-                }
-                String br = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_BITRATE);
-                if (br != null) {
-                    try { sb.append("Bitrate: ").append(Long.parseLong(br) / 1000).append(" kbps\n"); }
-                    catch (Exception ignored) {}
-                }
-                String fps = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_CAPTURE_FRAMERATE);
-                if (fps != null) sb.append("FPS: ").append(fps).append("\n");
-            } catch (Exception ignored) {
-            } finally {
-                try { r.release(); } catch (Exception ignored) {}
-            }
-            MediaExtractor ex = new MediaExtractor();
-            try {
-                String scheme = Uri.parse(it.uri).getScheme();
-                if ("http".equals(scheme) || "https".equals(scheme)) ex.setDataSource(it.uri);
-                else ex.setDataSource(this, Uri.parse(it.uri), null);
-                for (int i = 0; i < ex.getTrackCount(); i++) {
-                    MediaFormat f = ex.getTrackFormat(i);
-                    String mime = f.getString(MediaFormat.KEY_MIME);
-                    sb.append("Track ").append(i + 1).append(": ").append(mime);
-                    if (f.containsKey(MediaFormat.KEY_FRAME_RATE)) {
-                        sb.append(", ").append(f.getInteger(MediaFormat.KEY_FRAME_RATE)).append(" fps");
+                if (it != null && it.uri != null) {
+                    MediaMetadataRetriever r = new MediaMetadataRetriever();
+                    try {
+                        String scheme = Uri.parse(it.uri).getScheme();
+                        if ("http".equals(scheme) || "https".equals(scheme)) {
+                            r.setDataSource(it.uri, new java.util.HashMap<>());
+                        } else {
+                            r.setDataSource(this, Uri.parse(it.uri));
+                        }
+                        String br = r.extractMetadata(
+                                MediaMetadataRetriever.METADATA_KEY_BITRATE);
+                        if (br != null) {
+                            try {
+                                sb.append("Bitrate: ")
+                                        .append(Long.parseLong(br) / 1000)
+                                        .append(" kbps\n");
+                            } catch (Throwable ignored) {}
+                        }
+                        String fps = r.extractMetadata(
+                                MediaMetadataRetriever.METADATA_KEY_CAPTURE_FRAMERATE);
+                        if (fps != null) sb.append("FPS: ").append(fps).append("\n");
+                    } catch (Throwable ignored) {
+                    } finally {
+                        try { r.release(); } catch (Throwable ignored) {}
                     }
-                    if (f.containsKey(MediaFormat.KEY_SAMPLE_RATE)) {
-                        sb.append(", ").append(f.getInteger(MediaFormat.KEY_SAMPLE_RATE)).append(" Hz");
+                    MediaExtractor ex = new MediaExtractor();
+                    try {
+                        String scheme = Uri.parse(it.uri).getScheme();
+                        if ("http".equals(scheme) || "https".equals(scheme))
+                            ex.setDataSource(it.uri);
+                        else ex.setDataSource(this, Uri.parse(it.uri), null);
+                        for (int i = 0; i < ex.getTrackCount(); i++) {
+                            MediaFormat f = ex.getTrackFormat(i);
+                            if (f == null) continue;
+                            String mime = f.getString(MediaFormat.KEY_MIME);
+                            sb.append("Track ").append(i + 1).append(": ")
+                                    .append(mime == null ? "?" : mime);
+                            try {
+                                if (f.containsKey(MediaFormat.KEY_FRAME_RATE))
+                                    sb.append(", ").append(f.getInteger(
+                                            MediaFormat.KEY_FRAME_RATE)).append(" fps");
+                                if (f.containsKey(MediaFormat.KEY_SAMPLE_RATE))
+                                    sb.append(", ").append(f.getInteger(
+                                            MediaFormat.KEY_SAMPLE_RATE)).append(" Hz");
+                                if (f.containsKey(MediaFormat.KEY_CHANNEL_COUNT))
+                                    sb.append(", ").append(f.getInteger(
+                                            MediaFormat.KEY_CHANNEL_COUNT)).append("ch");
+                            } catch (Throwable ignored) {}
+                            sb.append("\n");
+                        }
+                    } catch (Throwable ignored) {
+                    } finally {
+                        try { ex.release(); } catch (Throwable ignored) {}
                     }
-                    if (f.containsKey(MediaFormat.KEY_CHANNEL_COUNT)) {
-                        sb.append(", ").append(f.getInteger(MediaFormat.KEY_CHANNEL_COUNT)).append("ch");
-                    }
-                    sb.append("\n");
                 }
-            } catch (Exception ignored) {
-            } finally {
-                try { ex.release(); } catch (Exception ignored) {}
-            }
+            } catch (Throwable ignored) {}
             final String msg = sb.toString().trim();
-            ui.post(() -> new AlertDialog.Builder(this)
-                    .setTitle(Lang.tr("ভিডিওর তথ্য"))
-                    .setMessage(msg)
-                    .setPositiveButton(Lang.tr("ঠিক আছে"), null)
-                    .show());
+            ui.post(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                try {
+                    Ui.dialog(this)
+                            .setIcon(R.drawable.ic_info)
+                            .setTitle(Lang.tr("ভিডিওর তথ্য"))
+                            .setMessage(msg.isEmpty()
+                                    ? Lang.tr("তথ্য পাওয়া গেল না") : msg)
+                            .setPositiveButton(Lang.tr("ঠিক আছে"), null)
+                            .show();
+                } catch (Throwable ignored) {}
+            });
         }).start();
         scheduleHide();
     }

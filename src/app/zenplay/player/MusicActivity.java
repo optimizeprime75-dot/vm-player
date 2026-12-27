@@ -1,7 +1,6 @@
 package app.zenplay.player;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -122,6 +121,7 @@ public class MusicActivity extends Activity {
         root.addView(artist);
 
         seek = new SeekBar(this);
+        Ui.styleSeek(seek);
         seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override public void onProgressChanged(SeekBar sb, int p, boolean fromUser) {
                 if (fromUser) curTime.setText(Ui.fmtTime(p));
@@ -428,7 +428,7 @@ public class MusicActivity extends Activity {
             }
         };
         list.setAdapter(adapter);
-        AlertDialog dialog = new AlertDialog.Builder(this)
+        android.app.Dialog dialog = Ui.dialog(this)
                 .setTitle(Lang.tr("Queue (চাপ দিলে সেই গান, লম্বা চাপে সরান)"))
                 .setView(list)
                 .setPositiveButton(Lang.t("ok"), null)
@@ -456,7 +456,7 @@ public class MusicActivity extends Activity {
     // ---------- Lyrics ----------
     private void toggleLyrics() {
         if (!lyricsShown && lyrics.isEmpty()) {
-            new AlertDialog.Builder(this)
+            Ui.dialog(this)
                     .setTitle(Lang.tr("Lyrics"))
                     .setMessage(Lang.tr("এই গানের পাশে একই নামের .lrc ফাইল পাওয়া যায়নি।\n")
                             + Lang.tr("নিজে .lrc ফাইল বেছে দিতে পারেন।"))
@@ -677,9 +677,10 @@ public class MusicActivity extends Activity {
                 int freq = 0;
                 try { freq = eq.getCenterFreq(band) / 1000; } catch (Exception ignored) {}
                 TextView label = Ui.text(this,
-                        freq >= 1000 ? (freq / 1000) + " kHz" : freq + " Hz", 13, 0xFF333333, false);
+                        freq >= 1000 ? (freq / 1000) + " kHz" : freq + " Hz", 13, Ui.TEXT, false);
                 box.addView(label);
                 SeekBar sb = new SeekBar(this);
+                    Ui.styleSeek(sb);
                 sb.setMax(max - min);
                 try { sb.setProgress(eq.getBandLevel(band) - min); } catch (Exception ignored) {}
                 sb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
@@ -699,10 +700,11 @@ public class MusicActivity extends Activity {
         } catch (Exception ignored) {}
 
         if (bass != null) {
-            TextView label = Ui.text(this, Lang.tr("Bass Boost"), 14, 0xFF333333, true);
+            TextView label = Ui.text(this, Lang.tr("Bass Boost"), 14, Ui.TEXT, true);
             label.setPadding(0, Ui.dp(this, 12), 0, 0);
             box.addView(label);
             SeekBar sb = new SeekBar(this);
+                    Ui.styleSeek(sb);
             sb.setMax(1000);
             try { sb.setProgress(bass.getRoundedStrength()); } catch (Exception ignored) {}
             sb.setOnSeekBarChangeListener(effectListener(p -> {
@@ -714,10 +716,11 @@ public class MusicActivity extends Activity {
             box.addView(sb);
         }
         if (virt != null) {
-            TextView label = Ui.text(this, Lang.tr("Virtualizer (surround ভাব)"), 14, 0xFF333333, true);
+            TextView label = Ui.text(this, Lang.tr("Virtualizer (surround ভাব)"), 14, Ui.TEXT, true);
             label.setPadding(0, Ui.dp(this, 12), 0, 0);
             box.addView(label);
             SeekBar sb = new SeekBar(this);
+                    Ui.styleSeek(sb);
             sb.setMax(1000);
             try { sb.setProgress(virt.getRoundedStrength()); } catch (Exception ignored) {}
             sb.setOnSeekBarChangeListener(effectListener(p -> {
@@ -729,7 +732,7 @@ public class MusicActivity extends Activity {
             box.addView(sb);
         }
 
-        new AlertDialog.Builder(this)
+        Ui.dialog(this)
                 .setTitle(Lang.tr("Equalizer"))
                 .setView(scroll)
                 .setPositiveButton(Lang.t("ok"), (d, w) -> s.saveEffectState())
@@ -794,17 +797,19 @@ public class MusicActivity extends Activity {
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(Ui.dp(this, 20), Ui.dp(this, 10), Ui.dp(this, 20), Ui.dp(this, 10));
         final TextView speedLabel = Ui.text(this,
-                String.format(Locale.US, "Speed: %.2fx", s.getSpeedVal()), 15, 0xFF333333, true);
+                String.format(Locale.US, "Speed: %.2fx", s.getSpeedVal()), 15, Ui.TEXT, true);
         box.addView(speedLabel);
         final SeekBar speedBar = new SeekBar(this);
+        Ui.styleSeek(speedBar);
         speedBar.setMax(175); // 0.25x .. 2.0x in 0.01 steps
         speedBar.setProgress(Math.round((s.getSpeedVal() - 0.25f) * 100));
         box.addView(speedBar);
         final TextView pitchLabel = Ui.text(this,
-                String.format(Locale.US, "Pitch: %.2fx", s.getPitchVal()), 15, 0xFF333333, true);
+                String.format(Locale.US, "Pitch: %.2fx", s.getPitchVal()), 15, Ui.TEXT, true);
         pitchLabel.setPadding(0, Ui.dp(this, 12), 0, 0);
         box.addView(pitchLabel);
         final SeekBar pitchBar = new SeekBar(this);
+        Ui.styleSeek(pitchBar);
         pitchBar.setMax(150); // 0.5x .. 2.0x
         pitchBar.setProgress(Math.round((s.getPitchVal() - 0.5f) * 100));
         box.addView(pitchBar);
@@ -823,7 +828,7 @@ public class MusicActivity extends Activity {
         speedBar.setOnSeekBarChangeListener(l);
         pitchBar.setOnSeekBarChangeListener(l);
 
-        new AlertDialog.Builder(this)
+        Ui.dialog(this)
                 .setTitle(Lang.tr("Speed ও Pitch"))
                 .setView(box)
                 .setPositiveButton(Lang.t("ok"), null)

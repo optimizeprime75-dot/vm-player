@@ -1,7 +1,6 @@
 package app.zenplay.player;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -62,7 +61,7 @@ public final class UpdateManager {
     /** Manual check from Settings / About: always shows a result. */
     public static void checkManually(final Activity act) {
         if (!BUSY.compareAndSet(false, true)) return;
-        final AlertDialog checking = new AlertDialog.Builder(act)
+        final android.app.Dialog checking = Ui.dialog(act)
                 .setTitle(Lang.t("check_updates"))
                 .setView(progressBox(act, Lang.t("checking_updates"), -1))
                 .setCancelable(true)
@@ -78,7 +77,7 @@ public final class UpdateManager {
             String current = CrashLog.versionName(act);
             if (release == null || release.draft
                     || !UpdateCore.isNewer(release.version, current)) {
-                new AlertDialog.Builder(act)
+                Ui.dialog(act)
                         .setTitle(Lang.t("check_updates"))
                         .setMessage(Lang.t("up_to_date")
                                 + "\n\n" + Lang.t("update_current") + "v" + current)
@@ -185,7 +184,7 @@ public final class UpdateManager {
     }
 
     private static void errorDialog(Activity act, String errorKey, Runnable retry) {
-        new AlertDialog.Builder(act)
+        Ui.dialog(act)
                 .setTitle(Lang.t("check_updates"))
                 .setMessage(Lang.t(errorKey))
                 .setPositiveButton(Lang.t("retry"), (d, w) -> retry.run())
@@ -217,7 +216,7 @@ public final class UpdateManager {
                     -1, Ui.dp(act, 220));
             box.addView(sv, lp);
         }
-        AlertDialog.Builder b = new AlertDialog.Builder(act)
+        Ui.DialogBuilder b = Ui.dialog(act)
                 .setTitle(Lang.t("update_available") + " — v" + release.version)
                 .setView(box)
                 .setPositiveButton(Lang.t("download_install"),
@@ -240,7 +239,7 @@ public final class UpdateManager {
         final Object[] parts = (Object[]) box.getTag();
         final TextView label = (TextView) parts[0];
         final ProgressBar bar = (ProgressBar) parts[1];
-        final AlertDialog dialog = new AlertDialog.Builder(act)
+        final android.app.Dialog dialog = Ui.dialog(act)
                 .setTitle(Lang.t("update_available") + " — v" + release.version)
                 .setView(box)
                 .setCancelable(false)
@@ -405,7 +404,7 @@ public final class UpdateManager {
     private static void promptInstall(final Activity act, final File apk) {
         if (Build.VERSION.SDK_INT >= 26
                 && !act.getPackageManager().canRequestPackageInstalls()) {
-            new AlertDialog.Builder(act)
+            Ui.dialog(act)
                     .setTitle(Lang.t("check_updates"))
                     .setMessage(Lang.t("update_install_permission"))
                     .setPositiveButton(Lang.t("open_settings"), (d, w) -> {
@@ -423,7 +422,7 @@ public final class UpdateManager {
                     .show();
             return;
         }
-        new AlertDialog.Builder(act)
+        Ui.dialog(act)
                 .setTitle(Lang.t("check_updates"))
                 .setMessage(Lang.t("update_ready"))
                 .setPositiveButton(Lang.t("install_now"), (d, w) -> {

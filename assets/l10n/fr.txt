@@ -644,3 +644,4 @@ Votre propre couleur
 Teinte
 Saturation
 Luminosité
+Informations non disponibles

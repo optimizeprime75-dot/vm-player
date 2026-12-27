@@ -1,7 +1,6 @@
 package app.zenplay.player;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -289,7 +288,7 @@ public class DownloadsActivity extends Activity {
     }
 
     private void confirmDelete(Store.DownloadRecord r) {
-        new AlertDialog.Builder(this)
+        Ui.dialog(this)
                 .setTitle(Lang.t("delete_download_title"))
                 .setMessage(r.name + "\n" + Lang.t("delete_download_msg"))
                 .setPositiveButton(Lang.t("delete"), (d, w) -> deleteRecord(r))

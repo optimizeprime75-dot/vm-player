@@ -644,3 +644,4 @@ Din egen färg
 Nyans
 Mättnad
 Ljusstyrka
+Information inte tillgänglig

@@ -635,6 +635,7 @@ public class Lang {
         EN.put("• ফোল্ডার share করা আছে তো?\n", "• Is the folder shared?\n");
         EN.put("• ভিডিওর codec (যেমন কিছু MKV / AC3-DTS অডিও) ফোনে সমর্থিত নয়\n", "• Video codec (e.g. some MKV / AC3-DTS audio) unsupported on phone\n");
         EN.put("• লম্বা চাপে আরো option", "• Long-press for more options");
+        EN.put("তথ্য পাওয়া গেল না", "Information not available");
         SPECIAL_BN.put("A-B Repeat (loop a section)", "A-B রিপিট (একই অংশ বারবার)");
         SPECIAL_BN.put("A-B Repeat", "A-B রিপিট");
         SPECIAL_BN.put("All-in-one Video + Music + Online Stream Player", "সব একসাথে ভিডিও + গান + অনলাইন স্ট্রিম প্লেয়ার");
@@ -861,6 +862,41 @@ public class Lang {
         SPECIAL_BN.put("Dual", "দ্বৈত");
         SPECIAL_BN.put("Artist", "শিল্পী");
         SPECIAL_BN.put("Album", "অ্যালবাম");
+        SPECIAL_BN.put("Tap a color to apply it", "রঙে চাপ দিলেই বসে যাবে");
+        SPECIAL_BN.put("Reds", "লাল রঙসমূহ");
+        SPECIAL_BN.put("Oranges", "কমলা রঙসমূহ");
+        SPECIAL_BN.put("Yellows", "হলুদ রঙসমূহ");
+        SPECIAL_BN.put("Greens", "সবুজ রঙসমূহ");
+        SPECIAL_BN.put("Teals", "সবুজাভ নীল রঙসমূহ");
+        SPECIAL_BN.put("Blues", "নীল রঙসমূহ");
+        SPECIAL_BN.put("Purples", "বেগুনি রঙসমূহ");
+        SPECIAL_BN.put("Pinks", "গোলাপি রঙসমূহ");
+        SPECIAL_BN.put("Browns", "বাদামি রঙসমূহ");
+        SPECIAL_BN.put("Neutrals", "নিরপেক্ষ রঙসমূহ");
+        SPECIAL_BN.put("Custom color", "নিজের রঙ");
+        SPECIAL_BN.put("Your own color", "নিজের পছন্দের রঙ");
+        SPECIAL_BN.put("Apply", "প্রয়োগ করুন");
+        SPECIAL_BN.put("Invalid hex color", "ভুল hex রঙ");
+        SPECIAL_BN.put("Choose theme", "থিম বেছে নিন");
+        SPECIAL_BN.put("Choose language", "ভাষা বেছে নিন");
+        SPECIAL_BN.put("Search language", "ভাষা খুঁজুন");
+        SPECIAL_BN.put("Midnight", "মধ্যরাত");
+        SPECIAL_BN.put("AMOLED Black", "AMOLED কালো");
+        SPECIAL_BN.put("Neon Ring", "নিয়ন রিং");
+        SPECIAL_BN.put("Ocean", "মহাসাগর");
+        SPECIAL_BN.put("Sunset", "সূর্যাস্ত");
+        SPECIAL_BN.put("Forest", "বন");
+        SPECIAL_BN.put("Royal Purple", "রাজকীয় বেগুনি");
+        SPECIAL_BN.put("Crimson", "গাঢ় লাল");
+        SPECIAL_BN.put("Golden", "সোনালি");
+        SPECIAL_BN.put("Sakura Pink", "সাকুরা গোলাপি");
+        SPECIAL_BN.put("Ice Light", "বরফ হালকা");
+        SPECIAL_BN.put("Paper Light", "কাগজ হালকা");
+        SPECIAL_BN.put("Colors", "রঙসমূহ");
+        SPECIAL_BN.put("Hex color", "Hex রঙ");
+        SPECIAL_BN.put("Preview", "ঝলক");
+        SPECIAL_BN.put("Hue", "রঙের ধরন");
+        SPECIAL_BN.put("Saturation", "রঙের গাঢ়তা");
 
     }
 

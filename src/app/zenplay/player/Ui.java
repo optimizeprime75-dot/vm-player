@@ -464,4 +464,293 @@ public class Ui {
         return showSidePanel(act, title, items);
     }
 
+
+    // ---------- Custom dialogs (v3.4.1) ----------
+    // Every dialog/picker/confirm/error in the app goes through this
+    // builder instead of the plain gray default AlertDialog: rounded
+    // theme surface, accent icon header, card option rows with a
+    // check circle, pill buttons. API mirrors the AlertDialog.Builder
+    // subset the app used, so call sites only change the constructor.
+
+    public static DialogBuilder dialog(Activity act) { return new DialogBuilder(act); }
+
+    /** Accent-tinted translucent version of a color (for selected rows). */
+    public static int tint(int color, int alpha) {
+        return Color.argb(alpha, Color.red(color), Color.green(color), Color.blue(color));
+    }
+
+    /** Rounded filled text field with accent focus border. */
+    public static void styleInput(android.widget.EditText e) {
+        Context c = e.getContext();
+        e.setTextColor(TEXT);
+        e.setHintTextColor(MUTED);
+        e.setTextSize(15);
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(SURFACE2);
+        bg.setCornerRadius(dp(c, 14));
+        bg.setStroke(Math.max(1, dp(c, 1) / 2), BORDER);
+        e.setBackground(bg);
+        e.setPadding(dp(c, 14), dp(c, 12), dp(c, 14), dp(c, 12));
+        e.setMinHeight(dp(c, 52));
+        e.setOnFocusChangeListener((v, focused) -> {
+            GradientDrawable b = new GradientDrawable();
+            b.setColor(SURFACE2);
+            b.setCornerRadius(dp(c, 14));
+            b.setStroke(dp(c, focused ? 2 : 1), focused ? ACCENT : BORDER);
+            v.setBackground(b);
+        });
+    }
+
+    /** Accent-tinted slider. */
+    public static void styleSeek(android.widget.SeekBar s) {
+        try {
+            s.setProgressTintList(android.content.res.ColorStateList.valueOf(ACCENT));
+            s.setProgressBackgroundTintList(
+                    android.content.res.ColorStateList.valueOf(BORDER));
+            s.setThumbTintList(android.content.res.ColorStateList.valueOf(ACCENT));
+        } catch (Exception ignored) {}
+    }
+
+    public static class DialogBuilder {
+        private final Activity act;
+        private CharSequence title, message;
+        private View contentView;
+        private CharSequence[] items;
+        private int checkedItem = -1;
+        private boolean singleChoice = false;
+        private android.content.DialogInterface.OnClickListener itemListener;
+        private CharSequence posText, negText, neuText;
+        private android.content.DialogInterface.OnClickListener posListener, negListener, neuListener;
+        private boolean cancelable = true;
+        private int iconRes = R.drawable.ic_info;
+
+        public DialogBuilder(Activity act) { this.act = act; }
+        public DialogBuilder setTitle(CharSequence t) { title = t; return this; }
+        public DialogBuilder setMessage(CharSequence m) { message = m; return this; }
+        public DialogBuilder setView(View v) { contentView = v; return this; }
+        public DialogBuilder setIcon(int res) { iconRes = res; return this; }
+        public DialogBuilder setCancelable(boolean c) { cancelable = c; return this; }
+        public DialogBuilder setItems(CharSequence[] it,
+                android.content.DialogInterface.OnClickListener l) {
+            items = it; itemListener = l; singleChoice = false; return this;
+        }
+        public DialogBuilder setSingleChoiceItems(CharSequence[] it, int checked,
+                android.content.DialogInterface.OnClickListener l) {
+            items = it; checkedItem = checked; itemListener = l; singleChoice = true;
+            return this;
+        }
+        public DialogBuilder setPositiveButton(CharSequence t,
+                android.content.DialogInterface.OnClickListener l) {
+            posText = t; posListener = l; return this;
+        }
+        public DialogBuilder setNegativeButton(CharSequence t,
+                android.content.DialogInterface.OnClickListener l) {
+            negText = t; negListener = l; return this;
+        }
+        public DialogBuilder setNeutralButton(CharSequence t,
+                android.content.DialogInterface.OnClickListener l) {
+            neuText = t; neuListener = l; return this;
+        }
+
+        public Dialog create() {
+            final Dialog dialog = new Dialog(act);
+            dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+            dialog.setCancelable(cancelable);
+            dialog.setCanceledOnTouchOutside(cancelable);
+
+            LinearLayout root = new LinearLayout(act);
+            root.setOrientation(LinearLayout.VERTICAL);
+            GradientDrawable bg = new GradientDrawable();
+            bg.setColor(SURFACE);
+            bg.setCornerRadius(dp(act, 26));
+            bg.setStroke(Math.max(1, dp(act, 1) / 2), BORDER);
+            root.setBackground(bg);
+            root.setPadding(dp(act, 20), dp(act, 18), dp(act, 20), dp(act, 16));
+            root.setLayoutDirection(Lang.isRtl()
+                    ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
+
+            // Header: accent icon circle + title + close X.
+            if (title != null && title.length() > 0) {
+                LinearLayout head = new LinearLayout(act);
+                head.setOrientation(LinearLayout.HORIZONTAL);
+                head.setGravity(Gravity.CENTER_VERTICAL);
+                LinearLayout iconBox = new LinearLayout(act);
+                iconBox.setGravity(Gravity.CENTER);
+                GradientDrawable circle = new GradientDrawable();
+                circle.setShape(GradientDrawable.OVAL);
+                circle.setColor(tint(ACCENT, 36));
+                iconBox.setBackground(circle);
+                ImageView icon = new ImageView(act);
+                icon.setImageResource(iconRes);
+                icon.setColorFilter(ACCENT);
+                iconBox.addView(icon, new LinearLayout.LayoutParams(dp(act, 22), dp(act, 22)));
+                head.addView(iconBox, new LinearLayout.LayoutParams(dp(act, 44), dp(act, 44)));
+                TextView t = text(act, Lang.strip(title.toString()), 18, TEXT, true);
+                t.setPadding(dp(act, 12), 0, dp(act, 8), 0);
+                head.addView(t, new LinearLayout.LayoutParams(0, -2, 1));
+                if (cancelable) {
+                    android.widget.ImageButton close = new android.widget.ImageButton(act);
+                    close.setImageResource(R.drawable.ic_close);
+                    close.setColorFilter(MUTED);
+                    close.setBackground(rounded(SURFACE2, 20, act));
+                    close.setContentDescription(Lang.t("cancel"));
+                    int pad = dp(act, 10);
+                    close.setPadding(pad, pad, pad, pad);
+                    close.setOnClickListener(v -> dialog.dismiss());
+                    head.addView(close, new LinearLayout.LayoutParams(dp(act, 40), dp(act, 40)));
+                }
+                root.addView(head);
+            }
+
+            // Body in a scroll view capped to most of the screen.
+            ScrollView scroll = new ScrollView(act);
+            scroll.setVerticalScrollBarEnabled(false);
+            LinearLayout body = new LinearLayout(act);
+            body.setOrientation(LinearLayout.VERTICAL);
+            scroll.addView(body);
+            int maxH = (int) (act.getResources().getDisplayMetrics().heightPixels * 0.72f);
+            LinearLayout.LayoutParams scrollLp = new LinearLayout.LayoutParams(-1, -2);
+            scrollLp.topMargin = dp(act, title != null ? 12 : 2);
+            root.addView(scroll, scrollLp);
+            // Cap height after layout so short dialogs stay short.
+            scroll.getViewTreeObserver().addOnGlobalLayoutListener(
+                    new android.view.ViewTreeObserver.OnGlobalLayoutListener() {
+                        @Override public void onGlobalLayout() {
+                            scroll.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+                            if (scroll.getHeight() > maxH) {
+                                LinearLayout.LayoutParams lp =
+                                        (LinearLayout.LayoutParams) scroll.getLayoutParams();
+                                lp.height = maxH;
+                                scroll.setLayoutParams(lp);
+                            }
+                        }
+                    });
+
+            if (message != null && message.length() > 0) {
+                TextView m = text(act, Lang.strip(message.toString()), 15, MUTED, false);
+                m.setLineSpacing(dp(act, 3), 1f);
+                m.setTextIsSelectable(true);
+                body.addView(m);
+            }
+            if (items != null) {
+                for (int i = 0; i < items.length; i++) {
+                    final int idx = i;
+                    boolean selected = singleChoice && i == checkedItem;
+                    LinearLayout row = new LinearLayout(act);
+                    row.setOrientation(LinearLayout.HORIZONTAL);
+                    row.setGravity(Gravity.CENTER_VERTICAL);
+                    row.setMinimumHeight(dp(act, 54));
+                    row.setPadding(dp(act, 14), dp(act, 10), dp(act, 12), dp(act, 10));
+                    GradientDrawable rowBg = new GradientDrawable();
+                    rowBg.setColor(selected ? tint(ACCENT, 34) : SURFACE2);
+                    rowBg.setCornerRadius(dp(act, 16));
+                    rowBg.setStroke(dp(act, selected ? 2 : 1),
+                            selected ? ACCENT : BORDER);
+                    row.setBackground(rowBg);
+                    row.setClickable(true);
+                    row.setFocusable(true);
+                    TextView label = text(act, Lang.strip(String.valueOf(items[i])),
+                            15, TEXT, selected);
+                    row.addView(label, new LinearLayout.LayoutParams(0, -2, 1));
+                    if (singleChoice) {
+                        LinearLayout checkBox = new LinearLayout(act);
+                        checkBox.setGravity(Gravity.CENTER);
+                        GradientDrawable cc = new GradientDrawable();
+                        cc.setShape(GradientDrawable.OVAL);
+                        cc.setColor(selected ? ACCENT : Color.TRANSPARENT);
+                        cc.setStroke(dp(act, 2), selected ? ACCENT : MUTED);
+                        checkBox.setBackground(cc);
+                        if (selected) {
+                            ImageView chk = new ImageView(act);
+                            chk.setImageResource(R.drawable.ic_check);
+                            chk.setColorFilter(ON_ACCENT);
+                            checkBox.addView(chk,
+                                    new LinearLayout.LayoutParams(dp(act, 16), dp(act, 16)));
+                        }
+                        row.addView(checkBox,
+                                new LinearLayout.LayoutParams(dp(act, 26), dp(act, 26)));
+                    }
+                    row.setOnClickListener(v -> {
+                        dialog.dismiss();
+                        if (itemListener != null) itemListener.onClick(dialog, idx);
+                    });
+                    LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(-1, -2);
+                    rlp.bottomMargin = dp(act, 8);
+                    body.addView(row, rlp);
+                }
+            }
+            if (contentView != null) {
+                if (contentView.getParent() instanceof ViewGroup)
+                    ((ViewGroup) contentView.getParent()).removeView(contentView);
+                body.addView(contentView, new LinearLayout.LayoutParams(-1, -2));
+            }
+
+            // Pill buttons: ghost left, primary accent right.
+            int buttonCount = (posText != null ? 1 : 0) + (negText != null ? 1 : 0)
+                    + (neuText != null ? 1 : 0);
+            if (buttonCount > 0) {
+                LinearLayout buttons = new LinearLayout(act);
+                buttons.setOrientation(LinearLayout.HORIZONTAL);
+                buttons.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+                buttons.setPadding(0, dp(act, 14), 0, 0);
+                if (neuText != null)
+                    buttons.addView(pillButton(dialog, neuText, false, neuListener,
+                            android.content.DialogInterface.BUTTON_NEUTRAL));
+                if (negText != null)
+                    buttons.addView(pillButton(dialog, negText, false, negListener,
+                            android.content.DialogInterface.BUTTON_NEGATIVE));
+                if (posText != null)
+                    buttons.addView(pillButton(dialog, posText, true, posListener,
+                            android.content.DialogInterface.BUTTON_POSITIVE));
+                root.addView(buttons);
+            }
+
+            dialog.setContentView(root);
+            Window w = dialog.getWindow();
+            if (w != null) {
+                w.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+                int screenW = act.getResources().getDisplayMetrics().widthPixels;
+                int width = Math.min(dp(act, 560), (int) (screenW * 0.92f));
+                w.setLayout(width, WindowManager.LayoutParams.WRAP_CONTENT);
+                w.setGravity(Gravity.CENTER);
+                w.setDimAmount(0.55f);
+                w.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+            }
+            return dialog;
+        }
+
+        private Button pillButton(final Dialog dialog, CharSequence label, boolean primary,
+                final android.content.DialogInterface.OnClickListener listener, final int which) {
+            Button b = new Button(act);
+            b.setText(Lang.strip(label.toString()));
+            b.setTextSize(15);
+            b.setAllCaps(false);
+            b.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+            b.setTextColor(primary ? ON_ACCENT : TEXT);
+            b.setStateListAnimator(null);
+            GradientDrawable bg = new GradientDrawable();
+            bg.setColor(primary ? ACCENT : SURFACE2);
+            bg.setCornerRadius(dp(act, 24));
+            if (!primary) bg.setStroke(Math.max(1, dp(act, 1) / 2), BORDER);
+            b.setBackground(bg);
+            b.setPadding(dp(act, 20), dp(act, 10), dp(act, 20), dp(act, 10));
+            b.setMinHeight(dp(act, 48));
+            b.setMinimumHeight(dp(act, 48));
+            b.setOnClickListener(v -> {
+                dialog.dismiss();
+                if (listener != null) listener.onClick(dialog, which);
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
+            lp.leftMargin = dp(act, 8);
+            b.setLayoutParams(lp);
+            return b;
+        }
+
+        public Dialog show() {
+            Dialog d = create();
+            d.show();
+            return d;
+        }
+    }
+
 }
