@@ -368,9 +368,13 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         subtitleView.setBackgroundColor(Color.TRANSPARENT);
         // v4.0.6: no background behind subtitles (user);
         // readability from a strong shadow/outline only.
-        subtitleView.setShadowLayer(Ui.dp(this, 6), 0,
-                Ui.dp(this, 2), Color.BLACK);
-        subtitleView.setPadding(Ui.dp(this, 12), Ui.dp(this, 4), Ui.dp(this, 12), Ui.dp(this, 4));
+        // v4.0.8: user still saw a background - the 6dp black
+        // shadow halo was it. Thin shadow only, zero padding,
+        // background explicitly null: no box/pill/halo at all.
+        subtitleView.setBackground(null);
+        subtitleView.setShadowLayer(Ui.dp(this, 2), 0,
+                Ui.dp(this, 1), 0xB3000000);
+        subtitleView.setPadding(0, 0, 0, 0);
         subtitleView.setVisibility(View.GONE);
         root.addView(subtitleView, new FrameLayout.LayoutParams(-2, -2,
                 Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL));
@@ -2108,6 +2112,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         // to 40sp so max is clearly bigger (was capped at 28 and
         // the change was barely visible). Embedded cues and
         // external files both render through this same view.
+        subtitleView.setBackground(null); // v4.0.8: never a box
         subtitleView.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP,
                 SubSize.get(this));
         subtitleView.requestLayout();

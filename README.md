@@ -6,9 +6,23 @@ links/streams — in a single app, with no forced ads and no tracking.
 একটাই app-এ ফোনের ভিডিও, গান আর অনলাইন link/stream চালানোর player।
 কোনো জোর করে বিজ্ঞাপন নেই, কোনো tracking নেই, offline-friendly।
 
-**Latest release: v4.0.7** (versionCode 32) · Android 7.0 (API 24) or newer ·
+**Latest release: v4.0.8** (versionCode 33) · Android 7.0 (API 24) or newer ·
 APK size ~49 MB · SHA-256 of `VMPlayer.apk`:
-`e7d1b2af5b02121c8cafddd3e50fac35c76f6363aadbb87ed56bc65bcb215476`
+`59f8110eed80597dfb9e791aa715e4eda4ac8b4090d7a345e6325f51e576c759`
+
+## What's new in v4.0.8
+
+- No background behind subtitles — in every path.
+  v4.0.6 removed the dark pill, but a 6dp black shadow
+  halo plus padding still read as a background box, and
+  the VLC fallback plain-retry mode drew VLC's default
+  background. Now both engines' overlay and the Settings
+  preview have a null background, zero padding and only
+  a thin shadow; VLC rendering gets
+  freetype-background-opacity=0 in all modes, at both
+  instance and media level. Subtitles stay big, Power
+  picture stays.
+- APK size 50,914,559 bytes, SHA-256 59f8110eed80597dfb9e791aa715e4eda4ac8b4090d7a345e6325f51e576c759.
 
 ## What's new in v4.0.7
 

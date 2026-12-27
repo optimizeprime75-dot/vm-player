@@ -1,5 +1,16 @@
 # Changelog
 
+## v4.0.8 — 2026-12-27
+- Subtitle background fully removed (user repeated:
+  still saw one). Own overlay in both engines + Settings
+  preview: background null, padding 0, thin 2dp shadow
+  only (was 6dp black halo + 12dp padding reading as a
+  box). VLC fallback: freetype-background-opacity=0 +
+  background-color=0 + outline 2 + shadow 180 in ALL
+  modes incl. plain retry, instance (VlcPrewarm) and
+  per-media options. Compile x2, dex 0 missing
+  (8931 types). APK 50,914,559 bytes, SHA-256 59f8110eed80597dfb9e791aa715e4eda4ac8b4090d7a345e6325f51e576c759.
+
 ## v4.0.7 — 2026-12-27
 - Power black screen fix. User: subtitles finally right,
   but Power picture went black. Root cause: v4.0.6 set

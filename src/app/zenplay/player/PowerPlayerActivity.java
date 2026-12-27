@@ -538,10 +538,14 @@ public class PowerPlayerActivity extends Activity {
                         + TrackChoice.freetypeRelFontSize(subSize));
                 media.addOption(":sub-text-scale="
                         + TrackChoice.subTextScale(subSize));
-                media.addOption(":freetype-background-opacity=0");
-                media.addOption(":freetype-outline-thickness=4");
-                media.addOption(":freetype-shadow-opacity=255");
             }
+            // v4.0.8: no subtitle background in ANY mode, plain
+            // retry included (it previously got VLC defaults,
+            // which draw a background box).
+            media.addOption(":freetype-background-opacity=0");
+            media.addOption(":freetype-background-color=0");
+            media.addOption(":freetype-outline-thickness=2");
+            media.addOption(":freetype-shadow-opacity=180");
             // v4.0.4: absolute pixel size (overrides relative in
             // libVLC) when this file's frame height is known, so
             // the proportion is exact for this video.
@@ -1015,6 +1019,7 @@ public class PowerPlayerActivity extends Activity {
     private void applySubtitleStyle() {
         if (subtitleView == null) return;
         SharedPreferences p = getSharedPreferences("settings", MODE_PRIVATE);
+        subtitleView.setBackground(null); // v4.0.8: never a box
         subtitleView.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP,
                 SubSize.get(this));
         subtitleView.requestLayout();
@@ -1463,10 +1468,13 @@ public class PowerPlayerActivity extends Activity {
         subtitleView.setBackgroundColor(Color.TRANSPARENT);
         // v4.0.6: no background behind subtitles (user);
         // readability from a strong shadow/outline only.
-        subtitleView.setShadowLayer(Ui.dp(this, 6), 0,
-                Ui.dp(this, 2), Color.BLACK);
-        subtitleView.setPadding(Ui.dp(this, 12), Ui.dp(this, 4),
-                Ui.dp(this, 12), Ui.dp(this, 4));
+        // v4.0.8: user still saw a background - the 6dp black
+        // shadow halo was it. Thin shadow only, zero padding,
+        // background explicitly null: no box/pill/halo at all.
+        subtitleView.setBackground(null);
+        subtitleView.setShadowLayer(Ui.dp(this, 2), 0,
+                Ui.dp(this, 1), 0xB3000000);
+        subtitleView.setPadding(0, 0, 0, 0);
         subtitleView.setVisibility(View.GONE);
         root.addView(subtitleView, new FrameLayout.LayoutParams(-2, -2,
                 Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL));
