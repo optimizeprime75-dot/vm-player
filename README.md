@@ -6,9 +6,20 @@ links/streams — in a single app, with no forced ads and no tracking.
 একটাই app-এ ফোনের ভিডিও, গান আর অনলাইন link/stream চালানোর player।
 কোনো জোর করে বিজ্ঞাপন নেই, কোনো tracking নেই, offline-friendly।
 
-**Latest release: v4.2.5** (versionCode 41) · Android 7.0 (API 24) or newer ·
+**Latest release: v4.2.6** (versionCode 42) · Android 7.0 (API 24) or newer ·
 APK size ~49 MB · SHA-256 of `VMPlayer.apk`:
-`5200080baedd5067e2a9d6d28fbb69bc59162a25619e24ad1baaf73ecdb21fda`
+`c27c55b9a9210f5e68fc68b96d51ea8b3b87621b9a8c06878ca0bf700e7b2be2`
+
+## What's new in v4.2.6
+
+- Auto HEVC goes straight to the Power (VLC) engine:
+  any HEVC video (HEVC/x265 in the name or detected by
+  codec probe, any container, every device tier) opens
+  in Power immediately with a toast, no Built-in attempt
+  first - Built-in software HEVC repeatedly froze on
+  weak phones while Power plays it smooth. Explicit
+  Built-in still uses the own HEVC software decoder;
+  H.264/AV1/VP9 still open in Built-in.
 
 ## What's new in v4.2.5
 

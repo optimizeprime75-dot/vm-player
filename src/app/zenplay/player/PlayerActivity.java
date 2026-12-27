@@ -211,10 +211,10 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
             }
         }
         if (toPower) {
-            // v3.6.2: tell the user why an HEVC file opened in Power.
+            // Tell the user why an HEVC file opened in Power.
             MediaItem peek = peekItem();
             if ("auto".equals(engineMode) && peek != null
-                    && HevcRoute.powerUpFrontByName(itemName(peek), HevcNative.isAvailable())) {
+                    && HevcRoute.powerUpFrontByName(itemName(peek))) {
                 Toast.makeText(this, Lang.t("hevc_power"),
                         Toast.LENGTH_LONG).show();
             }
@@ -331,11 +331,11 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                 || mime.equals("video/x-ms-wmv") || mime.equals("video/x-ms-asf")
                 || mime.equals("video/mp2t") || mime.equals("audio/x-ms-wma")) return true;
         String name = itemName(it);
-        // v3.6.2: HEVC outside MP4 goes straight to Power in Auto.
-        // The real filename (displayName) carries the HEVC/x265
-        // hint; the display title often has no extension at all,
-        // which is why Black Panther HEVC MKV reached Built-in.
-        if (HevcRoute.powerUpFrontByName(name, HevcNative.isAvailable())) return true;
+        // v4.2.6: HEVC/x265 hint in any container goes straight
+        // to Power in Auto on every tier, no Built-in attempt.
+        // The real filename (displayName) carries the hint; the
+        // display title often has no extension.
+        if (HevcRoute.powerUpFrontByName(name)) return true;
         int q = name.indexOf('?');
         if (q > 0) name = name.substring(0, q);
         int dot = name.lastIndexOf('.');
@@ -654,12 +654,12 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
 
     // ---------- Playback ----------
     private void startPlayback(final int startPosOverride) {
-        // v3.6.2: next/previous inside Built-in must pre-route an
-        // HEVC-risk file to Power too, not only the first open.
+        // Next/previous inside Built-in must pre-route an Auto
+        // HEVC file to Power too, not only the first open.
         if ("auto".equals(engineMode) && !autoSwitchDone && !safeModeLaunch
                 && item != null && needsPowerUpFront(item)) {
             autoSwitchDone = true;
-            if (HevcRoute.powerUpFrontByName(itemName(item), HevcNative.isAvailable())) {
+            if (HevcRoute.powerUpFrontByName(itemName(item))) {
                 Toast.makeText(this, Lang.t("hevc_power"),
                         Toast.LENGTH_LONG).show();
             }
@@ -1485,10 +1485,9 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
             MediaExtractor ex = new MediaExtractor();
             try {
                 ex.setDataSource(this, Uri.parse(uriFor), null);
-                // v3.6.2 HEVC probe: filename had no hint, so read
-                // the real video codec. HEVC in MKV/other non-MP4
-                // container switches to Power; MP4 HEVC only when
-                // no decoder exists for the format. Cached per uri.
+                // HEVC probe: filename had no hint, so read the
+                // real video codec. v4.2.6: HEVC any container
+                // switches to Power in Auto. Cached per uri.
                 Boolean cachedHevcSwitch = hevcProbeCache.get(uriFor);
                 if (cachedHevcSwitch != null) {
                     if (cachedHevcSwitch) {
@@ -1505,19 +1504,9 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                         MediaFormat f = ex.getTrackFormat(i);
                         String mime = f.getString(MediaFormat.KEY_MIME);
                         if (mime == null || !mime.startsWith("video/")) continue;
-                        boolean hasDecoder = true;
-                        if ("video/hevc".equalsIgnoreCase(mime)
-                                && HevcRoute.isMp4Family(HevcRoute.extension(
-                                        itemName(item)))) {
-                            try {
-                                hasDecoder = new android.media.MediaCodecList(
-                                        android.media.MediaCodecList.REGULAR_CODECS)
-                                        .findDecoderForFormat(f) != null;
-                            } catch (Exception ignored) { hasDecoder = true; }
-                        }
-                        if (HevcRoute.powerAfterProbe(mime,
-                                itemName(item), hasDecoder,
-                                HevcNative.isAvailable())) {
+                        // v4.2.6: no name hint, real codec is
+                        // HEVC -> Power, any container/tier.
+                        if (HevcRoute.powerAfterProbe(mime)) {
                             hevcSwitch = true;
                         }
                         break; // first video track decides

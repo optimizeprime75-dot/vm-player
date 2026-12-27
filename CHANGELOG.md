@@ -1,5 +1,16 @@
 # Changelog
 
+## v4.2.6 — 2026-12-27
+- Auto HEVC straight to Power (user choice): HEVC/x265
+  name hint any container pre-routes to Power with toast,
+  every tier, no Built-in attempt; no-hint codec probe
+  HEVC any container switches to Power; next/prev too.
+  Explicit Built-in (own SW decoder) and explicit Power
+  unchanged; H.264/AV1/VP9 Built-in unchanged. Routing
+  tests 18/18. Compile x2, dex 0 missing (8955 types),
+  versionCode 42, APK 50,926,847 bytes,
+  SHA-256 c27c55b9a9210f5e68fc68b96d51ea8b3b87621b9a8c06878ca0bf700e7b2be2.
+
 ## v4.2.5 — 2026-12-27
 - Built-in HEVC one-frame-then-stuck fix (audio+video start,
   one frame, freeze). RGBA blit moved off the playback

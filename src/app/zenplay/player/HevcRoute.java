@@ -6,15 +6,13 @@ import java.util.Locale;
  * HEVC (H.265) engine routing, v3.6.2. Pure logic, no Android
  * types, so the routing table is desktop-testable.
  *
- * Why: on the user's phone the Built-in (Media3/MediaCodec) engine
- * cannot play HEVC inside MKV (Black Panther 1080p HEVC MKV,
- * 2026-12-27) - black/broken picture - while the Power (VLC)
- * engine decodes it fine. Whether Built-in HEVC works depends on
- * the phone's codec, so Auto routes the risky combination
- * (HEVC in MKV or another non-MP4 container) straight to Power,
- * and only tries Built-in for HEVC in MP4/MOV where hardware
- * decoders are commonly advertised, with the no-frame watchdog
- * as the safety net. H.264/AV1/VP9 are never re-routed here.
+ * v4.2.6 (user choice 2026-12-27): Auto HEVC goes straight to
+ * Power on EVERY tier (flagship too, any container) - the
+ * Built-in software HEVC path repeatedly froze/black-screened
+ * on the A04s class while Power plays it smooth, and the movie
+ * must not be gambled on a Built-in attempt. Explicit Built-in
+ * still uses the own SW decoder unchanged; explicit Power
+ * unchanged. H.264/AV1/VP9 never re-routed here.
  */
 public final class HevcRoute {
     private HevcRoute() {}
@@ -59,47 +57,21 @@ public final class HevcRoute {
 
     /**
      * Synchronous pre-route (before Built-in starts), from the
-     * filename hint alone: HEVC hint outside an MP4-family
-     * container goes straight to Power. MP4-family HEVC is tried
-     * in Built-in first (hardware decoder commonly present).
+     * filename hint alone: HEVC/x265 hint in ANY container goes
+     * straight to Power in Auto, every tier, no Built-in attempt.
      */
     public static boolean powerUpFrontByName(String name) {
-        return powerUpFrontByName(name, false);
-    }
-
-    /**
-     * v4.0: with VM Player's own HEVC software decoder inside
-     * Built-in, HEVC no longer needs Power up front at all.
-     * Power stays the fallback for errors / heavy frame drops.
-     */
-    public static boolean powerUpFrontByName(String name,
-                                             boolean ownHevcDecoder) {
-        if (ownHevcDecoder) return false;
-        return nameHintsHevc(name) && !isMp4Family(extension(name));
+        return nameHintsHevc(name);
     }
 
     /**
      * Probe-based route once the real video codec mime is known
-     * (MediaExtractor track format). hevcMime = "video/hevc".
-     * Returns true when Auto should switch to Power: HEVC in a
-     * non-MP4 container always; HEVC in MP4 only when the phone
-     * has no decoder for the format at all.
+     * (filename had no hint): HEVC in any container switches to
+     * Power in Auto, every tier.
      */
-    public static boolean powerAfterProbe(String videoMime, String name,
-                                          boolean hasDecoderForFormat) {
-        return powerAfterProbe(videoMime, name, hasDecoderForFormat, false);
-    }
-
-    public static boolean powerAfterProbe(String videoMime, String name,
-                                          boolean hasDecoderForFormat,
-                                          boolean ownHevcDecoder) {
-        if (ownHevcDecoder) return false;
-        if (videoMime == null
-                || !"video/hevc".equalsIgnoreCase(videoMime.trim())) {
-            return false;
-        }
-        if (!isMp4Family(extension(name))) return true;
-        return !hasDecoderForFormat;
+    public static boolean powerAfterProbe(String videoMime) {
+        return videoMime != null
+                && "video/hevc".equalsIgnoreCase(videoMime.trim());
     }
 
     /**
