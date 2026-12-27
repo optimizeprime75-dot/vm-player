@@ -396,6 +396,22 @@ public class SettingsActivity extends Activity {
                         build();
                     });
         });
+        // v4.0.3: live preview at the actual chosen size, so
+        // the user sees exactly how big subtitles will be.
+        TextView subPreview = Ui.text(this,
+                "Subtitle preview — সাবটাইটেল", 18, Ui.TEXT, true);
+        subPreview.setGravity(android.view.Gravity.CENTER);
+        subPreview.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP,
+                p.getInt("subSize", 18));
+        subPreview.setBackground(Ui.rounded(0x99000000, 10, this));
+        subPreview.setPadding(Ui.dp(this, 12), Ui.dp(this, 6),
+                Ui.dp(this, 12), Ui.dp(this, 6));
+        LinearLayout.LayoutParams prevLp = new LinearLayout.LayoutParams(-1, -2);
+        prevLp.leftMargin = Ui.dp(this, 16);
+        prevLp.rightMargin = Ui.dp(this, 16);
+        prevLp.topMargin = Ui.dp(this, 8);
+        prevLp.bottomMargin = Ui.dp(this, 8);
+        subs.addView(subPreview, prevLp);
         divider(subs);
         choiceRow(subs, R.drawable.ic_palette, "Subtitle color",
                 new String[][]{{"white", Lang.tr("White")}, {"yellow", Lang.tr("Yellow")},

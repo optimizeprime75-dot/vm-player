@@ -6,9 +6,18 @@ links/streams — in a single app, with no forced ads and no tracking.
 একটাই app-এ ফোনের ভিডিও, গান আর অনলাইন link/stream চালানোর player।
 কোনো জোর করে বিজ্ঞাপন নেই, কোনো tracking নেই, offline-friendly।
 
-**Latest release: v4.0.2** (versionCode 27) · Android 7.0 (API 24) or newer ·
+**Latest release: v4.0.3** (versionCode 28) · Android 7.0 (API 24) or newer ·
 APK size ~49 MB · SHA-256 of `VMPlayer.apk`:
-`5302d18a58a99433459b085e3cf62bbb55898333ae3c7ad74e8acc0fbb2f965e`
+`145065e3713cf669a224e802e00e13b289921de4a66bf8518945487dd01eff43`
+
+## What's new in v4.0.3
+
+- Subtitle size really works in the Power (VLC) engine:
+  the previous option was ignored for embedded subtitles,
+  so even size 40 stayed tiny. Now uses VLC's
+  freetype-rel-fontsize (40 maps to 7, much bigger than
+  VLC's own Huge), with a live size preview in Settings.
+- APK size 50,894,079 bytes, SHA-256 `145065e3713cf669a224e802e00e13b289921de4a66bf8518945487dd01eff43`.
 
 ## What's new in v4.0.2
 

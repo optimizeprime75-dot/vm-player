@@ -196,6 +196,26 @@ public final class TrackChoice {
     }
 
     /**
+     * VLC freetype relative font size for a stored sp size.
+     * ROOT CAUSE v4.0.3: Power used only --sub-text-scale, which
+     * the bundled libVLC text renderer ignores for embedded
+     * subtitles, so 40 stayed tiny (user screenshot). The option
+     * VLC Android itself uses is freetype-rel-fontsize, where
+     * SMALLER means BIGGER (19 small, 16 normal, 13 big, 10
+     * huge). Map our sizes past huge so max is really big:
+     * 14->19, 18->16, 22->13, 26->11, 32->9, 40->7.
+     */
+    public static int freetypeRelFontSize(int sizeSp) {
+        int s = sizeSp <= 0 ? 18 : sizeSp;
+        if (s <= 14) return 19;
+        if (s <= 18) return 16;
+        if (s <= 22) return 13;
+        if (s <= 26) return 11;
+        if (s <= 32) return 9;
+        return 7;
+    }
+
+    /**
      * Identity guard: a saved choice applies only when the file
      * still looks like the same file. Unknown (0) size/duration
      * on either side does not block; a real mismatch does, so a

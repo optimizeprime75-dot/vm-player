@@ -372,7 +372,14 @@ public class PowerPlayerActivity extends Activity {
             // (embedded + external), from the shared setting.
             int subSize = getSharedPreferences("settings", MODE_PRIVATE)
                     .getInt("subSize", 18);
+            media.addOption(":freetype-rel-fontsize="
+                    + TrackChoice.freetypeRelFontSize(subSize));
             media.addOption(":sub-text-scale="
+                    + TrackChoice.subTextScale(subSize));
+            CrashLog.note(this, "subtitle size diag: subSize=" + subSize
+                    + " freetypeRel="
+                    + TrackChoice.freetypeRelFontSize(subSize)
+                    + " subTextScale="
                     + TrackChoice.subTextScale(subSize));
             // Switch/resume position goes in as start-time so VLC
             // begins there directly instead of play-then-seek.

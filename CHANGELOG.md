@@ -1,5 +1,14 @@
 # Changelog
 
+## v4.0.3 — 2026-12-27
+- Subtitle size urgent fix: Power engine used VLC
+  --sub-text-scale, ignored for embedded subtitles (40
+  stayed tiny). Now freetype-rel-fontsize mapped
+  14->19, 18->16, 22->13, 26->11, 32->9, 40->7
+  (smaller = bigger), LibVLC + media options, diag note
+  in problem log, Settings preview at actual size.
+  Built-in 40sp live unchanged.
+
 ## v4.0.2 — 2026-12-27
 - HEVC render root-cause fix: decoded frames were all dropped
   because output buffer mode was never set (0 vs Surface 1).

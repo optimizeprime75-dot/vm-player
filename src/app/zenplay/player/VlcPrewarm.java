@@ -37,6 +37,8 @@ public final class VlcPrewarm {
         // app subtitle-size setting did nothing in Power engine.
         int subSize = ctx.getSharedPreferences("settings",
                 Context.MODE_PRIVATE).getInt("subSize", 18);
+        options.add("--freetype-rel-fontsize="
+                + TrackChoice.freetypeRelFontSize(subSize));
         options.add("--sub-text-scale="
                 + TrackChoice.subTextScale(subSize));
         String aout = ctx.getSharedPreferences("settings", Context.MODE_PRIVATE)
