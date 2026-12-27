@@ -243,6 +243,17 @@ final class HevcRenderer extends DecoderVideoRenderer {
                 return; // drop this NV12 frame quietly
             }
         } else {
+            // v4.2.4 black-screen diag: sample centre pixel.
+            try {
+                int ci = ((out.frameHeight / 2) * out.frameWidth
+                        + out.frameWidth / 2) * 4;
+                HevcDecoder.diagCenterPixel = String.format(
+                        java.util.Locale.US, "%02x%02x%02x%02x",
+                        out.frameBuf.get(ci) & 0xFF,
+                        out.frameBuf.get(ci + 1) & 0xFF,
+                        out.frameBuf.get(ci + 2) & 0xFF,
+                        out.frameBuf.get(ci + 3) & 0xFF);
+            } catch (Throwable ignored) { }
             ok = HevcNative.blit(out.frameBuf, out.frameWidth,
                     out.frameHeight, surface);
         }

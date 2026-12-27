@@ -6,9 +6,21 @@ links/streams — in a single app, with no forced ads and no tracking.
 একটাই app-এ ফোনের ভিডিও, গান আর অনলাইন link/stream চালানোর player।
 কোনো জোর করে বিজ্ঞাপন নেই, কোনো tracking নেই, offline-friendly।
 
-**Latest release: v4.2.3** (versionCode 39) · Android 7.0 (API 24) or newer ·
+**Latest release: v4.2.4** (versionCode 40) · Android 7.0 (API 24) or newer ·
 APK size ~49 MB · SHA-256 of `VMPlayer.apk`:
-`0330c887fff10209140ddda251399b67124e72d36a8239039d3a21d7c4b6874e`
+`09c7136c5747ad2b39de1c708fe611a1954237fad310c574ffeee37db5784bcc`
+
+## What's new in v4.2.4
+
+- Built-in HEVC black-screen fix (audio played, screen
+  black on the RGBA weak-tier path): RGBA alpha forced
+  opaque after conversion, blit surface format RGBX
+  (compositor cannot blend it transparent), buffer
+  geometry set only on size change (not every frame),
+  holder format OPAQUE, frame buffer RGBA-sized from the
+  start, centre-pixel colour added to HEVC diag.
+- Host Main10 sample conversion is non-black
+  (RGBA mean 124.6/130.2/125.7, alpha 255).
 
 ## What's new in v4.2.3
 

@@ -60,6 +60,7 @@ final class HevcDecoder extends SimpleDecoder<DecoderInputBuffer,
     static volatile String diagCsdHead = null;
     static volatile String diagFirstSampleHead = null;
     static volatile long diagLateDropped = 0;
+    static volatile String diagCenterPixel = "none";
     // Rendered-frame timestamps (ring) for live fps diag +
     // watchdog decisions. Written on playback thread.
     private static final long[] renderTimes = new long[180];
@@ -113,6 +114,7 @@ final class HevcDecoder extends SimpleDecoder<DecoderInputBuffer,
                         : -1)
                 + ", skipNonRef=false" // removed v4.2.3, see below
                 + ", " + HevcPerf.diagnostic()
+                + ", centerPixel=" + diagCenterPixel
                 + ", skipped=" + diagSkipped
                 + ", errors=" + diagErrors
                 + (diagLastError != null
@@ -371,8 +373,11 @@ final class HevcDecoder extends SimpleDecoder<DecoderInputBuffer,
             }
             OutputBuffer out = (OutputBuffer) output;
             if (out.frameBuf == null) {
+                // RGBA-sized from the start (weak tier): an
+                // NV12-sized buffer forced the -2 grow path,
+                // whose retry goes through the EOS branch.
                 out.frameBuf = ByteBuffer.allocateDirect(
-                        1920 * 1088 * 3 / 2);
+                        1920 * 1088 * 4);
             }
             long ptsUs = input.timeUs;
             if (input.isEndOfStream()) {

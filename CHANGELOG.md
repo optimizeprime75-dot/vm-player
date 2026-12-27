@@ -1,5 +1,15 @@
 # Changelog
 
+## v4.2.4 — 2026-12-27
+- Built-in black screen fix (audio playing, screen black,
+  RGBA weak-tier). Alpha forced 255 post-conversion, blit
+  WINDOW_FORMAT_RGBX_8888 + geometry cached, holder
+  PixelFormat.OPAQUE, frameBuf RGBA-sized, centre-pixel
+  diag. Native rebuilt both ABI. Host Main10 RGBA mean
+  R124.6 G130.2 B125.7 A255. Compile x2, dex 0 missing
+  (8954 types), versionCode 40, APK 50,935,039 bytes,
+  SHA-256 09c7136c5747ad2b39de1c708fe611a1954237fad310c574ffeee37db5784bcc.
+
 ## v4.2.3 — 2026-12-27
 - Built-in HEVC skip-starvation fix (device diag v4.2.2:
   inputs=1213, frames=7, rendered=1, skipped=1206,

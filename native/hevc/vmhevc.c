@@ -110,6 +110,14 @@ static int convert_frame(HevcDec *d, AVFrame *f,
         int dstStride[4] = { w * 4, 0, 0, 0 };
         sws_scale(d->sws, (const uint8_t *const *) f->data, f->linesize,
                   0, h, dst, dstStride);
+        /* v4.2.4 black-screen guard: force alpha opaque.
+         * Main10 has no alpha plane; if swscale leaves alpha
+         * 0 on some build/device, an RGBA_8888 surface blends
+         * the whole picture transparent over the black root -
+         * audio plays, screen black. Never trust it. */
+        for (size_t i = 3; i < (size_t) w * h * 4; i += 4) {
+            out[i] = 255;
+        }
     } else {
         uint8_t *dst[4] = { out, out + (size_t) w * h, NULL, NULL };
         int dstStride[4] = { w, w, 0, 0 };
@@ -424,8 +432,18 @@ Java_app_zenplay_player_HevcNative_blit(JNIEnv *env, jclass cls,
     if (!src) return JNI_FALSE;
     ANativeWindow *win = ANativeWindow_fromSurface(env, surface);
     if (!win) return JNI_FALSE;
-    ANativeWindow_setBuffersGeometry(win, width, height,
-                                     WINDOW_FORMAT_RGBA_8888);
+    /* v4.2.4: RGBX (alpha ignored by compositor, cannot blend
+     * to transparent black) and geometry only on change -
+     * calling setBuffersGeometry every frame reallocates the
+     * buffer queue on some drivers and posted frames can stay
+     * black. Cache per window+size. */
+    static ANativeWindow *lastWin = NULL;
+    static int lastW = 0, lastH = 0;
+    if (win != lastWin || width != lastW || height != lastH) {
+        ANativeWindow_setBuffersGeometry(win, width, height,
+                                         WINDOW_FORMAT_RGBX_8888);
+        lastWin = win; lastW = width; lastH = height;
+    }
     ANativeWindow_Buffer buf;
     if (ANativeWindow_lock(win, &buf, NULL) != 0) {
         ANativeWindow_release(win);

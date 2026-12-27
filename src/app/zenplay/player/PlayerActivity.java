@@ -368,6 +368,9 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         });
 
         surface = new SurfaceView(this);
+        // v4.2.4: opaque holder - a translucent format can blend
+        // the video surface to black over the black root.
+        surface.getHolder().setFormat(android.graphics.PixelFormat.OPAQUE);
         surface.getHolder().addCallback(this);
         root.addView(surface, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
 
