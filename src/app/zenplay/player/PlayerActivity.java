@@ -83,7 +83,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
     private MediaItem item;
 
     private FrameLayout controls;
-    private TextView titleView, curTime, totalTime, subtitleView, gestureLabel, audioArt;
+    private TextView titleView, curTime, totalTime, subtitleView, gestureLabel;
     private SideIndicator brightBar, volumeBar;
     private SeekSideIndicator seekIndicator;
     // v3.2: Built-in is the default engine; Auto switches to Power
@@ -111,7 +111,6 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
             hevcProbeCache = new java.util.concurrent.ConcurrentHashMap<>();
     private SeekBar seek;
     private android.widget.ImageButton playBtn, lockBtn, unlockBtn;
-    private TextView topAudioBadge; // v3.6.2 top-right audio switch
     private Button speedBtn;
     private ProgressBar buffering;
 
@@ -358,10 +357,6 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         surface.getHolder().addCallback(this);
         root.addView(surface, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
 
-        audioArt = Ui.text(this, "VM Player", 32, Ui.ACCENT, true);
-        audioArt.setGravity(Gravity.CENTER);
-        audioArt.setVisibility(View.GONE);
-        root.addView(audioArt, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
 
         subtitleView = Ui.text(this, "", 18, Color.WHITE, true);
         subtitleView.setGravity(Gravity.CENTER);
@@ -413,9 +408,6 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         titleView.setSingleLine(true);
         titleView.setPadding(Ui.dp(this, 10), 0, Ui.dp(this, 10), 0);
         top.addView(titleView, new LinearLayout.LayoutParams(0, -2, 1));
-        // v3.6.2: audio-track switch at top-right (user circled
-        // this spot) - dual-audio Hindi/English must be one tap.
-        top.addView(makeTopAudioButton());
         lockBtn = Ui.playerIcon(this, R.drawable.ic_lock, Lang.t("lock"));
         lockBtn.setOnClickListener(v -> setLocked(true));
         top.addView(lockBtn);
@@ -659,7 +651,6 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         releasePlayer();
         prepared = false;
         hasVideo = true;
-        audioArt.setVisibility(View.GONE);
         surface.setVisibility(View.VISIBLE);
         titleView.setText(item.title);
         buffering.setVisibility(View.VISIBLE);
@@ -727,7 +718,6 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                 if (videoW <= 0 || videoH <= 0) {
                     hasVideo = false;
                     surface.setVisibility(View.GONE);
-                    audioArt.setVisibility(View.VISIBLE);
                     if (!isInPip()) applyOrientation(0, 1);
                 } else {
                     hasVideo = true;
@@ -800,7 +790,6 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                 videoW = w; videoH = h;
                 if (w > 0 && h > 0) {
                     hasVideo = true;
-                    audioArt.setVisibility(View.GONE);
                     surface.setVisibility(View.VISIBLE);
                     if (!isInPip()) applyOrientation(w, h);
                     ui.post(PlayerActivity.this::adjustSurfaceSize);
@@ -890,7 +879,6 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         if (prevSub >= 0 && subTrackIdx.contains(prevSub)) {
             selectedSubTrack = prevSub;
         }
-        updateTopAudioBadge();
     }
 
     private void playIndex(int newIndex) {
@@ -982,35 +970,6 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                     
                     scheduleHide();
                 });
-    }
-
-    /** Top-right audio button with a track-count badge. */
-    private FrameLayout makeTopAudioButton() {
-        FrameLayout wrap = new FrameLayout(this);
-        android.widget.ImageButton btn = Ui.playerIcon(this,
-                R.drawable.ic_audio, Lang.t("audio_track"));
-        btn.setOnClickListener(v -> showAudioDialog());
-        wrap.addView(btn, new FrameLayout.LayoutParams(
-                Ui.dp(this, 48), Ui.dp(this, 48)));
-        topAudioBadge = Ui.text(this, "", 11, Color.WHITE, true);
-        topAudioBadge.setGravity(Gravity.CENTER);
-        topAudioBadge.setBackground(Ui.rounded(Ui.ACCENT, 10, this));
-        topAudioBadge.setVisibility(View.GONE);
-        FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(
-                Ui.dp(this, 20), Ui.dp(this, 20), Gravity.TOP | Gravity.END);
-        wrap.addView(topAudioBadge, blp);
-        return wrap;
-    }
-
-    private void updateTopAudioBadge() {
-        if (topAudioBadge == null) return;
-        int n = audioTrackIdx.size();
-        if (n > 1) {
-            topAudioBadge.setText(String.valueOf(n));
-            topAudioBadge.setVisibility(View.VISIBLE);
-        } else {
-            topAudioBadge.setVisibility(View.GONE);
-        }
     }
 
     private void showAudioDialog() {

@@ -1,5 +1,17 @@
 # Changelog
 
+## v3.6.3 — 2026-12-27
+- UI correction (user screenshots): removed the top-right
+  audio-track button + count badge added in v3.6.2 from both
+  players (it duplicated the bottom-row audio control; bottom
+  dual-audio Hindi/English switching verified intact in both
+  engines).
+- Removed centre "VM Player" text overlay: the audioArt label
+  could stay over playing video in Power when the vout size
+  callback arrived after the audio-only check. Overlay removed
+  from both players; logo remains in menus/About only.
+- Compile x2, dex audit 0 missing, versionCode 24.
+
 ## v3.6.2 — 2026-12-27
 - HEVC hotfix: HEVC/H.265 MKV would not play in Built-in on the
   user's phone (routing never saw the real filename's HEVC hint;

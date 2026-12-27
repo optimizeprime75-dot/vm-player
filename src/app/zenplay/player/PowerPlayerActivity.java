@@ -107,7 +107,7 @@ public class PowerPlayerActivity extends Activity {
 
     private SurfaceView videoSurface, subSurface;
     private FrameLayout controls;
-    private TextView titleView, curTime, totalTime, gestureLabel, audioArt;
+    private TextView titleView, curTime, totalTime, gestureLabel;
     private SideIndicator brightBar, volumeBar;
     private SeekSideIndicator seekIndicator;
     // v3.2 loop guard: true when this Power session came from an
@@ -116,8 +116,6 @@ public class PowerPlayerActivity extends Activity {
     private boolean autoSwitchDone = false;
     private SeekBar seek;
     private android.widget.ImageButton playBtn, unlockBtn;
-    private TextView topAudioBadge; // v3.6.2 top-right audio switch
-    private int lastAudioTrackCount = -1;
     private Button speedBtn;
     private ProgressBar buffering;
 
@@ -307,7 +305,6 @@ public class PowerPlayerActivity extends Activity {
                     videoW = width;
                     videoH = height;
                     ui.post(() -> {
-                        audioArt.setVisibility(View.GONE);
                         videoSurface.setVisibility(View.VISIBLE);
                         subSurface.setVisibility(View.VISIBLE);
                         if (!isInPip()) applyOrientation(width, height);
@@ -344,7 +341,6 @@ public class PowerPlayerActivity extends Activity {
         pendingStartPos = startPosOverride;
         titleView.setText(item.title);
         buffering.setVisibility(View.VISIBLE);
-        audioArt.setVisibility(View.GONE);
         videoSurface.setVisibility(View.VISIBLE);
         subSurface.setVisibility(View.VISIBLE);
         resetZoom();
@@ -468,21 +464,11 @@ public class PowerPlayerActivity extends Activity {
                 }
                 applyDefaultTracks();
                 applySwitchState();
-                lastAudioTrackCount = -1;
-                updateTopAudioBadge();
-                if (startPaused) {
+                        if (startPaused) {
                     startPaused = false;
                     try { player.pause(); } catch (Exception ignored) {}
                     updatePlayIcon(false);
                     setControlsVisible(true);
-                }
-                if (videoW <= 0) {
-                    // Might be audio-only; check current video track shortly.
-                    ui.postDelayed(() -> {
-                        if (player != null && everPlayed && videoW <= 0) {
-                            audioArt.setVisibility(View.VISIBLE);
-                        }
-                    }, 1200);
                 }
                 break;
             case MediaPlayer.Event.Paused:
@@ -736,10 +722,6 @@ public class PowerPlayerActivity extends Activity {
         subSurface.getHolder().setFormat(PixelFormat.TRANSLUCENT);
         root.addView(subSurface, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
 
-        audioArt = Ui.text(this, "VM Player", 32, Ui.ACCENT, true);
-        audioArt.setGravity(Gravity.CENTER);
-        audioArt.setVisibility(View.GONE);
-        root.addView(audioArt, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
 
         View gestureView = new View(this);
         gestureView.setOnTouchListener(new GestureTouch());
@@ -777,9 +759,6 @@ public class PowerPlayerActivity extends Activity {
         titleView.setSingleLine(true);
         titleView.setPadding(Ui.dp(this, 10), 0, Ui.dp(this, 10), 0);
         top.addView(titleView, new LinearLayout.LayoutParams(0, -2, 1));
-        // v3.6.2: audio-track switch at top-right (user circled
-        // this spot) - dual-audio Hindi/English must be one tap.
-        top.addView(makeTopAudioButton());
         android.widget.ImageButton cast = Ui.playerIcon(this, R.drawable.ic_cast, Lang.t("cast"));
         cast.setOnClickListener(v -> showCastDialog());
         top.addView(cast);
@@ -1057,41 +1036,6 @@ public class PowerPlayerActivity extends Activity {
                     
                     scheduleHide();
                 });
-    }
-
-    /** Top-right audio button with a track-count badge. */
-    private FrameLayout makeTopAudioButton() {
-        FrameLayout wrap = new FrameLayout(this);
-        android.widget.ImageButton btn = Ui.playerIcon(this,
-                R.drawable.ic_audio, Lang.t("audio_track"));
-        btn.setOnClickListener(v -> showAudioDialog());
-        wrap.addView(btn, new FrameLayout.LayoutParams(
-                Ui.dp(this, 48), Ui.dp(this, 48)));
-        topAudioBadge = Ui.text(this, "", 11, Color.WHITE, true);
-        topAudioBadge.setGravity(Gravity.CENTER);
-        topAudioBadge.setBackground(Ui.rounded(Ui.ACCENT, 10, this));
-        topAudioBadge.setVisibility(View.GONE);
-        FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(
-                Ui.dp(this, 20), Ui.dp(this, 20), Gravity.TOP | Gravity.END);
-        wrap.addView(topAudioBadge, blp);
-        return wrap;
-    }
-
-    private void updateTopAudioBadge() {
-        if (topAudioBadge == null || player == null) return;
-        int n = 0;
-        try {
-            MediaPlayer.TrackDescription[] t = player.getAudioTracks();
-            if (t != null) n = t.length;
-        } catch (Exception ignored) {}
-        if (n == lastAudioTrackCount) return;
-        lastAudioTrackCount = n;
-        if (n > 1) {
-            topAudioBadge.setText(String.valueOf(n));
-            topAudioBadge.setVisibility(View.VISIBLE);
-        } else {
-            topAudioBadge.setVisibility(View.GONE);
-        }
     }
 
     private void showAudioDialog() {
@@ -1991,9 +1935,6 @@ public class PowerPlayerActivity extends Activity {
     // ---------- Ticker ----------
     private void tick() {
         if (player == null) return;
-        // v3.6.2: VLC enumerates audio tracks asynchronously;
-        // refresh the top-right badge when the count changes.
-        if (everPlayed) updateTopAudioBadge();
         long pos = safeTime();
         long dur = safeLength();
         if (abA >= 0 && abB > abA && pos >= abB && safePlaying()) {

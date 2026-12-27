@@ -6,9 +6,19 @@ links/streams — in a single app, with no forced ads and no tracking.
 একটাই app-এ ফোনের ভিডিও, গান আর অনলাইন link/stream চালানোর player।
 কোনো জোর করে বিজ্ঞাপন নেই, কোনো tracking নেই, offline-friendly।
 
-**Latest release: v3.6.2** (versionCode 23) · Android 7.0 (API 24) or newer ·
+**Latest release: v3.6.3** (versionCode 24) · Android 7.0 (API 24) or newer ·
 APK size ~47 MB · SHA-256 of `VMPlayer.apk`:
-`cf6cce72ffda807f3a00fe84fa806c9495a87ae0a815728ca96f9ad52d4593ce`
+`2a29ea9b43be8cee93af5c1a2752473ce660b93b668c93992cffad43d1c86a22`
+
+## What's new in v3.6.3
+
+- Removed the duplicate top-right audio-track button from both
+  players. Dual-audio (Hindi/English) switching stays where it
+  always was: the audio icon in the bottom control row.
+- Removed the "VM Player" text that could appear over the centre
+  of the video in the Power engine (it was an audio-only label
+  shown when the video size arrived late). No name or logo text
+  overlays the video in either engine now.
 
 ## What's new in v3.6.2
 
@@ -25,9 +35,10 @@ APK size ~47 MB · SHA-256 of `VMPlayer.apk`:
   cache and resume positions start directly at the right time.
 - HEVC thumbnails fall back to a real frame or a styled
   placeholder instead of a broken image.
-- **Top-right audio button** in both players, with a track-count
-  badge on dual-audio files: one tap opens the Hindi/English
-  track list and switching is instant, position kept.
+- Dual-audio switching is in the bottom control row (audio icon):
+  one tap opens the Hindi/English track list and switching is
+  instant, position kept. (A duplicate top-right button added in
+  v3.6.2 was removed again in v3.6.3.)
 - Honest note: Built-in HEVC depends on your phone's codec; the
   Power (VLC) engine plays HEVC.
 
