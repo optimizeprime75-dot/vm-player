@@ -1,0 +1,646 @@
+Vidéo
+Musique
+En ligne
+Paramètres
+Rechercher des vidéos…
+Rechercher des chansons ou des artistes…
+Tout
+Favoris
+Continuer
+Récents
+Ajoutés récemment
+Les plus écoutés
+Dossiers
+Listes de lecture
+Albums
+Artistes
+Genres
+Trier
+Grille
+Liste
+ vidéos
+ chansons
+Aucune vidéo trouvée.
+Aucune chanson trouvée.
+Lire
+Pause
+Précédent
+Suivant
+Retour
+OK
+Annuler
+Supprimer
+Nouvelle liste de lecture
+File d'attente
+Paroles
+Égaliseur
+Minuterie de sommeil
+Vitesse/Hauteur
+Luminosité
+Volume
+Verrouiller
+Déverrouiller
+Plus
+Pivoter l'écran
+Image dans l'image
+Diffuser sur le téléviseur
+Aléatoire
+Répéter
+Sous-titres
+Lignes de sous-titres
+Rechercher un dialogue…
+Retour à la ligne actuelle
+lignes
+Aucun dialogue trouvé
+Moteur vidéo
+Mode performance 4K
+Auto (activé pour la vidéo 4K)
+Toujours activé
+Désactivé
+Tunneling (4K, expérimental)
+4K plus fluide sur certains téléphones ; laissez désactivé si des problèmes apparaissent
+Décodeur matériel
+Décodeur logiciel
+Images perdues
+En mémoire tampon
+Moteur Built-in (Media3 ExoPlayer, décodage matériel)
+Cette vidéo n'a pas pu être lue dans le lecteur Built-in, bascule vers le moteur Power (VLC)
+Impossible de changer de moteur, rester dans ce lecteur
+Chargez d'abord un fichier de sous-titres
+Piste audio
+Audio en arrière-plan
+Retour rapide
+Avance rapide
+Vitesse de lecture
+Actualiser
+Coller
+Enregistrer
+Parcourir les dossiers
+Trouver DLNA
+Répétition A-B
+Langue
+Signaler un problème
+Mode sans échec : le moteur Power a planté la dernière fois, le lecteur Built-in est donc utilisé. Vous pouvez réactiver Power dans les Paramètres.
+Rien en lecture.\nChoisissez une chanson dans l'onglet Musique.
+Définir la pochette de l'album
+Pochette de l'album
+Changer l'image
+Définir l'image
+Retirer l'image
+Aucune pochette d'album
+L'image ne change que lorsque vous enregistrez.
+Retirer la pochette de l'album ?
+L'image sera retirée du fichier de la chanson lorsque vous enregistrerez.
+Pochette de l'album enregistrée
+Pochette de l'album retirée
+Image non enregistrée, fichier d'origine inchangé.
+La pochette de l'album ne peut pas être définie pour ce format. Utilisez une chanson MP3, FLAC, M4A ou OGG.
+Définir la pochette de l'album nécessite Android 8 ou plus récent.
+Impossible de lire cette image, choisissez-en une autre.
+Aucun changement d'image à enregistrer.
+Lecture de la pochette de l'album…
+Enregistrement de la pochette de l'album…
+Autorisation refusée, image inchangée.
+Aucune autorisation d'écriture pour ce fichier, l'image n'a pas pu être changée.
+La vérification de l'image a échoué
+Raison : 
+Impossible de lire les étiquettes : 
+Impossible d'ouvrir l'écran d'autorisation
+Impossible d'écrire le fichier
+Télécharger
+Téléchargements
+Téléchargement en cours
+Téléchargement commencé
+Téléchargement terminé
+Échec du téléchargement
+Téléchargement annulé
+En attente
+Réessayer
+Copier le lien
+Ouvrir
+Touchez pour lire
+Le téléchargement SMB n'est pas encore pris en charge, lisez-le en streaming.
+Ce flux en direct ne peut pas être téléchargé, lisez-le en streaming.
+Ce lien ne peut pas être téléchargé. Donnez un lien direct vers le fichier.
+Ce fichier est déjà en cours de téléchargement
+Aucun téléchargement pour le moment. Téléchargez depuis un dossier réseau ou un lien en ligne.
+Enregistré dans le dossier Téléchargement
+Supprimer le fichier téléchargé ?
+Le fichier sera supprimé de ce téléphone.
+Fichier téléchargé supprimé
+Impossible de supprimer le fichier
+Le fichier n'est plus disponible
+Progression et résultats du téléchargement
+Rechercher des mises à jour
+Rechercher les mises à jour automatiquement
+Une fois par jour, vous prévient seulement quand une nouvelle version sort
+Recherche de mises à jour…
+Vous avez déjà la dernière version
+Mise à jour disponible
+Version actuelle : 
+Nouvelle version : 
+Taille : 
+Télécharger et installer
+Plus tard
+Téléchargement de la mise à jour…
+Vérification du téléchargement…
+Aucune connexion internet. Vérifiez votre connexion et réessayez.
+Trop de vérifications pour le moment, veuillez réessayer plus tard.
+Impossible de rechercher des mises à jour. Veuillez réessayer.
+Le fichier de mise à jour n'a pas été trouvé.
+Le téléchargement de la mise à jour a échoué. Veuillez réessayer.
+Le fichier téléchargé n'a pas passé la vérification, il n'a donc pas été installé. Veuillez réessayer.
+L'installation de la mise à jour nécessite l'autorisation d'Android. Autorisez-la pour VM Player sur l'écran suivant, revenez et réessayez.
+Ouvrir les paramètres
+Installer maintenant
+Mise à jour téléchargée et prête à installer
+(moteur VLC) — décodage logiciel, 
+(dans le stockage privé de l'application). Faites attention lorsque vous confiez votre téléphone à quelqu'un d'autre.
+(visible aussi dans d'autres lecteurs). Laissez vide pour effacer ce champ. 
+(activé)
+(restant 
+restant 
+Image précédente / Image suivante
+v2.2 ou plus récent. La bibliothèque native du moteur Power 
+(normal)
+, définir B
+Choisir un fichier .lrc
+A défini — définissez maintenant B
+A défini : 
+Répétition A-B (boucler une section)
+Répétition A-B désactivée
+A-B activé : 
+Désactiver A-B
+Désactiver A-B (maintenant 
+AAudio (délai plus faible sur les téléphones récents)
+À propos et signaler un problème
+Touchez Autoriser si Android demande l'autorisation.
+Verrouillage de l'application activé
+Désactiver le verrouillage de l'application
+Verrouillage de l'application désactivé
+Le verrouillage de l'application est activé. Entrez votre PIN.
+Ouvrir l'application sur : 
+Auto (matériel d'abord)
+Auto (correspondre à la vidéo)
+Auto — Built-in d'abord, Power (VLC) en cas de problème (meilleur)
+B n'est pas défini
+B doit être après A
+Sauvegarde et restauration
+Restaurer depuis une sauvegarde
+Impossible d'enregistrer la sauvegarde
+Sauvegarde enregistrée
+Signet (mémoriser cette position)
+Supprimer le signet…
+Signet supprimé
+Signet ajouté : 
+Lire avec le lecteur Built-in
+Built-in — léger, lecteur système du téléphone
+Vider le cache (
+Cache vidé
+Diffuser (envoyer au téléviseur)
+Impossible de lancer la recherche de diffusion : 
+Diffusion vers : 
+Diffuser — lire où ?
+Journal de plantage (uniquement sur ce téléphone)
+Voir le journal de plantage
+Envoyer le journal de plantage
+Envoyer le journal de plantage (vous choisissez où)
+Supprimer le journal de plantage
+Journal de plantage supprimé
+Avec le fondu enchaîné activé, les chansons se mélangent au lieu d'une lecture sans interruption.
+Trouver DLNA / Réseau
+Impossible de définir le délai
+Recherche par double toucher : 
+Le moteur n'est pas encore prêt
+Égaliseur activé
+Impossible de lire le dossier par FTP non plus
+Remplir (couvrir l'écran)
+Remplir — couvrir l'écran (les bords peuvent être rognés)
+Ajuster (proportion d'origine)
+Ajuster — proportion d'origine
+Gestes (lecteur vidéo)
+Décodage matériel (moins de batterie)
+Historique et cache
+Envoyer l'historique
+Historique effacé
+Personnaliser l'accueil
+Presque tous les formats, y compris MKV/AVI/FLV/WMA/AC3/DTS, SMB/FTP/RTSP, diffusion.\n
+Enregistrer l'emplacement réseau
+Dossier réseau
+OpenSL ES (mieux sur les anciens téléphones)
+Échec PASV : 
+Le PIN doit comporter au moins 4 chiffres
+Activer le verrouillage de l'application avec un PIN
+Changer le PIN
+Définir le PIN
+Sans autorisation, les vidéos et chansons de ce téléphone ne peuvent pas être affichées. Les liens en ligne fonctionnent toujours.
+Accorder l'autorisation
+Même sans autorisation, vous pouvez lire des liens depuis l'onglet En ligne ci-dessous.
+Pivoter avec le téléphone
+La liste de lecture est vide
+Lire la liste de lecture
+Supprimer la liste de lecture ?
+Supprimer la liste de lecture
+Ajouter à la liste de lecture
+Ajouté à la liste de lecture
+Nom de la liste de lecture
+Impossible de démarrer le moteur Power : 
+Démarrage du moteur Power…
+Problème de moteur Power
+Moteur Power • Aucune publicité forcée • Compatible hors ligne
+Le moteur Power lit MKV/AVI/FLV/WMA/AC3/DTS et les liens SMB/FTP/RTSP. 
+Le moteur Power lit aussi les liens SMB / FTP / RTSP, p. ex.\n
+Impossible de prendre une capture d'écran dans le moteur Power
+Le moteur Power n'a pas pu le lire, essai du lecteur Built-in…
+Le moteur Power n'a pas démarré, essai du lecteur Built-in…
+Introuvable via le moteur Power — essai FTP direct…
+Ce fichier/lien ne s'est pas lu dans le moteur Power non plus. Raisons possibles :\n
+Power — tous les formats/codecs (moteur VLC)
+C'est le choix par défaut ; en mode Auto, un problème bascule de lui-même vers le moteur Power.\n
+Préréglage changé — rouvrez la boîte de dialogue pour voir les bandes
+File d'attente (touchez pour lire, appui long pour retirer)
+La file d'attente est vide
+Ajouter à la fin de la file d'attente
+Ajouté à la file d'attente
+Restauré
+Entrez une adresse de serveur SMB/FTP et touchez Parcourir pour explorer les dossiers et 
+Écran verrouillé — touchez Déverrouiller pour ouvrir
+Prendre une capture d'écran
+Impossible de prendre une capture d'écran
+Aucune vidéo à capturer
+Impossible d'enregistrer la capture d'écran
+Capture d'écran enregistrée : 
+Sauvegarder Paramètres + Listes de lecture + Favoris (JSON)
+Accordez-la depuis les Paramètres
+Impossible de partager
+Partager
+Plus grand d'abord
+Changer la taille
+Minuterie de sommeil (restant 
+Minuterie de sommeil désactivée
+Minuterie de sommeil : musique arrêtée
+Minuterie de sommeil : vidéo arrêtée
+Décodage logiciel (tous les codecs, plus de batterie)
+Vitesse et hauteur
+Choisir la vitesse
+Étirer — remplir l'écran
+Délai des sous-titres (afficher plus tôt/plus tard)
+Délai des sous-titres (texte plus tôt/plus tard)
+Changer le délai des sous-titres
+Taille / couleur / position des sous-titres
+Position des sous-titres : 
+Sous-titres activés
+Sous-titres activés (
+Sous-titres activés : 
+Charger un fichier de sous-titres (.srt/.ass/.ssa/.vtt)
+Sous-titres désactivés
+Couleur des sous-titres : 
+Taille du texte des sous-titres : 
+Recherche de téléviseur / appareils de diffusion… (doivent être sur le même Wi-Fi)
+Enregistrement des étiquettes…
+Étiquettes non enregistrées, fichier d'origine inchangé.\nRaison : 
+Étiquettes enregistrées (dans le fichier)
+Thème / Couleur
+Numéro de piste
+Virtualiseur (effet surround)
+Les liens de pages YouTube/Facebook ne se liront pas — un lien média direct est nécessaire.
+VM Player est en lecture
+Audio vidéo de VM Player
+À propos de VM Player
+À propos de VM Player (version, moteur, licences)
+Réinitialiser le zoom (pincez pour zoomer)
+\n(vos fichiers vidéo/chansons ne sont pas comptés ici)
+\nFichiers de l'application (paramètres/listes de lecture/journal de plantage) : 
+\nEssai du lecteur Built-in…
+\n\nAvertissement : si le lien contient un mot de passe, il sera enregistré sur ce téléphone 
+\nRaison : 
+\nDossier externe de l'application : 
+\nRéessayez si vous voulez seulement renommer.
+\n• Le serveur est-il allumé et sur le même Wi-Fi ?
+\n• L'utilisateur/mot de passe sont-ils corrects ?
+Collez un lien https://…
+Lien copié
+Supprimer le lien ?
+Échec de connexion : 
+vous pouvez le contrôler depuis la notification
+enregistré dans le stockage privé.
+s (changer)
+Le serveur ne répond pas
+il ne quitte le téléphone que si vous le partagez.\n
+La vérification des étiquettes a échoué (
+v2.1 ou plus récent. La bibliothèque native du moteur Power 
+Inconnu
+Album inconnu
+Dossier inconnu
+Artiste inconnu
+Audio 
+Délai de synchronisation audio
+Délai de synchronisation audio (son plus tôt/plus tard)
+Aucune piste audio trouvée
+Piste audio : 
+Audio changé : 
+Choisir la langue audio (audio double)
+Vous pouvez parcourir en entrant smb://… dans l'onglet En ligne.
+Autorisation refusée, étiquettes inchangées
+Autorisation refusée, informations inchangées
+Essayez un autre fichier ou un lien direct correct.
+Changer la position (haut/bas)
+Aucune vidéo partiellement regardée. Les vidéos que vous arrêtez au milieu apparaîtront ici.
+Album
+Album : 
+Ciel
+Définissez d'abord A
+respectez d'abord les conditions LGPL (conserver les avis de licence, fournir la source de la bibliothèque 
+Entrez d'abord une adresse de serveur SMB/FTP, p. ex. smb://192.168.0.10/Films/
+Entrez d'abord un lien
+Lisez d'abord une chanson
+Lisez d'abord une chanson, puis ouvrez l'égaliseur
+Entrez d'abord un lien ci-dessus
+Liens récents (touchez pour lire, appui long pour supprimer)
+vérifiez qu'il est allumé, puis touchez Actualiser. Si vous connaissez l'adresse directe, 
+Balayage horizontal pour chercher
+VM Player a besoin de l'autorisation média pour afficher les vidéos et chansons sur votre téléphone.\n\n
+Réessayer
+Ma liste de lecture
+Plus d'options
+Plus d'options — moteur Power
+La capture d'écran n'est pas prise en charge sur cette version d'Android
+Si cette application devient un jour publique (Play Store / téléchargement public / vente), 
+Impossible de diffuser vers cet appareil
+utilisé sous cette licence.\n
+Enregistrer ce lien (emplacement réseau)
+Cette autorisation sert uniquement à lister les vidéos/chansons sur votre téléphone — aucun fichier n'est envoyé nulle part.
+Cette liste de lecture est vide. Appuyez longuement sur un élément pour l'ajouter à une liste de lecture.
+Retirer de cette liste de lecture
+Impossible de charger ce sous-titre
+Impossible de charger ce fichier de sous-titres
+Impossible de lire cette piste audio
+Aucun fichier .lrc du même nom n'a été trouvé à côté de cette chanson.\n
+Aucune chanson trouvée dans ce genre.
+Ce fichier n'est pas une sauvegarde VM Player
+Impossible de lire les paroles de ce fichier (donnez un .lrc)
+Impossible de lire les sous-titres de ce fichier (donnez .srt/.ass/.ssa/.vtt)
+Ce fichier/lien ne se lit pas sur ce téléphone. Raisons possibles :\n
+Impossible de lire ce fichier (codec peut-être non pris en charge)
+Impossible de démarrer PiP sur ce téléphone
+Lecture sur ce téléphone
+Lire sur ce téléphone
+Masquer ce dossier
+Masquer ce dossier (
+Rien trouvé dans ce dossier\n
+Aucune piste audio séparée trouvée dans cette vidéo
+Cette vidéo n'a qu'une seule piste audio : 
+La chanson suivante entre en fondu avant la fin de l'actuelle. 
+Une image en arrière
+Une image en avant
+Recherche DLNA/UPnP et partages réseau sur ce Wi-Fi…
+Une seule piste audio : 
+PIN actuel
+Le PIN actuel est incorrect
+Définir A à la position actuelle (
+Définir B à la position actuelle (
+Signet à la position actuelle (
+Rien lu pour le moment.
+Rien enregistré pour le moment.
+Aucun favori pour le moment. Appuyez longuement sur un élément pour l'ajouter aux Favoris.
+Maintenant les vraies étiquettes dans le fichier vont changer 
+Rien avant ceci
+Sera lu ensuite
+Lire ensuite
+Rien après ceci
+Balayage vertical pour luminosité / volume
+Haut
+Bas (change lentement)
+Orange
+Rien trouvé pour le moment. Assurez-vous que le téléviseur/NAS/PC est allumé et sur le même Wi-Fi, 
+Quel signet supprimer ?
+Ajouter à quelle liste de lecture ?
+Aucun appareil téléviseur/diffusion trouvé — vérifiez que le téléviseur est allumé et sur le même Wi-Fi
+Aucun journal de plantage — bonne nouvelle
+Aucune liste de lecture pour le moment. Créez-en une avec le bouton ci-dessous, ou appuyez longuement sur un élément.
+Aucune publicité forcée • Compatible hors ligne • Interface anglais / bengali
+Aucune adresse donnée.
+Aucun genre trouvé. Si les fichiers de chansons contiennent des infos de genre, elles s'afficheront ici.
+Aucun dossier masqué. Appuyez longuement sur un élément pour masquer son dossier.
+Aucun
+Très élevé
+Impossible de lancer la recherche : 
+Recherche… attendez un moment, les résultats apparaîtront dans la liste.
+Commandes musique / audio en arrière-plan
+La musique continue avec égaliseur/paroles comme avant.
+Touchez pour lire la musique
+Musique en lecture
+La musique joue en arrière-plan — même si l'application est fermée ou l'écran éteint.\nContrôlez-la depuis la notification / l'écran de verrouillage.
+Musique — Fondu enchaîné
+Lecture des étiquettes de la chanson…
+Modifier les étiquettes de la chanson
+Impossible de commencer à parcourir : 
+Impossible de retirer la chanson en lecture
+Impossible de lire
+Impossible de lire : 
+Impossible de lancer la lecture : 
+Exporter l'historique de lecture (partage JSON)
+Effacer l'historique de lecture
+Rien à lire
+ artistes
+ albums
+ éléments
+ éléments (FTP)
+ trouvés…
+ listes de lecture
+, pistes de sous-titres : 
+\n
+Décochez pour masquer une section.
+corrigez-le et touchez Actualiser.
+Langue de sous-titres par défaut : 
+Vitesse par défaut : 
+Langue audio par défaut : 
+Infos
+Lecture des infos…
+Infos mises à jour
+Impossible de modifier les infos (aucune autorisation pour ce fichier)
+Impossible de modifier les infos : 
+de
+Les deux PIN ne correspondent pas
+Genre
+Nouveau PIN (au moins 4 chiffres)
+Entrez à nouveau le nouveau PIN
+Nom (A-Z)
+Titre
+Nom (Z-A)
+Le nom ne peut pas être vide
+Donnez un nom, p. ex. PC maison / NAS
+Renommer
+Modifier nom / infos
+Modifier nom / infos (métadonnées)
+Nom : 
+Bas
+Utilisez Haut/Bas pour réorganiser les sections ci-dessous ; 
+Vous pouvez choisir un fichier .lrc vous-même.
+Bleu
+Retirer des Favoris
+Retiré des Favoris
+Ajouter aux Favoris
+Ajouté aux Favoris
+Plus ancien d'abord
+Retourner
+Le fichier est vide ou illisible
+Impossible de lire le fichier
+Aucune application de sélection de fichier trouvée
+puis choisissez un fichier à lire. P. ex. smb://192.168.0.10/Films/ 
+Le dossier sera affiché à nouveau : 
+Parcourir le dossier
+Parcourir le dossier (SMB/FTP)
+La navigation dans les dossiers fonctionne pour les adresses SMB/FTP — pour un lien direct touchez Lire
+Lecture du dossier… (le serveur doit être allumé et sur le même Wi-Fi)
+Dossier masqué. Vous pouvez l'afficher à nouveau depuis les Paramètres.
+Dossier — touchez pour ouvrir
+Dossier : 
+Image
+Image par image (en pause)
+Image précédente • Image suivante
+Désactivé (sans interruption)
+ou ftp://utilisateur:motdepasse@192.168.0.10/
+Bengali
+Bengali (bn)
+Sous-titres externes activés (
+Créer
+Violet
+Élevé
+arrangements, etc.). Aucun problème pour un usage personnel sur votre propre téléphone.
+Arrière-plan
+Audio en arrière-plan en lecture
+Audio en arrière-plan activé — le son continue sur l'accueil ou écran éteint
+Audio en arrière-plan activé — le son continue sur l'accueil, 
+Audio en arrière-plan désactivé
+Commandes pour l'audio vidéo en arrière-plan
+Moteur vidéo : 
+Infos vidéo
+PIN incorrect — réessayez
+ min, la musique s'arrêtera
+ min, s'arrêtera
+sera supprimé. Les fichiers de chansons/vidéos ne seront pas supprimés.
+Reprendre où vous vous êtes arrêté (reprise auto)
+Repris où vous vous êtes arrêté (
+Ajouté : 
+Changer la couleur
+Vitesse d'appui long maintenu : 
+ lignes)
+Rouge
+Dossiers masqués
+Chargement…
+Artiste
+Artiste : 
+Seules les infos média du téléphone (nom/artiste) changeront, pas les étiquettes dans le fichier. 
+Dernier onglet utilisé
+Lien non valide — doit commencer par http://, https://, smb://, ftp:// ou rtsp://
+Toutes les chansons
+Toujours paysage
+Toujours portrait
+Vert
+Plus long d'abord
+Durée : 
+Donnez un lien direct vidéo / chanson / flux en direct (MP4, MKV, MP3, HLS .m3u8).\n
+Lire directement
+Blanc
+Récents d'abord
+Année
+secondes
+Emplacements réseau enregistrés (touchez pour lire, appui long pour supprimer)
+Enregistré
+Normal
+Normal (1x)
+Jaune
+— Afficher à nouveau
+— définissez maintenant B
+— aucun journal de plantage.
+• Moteur Built-in : Media3 ExoPlayer — matériel du téléphone 
+décodeur, fluide jusqu'à 4K ; c'est le choix par défaut, en mode Auto 
+un problème bascule de lui-même vers le moteur Power.
+• Le journal de plantage reste uniquement sur ce téléphone — depuis les Paramètres vous-même 
+• JAudioTagger (édition d'étiquettes de chansons) — GNU Lesser General 
+• Si un lien d'emplacement réseau contient un mot de passe, il reste dans l'application 
+• Utilisateur/mot de passe SMB/FTP incorrects, ou serveur éteint\n
+• Le code propre de VM Player fait partie de cette application.\n\n
+• Le serveur/PC est-il allumé ? Sur le même Wi-Fi ?\n
+• L'utilisateur/mot de passe sont-ils corrects ? (smb://utilisateur:motdepasse@hôte/Partage/)\n
+• Le lien en ligne est incorrect, expiré, ou n'est pas un lien média direct\n
+• Aucune connexion internet
+• Aucune connexion internet\n\n
+• Aucun compte nécessaire, aucune donnée n'est envoyée nulle part.\n
+• La vérification de mise à jour demande seulement à GitHub si une version plus récente existe ; 
+elle peut être désactivée dans les Paramètres.\n
+• Musique : service de premier plan propre — égaliseur, paroles, 
+• Le fichier est endommagé ou le téléchargement incomplet\n
+• Le dossier est-il partagé ?\n
+• Codec vidéo (p. ex. certains MKV / audio AC3-DTS) non pris en charge sur le téléphone\n
+• Appui long pour plus d'options
+Préréglage : 
+Renforcement des basses
+Vitesse : %.2fx
+Hauteur : %.2fx
+A-B
+Délai des sous-titres : 
+Style des sous-titres
+Taille des sous-titres : 
+Proportion d'image
+Minuterie de sommeil
+Étirer
+Répétition A-B : 
+Répétition A-B : A=
+Signet
+VM Player 
+Délai : 
+Moteur : Power (libVLC 
+Lecteur Built-in
+Moteur
+Avis de licence
+Confidentialité
+Thème
+Couleur d'accent
+Vitesse par défaut
+Fondu enchaîné
+Taille du texte des sous-titres
+Cyan
+Recherche par double toucher
+Sensibilité de balayage
+Accélération par appui long
+Afficher à nouveau
+Liste de lecture
+Apparence
+Couleur personnalisée
+Choisir le thème
+Choisir la langue
+Rechercher une langue
+Couleurs
+Rouges
+Oranges
+Jaunes
+Verts
+Bleu-verts
+Bleus
+Violets
+Roses
+Bruns
+Neutres
+Couleur hexadécimale
+Appliquer
+Aperçu
+Minuit
+Noir AMOLED
+Anneau néon
+Océan
+Coucher de soleil
+Forêt
+Violet royal
+Cramoisi
+Doré
+Rose sakura
+Lumière de glace
+Lumière papier
+Couleur hexadécimale non valide
+Touchez une couleur pour l'appliquer
+Votre propre couleur
+Teinte
+Saturation
+Luminosité

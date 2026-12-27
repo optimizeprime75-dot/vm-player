@@ -46,48 +46,45 @@ public class Ui {
     /** Load theme + accent + language from settings. Call in every Activity onCreate. */
     public static void init(Context c) {
         SharedPreferences p = c.getSharedPreferences("settings", Context.MODE_PRIVATE);
-        themeName = p.getString("theme", "dark");
-        accentName = p.getString("accent", "orange");
-        // v2.2: English is the default UI language. Migrate existing
-        // installs to English once; the user can switch to Bangla in
-        // Settings > Language afterwards.
+        // v3.4 migration: dark/light/amoled -> named themes; named
+        // accents -> hex. Existing choices are kept.
+        themeName = Customize.migrateTheme(p.getString("theme", "dark"));
+        accentName = Customize.migrateAccent(p.getString("accent", "orange"));
+        if (!themeName.equals(p.getString("theme", ""))) {
+            p.edit().putString("theme", themeName).apply();
+        }
+        if (!accentName.equals(p.getString("accent", ""))) {
+            p.edit().putString("accent", accentName).apply();
+        }
         if (!p.getBoolean("langV22", false)) {
             p.edit().putString("language", "en").putBoolean("langV22", true).apply();
         }
         Lang.lang = p.getString("language", "en");
-        for (int i = 0; i < ACCENT_NAMES.length; i++) {
-            if (ACCENT_NAMES[i].equals(accentName)) ACCENT = ACCENT_COLORS[i];
-        }
-        switch (themeName) {
-            case "light":
-                BG = Color.parseColor("#F4F4F8");
-                SURFACE = Color.WHITE;
-                SURFACE2 = Color.parseColor("#E8E8F0");
-                TEXT = Color.parseColor("#14141C");
-                MUTED = Color.parseColor("#5C5C6B");
-                BORDER = Color.parseColor("#DDDDE6");
-                break;
-            case "amoled":
-                BG = Color.BLACK;
-                SURFACE = Color.parseColor("#0A0A0A");
-                SURFACE2 = Color.parseColor("#161616");
-                TEXT = Color.WHITE;
-                MUTED = Color.parseColor("#8E8E99");
-                BORDER = Color.parseColor("#1E1E1E");
-                break;
-            default: // dark
-                BG = Color.parseColor("#0B0B10");
-                SURFACE = Color.parseColor("#17171F");
-                SURFACE2 = Color.parseColor("#1F1F2A");
-                TEXT = Color.WHITE;
-                MUTED = Color.parseColor("#9A9AA5");
-                BORDER = Color.parseColor("#262633");
-        }
+        if (!Customize.isKnownLanguage(Lang.lang)) Lang.lang = "en";
+        Lang.init(c);
+        Integer acc = Customize.parseHex(accentName);
+        ACCENT = acc != null ? acc : Color.parseColor("#FF7A1A");
+        ON_ACCENT = Customize.onColor(ACCENT);
+        String[] t = Customize.theme(themeName);
+        BG = Color.parseColor(t[2]);
+        SURFACE = Color.parseColor(t[3]);
+        SURFACE2 = Color.parseColor(t[4]);
+        TEXT = Color.parseColor(t[5]);
+        MUTED = Color.parseColor(t[6]);
+        BORDER = Color.parseColor(t[7]);
+    }
+
+    /** RTL mirroring for Arabic/Urdu/Persian/Hebrew UI languages. */
+    public static void applyDirection(Activity act) {
+        try {
+            act.getWindow().getDecorView().setLayoutDirection(
+                    Lang.isRtl() ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
+        } catch (Exception ignored) {}
     }
 
     public static String themeSignature(Context c) {
         SharedPreferences p = c.getSharedPreferences("settings", Context.MODE_PRIVATE);
-        return p.getString("theme", "dark") + "|" + p.getString("accent", "orange")
+        return p.getString("theme", "midnight") + "|" + p.getString("accent", "#FF7A1A")
                 + "|" + p.getString("language", "en");
     }
 

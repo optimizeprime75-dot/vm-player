@@ -78,6 +78,7 @@ public class NetworkBrowseActivity extends Activity {
         super.onCreate(savedInstanceState);
         CrashLog.install(this);
         Ui.init(this);
+        Ui.applyDirection(this);
         discoverMode = getIntent() != null && getIntent().getBooleanExtra("discover", false);
         String startUrl = getIntent() == null ? null : getIntent().getStringExtra("url");
         buildUi();

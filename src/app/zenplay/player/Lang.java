@@ -179,6 +179,8 @@ public class Lang {
         put("open_settings", "সেটিংস খুলুন", "Open settings");
         put("install_now", "এখন বসান", "Install now");
         put("update_ready", "আপডেট তৈরি, বসানোর জন্য তৈরি", "Update downloaded and ready to install");
+        EN.put("রঙের ধরন", "Hue");
+        EN.put("রঙের গাঢ়তা", "Saturation");
         EN.put("(VLC-র engine) — software decoding,", "(VLC engine) — software decoding, ");
         EN.put("(app-এর private জায়গায়)। অন্য কারো হাতে ফোন দিলে সাবধান।", "(in the app private storage). Be careful when handing your phone to someone else.");
         EN.put("(অন্য player-এও দেখা যাবে)। খালি রাখলে ওই তথ্য মুছে যাবে।", "(visible in other players too). Leave empty to clear that field. ");
@@ -863,11 +865,96 @@ public class Lang {
     }
 
     public static boolean isEn() { return "en".equals(lang); }
+    public static boolean isBn() { return "bn".equals(lang); }
+    public static boolean isRtl() { return Customize.isRtl(lang); }
+
+    // v3.4: 42 extra languages live in assets/l10n/<code>.txt, one
+    // line per canonical English string in assets/l10n/en.txt.
+    // Loaded lazily for the selected language only; any missing line
+    // falls back to English, never blank.
+    private static java.util.List<String> canon;
+    private static java.util.Map<String, String> l10n;
+    private static String l10nCode;
+    private static java.util.List<String[]> l10nTable;
+
+    public static synchronized void init(android.content.Context c) {
+        if (isEn() || isBn()) { l10n = null; l10nCode = lang; l10nTable = null; return; }
+        if (lang.equals(l10nCode) && l10n != null) return;
+        try {
+            if (canon == null) canon = readAssetLines(c, "l10n/en.txt");
+            java.util.List<String> lines = readAssetLines(c, "l10n/" + lang + ".txt");
+            java.util.Map<String, String> map = new HashMap<>();
+            int n = Math.min(canon.size(), lines.size());
+            for (int i = 0; i < n; i++) {
+                String v = lines.get(i);
+                if (v != null && !v.trim().isEmpty()) map.put(canon.get(i), v);
+            }
+            l10n = map;
+            l10nCode = lang;
+            l10nTable = null;
+        } catch (Exception e) {
+            l10n = null;
+            l10nCode = lang;
+            l10nTable = null;
+        }
+    }
+
+    private static java.util.List<String> readAssetLines(
+            android.content.Context c, String path) throws java.io.IOException {
+        java.util.List<String> out = new java.util.ArrayList<>();
+        java.io.BufferedReader br = new java.io.BufferedReader(
+                new java.io.InputStreamReader(c.getAssets().open(path), "UTF-8"));
+        String line;
+        while ((line = br.readLine()) != null) out.add(unescape(line));
+        br.close();
+        return out;
+    }
+
+    private static String unescape(String s) {
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if (ch == '\\' && i + 1 < s.length()) {
+                char n = s.charAt(++i);
+                if (n == 'n') b.append('\n');
+                else if (n == 't') b.append('\t');
+                else b.append(n);
+            } else b.append(ch);
+        }
+        return b.toString();
+    }
+
+    private static String translate(String english) {
+        if (english == null || l10n == null) return english;
+        String v = l10n.get(english);
+        if (v != null) return v;
+        String trimmed = english.trim();
+        v = l10n.get(trimmed);
+        if (v != null) {
+            String lead = english.startsWith(" ") ? " " : "";
+            String trail = english.endsWith(" ") && !v.endsWith(" ") ? " " : "";
+            return lead + v + trail;
+        }
+        // Mixed concatenation: fragment replacement, longest first.
+        if (l10nTable == null) {
+            java.util.List<String[]> list = new java.util.ArrayList<>();
+            for (java.util.Map.Entry<String, String> e : l10n.entrySet()) {
+                String k = e.getKey();
+                if (k.trim().length() >= 3 && !k.equals(e.getValue()))
+                    list.add(new String[]{k, e.getValue()});
+            }
+            java.util.Collections.sort(list, (a, b) -> b[0].length() - a[0].length());
+            l10nTable = list;
+        }
+        return replaceAll(english, l10nTable, false);
+    }
 
     public static String t(String key) {
         String[] v = M.get(key);
         if (v == null) return key;
-        return isEn() ? v[1] : v[0];
+        if (isEn()) return v[1];
+        if (isBn()) return v[0];
+        return translate(v[1]);
     }
 
     /** Remove emoji and decorative symbols, collapse leftover spaces. */
@@ -982,8 +1069,23 @@ public class Lang {
             }
             return replaceAll(stripped, table(true), false);
         }
-        // Bangla mode: translate known English UI phrases.
-        String out = replaceAll(stripped, table(false), true);
-        return out;
+        if (isBn()) {
+            // Bangla mode: translate known English UI phrases.
+            return replaceAll(stripped, table(false), true);
+        }
+        // Other languages: canonicalize to English first (same path
+        // as English mode), then translate from the asset table.
+        String english;
+        String v = EN.get(s);
+        if (v == null) v = EN.get(stripped);
+        if (v == null) v = EN.get(stripped.trim());
+        if (v != null) {
+            String lead = stripped.startsWith(" ") ? " " : "";
+            String trail = stripped.endsWith(" ") && !v.endsWith(" ") ? " " : "";
+            english = lead + v + trail;
+        } else {
+            english = replaceAll(stripped, table(true), false);
+        }
+        return translate(english);
     }
 }

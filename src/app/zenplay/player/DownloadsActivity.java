@@ -51,6 +51,7 @@ public class DownloadsActivity extends Activity {
         super.onCreate(savedInstanceState);
         CrashLog.install(this);
         Ui.init(this);
+        Ui.applyDirection(this);
         store = new Store(this);
         buildUi();
     }

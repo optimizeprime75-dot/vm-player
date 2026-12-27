@@ -1,0 +1,646 @@
+Video
+Muzică
+Online
+Setări
+Caută videoclipuri…
+Caută melodii sau artiști…
+Toate
+Favorite
+Continuă
+Recente
+Adăugate recent
+Cele mai redate
+Dosare
+Liste de redare
+Albume
+Artiști
+Genuri
+Sortare
+Grilă
+Listă
+ videoclipuri
+ melodii
+Nu s-au găsit videoclipuri.
+Nu s-au găsit melodii.
+Redă
+Pauză
+Anterior
+Următor
+Înapoi
+OK
+Anulează
+Șterge
+Listă de redare nouă
+Coadă
+Versuri
+Egalizator
+Temporizator de oprire
+Viteză/Ton
+Luminozitate
+Volum
+Blochează
+Deblochează
+Mai mult
+Rotește ecranul
+Imagine în imagine
+Transmite la TV
+Amestecă
+Repetă
+Subtitrări
+Rânduri de subtitrare
+Caută dialog…
+Înapoi la rândul curent
+rânduri
+Nu s-a găsit dialog
+Motor video
+Mod de performanță 4K
+Automat (pornit pentru video 4K)
+Mereu pornit
+Oprit
+Tunelare (4K, experimental)
+4K mai fluid pe unele telefoane; ține oprit dacă apar probleme
+Decodor hardware
+Decodor software
+Cadre pierdute
+În memorie tampon
+Motor încorporat (Media3 ExoPlayer, decodare hardware)
+Acest video nu s-a redat în playerul Încorporat, s-a trecut la motorul Power (VLC)
+Nu s-a putut schimba motorul, rămân în acest player
+Încarcă mai întâi un fișier de subtitrare
+Pistă audio
+Audio în fundal
+Derulează înapoi
+Derulează înainte
+Viteză de redare
+Reîmprospătează
+Lipește
+Salvează
+Răsfoiește dosare
+Găsește DLNA
+Repetare A-B
+Limbă
+Raportează o problemă
+Mod sigur: motorul Power s-a blocat data trecută, așa că este folosit playerul Încorporat. Poți reactiva Power în Setări.
+Nu se redă nimic.\nAlege o melodie din fila Muzică.
+Setează coperta albumului
+Copertă album
+Schimbă imaginea
+Setează imaginea
+Elimină imaginea
+Fără copertă de album
+Imaginea se schimbă doar când salvezi.
+Elimini coperta albumului?
+Imaginea va fi eliminată din fișierul melodiei când salvezi.
+Copertă album salvată
+Copertă album eliminată
+Imagine nesalvată, fișierul original neschimbat.
+Coperta albumului nu poate fi setată pentru acest format. Folosește o melodie MP3, FLAC, M4A sau OGG.
+Setarea copertei albumului necesită Android 8 sau mai nou.
+Nu s-a putut citi acea imagine, alege alta.
+Nicio schimbare de imagine de salvat.
+Se citește coperta albumului…
+Se salvează coperta albumului…
+Permisiune refuzată, imagine neschimbată.
+Fără permisiune de scriere pentru acest fișier, imaginea nu a putut fi schimbată.
+Verificarea imaginii a eșuat
+Motiv: 
+Nu s-au putut citi etichetele: 
+Nu s-a putut deschide ecranul de permisiune
+Nu s-a putut scrie fișierul
+Descarcă
+Descărcări
+Se descarcă
+Descărcare începută
+Descărcare completă
+Descărcare eșuată
+Descărcare anulată
+În așteptare
+Reîncearcă
+Copiază linkul
+Deschide
+Atinge pentru redare
+Descărcarea SMB nu este încă acceptată, redă în flux în schimb.
+Acest flux live nu poate fi descărcat, redă-l în flux în schimb.
+Acest link nu poate fi descărcat. Dă un link direct către fișier.
+Acest fișier se descarcă deja
+Încă nicio descărcare. Descarcă dintr-un dosar de rețea sau dintr-un link online.
+Salvat în dosarul Download
+Ștergi fișierul descărcat?
+Fișierul va fi șters de pe acest telefon.
+Fișier descărcat șters
+Nu s-a putut șterge fișierul
+Fișierul nu mai este disponibil
+Progresul și rezultatele descărcării
+Verifică actualizări
+Verifică actualizări automat
+O dată pe zi, îți spune doar când apare o versiune nouă
+Se verifică actualizări…
+Ai deja cea mai recentă versiune
+Actualizare disponibilă
+Versiune curentă: 
+Versiune nouă: 
+Dimensiune: 
+Descarcă și instalează
+Mai târziu
+Se descarcă actualizarea…
+Se verifică descărcarea…
+Fără conexiune la internet. Verifică conexiunea și încearcă din nou.
+Prea multe verificări deocamdată, încearcă mai târziu.
+Nu s-au putut verifica actualizările. Încearcă din nou.
+Fișierul de actualizare nu a fost găsit.
+Descărcarea actualizării a eșuat. Încearcă din nou.
+Fișierul descărcat nu a trecut verificarea, așa că nu a fost instalat. Încearcă din nou.
+Instalarea actualizării necesită permisiunea Android. Permite pentru VM Player pe ecranul următor, revino și încearcă din nou.
+Deschide setările
+Instalează acum
+Actualizare descărcată și gata de instalare
+(motor VLC) — decodare software, 
+(în stocarea privată a aplicației). Ai grijă când dai telefonul altcuiva.
+(vizibil și în alte playere). Lasă gol pentru a șterge acel câmp. 
+(pornit)
+(rămân 
+rămân 
+Cadru înapoi / Cadru înainte
+v2.2 sau mai târziu. Biblioteca nativă a motorului Power 
+(normal)
+, setează B
+Alege fișier .lrc
+A setat — acum setează B
+A setat: 
+Repetare A-B (repetă o secțiune)
+Repetare A-B oprită
+A-B pornit: 
+Oprește A-B
+Oprește A-B (acum 
+AAudio (întârziere mai mică pe telefoanele mai noi)
+Despre și raportează o problemă
+Atinge Permite dacă Android cere permisiune.
+Blocare aplicație pornită
+Oprește Blocarea aplicației
+Blocare aplicație oprită
+Blocarea aplicației este pornită. Introdu PIN-ul.
+Deschide aplicația la: 
+Automat (mai întâi hardware)
+Automat (potrivește video)
+Automat — mai întâi Încorporat, Power (VLC) dacă există o problemă (cel mai bun)
+B nu este setat
+B trebuie să fie după A
+Copie de rezervă și restaurare
+Restaurează din copia de rezervă
+Nu s-a putut salva copia de rezervă
+Copie de rezervă salvată
+Marcaj (ține minte această poziție)
+Șterge marcajul…
+Marcaj șters
+Marcaj adăugat: 
+Redă cu playerul Încorporat
+Încorporat — ușor, player de sistem al telefonului
+Golește memoria cache (
+Memorie cache golită
+Transmite (trimite la TV)
+Nu s-a putut porni căutarea de transmitere: 
+Transmisie către: 
+Transmite — unde să redai?
+Jurnal de blocare (doar pe acest telefon)
+Vezi jurnalul de blocare
+Trimite jurnalul de blocare
+Trimite jurnalul de blocare (tu alegi unde)
+Șterge jurnalul de blocare
+Jurnal de blocare șters
+Cu tranziția încrucișată pornită, melodiile se îmbină în loc de redare fără pauze.
+Găsește DLNA / Rețea
+Nu s-a putut seta întârzierea
+Căutare prin atingere dublă: 
+Motorul nu este încă gata
+Egalizator pornit
+Nu s-a putut citi dosarul nici prin FTP
+Umple (acoperă ecranul)
+Umple — acoperă ecranul (marginile se pot tăia)
+Potrivește (raport original)
+Potrivește — raport original
+Gesturi (player video)
+Decodare hardware (baterie mai puțină)
+Istoric și memorie cache
+Trimite istoricul
+Istoric șters
+Personalizează Ecranul principal
+Aproape orice format incl. MKV/AVI/FLV/WMA/AC3/DTS, SMB/FTP/RTSP, Transmitere.\n
+Salvează locația de rețea
+Dosar de rețea
+OpenSL ES (mai bine pe telefoanele mai vechi)
+PASV a eșuat: 
+PIN-ul trebuie să aibă cel puțin 4 cifre
+Pornește Blocarea aplicației cu PIN
+Schimbă PIN-ul
+Setează PIN-ul
+Fără permisiune, videoclipurile și melodiile de pe acest telefon nu pot fi afișate. Linkurile online încă funcționează.
+Acordă permisiunea
+Chiar și fără permisiune, poți reda linkuri din fila Online de mai jos.
+Rotește cu telefonul
+Lista de redare este goală
+Redă lista de redare
+Ștergi lista de redare?
+Șterge lista de redare
+Adaugă la lista de redare
+Adăugat la lista de redare
+Nume listă de redare
+Nu s-a putut porni motorul Power: 
+Se pornește motorul Power…
+Problemă cu motorul Power
+Motor Power • Fără reclame forțate • Prietenos offline
+Motorul Power redă MKV/AVI/FLV/WMA/AC3/DTS și linkuri SMB/FTP/RTSP. 
+Motorul Power redă și linkuri SMB / FTP / RTSP, de ex.\n
+Nu s-a putut face captură de ecran în motorul Power
+Motorul Power nu a putut reda, se încearcă playerul Încorporat…
+Motorul Power nu a pornit, se încearcă playerul Încorporat…
+Nu s-a găsit prin motorul Power — se încearcă FTP direct…
+Acest fișier/link nu s-a redat nici în motorul Power. Motive posibile:\n
+Power — toate formatele/codecurile (motor VLC)
+Acesta este implicit; în modul Automat o problemă trece singură la motorul Power.\n
+Presetare schimbată — redeschide dialogul pentru a vedea benzile
+Coadă (atinge pentru redare, apasă lung pentru eliminare)
+Coada este goală
+Adaugă la sfârșitul cozii
+Adăugat la coadă
+Restaurat
+Introdu o adresă de server SMB/FTP și atinge Răsfoiește pentru a explora dosarele și 
+Ecran blocat — atinge Deblochează pentru deschidere
+Fă captură de ecran
+Nu s-a putut face captura de ecran
+Niciun video pentru captură
+Nu s-a putut salva captura de ecran
+Captură de ecran salvată: 
+Copie de rezervă Setări + Liste de redare + Favorite (JSON)
+Acord-o din Setări
+Nu s-a putut distribui
+Distribuie
+Cele mai mari mai întâi
+Schimbă dimensiunea
+Temporizator de oprire (rămân 
+Temporizator de oprire oprit
+Temporizator de oprire: muzica s-a oprit
+Temporizator de oprire: video s-a oprit
+Decodare software (toate codecurile, baterie mai multă)
+Viteză și ton
+Alege viteza
+Întinde — umple ecranul
+Întârziere subtitrare (arată mai devreme/târziu)
+Întârziere subtitrare (text mai devreme/târziu)
+Schimbă întârzierea subtitrării
+Dimensiune / culoare / poziție subtitrare
+Poziție subtitrare: 
+Subtitrări pornite
+Subtitrări pornite (
+Subtitrări pornite: 
+Încarcă fișier de subtitrare (.srt/.ass/.ssa/.vtt)
+Subtitrări oprite
+Culoare subtitrare: 
+Dimensiune text subtitrare: 
+Se caută dispozitive TV / de transmitere… (trebuie să fie pe același Wi-Fi)
+Se salvează etichetele…
+Etichete nesalvate, fișierul original neschimbat.\nMotiv: 
+Etichete salvate (în interiorul fișierului)
+Temă / Culoare
+Număr pistă
+Virtualizator (efect surround)
+Linkurile de pagină YouTube/Facebook nu se vor reda — este nevoie de un link media direct.
+VM Player redă
+Audio video VM Player
+Despre VM Player
+Despre VM Player (versiune, motor, licențe)
+Resetează zoomul (ciupește pentru zoom)
+\n(fișierele tale video/melodii nu sunt numărate aici)
+\nFișiere aplicație (setări/liste de redare/jurnal de blocare): 
+\nSe încearcă playerul Încorporat…
+\n\nAvertisment: dacă linkul conține o parolă, va fi salvată pe acest telefon 
+\nMotiv: 
+\nDosar extern al aplicației: 
+\nÎncearcă din nou dacă vrei doar să redenumești.
+\n• Serverul este pornit și pe același Wi-Fi?
+\n• Utilizatorul/parola sunt corecte?
+Lipește un link https://…
+Link copiat
+Ștergi linkul?
+Autentificare eșuată: 
+îl poți controla din notificare
+salvat în stocare privată.
+s (schimbă)
+Serverul nu răspunde
+părăsește telefonul doar dacă îl distribui.\n
+Verificarea etichetelor a eșuat (
+v2.1 sau mai târziu. Biblioteca nativă a motorului Power 
+Necunoscut
+Album necunoscut
+Dosar necunoscut
+Artist necunoscut
+Audio 
+Întârziere sincronizare audio
+Întârziere sincronizare audio (sunet mai devreme/târziu)
+Nu s-a găsit pistă audio
+Pistă audio: 
+Audio schimbat: 
+Alege limba audio (audio dublu)
+Poți răsfoi introducând smb://… în fila Online.
+Permisiune refuzată, etichete neschimbate
+Permisiune refuzată, informații neschimbate
+Încearcă alt fișier sau un link direct corect.
+Schimbă poziția (sus/jos)
+Niciun video vizionat parțial. Videoclipurile oprite la mijloc vor apărea aici.
+Album
+Album: 
+Cer
+Setează mai întâi A
+îndeplinește mai întâi termenii LGPL (păstrează notificările de licență, furnizează sursa bibliotecii 
+Introdu mai întâi o adresă de server SMB/FTP, de ex. smb://192.168.0.10/Movies/
+Introdu mai întâi un link
+Redă mai întâi o melodie
+Redă mai întâi o melodie, apoi deschide Egalizatorul
+Introdu mai întâi un link mai sus
+Linkuri recente (atinge pentru redare, apasă lung pentru ștergere)
+verifică că este pornit, apoi atinge Reîmprospătează. Dacă știi adresa directă, 
+Glisează orizontal pentru căutare
+VM Player are nevoie de permisiune media pentru a arăta videoclipurile și melodiile de pe telefon.\n\n
+Încearcă din nou
+Lista mea de redare
+Mai multe opțiuni
+Mai multe opțiuni — motor Power
+Captura de ecran nu este acceptată pe această versiune Android
+Dacă această aplicație va fi făcută publică vreodată (Play Store / descărcare publică / vânzare), 
+Nu s-a putut transmite la acest dispozitiv
+folosit sub această licență.\n
+Salvează acest link (locație de rețea)
+Această permisiune este doar pentru a lista videoclipurile/melodiile de pe telefon — niciun fișier nu este trimis nicăieri.
+Această listă de redare este goală. Apasă lung pe un element pentru a-l adăuga la o listă de redare.
+Elimină din această listă de redare
+Nu s-a putut încărca această subtitrare
+Nu s-a putut încărca acest fișier de subtitrare
+Nu s-a putut reda această pistă audio
+Nu s-a găsit niciun fișier .lrc cu același nume lângă această melodie.\n
+Nu s-au găsit melodii în acest gen.
+Acest fișier nu este o copie de rezervă VM Player
+Nu s-au putut citi versurile din acest fișier (dă un .lrc)
+Nu s-au putut citi subtitrările din acest fișier (dă .srt/.ass/.ssa/.vtt)
+Acest fișier/link nu se redă pe acest telefon. Motive posibile:\n
+Nu s-a putut reda acest fișier (codecul poate fi neacceptat)
+Nu s-a putut porni Imagine în imagine pe acest telefon
+Se redă pe acest telefon
+Redă pe acest telefon
+Ascunde acest dosar
+Ascunde acest dosar (
+Nu s-a găsit nimic în acest dosar\n
+Nu s-a găsit pistă audio separată în acest video
+Acest video are o singură pistă audio: 
+Melodia următoare intră treptat înainte ca cea curentă să se termine. 
+Un cadru înapoi
+Un cadru înainte
+Se caută DLNA/UPnP și partajări de rețea pe acest Wi-Fi…
+Doar o pistă audio: 
+PIN curent
+PIN-ul curent este greșit
+Setează A la poziția curentă (
+Setează B la poziția curentă (
+Marcaj la poziția curentă (
+Încă nu s-a redat nimic.
+Încă nu s-a salvat nimic.
+Încă niciun favorit. Apasă lung pe un element pentru a-l adăuga la Favorite.
+Acum etichetele reale din interiorul fișierului se vor schimba 
+Nimic înainte de acesta
+Va fi redat următorul
+Redă următorul
+Nimic după acesta
+Glisează vertical pentru luminozitate / volum
+Sus
+Scăzută (se schimbă încet)
+Portocaliu
+Încă nu s-a găsit nimic. Asigură-te că TV/NAS/PC este pornit și pe același Wi-Fi, 
+Ce marcaj să ștergi?
+La ce listă de redare adaugi?
+Nu s-a găsit dispozitiv TV/de transmitere — verifică dacă TV-ul este pornit și pe același Wi-Fi
+Niciun jurnal de blocare — vești bune
+Încă nicio listă de redare. Creează una cu butonul de mai jos sau apasă lung pe un element.
+Fără reclame forțate • Prietenos offline • Interfață engleză / bengaleză
+Nicio adresă dată.
+Nu s-au găsit genuri. Dacă fișierele melodiilor au informații despre gen, vor apărea aici.
+Niciun dosar ascuns. Apasă lung pe un element pentru a-i ascunde dosarul.
+Niciunul
+Foarte mare
+Nu s-a putut porni căutarea: 
+Se caută… așteaptă un moment, rezultatele vor apărea în listă.
+Controale muzică / audio în fundal
+Muzica continuă să redea cu egalizator/versuri ca înainte.
+Atinge pentru a reda muzică
+Muzică în redare
+Muzica redă în fundal — chiar dacă aplicația este închisă sau ecranul este oprit.\nControleaz-o din notificare / ecranul de blocare.
+Muzică — Tranziție încrucișată
+Se citesc etichetele melodiei…
+Editează etichetele melodiei
+Nu s-a putut porni răsfoirea: 
+Nu se poate elimina melodia în redare
+Nu s-a putut reda
+Nu s-a putut reda: 
+Nu s-a putut porni redarea: 
+Exportă istoricul de redare (distribuire JSON)
+Șterge istoricul de redare
+Nimic de redat
+ artiști
+ albume
+ elemente
+ elemente (FTP)
+ găsite…
+ liste de redare
+, piste de subtitrare: 
+\n
+Debifează pentru a ascunde o secțiune.
+repară-l și atinge Reîmprospătează.
+Limbă implicită subtitrare: 
+Viteză implicită: 
+Limbă audio implicită: 
+Informații
+Se citesc informațiile…
+Informații actualizate
+Nu s-au putut edita informațiile (fără permisiune pentru acest fișier)
+Nu s-au putut edita informațiile: 
+din
+Cele două PIN-uri nu se potrivesc
+Gen
+PIN nou (cel puțin 4 cifre)
+Introdu din nou PIN-ul nou
+Nume (A-Z)
+Titlu
+Nume (Z-A)
+Numele nu poate fi gol
+Dă un nume, de ex. PC acasă / NAS
+Redenumește
+Editează nume / informații
+Editează nume / informații (metadate)
+Nume: 
+Jos
+Folosește Sus/Jos pentru a reordona secțiunile de mai jos; 
+Poți alege singur un fișier .lrc.
+Albastru
+Elimină din Favorite
+Eliminat din Favorite
+Adaugă la Favorite
+Adăugat la Favorite
+Cele mai vechi mai întâi
+Mergi înapoi
+Fișier gol sau ilizibil
+Nu s-a putut citi fișierul
+Nu s-a găsit aplicație de alegere a fișierelor
+apoi alege un fișier de redat. De ex. smb://192.168.0.10/Movies/ 
+Dosarul va fi afișat din nou: 
+Răsfoiește dosarul
+Răsfoiește dosarul (SMB/FTP)
+Răsfoirea dosarelor funcționează pentru adrese SMB/FTP — pentru un link direct atinge Redă
+Se citește dosarul… (serverul trebuie să fie pornit și pe același Wi-Fi)
+Dosar ascuns. Îl poți afișa din nou din Setări.
+Dosar — atinge pentru deschidere
+Dosar: 
+Cadru
+Cadru cu cadru (în pauză)
+Cadru înapoi • Cadru înainte
+Oprit (fără pauze)
+sau ftp://user:password@192.168.0.10/
+Bengaleză
+Bengaleză (bn)
+Subtitrări externe pornite (
+Creează
+Mov
+Mare
+aranjamente etc.). Nicio problemă pentru uz personal pe propriul telefon.
+Fundal
+Audio în fundal în redare
+Audio în fundal pornit — sunetul continuă pe Ecranul principal sau cu ecranul oprit
+Audio în fundal pornit — sunetul continuă pe Ecranul principal, 
+Audio în fundal oprit
+Controale pentru audio video redat în fundal
+Motor video: 
+Informații video
+PIN greșit — încearcă din nou
+ min, muzica se va opri
+ min, se va opri
+va fi șters. Fișierele melodii/video nu vor fi șterse.
+Continuă de unde te-ai oprit (continuare automată)
+Continuat de unde te-ai oprit (
+Adăugat: 
+Schimbă culoarea
+Viteză apăsare lungă: 
+ rânduri)
+Roșu
+Dosare ascunse
+Se încarcă…
+Artist
+Artist: 
+Doar informațiile media ale telefonului (nume/artist) se vor schimba, nu etichetele din fișier. 
+Ultima filă folosită
+Link nevalid — trebuie să înceapă cu http://, https://, smb://, ftp:// sau rtsp://
+Toate melodiile
+Mereu peisaj
+Mereu portret
+Verde
+Cele mai lungi mai întâi
+Durată: 
+Dă un link direct video / melodie / flux live (MP4, MKV, MP3, HLS .m3u8).\n
+Redă direct
+Alb
+Recente mai întâi
+An
+secunde
+Locații de rețea salvate (atinge pentru redare, apasă lung pentru ștergere)
+Salvat
+Normal
+Normal (1x)
+Galben
+— Afișează din nou
+— acum setează B
+— niciun jurnal de blocare.
+• Motor încorporat: Media3 ExoPlayer — hardware-ul telefonului 
+decodor, fluid până la 4K; acesta este implicit, în modul Automat 
+o problemă trece singură la motorul Power.
+• Jurnalul de blocare rămâne doar pe acest telefon — din Setări tu însuți 
+• JAudioTagger (editare etichete melodii) — GNU Lesser General 
+• Dacă un link de locație de rețea conține o parolă, rămâne în aplicație 
+• Utilizator/parolă SMB/FTP greșite sau serverul este oprit\n
+• Codul propriu VM Player face parte din această aplicație.\n\n
+• Serverul/PC-ul este pornit? Pe același Wi-Fi?\n
+• Utilizatorul/parola sunt corecte? (smb://user:password@host/Share/)\n
+• Linkul online este greșit, expirat sau nu este link media direct\n
+• Fără conexiune la internet
+• Fără conexiune la internet\n\n
+• Nu este nevoie de cont, nu se trimit date nicăieri.\n
+• Verificarea actualizărilor întreabă doar GitHub dacă există o versiune mai nouă; 
+poate fi oprită în Setări.\n
+• Muzică: serviciu propriu în prim-plan — egalizator, versuri, 
+• Fișier deteriorat sau descărcare incompletă\n
+• Dosarul este partajat?\n
+• Codec video (de ex. audio la unele MKV / AC3-DTS) neacceptat pe telefon\n
+• Apasă lung pentru mai multe opțiuni
+Presetare: 
+Amplificare bas
+Viteză: %.2fx
+Ton: %.2fx
+A-B
+Întârziere subtitrare: 
+Stil subtitrare
+Dimensiune subtitrare: 
+Raport de aspect
+Temporizator de oprire
+Întinde
+Repetare A-B: 
+Repetare A-B: A=
+Marcaj
+VM Player 
+Întârziere: 
+Motor: Power (libVLC 
+Player încorporat
+Motor
+Notificare de licență
+Confidențialitate
+Temă
+Culoare de accent
+Viteză implicită
+Tranziție încrucișată
+Dimensiune text subtitrare
+Cian
+Căutare prin atingere dublă
+Sensibilitate glisare
+Creștere viteză apăsare lungă
+Afișează din nou
+Listă de redare
+Aspect
+Culoare personalizată
+Alege tema
+Alege limba
+Caută limbă
+Culori
+Roșii
+Portocalii
+Galbene
+Verzi
+Turcoaz
+Albastre
+Mov
+Roz
+Maronii
+Neutre
+Culoare hexazecimală
+Aplică
+Previzualizare
+Miezul nopții
+Negru AMOLED
+Inel neon
+Ocean
+Apus
+Pădure
+Mov regal
+Cărămiziu
+Auriu
+Roz Sakura
+Lumină de gheață
+Lumină de hârtie
+Culoare hexazecimală nevalidă
+Atinge o culoare pentru a o aplica
+Culoarea ta
+Nuanță
+Saturație
+Luminozitate

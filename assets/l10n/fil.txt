@@ -1,0 +1,646 @@
+Bidyo
+Musika
+Online
+Mga Setting
+Maghanap ng mga bidyo…
+Maghanap ng mga awit o artista…
+Lahat
+Mga Paborito
+Ipagpatuloy
+Kamakailan
+Kamakailang Idinagdag
+Pinakamaraming Pinatugtog
+Mga Folder
+Mga Listahan ng Pagtugtog
+Mga Album
+Mga Artista
+Mga Genre
+Pag-uri-uriin
+Grid
+Listahan
+ mga bidyo
+ mga awit
+Walang nakitang bidyo.
+Walang nakitang awit.
+I-play
+I-pause
+Nakaraan
+Susunod
+Bumalik
+OK
+Kanselahin
+Tanggalin
+Bagong Listahan ng Pagtugtog
+Pila
+Titik ng Awit
+Tagapantay ng Tunog
+Timer sa Pagtulog
+Bilis/Taas ng Tunog
+Liwanag
+Lakas ng Tunog
+I-lock
+I-unlock
+Higit Pa
+I-rotate ang screen
+Larawan sa Larawan
+I-cast sa TV
+I-shuffle
+Ulitin
+Mga Subtitle
+Mga Linya ng Subtitle
+Maghanap ng diyalogo…
+Bumalik sa kasalukuyang linya
+mga linya
+Walang nakitang diyalogo
+Makina ng bidyo
+Mode ng pagganap na 4K
+Awtomatiko (naka-on para sa bidyong 4K)
+Laging naka-on
+Naka-off
+Tunneling (4K, eksperimental)
+Mas makinis na 4K sa ilang telepono; panatilihing naka-off kung may problema
+Pang-decode na hardware
+Pang-decode na software
+Mga nalaglag na frame
+Naka-buffer
+Makinang nakapaloob (Media3 ExoPlayer, pag-decode gamit ang hardware)
+Hindi ma-play ang bidyong ito sa nakapaloob na player, lumipat sa makinang Power (VLC)
+Hindi makalipat ng makina, mananatili sa player na ito
+Mag-load muna ng file ng subtitle
+Track ng audio
+Audio sa background
+I-rewind
+I-forward
+Bilis ng pag-play
+I-refresh
+Idikit
+I-save
+Tumingin sa mga folder
+Maghanap ng DLNA
+Pag-ulit na A-B
+Wika
+Mag-ulat ng problema
+Ligtas na mode: nag-crash ang makinang Power noong nakaraan, kaya ginagamit ang nakapaloob na player. Maaari mong muling i-on ang Power sa Mga Setting.
+Walang tumutugtog.\nPumili ng awit mula sa tab na Musika.
+Itakda ang likhang-sining ng album
+Likhang-sining ng album
+Palitan ang larawan
+Itakda ang larawan
+Alisin ang larawan
+Walang likhang-sining ng album
+Nagbabago lang ang larawan kapag nag-save ka.
+Alisin ang likhang-sining ng album?
+Aalisin ang larawan mula sa file ng awit kapag nag-save ka.
+Na-save ang likhang-sining ng album
+Naalis ang likhang-sining ng album
+Hindi na-save ang larawan, hindi nagbago ang orihinal na file.
+Hindi maitakda ang likhang-sining ng album para sa format na ito. Gumamit ng awit na MP3, FLAC, M4A o OGG.
+Ang pagtatakda ng likhang-sining ng album ay nangangailangan ng Android 8 o mas bago.
+Hindi mabasa ang larawang iyon, pumili ng iba.
+Walang pagbabago sa larawan na ise-save.
+Binabasa ang likhang-sining ng album…
+Sine-save ang likhang-sining ng album…
+Tinanggihan ang pahintulot, hindi nagbago ang larawan.
+Walang pahintulot na magsulat para sa file na ito, hindi mapalitan ang larawan.
+Nabigo ang pag-verify ng larawan
+Dahilan: 
+Hindi mabasa ang mga tag: 
+Hindi mabuksan ang screen ng pahintulot
+Hindi maisulat ang file
+I-download
+Mga Download
+Nagda-download
+Nagsimula ang pag-download
+Kumpleto ang pag-download
+Nabigo ang pag-download
+Kinansela ang pag-download
+Naghihintay
+Subukan muli
+Kopyahin ang link
+Buksan
+I-tap upang i-play
+Hindi pa suportado ang pag-download sa SMB, i-stream na lang ito.
+Hindi mada-download ang live stream na ito, i-stream na lang ito.
+Hindi mada-download ang link na ito. Magbigay ng direktang link ng file.
+Dina-download na ang file na ito
+Wala pang mga download. Mag-download mula sa folder ng network o online na link.
+Na-save sa folder na Download
+Tanggalin ang na-download na file?
+Tatanggalin ang file mula sa teleponong ito.
+Natanggal ang na-download na file
+Hindi matanggal ang file
+Hindi na available ang file
+Progreso at mga resulta ng pag-download
+Suriin ang mga update
+Awtomatikong suriin ang mga update
+Minsan sa isang araw, sasabihin lang sa iyo kapag may bagong bersyon
+Sinusuri ang mga update…
+Nasa iyo na ang pinakabagong bersyon
+May available na update
+Kasalukuyang bersyon: 
+Bagong bersyon: 
+Laki: 
+I-download at i-install
+Mamaya
+Dina-download ang update…
+Vine-verify ang download…
+Walang koneksyon sa internet. Suriin ang iyong koneksyon at subukan muli.
+Masyadong maraming pagsusuri sa ngayon, pakisubukan muli mamaya.
+Hindi masuri ang mga update. Pakisubukan muli.
+Hindi nakita ang file ng update.
+Nabigo ang pag-download ng update. Pakisubukan muli.
+Hindi pumasa sa pag-verify ang na-download na file, kaya hindi ito na-install. Pakisubukan muli.
+Ang pag-install ng update ay nangangailangan ng pahintulot ng Android. Payagan ito para sa VM Player sa susunod na screen, bumalik, at subukan muli.
+Buksan ang mga setting
+I-install ngayon
+Na-download na ang update at handa nang i-install
+(makinang VLC) — pag-decode gamit ang software, 
+(sa pribadong storage ng app). Mag-ingat kapag ibinibigay ang iyong telepono sa iba.
+(nakikita rin sa ibang mga player). Iwanang walang laman upang linisin ang field na iyon. 
+(naka-on)
+(natitira 
+natitira 
+Frame pabalik / Frame pasulong
+v2.2 o mas bago. Ang native na library ng makinang Power 
+(normal)
+, itakda ang B
+Pumili ng file na .lrc
+Naitakda na ang A — itakda na ngayon ang B
+Naitakda ang A: 
+Pag-ulit na A-B (i-loop ang isang bahagi)
+Naka-off ang pag-ulit na A-B
+Naka-on ang A-B: 
+I-off ang A-B
+I-off ang A-B (ngayon 
+AAudio (mas mababang pagkaantala sa mas bagong mga telepono)
+Tungkol at mag-ulat ng problema
+I-tap ang Payagan kung humihingi ng pahintulot ang Android.
+Naka-on na ang Lock ng App
+I-off ang Lock ng App
+Naka-off na ang Lock ng App
+Naka-on ang Lock ng App. Ilagay ang iyong PIN.
+Buksan ang app sa: 
+Awtomatiko (hardware muna)
+Awtomatiko (itugma sa bidyo)
+Awtomatiko — Nakapaloob muna, Power (VLC) kung may problema (pinakamahusay)
+Hindi pa naitakda ang B
+Dapat nasa pagkatapos ng A ang B
+Backup at I-restore
+I-restore mula sa backup
+Hindi ma-save ang backup
+Na-save ang backup
+Bookmark (tandaan ang posisyong ito)
+Tanggalin ang bookmark…
+Natanggal ang bookmark
+Nadagdag ang bookmark: 
+I-play gamit ang nakapaloob na player
+Nakapaloob — magaan, player ng sistema ng telepono
+Linisin ang cache (
+Nalinis ang cache
+I-cast (ipadala sa TV)
+Hindi masimulan ang paghahanap ng Cast: 
+Nagka-cast sa: 
+I-cast — saan ipe-play?
+Log ng pag-crash (sa teleponong ito lang)
+Tingnan ang log ng pag-crash
+Ipadala ang log ng pag-crash
+Ipadala ang log ng pag-crash (ikaw ang pipili kung saan)
+Tanggalin ang log ng pag-crash
+Natanggal ang log ng pag-crash
+Kapag naka-on ang paghalo ng tunog, nagsasama ang mga awit sa halip na pag-play na walang puwang.
+Maghanap ng DLNA / Network
+Hindi maitakda ang pagkaantala
+I-double-tap upang lumaktaw: 
+Hindi pa handa ang makina
+Naka-on ang tagapantay ng tunog
+Hindi rin mabasa ang folder sa pamamagitan ng FTP
+Punuin (takpan ang screen)
+Punuin — takpan ang screen (maaaring ma-crop ang mga gilid)
+Ikasya (orihinal na ratio)
+Ikasya — orihinal na ratio
+Mga galaw (player ng bidyo)
+Pag-decode gamit ang hardware (mas kaunting baterya)
+Kasaysayan at Cache
+Ipadala ang kasaysayan
+Nalinis ang kasaysayan
+I-customize ang Home
+Halos lahat ng format kasama ang MKV/AVI/FLV/WMA/AC3/DTS, SMB/FTP/RTSP, Cast.\n
+I-save ang lokasyon ng network
+Folder ng network
+OpenSL ES (mas mahusay sa mas lumang mga telepono)
+Nabigo ang PASV: 
+Dapat hindi bababa sa 4 na digit ang PIN
+I-on ang Lock ng App gamit ang PIN
+Palitan ang PIN
+Itakda ang PIN
+Kung walang pahintulot, hindi maipapakita ang mga bidyo at awit sa teleponong ito. Gumagana pa rin ang mga online na link.
+Magbigay ng pahintulot
+Kahit walang pahintulot, maaari kang mag-play ng mga link mula sa tab na Online sa ibaba.
+I-rotate kasama ng telepono
+Walang laman ang listahan ng pagtugtog
+I-play ang listahan ng pagtugtog
+Tanggalin ang listahan ng pagtugtog?
+Tanggalin ang listahan ng pagtugtog
+Idagdag sa listahan ng pagtugtog
+Nadagdag sa listahan ng pagtugtog
+Pangalan ng listahan ng pagtugtog
+Hindi masimulan ang makinang Power: 
+Sinisimulan ang makinang Power…
+Problema sa makinang Power
+Makinang Power • Walang sapilitang mga ad • Angkop offline
+Pinapatugtog ng makinang Power ang MKV/AVI/FLV/WMA/AC3/DTS at mga link na SMB/FTP/RTSP. 
+Pinapatugtog din ng makinang Power ang mga link na SMB / FTP / RTSP, hal.\n
+Hindi makakuha ng screenshot sa makinang Power
+Hindi ito ma-play ng makinang Power, sinusubukan ang nakapaloob na player…
+Hindi nagsimula ang makinang Power, sinusubukan ang nakapaloob na player…
+Hindi nakita sa pamamagitan ng makinang Power — sinusubukan ang direktang FTP…
+Hindi rin na-play ang file/link na ito sa makinang Power. Mga posibleng dahilan:\n
+Power — lahat ng format/codec (makinang VLC)
+Ito ang default; sa mode na Awtomatiko, ang problema ay kusang lumilipat sa makinang Power.\n
+Nagbago ang preset — buksang muli ang dialog upang makita ang mga band
+Pila (i-tap upang i-play, i-long-press upang alisin)
+Walang laman ang pila
+Idagdag sa dulo ng pila
+Nadagdag sa pila
+Na-restore
+Ilagay ang address ng server na SMB/FTP at i-tap ang Tumingin upang galugarin ang mga folder at 
+Naka-lock ang screen — i-tap ang I-unlock upang buksan
+Kumuha ng screenshot
+Hindi makakuha ng screenshot
+Walang bidyo na i-screenshot
+Hindi ma-save ang screenshot
+Na-save ang screenshot: 
+I-backup ang Mga Setting + Mga Listahan ng Pagtugtog + Mga Paborito (JSON)
+Ibigay ito mula sa Mga Setting
+Hindi maibahagi
+Ibahagi
+Pinakamalaki muna
+Palitan ang laki
+Timer sa pagtulog (natitira 
+Naka-off ang timer sa pagtulog
+Timer sa pagtulog: huminto ang musika
+Timer sa pagtulog: huminto ang bidyo
+Pag-decode gamit ang software (lahat ng codec, mas maraming baterya)
+Bilis at Taas ng Tunog
+Pumili ng bilis
+Iunat — punuin ang screen
+Pagkaantala ng subtitle (ipakita nang mas maaga/mas huli)
+Pagkaantala ng subtitle (teksto nang mas maaga/mas huli)
+Palitan ang pagkaantala ng subtitle
+Laki / kulay / posisyon ng subtitle
+Posisyon ng subtitle: 
+Naka-on ang mga subtitle
+Naka-on ang mga subtitle (
+Naka-on ang mga subtitle: 
+Mag-load ng file ng subtitle (.srt/.ass/.ssa/.vtt)
+Naka-off ang mga subtitle
+Kulay ng subtitle: 
+Laki ng teksto ng subtitle: 
+Naghahanap ng TV / mga device na Cast… (dapat nasa parehong Wi-Fi)
+Sine-save ang mga tag…
+Hindi na-save ang mga tag, hindi nagbago ang orihinal na file.\nDahilan: 
+Na-save ang mga tag (sa loob ng file)
+Tema / Kulay
+Numero ng track
+Virtualizer (epekto ng surround)
+Hindi mape-play ang mga link ng pahina ng YouTube/Facebook — kailangan ng direktang link ng media.
+Tumutugtog ang VM Player
+Audio ng bidyo ng VM Player
+Tungkol sa VM Player
+Tungkol sa VM Player (bersyon, makina, mga lisensya)
+I-reset ang zoom (kurutin upang mag-zoom)
+\n(hindi binibilang dito ang iyong mga file ng bidyo/awit)
+\nMga file ng app (mga setting/mga listahan ng pagtugtog/log ng pag-crash): 
+\nSinusubukan ang nakapaloob na player…
+\n\nBabala: kung naglalaman ng password ang link, ise-save ito sa teleponong ito 
+\nDahilan: 
+\nFolder ng panlabas na app: 
+\nSubukan muli kung gusto mo lang magpalit ng pangalan.
+\n• Naka-on ba ang server at nasa parehong Wi-Fi?
+\n• Tama ba ang user/password?
+Idikit ang link na https://…
+Nakopya ang link
+Tanggalin ang link?
+Nabigo ang pag-log in: 
+maaari mo itong kontrolin mula sa notification
+na-save sa pribadong storage.
+segundo (palitan)
+Hindi tumutugon ang server
+umaalis lang ito sa telepono kung ibabahagi mo ito.\n
+Nabigo ang pag-verify ng tag (
+v2.1 o mas bago. Ang native na library ng makinang Power 
+Hindi alam
+Hindi alam na album
+Hindi alam na folder
+Hindi alam na artista
+Audio 
+Pagkaantala ng pag-sync ng audio
+Pagkaantala ng pag-sync ng audio (tunog nang mas maaga/mas huli)
+Walang nakitang track ng audio
+Track ng audio: 
+Nagbago ang audio: 
+Pumili ng wika ng audio (Dalawahang Audio)
+Maaari kang tumingin sa pamamagitan ng paglalagay ng smb://… sa tab na Online.
+Tinanggihan ang pahintulot, hindi nagbago ang mga tag
+Tinanggihan ang pahintulot, hindi nagbago ang impormasyon
+Subukan ang ibang file o tamang direktang link.
+Palitan ang posisyon (itaas/ibaba)
+Walang mga bidyong napanood nang kalahati. Lalabas dito ang mga bidyong ihihinto mo sa gitna.
+Album
+Album: 
+Langit
+Itakda muna ang A
+unahin ang pagtupad sa mga tuntunin ng LGPL (panatilihin ang mga abiso ng lisensya, ibigay ang source ng library 
+Ilagay muna ang address ng server na SMB/FTP, hal. smb://192.168.0.10/Movies/
+Ilagay muna ang link
+Mag-play muna ng awit
+Mag-play muna ng awit, pagkatapos buksan ang Tagapantay ng Tunog
+Ilagay muna ang link sa itaas
+Mga kamakailang link (i-tap upang i-play, i-long-press upang tanggalin)
+suriing naka-on ito, pagkatapos i-tap ang I-refresh. Kung alam mo ang direktang address, 
+I-swipe nang pahalang upang lumaktaw
+Kailangan ng VM Player ng pahintulot sa media upang ipakita ang mga bidyo at awit sa iyong telepono.\n\n
+Subukan muli
+Ang Aking Listahan ng Pagtugtog
+Higit pang mga opsyon
+Higit pang mga opsyon — makinang Power
+Hindi suportado ang screenshot sa bersyong ito ng Android
+Kung gagawing publiko ang app na ito (Play Store / pampublikong pag-download / pagbebenta), 
+Hindi mai-cast sa device na ito
+ginamit sa ilalim ng lisensyang ito.\n
+I-save ang link na ito (lokasyon ng network)
+Ang pahintulot na ito ay para lang ilista ang mga bidyo/awit sa iyong telepono — walang file na ipinapadala kahit saan.
+Walang laman ang listahan ng pagtugtog na ito. I-long-press ang isang item upang idagdag ito sa listahan ng pagtugtog.
+Alisin mula sa listahan ng pagtugtog na ito
+Hindi ma-load ang subtitle na ito
+Hindi ma-load ang file ng subtitle na ito
+Hindi ma-play ang track ng audio na ito
+Walang nakitang file na .lrc na may parehong pangalan sa tabi ng awit na ito.\n
+Walang nakitang awit sa genre na ito.
+Hindi backup ng VM Player ang file na ito
+Hindi mabasa ang titik ng awit mula sa file na ito (magbigay ng .lrc)
+Hindi mabasa ang mga subtitle mula sa file na ito (magbigay ng .srt/.ass/.ssa/.vtt)
+Hindi nape-play ang file/link na ito sa teleponong ito. Mga posibleng dahilan:\n
+Hindi ma-play ang file na ito (maaaring hindi suportado ang codec)
+Hindi masimulan ang PiP sa teleponong ito
+Tumutugtog sa teleponong ito
+I-play sa teleponong ito
+Itago ang folder na ito
+Itago ang folder na ito (
+Walang nakita sa folder na ito\n
+Walang nakitang hiwalay na track ng audio sa bidyong ito
+Isang track lang ng audio ang mayroon ang bidyong ito: 
+Unti-unting lumalakas ang susunod na awit bago matapos ang kasalukuyan. 
+Isang frame pabalik
+Isang frame pasulong
+Naghahanap ng DLNA/UPnP at mga share ng network sa Wi-Fi na ito…
+Isang track lang ng audio: 
+Kasalukuyang PIN
+Mali ang kasalukuyang PIN
+Itakda ang A sa kasalukuyang posisyon (
+Itakda ang B sa kasalukuyang posisyon (
+Bookmark sa kasalukuyang posisyon (
+Wala pang nape-play.
+Wala pang nase-save.
+Wala pang mga paborito. I-long-press ang isang item upang idagdag ito sa Mga Paborito.
+Ngayon ay magbabago ang tunay na mga tag sa loob ng file 
+Wala bago ito
+Susunod na ipe-play
+I-play ang Susunod
+Wala pagkatapos nito
+I-swipe nang patayo para sa liwanag / lakas ng tunog
+Itaas
+Mababa (mabagal magbago)
+Kahel
+Wala pang nakikita. Tiyaking naka-on ang TV/NAS/PC at nasa parehong Wi-Fi, 
+Aling bookmark ang tatanggalin?
+Sa aling listahan ng pagtugtog idadagdag?
+Walang nakitang device na TV/Cast — suriing naka-on ang TV at nasa parehong Wi-Fi
+Walang log ng pag-crash — magandang balita
+Wala pang mga listahan ng pagtugtog. Gumawa ng isa gamit ang button sa ibaba, o i-long-press ang isang item.
+Walang sapilitang mga ad • Angkop offline • Interface na Ingles / Bengali
+Walang ibinigay na address.
+Walang nakitang mga genre. Kung may impormasyon ng genre ang mga file ng awit, lalabas ito dito.
+Walang mga nakatagong folder. I-long-press ang isang item upang itago ang folder nito.
+Wala
+Napakataas
+Hindi masimulan ang paghahanap: 
+Naghahanap… maghintay sandali, lalabas ang mga resulta sa listahan.
+Mga kontrol ng musika / audio sa background
+Patuloy na tumutugtog ang musika kasama ang tagapantay ng tunog/titik ng awit gaya ng dati.
+I-tap upang mag-play ng musika
+Tumutugtog ang musika
+Tumutugtog ang musika sa background — kahit nakasara ang app o naka-off ang screen.\nKontrolin ito mula sa notification / lock screen.
+Musika — Paghalo ng Tunog
+Binabasa ang mga tag ng awit…
+I-edit ang mga tag ng awit
+Hindi masimulan ang pagtingin: 
+Hindi maalis ang tumutugtog na awit
+Hindi ma-play
+Hindi ma-play: 
+Hindi masimulan ang pag-play: 
+I-export ang kasaysayan ng pag-play (pagbabahagi ng JSON)
+Linisin ang kasaysayan ng pag-play
+Walang ipe-play
+ mga artista
+ mga album
+ mga item
+ mga item (FTP)
+ nakita…
+ mga listahan ng pagtugtog
+, mga track ng subtitle: 
+\n
+Alisin ang tsek upang itago ang isang bahagi.
+ayusin ito at i-tap ang I-refresh.
+Default na wika ng subtitle: 
+Default na bilis: 
+Default na wika ng audio: 
+Impormasyon
+Binabasa ang impormasyon…
+Na-update ang impormasyon
+Hindi ma-edit ang impormasyon (walang pahintulot para sa file na ito)
+Hindi ma-edit ang impormasyon: 
+mula sa
+Hindi magkatugma ang dalawang PIN
+Genre
+Bagong PIN (hindi bababa sa 4 na digit)
+Ilagay muli ang bagong PIN
+Pangalan (A-Z)
+Pamagat
+Pangalan (Z-A)
+Hindi maaaring walang laman ang pangalan
+Magbigay ng pangalan, hal. PC sa Bahay / NAS
+Palitan ang pangalan
+I-edit ang pangalan / impormasyon
+I-edit ang pangalan / impormasyon (Metadata)
+Pangalan: 
+Ibaba
+Gamitin ang Itaas/Ibaba upang muling ayusin ang mga bahagi sa ibaba; 
+Maaari kang pumili ng file na .lrc mismo.
+Asul
+Alisin mula sa Mga Paborito
+Naalis mula sa Mga Paborito
+Idagdag sa Mga Paborito
+Nadagdag sa Mga Paborito
+Pinakaluma muna
+Bumalik
+Walang laman o hindi mabasa ang file
+Hindi mabasa ang file
+Walang nakitang app na pangpili ng file
+pagkatapos pumili ng file na ipe-play. Hal. smb://192.168.0.10/Movies/ 
+Ipapakita muli ang folder: 
+Tumingin sa folder
+Tumingin sa folder (SMB/FTP)
+Gumagana ang pagtingin sa folder para sa mga address na SMB/FTP — para sa direktang link, i-tap ang I-play
+Binabasa ang folder… (dapat naka-on ang server at nasa parehong Wi-Fi)
+Nakatago ang folder. Maaari mo itong ipakita muli mula sa Mga Setting.
+Folder — i-tap upang buksan
+Folder: 
+Frame
+Frame bawat frame (habang naka-pause)
+Frame pabalik • Frame pasulong
+Naka-off (walang puwang)
+o ftp://user:password@192.168.0.10/
+Bengali
+Bengali (bn)
+Naka-on ang mga panlabas na subtitle (
+Gumawa
+Lila
+Mataas
+mga pagsasaayos atbp.). Walang problema para sa personal na paggamit sa sarili mong telepono.
+Background
+Tumutugtog ang audio sa background
+Naka-on ang audio sa background — nagpapatuloy ang tunog sa Home o kapag naka-off ang screen
+Naka-on ang audio sa background — nagpapatuloy ang tunog sa Home, 
+Naka-off ang audio sa background
+Mga kontrol para sa audio ng bidyo na tumutugtog sa background
+Makina ng bidyo: 
+Impormasyon ng bidyo
+Maling PIN — subukan muli
+ minuto, hihinto ang musika
+ minuto, hihinto
+tatanggalin. Hindi tatanggalin ang mga file ng awit/bidyo.
+Ipagpatuloy kung saan ka huminto (Awtomatikong Pagpapatuloy)
+Ipinagpatuloy kung saan ka huminto (
+Nadagdag: 
+Palitan ang kulay
+Bilis ng long-press: 
+ mga linya)
+Pula
+Mga nakatagong folder
+Naglo-load…
+Artista
+Artista: 
+Ang impormasyon lang ng media ng telepono (pangalan/artista) ang magbabago, hindi ang mga tag sa loob ng file. 
+Huling ginamit na tab
+Hindi wastong link — dapat magsimula sa http://, https://, smb://, ftp:// o rtsp://
+Lahat ng awit
+Laging Pahalang
+Laging Patayo
+Berde
+Pinakamahaba muna
+Tagal: 
+Magbigay ng direktang link ng bidyo / awit / live stream (MP4, MKV, MP3, HLS .m3u8).\n
+I-play nang direkta
+Puti
+Pinakabago muna
+Taon
+mga segundo
+Mga na-save na lokasyon ng network (i-tap upang i-play, i-long-press upang tanggalin)
+Na-save
+Normal
+Normal (1x)
+Dilaw
+— Ipakita muli
+— itakda na ngayon ang B
+— walang log ng pag-crash.
+• Makinang nakapaloob: Media3 ExoPlayer — hardware ng telepono 
+pang-decode, makinis hanggang 4K; ito ang default, sa mode na Awtomatiko 
+ang problema ay kusang lumilipat sa makinang Power.
+• Nananatili lang ang log ng pag-crash sa teleponong ito — mula sa Mga Setting, ikaw mismo 
+• JAudioTagger (pag-edit ng tag ng awit) — GNU Lesser General 
+• Kung naglalaman ng password ang link ng lokasyon ng network, nananatili ito sa app 
+• Mali ang user/password ng SMB/FTP, o naka-off ang server\n
+• Ang sariling code ng VM Player ay bahagi ng app na ito.\n\n
+• Naka-on ba ang server/PC? Nasa parehong Wi-Fi?\n
+• Tama ba ang user/password? (smb://user:password@host/Share/)\n
+• Mali, nag-expire, o hindi direktang link ng media ang online na link\n
+• Walang koneksyon sa internet
+• Walang koneksyon sa internet\n\n
+• Hindi kailangan ng account, walang data na ipinapadala kahit saan.\n
+• Tinanong lang ng pagsusuri ng update ang GitHub kung may mas bagong bersyon; 
+maaari itong i-off sa Mga Setting.\n
+• Musika: sariling foreground service — tagapantay ng tunog, titik ng awit, 
+• Sira ang file o hindi kumpleto ang download\n
+• Naka-share ba ang folder?\n
+• Hindi suportado sa telepono ang codec ng bidyo (hal. ilang audio na MKV / AC3-DTS)\n
+• I-long-press para sa higit pang mga opsyon
+Preset: 
+Pagpapalakas ng Bass
+Bilis: %.2fx
+Taas ng Tunog: %.2fx
+A-B
+Pagkaantala ng subtitle: 
+Estilo ng subtitle
+Laki ng subtitle: 
+Ratio ng aspeto
+Timer sa pagtulog
+Iunat
+Pag-ulit na A-B: 
+Pag-ulit na A-B: A=
+Bookmark
+VM Player 
+Pagkaantala: 
+Makina: Power (libVLC 
+Nakapaloob na player
+Makina
+Abiso ng lisensya
+Pagkapribado
+Tema
+Kulay ng accent
+Default na bilis
+Paghalo ng Tunog
+Laki ng teksto ng subtitle
+Siyano
+I-double-tap upang lumaktaw
+Sensitibidad ng pag-swipe
+Pagpapabilis sa long-press
+Ipakita muli
+Listahan ng Pagtugtog
+Hitsura
+Pasadyang kulay
+Pumili ng tema
+Pumili ng wika
+Maghanap ng wika
+Mga Kulay
+Mga Pula
+Mga Kahel
+Mga Dilaw
+Mga Berde
+Mga Berde-asul
+Mga Asul
+Mga Lila
+Mga Rosas
+Mga Kayumanggi
+Mga Neutral
+Kulay na hex
+Ilapat
+Paunang tingin
+Hatinggabi
+AMOLED na Itim
+Singsing na Neon
+Karagatan
+Paglubog ng Araw
+Kagubatan
+Maharlika na Lila
+Pulang Madilim
+Ginto
+Rosas na Sakura
+Maliwanag na Yelo
+Maliwanag na Papel
+Hindi wastong kulay na hex
+I-tap ang kulay upang ilapat ito
+Ang sarili mong kulay
+Kulay
+Saturasyon
+Liwanag

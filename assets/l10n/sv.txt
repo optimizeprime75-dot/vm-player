@@ -1,0 +1,646 @@
+Video
+Musik
+Online
+Inställningar
+Sök videor…
+Sök låtar eller artister…
+Alla
+Favoriter
+Fortsätt
+Senaste
+Senast tillagda
+Mest spelade
+Mappar
+Spellistor
+Album
+Artister
+Genrer
+Sortera
+Rutnät
+Lista
+ videor
+ låtar
+Inga videor hittades.
+Inga låtar hittades.
+Spela
+Pausa
+Föregående
+Nästa
+Tillbaka
+OK
+Avbryt
+Ta bort
+Ny spellista
+Kö
+Låttext
+Ekvalisator
+Insomningstimer
+Hastighet/Tonhöjd
+Ljusstyrka
+Volym
+Lås
+Lås upp
+Mer
+Rotera skärmen
+Bild i bild
+Casta till TV
+Blanda
+Upprepa
+Undertexter
+Undertextrader
+Sök dialog…
+Tillbaka till aktuell rad
+rader
+Ingen dialog hittades
+Videomotor
+4K-prestandaläge
+Auto (på för 4K-video)
+Alltid på
+Av
+Tunnelering (4K, experimentellt)
+Smidigare 4K på vissa telefoner; håll avstängt om problem uppstår
+Hårdvarudekodare
+Mjukvarudekodare
+Bortfallna bildrutor
+Buffrat
+Inbyggd motor (Media3 ExoPlayer, hårdvaruavkodning)
+Den här videon kunde inte spelas i den inbyggda spelaren, bytte till Power-motorn (VLC)
+Kunde inte byta motor, stannar i den här spelaren
+Ladda först en undertextfil
+Ljudspår
+Bakgrundsljud
+Spola tillbaka
+Spola framåt
+Uppspelningshastighet
+Uppdatera
+Klistra in
+Spara
+Bläddra i mappar
+Hitta DLNA
+A-B-upprepning
+Språk
+Rapportera ett problem
+Säkert läge: Power-motorn kraschade förra gången, så den inbyggda spelaren används. Du kan aktivera Power igen i Inställningar.
+Ingenting spelas.\nVälj en låt på fliken Musik.
+Ställ in albumomslag
+Albumomslag
+Byt bild
+Ställ in bild
+Ta bort bild
+Inget albumomslag
+Bilden ändras bara när du sparar.
+Ta bort albumomslaget?
+Bilden tas bort från låtfilen när du sparar.
+Albumomslaget sparades
+Albumomslaget togs bort
+Bilden sparades inte, originalfilen är oförändrad.
+Albumomslag kan inte ställas in för det här formatet. Använd en MP3-, FLAC-, M4A- eller OGG-låt.
+Att ställa in albumomslag kräver Android 8 eller nyare.
+Kunde inte läsa den bilden, välj en annan.
+Ingen bildändring att spara.
+Läser albumomslag…
+Sparar albumomslag…
+Behörighet nekades, bilden är oförändrad.
+Ingen skrivbehörighet för den här filen, bilden kunde inte ändras.
+Bildverifieringen misslyckades
+Orsak: 
+Kunde inte läsa taggar: 
+Kunde inte öppna behörighetsskärmen
+Kunde inte skriva filen
+Ladda ner
+Nedladdningar
+Laddar ner
+Nedladdningen startade
+Nedladdningen är klar
+Nedladdningen misslyckades
+Nedladdningen avbröts
+Väntar
+Försök igen
+Kopiera länk
+Öppna
+Tryck för att spela
+SMB-nedladdning stöds inte än, strömma den i stället.
+Den här livesändningen kan inte laddas ner, strömma den i stället.
+Den här länken kan inte laddas ner. Ange en direkt fillänk.
+Den här filen laddas redan ner
+Inga nedladdningar än. Ladda ner från en nätverksmapp eller en onlinelänk.
+Sparad i mappen Download
+Ta bort nedladdad fil?
+Filen tas bort från den här telefonen.
+Nedladdad fil togs bort
+Kunde inte ta bort filen
+Filen är inte längre tillgänglig
+Nedladdningsförlopp och resultat
+Sök efter uppdateringar
+Sök efter uppdateringar automatiskt
+En gång om dagen, meddelar bara när en ny version finns
+Söker efter uppdateringar…
+Du har redan den senaste versionen
+Uppdatering tillgänglig
+Nuvarande version: 
+Ny version: 
+Storlek: 
+Ladda ner och installera
+Senare
+Laddar ner uppdateringen…
+Verifierar nedladdningen…
+Ingen internetanslutning. Kontrollera anslutningen och försök igen.
+För många kontroller just nu, försök igen senare.
+Kunde inte söka efter uppdateringar. Försök igen.
+Uppdateringsfilen hittades inte.
+Nedladdningen av uppdateringen misslyckades. Försök igen.
+Den nedladdade filen klarade inte verifieringen, så den installerades inte. Försök igen.
+Att installera uppdateringen kräver Android-behörighet. Tillåt den för VM Player på nästa skärm, kom tillbaka och försök igen.
+Öppna inställningar
+Installera nu
+Uppdateringen har laddats ner och är redo att installeras
+(VLC-motor) — mjukvaruavkodning, 
+(i appens privata lagring). Var försiktig när du lämnar telefonen till någon annan.
+(synlig även i andra spelare). Lämna tomt för att rensa det fältet. 
+(på)
+(återstår 
+återstår 
+Bildruta bakåt / Bildruta framåt
+v2.2 eller senare. Power-motorns nativa bibliotek 
+(normal)
+, ställ in B
+Välj .lrc-fil
+A inställt — ställ nu in B
+A inställt: 
+A-B-upprepning (upprepa ett avsnitt)
+A-B-upprepning av
+A-B på: 
+Stäng av A-B
+Stäng av A-B (nu 
+AAudio (lägre fördröjning på nyare telefoner)
+Om och rapportera ett problem
+Tryck på Tillåt om Android ber om behörighet.
+App Lock aktiverades
+Stäng av App Lock
+App Lock stängdes av
+App Lock är på. Ange din PIN-kod.
+Öppna appen på: 
+Auto (hårdvara först)
+Auto (matcha video)
+Auto — inbyggd först, Power (VLC) om det uppstår ett problem (bäst)
+B är inte inställt
+B måste vara efter A
+Säkerhetskopiering och återställning
+Återställ från säkerhetskopia
+Kunde inte spara säkerhetskopian
+Säkerhetskopian sparades
+Bokmärke (kom ihåg den här positionen)
+Ta bort bokmärke…
+Bokmärket togs bort
+Bokmärke tillagt: 
+Spela med inbyggd spelare
+Inbyggd — lätt, telefonens systemspelare
+Rensa cache (
+Cachen rensades
+Cast (skicka till TV)
+Kunde inte starta Cast-sökning: 
+Castar till: 
+Cast — var ska det spelas?
+Kraschlogg (endast på den här telefonen)
+Visa kraschlogg
+Skicka kraschlogg
+Skicka kraschlogg (du väljer vart)
+Ta bort kraschlogg
+Kraschloggen togs bort
+Med övertoning på blandas låtar i stället för uppspelning utan paus.
+Hitta DLNA / Nätverk
+Kunde inte ställa in fördröjning
+Spolning med dubbeltryck: 
+Motorn är inte redo än
+Ekvalisatorn på
+Kunde inte läsa mappen via FTP heller
+Fyll (täck skärmen)
+Fyll — täck skärmen (kanterna kan beskäras)
+Anpassa (originalförhållande)
+Anpassa — originalförhållande
+Gester (videospelare)
+Hårdvaruavkodning (mindre batteri)
+Historik och cache
+Skicka historik
+Historiken rensades
+Anpassa startskärmen
+Nästan alla format inkl. MKV/AVI/FLV/WMA/AC3/DTS, SMB/FTP/RTSP, Cast.\n
+Spara nätverksplats
+Nätverksmapp
+OpenSL ES (bättre på äldre telefoner)
+PASV misslyckades: 
+PIN-koden måste vara minst 4 siffror
+Aktivera App Lock med en PIN-kod
+Byt PIN-kod
+Ställ in PIN-kod
+Utan behörighet kan videor och låtar på den här telefonen inte visas. Onlinelänkar fungerar fortfarande.
+Ge behörighet
+Även utan behörighet kan du spela länkar från fliken Online nedan.
+Rotera med telefonen
+Spellistan är tom
+Spela spellista
+Ta bort spellistan?
+Ta bort spellista
+Lägg till i spellista
+Tillagd i spellista
+Spellistans namn
+Kunde inte starta Power-motorn: 
+Startar Power-motorn…
+Problem med Power-motorn
+Power-motor • Inga påtvingade annonser • Fungerar offline
+Power-motorn spelar MKV/AVI/FLV/WMA/AC3/DTS och SMB/FTP/RTSP-länkar. 
+Power-motorn spelar också SMB- / FTP- / RTSP-länkar, t.ex.\n
+Kunde inte ta skärmbild i Power-motorn
+Power-motorn kunde inte spela den, provar inbyggd spelare…
+Power-motorn startade inte, provar inbyggd spelare…
+Hittades inte via Power-motorn — provar direkt FTP…
+Den här filen/länken spelades inte i Power-motorn heller. Möjliga orsaker:\n
+Power — alla format/kodekar (VLC-motor)
+Detta är standard; i Auto-läge byter ett problem till Power-motorn av sig självt.\n
+Förinställningen ändrades — öppna dialogen igen för att se banden
+Kö (tryck för att spela, långtryck för att ta bort)
+Kön är tom
+Lägg till i slutet av kön
+Tillagd i kön
+Återställd
+Ange en SMB/FTP-serveradress och tryck på Bläddra för att utforska mappar och 
+Skärmen är låst — tryck på Lås upp för att öppna
+Ta skärmbild
+Kunde inte ta skärmbild
+Ingen video att ta skärmbild av
+Kunde inte spara skärmbild
+Skärmbild sparad: 
+Säkerhetskopiera Inställningar + Spellistor + Favoriter (JSON)
+Ge den från Inställningar
+Kunde inte dela
+Dela
+Största först
+Byt storlek
+Insomningstimer (återstår 
+Insomningstimern av
+Insomningstimer: musiken stoppades
+Insomningstimer: videon stoppades
+Mjukvaruavkodning (alla kodekar, mer batteri)
+Hastighet och tonhöjd
+Välj hastighet
+Sträck ut — fyll skärmen
+Undertextfördröjning (visa tidigare/senare)
+Undertextfördröjning (text tidigare/senare)
+Ändra undertextfördröjning
+Undertextens storlek / färg / position
+Undertextposition: 
+Undertexter på
+Undertexter på (
+Undertexter på: 
+Ladda undertextfil (.srt/.ass/.ssa/.vtt)
+Undertexter av
+Undertextfärg: 
+Undertextens textstorlek: 
+Söker efter TV- / Cast-enheter… (måste vara på samma Wi-Fi)
+Sparar taggar…
+Taggarna sparades inte, originalfilen är oförändrad.\nOrsak: 
+Taggar sparade (inuti filen)
+Tema / Färg
+Spårnummer
+Virtualiserare (surroundeffekt)
+YouTube-/Facebook-sidlänkar spelas inte — en direkt medialänk behövs.
+VM Player spelar
+VM Players videoljud
+Om VM Player
+Om VM Player (version, motor, licenser)
+Återställ zoom (nyp för att zooma)
+\n(dina video-/låtfiler räknas inte här)
+\nAppfiler (inställningar/spellistor/kraschlogg): 
+\nProvar inbyggd spelare…
+\n\nVarning: om länken innehåller ett lösenord sparas den på den här telefonen 
+\nOrsak: 
+\nExtern appmapp: 
+\nFörsök igen om du bara vill byta namn.
+\n• Är servern på och på samma Wi-Fi?
+\n• Är användarnamn/lösenord korrekta?
+Klistra in en https://…-länk
+Länken kopierades
+Ta bort länken?
+Inloggningen misslyckades: 
+du kan styra den från aviseringen
+sparad i privat lagring.
+s (ändra)
+Servern svarar inte
+den lämnar bara telefonen om du delar den.\n
+Taggverifieringen misslyckades (
+v2.1 eller senare. Power-motorns nativa bibliotek 
+Okänd
+Okänt album
+Okänd mapp
+Okänd artist
+Ljud 
+Ljudsynkroniseringsfördröjning
+Ljudsynkroniseringsfördröjning (ljud tidigare/senare)
+Inget ljudspår hittades
+Ljudspår: 
+Ljudet ändrades: 
+Välj ljudspråk (dubbelt ljud)
+Du kan bläddra genom att ange smb://… på fliken Online.
+Behörighet nekades, taggarna är oförändrade
+Behörighet nekades, informationen är oförändrad
+Prova en annan fil eller en korrekt direktlänk.
+Byt position (uppe/nere)
+Inga delvis sedda videor. Videor du stoppar mitt i visas här.
+Album
+Album: 
+Himmel
+Ställ in A först
+först uppfylla LGPL-villkoren (behåll licensmeddelanden, tillhandahåll bibliotekets källkod 
+Ange först en SMB/FTP-serveradress, t.ex. smb://192.168.0.10/Movies/
+Ange en länk först
+Spela en låt först
+Spela en låt först och öppna sedan ekvalisatorn
+Ange en länk ovan först
+Senaste länkar (tryck för att spela, långtryck för att ta bort)
+kontrollera att den är på och tryck sedan på Uppdatera. Om du känner till direktadressen, 
+Horisontell svepning för att spola
+VM Player behöver mediebehörighet för att visa videor och låtar på din telefon.\n\n
+Försök igen
+Min spellista
+Fler alternativ
+Fler alternativ — Power-motor
+Skärmbild stöds inte på den här Android-versionen
+Om den här appen någonsin görs offentlig (Play Store / offentlig nedladdning / försäljning), 
+Kunde inte casta till den här enheten
+används under den här licensen.\n
+Spara den här länken (nätverksplats)
+Den här behörigheten är bara för att lista videor/låtar på din telefon — ingen fil skickas någonstans.
+Den här spellistan är tom. Långtryck på ett objekt för att lägga till det i en spellista.
+Ta bort från den här spellistan
+Kunde inte ladda den här undertexten
+Kunde inte ladda den här undertextfilen
+Kunde inte spela det här ljudspåret
+Ingen .lrc-fil med samma namn hittades bredvid den här låten.\n
+Inga låtar hittades i den här genren.
+Den här filen är ingen VM Player-säkerhetskopia
+Kunde inte läsa låttext från den här filen (ange en .lrc)
+Kunde inte läsa undertexter från den här filen (ange .srt/.ass/.ssa/.vtt)
+Den här filen/länken spelas inte på den här telefonen. Möjliga orsaker:\n
+Kunde inte spela den här filen (kodeken kanske inte stöds)
+Kunde inte starta PiP på den här telefonen
+Spelas på den här telefonen
+Spela på den här telefonen
+Dölj den här mappen
+Dölj den här mappen (
+Ingenting hittades i den här mappen\n
+Inget separat ljudspår hittades i den här videon
+Den här videon har bara ett ljudspår: 
+Nästa låt tonas in innan den aktuella slutar. 
+En bildruta bakåt
+En bildruta framåt
+Söker efter DLNA/UPnP och nätverksdelningar på det här Wi-Fi-nätverket…
+Bara ett ljudspår: 
+Nuvarande PIN-kod
+Nuvarande PIN-kod är fel
+Ställ in A vid aktuell position (
+Ställ in B vid aktuell position (
+Bokmärke vid aktuell position (
+Ingenting har spelats än.
+Ingenting sparat än.
+Inga favoriter än. Långtryck på ett objekt för att lägga till det i Favoriter.
+Nu ändras de riktiga taggarna inuti filen 
+Ingenting före detta
+Spelas härnäst
+Spela härnäst
+Ingenting efter detta
+Vertikal svepning för ljusstyrka / volym
+Uppe
+Låg (ändras långsamt)
+Orange
+Ingenting hittades än. Se till att TV:n/NAS:en/datorn är på och på samma Wi-Fi, 
+Vilket bokmärke ska tas bort?
+Lägg till i vilken spellista?
+Ingen TV-/Cast-enhet hittades — kontrollera att TV:n är på och på samma Wi-Fi
+Ingen kraschlogg — goda nyheter
+Inga spellistor än. Skapa en med knappen nedan, eller långtryck på ett objekt.
+Inga påtvingade annonser • Fungerar offline • Engelskt / bengaliskt gränssnitt
+Ingen adress angiven.
+Inga genrer hittades. Om låtfiler har genreinformation visas den här.
+Inga dolda mappar. Långtryck på ett objekt för att dölja dess mapp.
+Ingen
+Mycket hög
+Kunde inte starta sökningen: 
+Söker… vänta en stund, resultaten visas i listan.
+Musik- / bakgrundsljudkontroller
+Musiken fortsätter spela med ekvalisator/låttext som förut.
+Tryck för att spela musik
+Musik spelas
+Musik spelas i bakgrunden — även om appen stängs eller skärmen är av.\nStyr den från aviseringen / låsskärmen.
+Musik — övertoning
+Läser låttaggar…
+Redigera låttaggar
+Kunde inte starta bläddringen: 
+Kan inte ta bort låten som spelas
+Kunde inte spela
+Kunde inte spela: 
+Kunde inte starta uppspelningen: 
+Exportera uppspelningshistorik (JSON-delning)
+Rensa uppspelningshistorik
+Ingenting att spela
+ artister
+ album
+ objekt
+ objekt (FTP)
+ hittades…
+ spellistor
+, undertextspår: 
+\n
+Avmarkera för att dölja ett avsnitt.
+fixa det och tryck på Uppdatera.
+Standardundertextspråk: 
+Standardhastighet: 
+Standardljudspråk: 
+Information
+Läser information…
+Informationen uppdaterades
+Kunde inte redigera information (ingen behörighet för den här filen)
+Kunde inte redigera information: 
+från
+De två PIN-koderna matchar inte
+Genre
+Ny PIN-kod (minst 4 siffror)
+Ange ny PIN-kod igen
+Namn (A-Z)
+Titel
+Namn (Z-A)
+Namnet får inte vara tomt
+Ange ett namn, t.ex. Hemdator / NAS
+Byt namn
+Redigera namn / information
+Redigera namn / information (metadata)
+Namn: 
+Nere
+Använd Upp/Ner för att ordna om avsnitten nedan; 
+Du kan välja en .lrc-fil själv.
+Blå
+Ta bort från Favoriter
+Borttagen från Favoriter
+Lägg till i Favoriter
+Tillagd i Favoriter
+Äldsta först
+Gå tillbaka
+Filen är tom eller oläsbar
+Kunde inte läsa filen
+Ingen filväljarapp hittades
+välj sedan en fil att spela. T.ex. smb://192.168.0.10/Movies/ 
+Mappen visas igen: 
+Bläddra i mapp
+Bläddra i mapp (SMB/FTP)
+Mappbläddring fungerar för SMB/FTP-adresser — för en direktlänk tryck på Spela
+Läser mapp… (servern måste vara på och på samma Wi-Fi)
+Mappen doldes. Du kan visa den igen från Inställningar.
+Mapp — tryck för att öppna
+Mapp: 
+Bildruta
+Bildruta för bildruta (medan pausad)
+Bildruta bakåt • Bildruta framåt
+Av (utan paus)
+eller ftp://user:password@192.168.0.10/
+bengali
+bengali (bn)
+Externa undertexter på (
+Skapa
+Lila
+Hög
+arrangemang osv.). Inga problem för personligt bruk på din egen telefon.
+Bakgrund
+Bakgrundsljud spelas
+Bakgrundsljud på — ljudet fortsätter på startskärmen eller när skärmen är av
+Bakgrundsljud på — ljudet fortsätter på startskärmen, 
+Bakgrundsljud av
+Kontroller för videoljud som spelas i bakgrunden
+Videomotor: 
+Videoinformation
+Fel PIN-kod — försök igen
+ min, musiken stoppas
+ min, stoppas
+kommer att tas bort. Låt-/videofiler tas inte bort.
+Återuppta där du slutade (automatisk återupptagning)
+Återupptogs där du slutade (
+Tillagd: 
+Byt färg
+Hastighet vid långtryck: 
+ rader)
+Röd
+Dolda mappar
+Laddar…
+Artist
+Artist: 
+Bara telefonens medieinformation (namn/artist) ändras, inte taggarna inuti filen. 
+Senast använda flik
+Ogiltig länk — måste börja med http://, https://, smb://, ftp:// eller rtsp://
+Alla låtar
+Alltid liggande
+Alltid stående
+Grön
+Längsta först
+Längd: 
+Ange en direkt video- / låt- / livesändningslänk (MP4, MKV, MP3, HLS .m3u8).\n
+Spela direkt
+Vit
+Senaste först
+År
+sekunder
+Sparade nätverksplatser (tryck för att spela, långtryck för att ta bort)
+Sparad
+Normal
+Normal (1x)
+Gul
+— Visa igen
+— ställ nu in B
+— ingen kraschlogg.
+• Inbyggd motor: Media3 ExoPlayer — telefonens hårdvara 
+dekodare, smidig upp till 4K; detta är standard, i Auto-läge 
+byter ett problem till Power-motorn av sig självt.
+• Kraschloggen stannar bara på den här telefonen — från Inställningar kan du själv 
+• JAudioTagger (redigering av låttaggar) — GNU Lesser General 
+• Om en nätverksplatslänk innehåller ett lösenord stannar den i appen 
+• Fel SMB/FTP-användarnamn/lösenord, eller servern är av\n
+• VM Players egen kod är en del av den här appen.\n\n
+• Är servern/datorn på? På samma Wi-Fi?\n
+• Är användarnamn/lösenord korrekta? (smb://user:password@host/Share/)\n
+• Onlinelänken är fel, har gått ut eller är ingen direkt medialänk\n
+• Ingen internetanslutning
+• Ingen internetanslutning\n\n
+• Inget konto behövs, ingen data skickas någonstans.\n
+• Uppdateringskontrollen frågar bara GitHub om en nyare version finns; 
+den kan stängas av i Inställningar.\n
+• Musik: egen förgrundstjänst — ekvalisator, låttext, 
+• Filen är skadad eller en ofullständig nedladdning\n
+• Är mappen delad?\n
+• Videokodek (t.ex. vissa MKV- / AC3-DTS-ljud) stöds inte på telefonen\n
+• Långtryck för fler alternativ
+Förinställning: 
+Basförstärkning
+Hastighet: %.2fx
+Tonhöjd: %.2fx
+A-B
+Undertextfördröjning: 
+Undertextstil
+Undertextstorlek: 
+Bildförhållande
+Insomningstimer
+Sträck ut
+A-B-upprepning: 
+A-B-upprepning: A=
+Bokmärke
+VM Player 
+Fördröjning: 
+Motor: Power (libVLC 
+Inbyggd spelare
+Motor
+Licensmeddelande
+Sekretess
+Tema
+Accentfärg
+Standardhastighet
+Övertoning
+Undertextens textstorlek
+Cyan
+Spolning med dubbeltryck
+Svepkänslighet
+Hastighetsökning vid långtryck
+Visa igen
+Spellista
+Utseende
+Anpassad färg
+Välj tema
+Välj språk
+Sök språk
+Färger
+Röda
+Orange nyanser
+Gula
+Gröna
+Turkosa
+Blåa
+Lila
+Rosa
+Bruna
+Neutrala
+Hexfärg
+Använd
+Förhandsvisning
+Midnatt
+AMOLED-svart
+Neonring
+Hav
+Solnedgång
+Skog
+Kungligt lila
+Karminröd
+Gyllene
+Sakurarosa
+Isljus
+Pappersljus
+Ogiltig hexfärg
+Tryck på en färg för att använda den
+Din egen färg
+Nyans
+Mättnad
+Ljusstyrka

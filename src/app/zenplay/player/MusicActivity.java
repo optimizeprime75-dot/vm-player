@@ -68,6 +68,7 @@ public class MusicActivity extends Activity {
         super.onCreate(savedInstanceState);
         CrashLog.install(this);
         Ui.init(this);
+        Ui.applyDirection(this);
         builtSignature = Ui.themeSignature(this);
         store = new Store(this);
         ScrollView scroll = new ScrollView(this);

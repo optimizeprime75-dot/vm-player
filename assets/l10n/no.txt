@@ -1,0 +1,646 @@
+Video
+Musikk
+Nett
+Innstillinger
+Søk videoer…
+Søk sanger eller artister…
+Alle
+Favoritter
+Fortsett
+Nylige
+Nylig lagt til
+Mest spilt
+Mapper
+Spillelister
+Album
+Artister
+Sjangre
+Sorter
+Rutenett
+Liste
+ videoer
+ sanger
+Ingen videoer funnet.
+Ingen sanger funnet.
+Spill av
+Pause
+Forrige
+Neste
+Tilbake
+OK
+Avbryt
+Slett
+Ny spilleliste
+Kø
+Sangtekst
+Ekvalisator
+Innsovningstimer
+Hastighet/Tonehøyde
+Lysstyrke
+Volum
+Lås
+Lås opp
+Mer
+Roter skjermen
+Bilde i bilde
+Cast til TV
+Bland
+Gjenta
+Undertekster
+Undertekstlinjer
+Søk i dialog…
+Tilbake til gjeldende linje
+linjer
+Ingen dialog funnet
+Videomotor
+4K-ytelsesmodus
+Auto (på for 4K-video)
+Alltid på
+Av
+Tunnelering (4K, eksperimentell)
+Jevnere 4K på noen telefoner; hold av hvis problemer oppstår
+Maskinvaredekoder
+Programvaredekoder
+Tapte bilderuter
+Bufret
+Innebygd motor (Media3 ExoPlayer, maskinvaredekoding)
+Denne videoen kunne ikke spilles i den innebygde spilleren, byttet til Power-motoren (VLC)
+Kunne ikke bytte motor, blir i denne spilleren
+Last først en undertekstfil
+Lydspor
+Bakgrunnslyd
+Spol tilbake
+Spol frem
+Avspillingshastighet
+Oppdater
+Lim inn
+Lagre
+Bla gjennom mapper
+Finn DLNA
+A-B-gjentakelse
+Språk
+Rapporter et problem
+Sikker modus: Power-motoren krasjet sist, så den innebygde spilleren brukes. Du kan aktivere Power igjen i Innstillinger.
+Ingenting spilles.\nVelg en sang på Musikk-fanen.
+Sett albumomslag
+Albumomslag
+Bytt bilde
+Sett bilde
+Fjern bilde
+Ingen albumomslag
+Bildet endres bare når du lagrer.
+Fjerne albumomslaget?
+Bildet fjernes fra sangfilen når du lagrer.
+Albumomslaget ble lagret
+Albumomslaget ble fjernet
+Bildet ble ikke lagret, originalfilen er uendret.
+Albumomslag kan ikke settes for dette formatet. Bruk en MP3-, FLAC-, M4A- eller OGG-sang.
+Å sette albumomslag krever Android 8 eller nyere.
+Kunne ikke lese det bildet, velg et annet.
+Ingen bildeendring å lagre.
+Leser albumomslag…
+Lagrer albumomslag…
+Tillatelse nektet, bildet er uendret.
+Ingen skrivetillatelse for denne filen, bildet kunne ikke endres.
+Bildeverifiseringen mislyktes
+Årsak: 
+Kunne ikke lese tagger: 
+Kunne ikke åpne tillatelsesskjermen
+Kunne ikke skrive filen
+Last ned
+Nedlastinger
+Laster ned
+Nedlastingen startet
+Nedlastingen er ferdig
+Nedlastingen mislyktes
+Nedlastingen ble avbrutt
+Venter
+Prøv igjen
+Kopier lenke
+Åpne
+Trykk for å spille
+SMB-nedlasting støttes ikke ennå, strøm den i stedet.
+Denne direktesendingen kan ikke lastes ned, strøm den i stedet.
+Denne lenken kan ikke lastes ned. Gi en direkte fillenke.
+Denne filen lastes allerede ned
+Ingen nedlastinger ennå. Last ned fra en nettverksmappe eller en nettlenke.
+Lagret i Download-mappen
+Slette nedlastet fil?
+Filen slettes fra denne telefonen.
+Nedlastet fil ble slettet
+Kunne ikke slette filen
+Filen er ikke lenger tilgjengelig
+Nedlastingsfremdrift og resultater
+Se etter oppdateringer
+Se etter oppdateringer automatisk
+Én gang om dagen, varsler bare når en ny versjon er ute
+Ser etter oppdateringer…
+Du har allerede den nyeste versjonen
+Oppdatering tilgjengelig
+Nåværende versjon: 
+Ny versjon: 
+Størrelse: 
+Last ned og installer
+Senere
+Laster ned oppdateringen…
+Verifiserer nedlastingen…
+Ingen internettforbindelse. Kontroller forbindelsen og prøv igjen.
+For mange kontroller nå, prøv igjen senere.
+Kunne ikke se etter oppdateringer. Prøv igjen.
+Oppdateringsfilen ble ikke funnet.
+Nedlastingen av oppdateringen mislyktes. Prøv igjen.
+Den nedlastede filen besto ikke verifiseringen, så den ble ikke installert. Prøv igjen.
+Å installere oppdateringen krever Android-tillatelse. Tillat den for VM Player på neste skjerm, kom tilbake og prøv igjen.
+Åpne innstillinger
+Installer nå
+Oppdateringen er lastet ned og klar til å installeres
+(VLC-motor) — programvaredekoding, 
+(i appens private lagring). Vær forsiktig når du gir telefonen til noen andre.
+(synlig i andre spillere også). La stå tomt for å tømme det feltet. 
+(på)
+(gjenstår 
+gjenstår 
+Bilderute tilbake / Bilderute frem
+v2.2 eller senere. Power-motorens native bibliotek 
+(normal)
+, sett B
+Velg .lrc-fil
+A satt — sett nå B
+A satt: 
+A-B-gjentakelse (gjenta en del)
+A-B-gjentakelse av
+A-B på: 
+Slå av A-B
+Slå av A-B (nå 
+AAudio (lavere forsinkelse på nyere telefoner)
+Om og rapporter et problem
+Trykk Tillat hvis Android ber om tillatelse.
+App Lock ble slått på
+Slå av App Lock
+App Lock ble slått av
+App Lock er på. Skriv inn PIN-koden din.
+Åpne appen på: 
+Auto (maskinvare først)
+Auto (tilpass video)
+Auto — innebygd først, Power (VLC) hvis det oppstår et problem (best)
+B er ikke satt
+B må være etter A
+Sikkerhetskopiering og gjenoppretting
+Gjenopprett fra sikkerhetskopi
+Kunne ikke lagre sikkerhetskopien
+Sikkerhetskopien ble lagret
+Bokmerke (husk denne posisjonen)
+Slett bokmerke…
+Bokmerket ble slettet
+Bokmerke lagt til: 
+Spill med innebygd spiller
+Innebygd — lett, telefonens systemspiller
+Tøm hurtigbuffer (
+Hurtigbufferen ble tømt
+Cast (send til TV)
+Kunne ikke starte Cast-søk: 
+Caster til: 
+Cast — hvor skal det spilles?
+Krasjlogg (bare på denne telefonen)
+Se krasjlogg
+Send krasjlogg
+Send krasjlogg (du velger hvor)
+Slett krasjlogg
+Krasjloggen ble slettet
+Med overtoning på blandes sanger i stedet for avspilling uten pause.
+Finn DLNA / Nettverk
+Kunne ikke sette forsinkelse
+Spoling med dobbelttrykk: 
+Motoren er ikke klar ennå
+Ekvalisatoren på
+Kunne ikke lese mappen via FTP heller
+Fyll (dekk skjermen)
+Fyll — dekk skjermen (kanter kan beskjæres)
+Tilpass (originalforhold)
+Tilpass — originalforhold
+Bevegelser (videospiller)
+Maskinvaredekoding (mindre batteri)
+Historikk og hurtigbuffer
+Send historikk
+Historikken ble tømt
+Tilpass startskjermen
+Nesten alle formater inkl. MKV/AVI/FLV/WMA/AC3/DTS, SMB/FTP/RTSP, Cast.\n
+Lagre nettverkssted
+Nettverksmappe
+OpenSL ES (bedre på eldre telefoner)
+PASV mislyktes: 
+PIN-koden må være minst 4 sifre
+Slå på App Lock med en PIN-kode
+Bytt PIN-kode
+Sett PIN-kode
+Uten tillatelse kan videoer og sanger på denne telefonen ikke vises. Nettlenker fungerer fortsatt.
+Gi tillatelse
+Selv uten tillatelse kan du spille lenker fra Nett-fanen nedenfor.
+Roter med telefonen
+Spillelisten er tom
+Spill spilleliste
+Slette spillelisten?
+Slett spilleliste
+Legg til i spilleliste
+Lagt til i spilleliste
+Spillelistens navn
+Kunne ikke starte Power-motoren: 
+Starter Power-motoren…
+Problem med Power-motoren
+Power-motor • Ingen tvungne annonser • Fungerer uten nett
+Power-motoren spiller MKV/AVI/FLV/WMA/AC3/DTS og SMB/FTP/RTSP-lenker. 
+Power-motoren spiller også SMB- / FTP- / RTSP-lenker, f.eks.\n
+Kunne ikke ta skjermbilde i Power-motoren
+Power-motoren kunne ikke spille den, prøver innebygd spiller…
+Power-motoren startet ikke, prøver innebygd spiller…
+Ikke funnet via Power-motoren — prøver direkte FTP…
+Denne filen/lenken ble ikke spilt i Power-motoren heller. Mulige årsaker:\n
+Power — alle formater/kodeker (VLC-motor)
+Dette er standarden; i Auto-modus bytter et problem til Power-motoren av seg selv.\n
+Forhåndsinnstillingen ble endret — åpne dialogen igjen for å se båndene
+Kø (trykk for å spille, langtrykk for å fjerne)
+Køen er tom
+Legg til på slutten av køen
+Lagt til i køen
+Gjenopprettet
+Skriv inn en SMB/FTP-serveradresse og trykk Bla gjennom for å utforske mapper og 
+Skjermen er låst — trykk Lås opp for å åpne
+Ta skjermbilde
+Kunne ikke ta skjermbilde
+Ingen video å ta skjermbilde av
+Kunne ikke lagre skjermbilde
+Skjermbilde lagret: 
+Sikkerhetskopier Innstillinger + Spillelister + Favoritter (JSON)
+Gi den fra Innstillinger
+Kunne ikke dele
+Del
+Største først
+Bytt størrelse
+Innsovningstimer (gjenstår 
+Innsovningstimeren av
+Innsovningstimer: musikken stoppet
+Innsovningstimer: videoen stoppet
+Programvaredekoding (alle kodeker, mer batteri)
+Hastighet og tonehøyde
+Velg hastighet
+Strekk ut — fyll skjermen
+Undertekstforsinkelse (vis tidligere/senere)
+Undertekstforsinkelse (tekst tidligere/senere)
+Endre undertekstforsinkelse
+Undertekstens størrelse / farge / posisjon
+Undertekstposisjon: 
+Undertekster på
+Undertekster på (
+Undertekster på: 
+Last undertekstfil (.srt/.ass/.ssa/.vtt)
+Undertekster av
+Undertekstfarge: 
+Undertekstens tekststørrelse: 
+Søker etter TV- / Cast-enheter… (må være på samme Wi-Fi)
+Lagrer tagger…
+Taggene ble ikke lagret, originalfilen er uendret.\nÅrsak: 
+Tagger lagret (inne i filen)
+Tema / Farge
+Spornummer
+Virtualiserer (surroundeffekt)
+YouTube-/Facebook-sidelenker spilles ikke — en direkte medielenke trengs.
+VM Player spiller
+VM Players videolyd
+Om VM Player
+Om VM Player (versjon, motor, lisenser)
+Tilbakestill zoom (knip for å zoome)
+\n(video-/sangfilene dine telles ikke her)
+\nAppfiler (innstillinger/spillelister/krasjlogg): 
+\nPrøver innebygd spiller…
+\n\nAdvarsel: hvis lenken inneholder et passord, lagres den på denne telefonen 
+\nÅrsak: 
+\nEkstern appmappe: 
+\nPrøv igjen hvis du bare vil gi nytt navn.
+\n• Er serveren på og på samme Wi-Fi?
+\n• Er brukernavn/passord riktige?
+Lim inn en https://…-lenke
+Lenken ble kopiert
+Slette lenken?
+Innloggingen mislyktes: 
+du kan styre den fra varselet
+lagret i privat lagring.
+s (endre)
+Serveren svarer ikke
+den forlater bare telefonen hvis du deler den.\n
+Taggverifiseringen mislyktes (
+v2.1 eller senere. Power-motorens native bibliotek 
+Ukjent
+Ukjent album
+Ukjent mappe
+Ukjent artist
+Lyd 
+Lydsynkroniseringsforsinkelse
+Lydsynkroniseringsforsinkelse (lyd tidligere/senere)
+Ingen lydspor funnet
+Lydspor: 
+Lyden ble endret: 
+Velg lydspråk (dobbelt lyd)
+Du kan bla ved å skrive smb://… på Nett-fanen.
+Tillatelse nektet, taggene er uendret
+Tillatelse nektet, informasjonen er uendret
+Prøv en annen fil eller en riktig direktelenke.
+Bytt posisjon (øverst/nederst)
+Ingen delvis sette videoer. Videoer du stopper midtveis vises her.
+Album
+Album: 
+Himmel
+Sett A først
+først oppfylle LGPL-vilkårene (behold lisensmerknader, gi bibliotekets kildekode 
+Skriv først inn en SMB/FTP-serveradresse, f.eks. smb://192.168.0.10/Movies/
+Skriv inn en lenke først
+Spill en sang først
+Spill en sang først, åpne deretter ekvalisatoren
+Skriv inn en lenke ovenfor først
+Nylige lenker (trykk for å spille, langtrykk for å slette)
+kontroller at den er på, trykk deretter Oppdater. Hvis du kjenner direktadressen, 
+Horisontal sveip for å spole
+VM Player trenger medietillatelse for å vise videoer og sanger på telefonen din.\n\n
+Prøv igjen
+Min spilleliste
+Flere alternativer
+Flere alternativer — Power-motor
+Skjermbilde støttes ikke på denne Android-versjonen
+Hvis denne appen noen gang gjøres offentlig (Play Store / offentlig nedlasting / salg), 
+Kunne ikke caste til denne enheten
+brukes under denne lisensen.\n
+Lagre denne lenken (nettverkssted)
+Denne tillatelsen er bare for å liste videoer/sanger på telefonen din — ingen fil sendes noe sted.
+Denne spillelisten er tom. Langtrykk på et element for å legge det til i en spilleliste.
+Fjern fra denne spillelisten
+Kunne ikke laste denne underteksten
+Kunne ikke laste denne undertekstfilen
+Kunne ikke spille dette lydsporet
+Ingen .lrc-fil med samme navn ble funnet ved siden av denne sangen.\n
+Ingen sanger funnet i denne sjangeren.
+Denne filen er ikke en VM Player-sikkerhetskopi
+Kunne ikke lese sangtekst fra denne filen (gi en .lrc)
+Kunne ikke lese undertekster fra denne filen (gi .srt/.ass/.ssa/.vtt)
+Denne filen/lenken spilles ikke på denne telefonen. Mulige årsaker:\n
+Kunne ikke spille denne filen (kodeken støttes kanskje ikke)
+Kunne ikke starte PiP på denne telefonen
+Spilles på denne telefonen
+Spill på denne telefonen
+Skjul denne mappen
+Skjul denne mappen (
+Ingenting funnet i denne mappen\n
+Ingen separat lydspor funnet i denne videoen
+Denne videoen har bare ett lydspor: 
+Neste sang tones inn før den nåværende slutter. 
+Én bilderute tilbake
+Én bilderute frem
+Søker etter DLNA/UPnP og nettverksdelinger på dette Wi-Fi-nettverket…
+Bare ett lydspor: 
+Nåværende PIN-kode
+Nåværende PIN-kode er feil
+Sett A ved nåværende posisjon (
+Sett B ved nåværende posisjon (
+Bokmerke ved nåværende posisjon (
+Ingenting er spilt ennå.
+Ingenting lagret ennå.
+Ingen favoritter ennå. Langtrykk på et element for å legge det til i Favoritter.
+Nå endres de ekte taggene inne i filen 
+Ingenting før dette
+Spilles neste
+Spill neste
+Ingenting etter dette
+Vertikal sveip for lysstyrke / volum
+Øverst
+Lav (endres sakte)
+Oransje
+Ingenting funnet ennå. Sørg for at TV-en/NAS-en/PC-en er på og på samme Wi-Fi, 
+Hvilket bokmerke skal slettes?
+Legg til i hvilken spilleliste?
+Ingen TV-/Cast-enhet funnet — kontroller at TV-en er på og på samme Wi-Fi
+Ingen krasjlogg — gode nyheter
+Ingen spillelister ennå. Opprett en med knappen nedenfor, eller langtrykk på et element.
+Ingen tvungne annonser • Fungerer uten nett • Engelsk / bengalsk grensesnitt
+Ingen adresse gitt.
+Ingen sjangre funnet. Hvis sangfiler har sjangerinfo, vises den her.
+Ingen skjulte mapper. Langtrykk på et element for å skjule mappen.
+Ingen
+Svært høy
+Kunne ikke starte søket: 
+Søker… vent litt, resultatene vises i listen.
+Musikk- / bakgrunnslydkontroller
+Musikken fortsetter å spille med ekvalisator/sangtekst som før.
+Trykk for å spille musikk
+Musikk spilles
+Musikk spilles i bakgrunnen — selv om appen lukkes eller skjermen er av.\nStyr den fra varselet / låseskjermen.
+Musikk — overtoning
+Leser sangtagger…
+Rediger sangtagger
+Kunne ikke starte blaing: 
+Kan ikke fjerne sangen som spilles
+Kunne ikke spille
+Kunne ikke spille: 
+Kunne ikke starte avspillingen: 
+Eksporter avspillingshistorikk (JSON-deling)
+Tøm avspillingshistorikk
+Ingenting å spille
+ artister
+ album
+ elementer
+ elementer (FTP)
+ funnet…
+ spillelister
+, undertekstspor: 
+\n
+Fjern avkrysning for å skjule en del.
+fiks det og trykk Oppdater.
+Standard undertekstspråk: 
+Standardhastighet: 
+Standard lydspråk: 
+Informasjon
+Leser informasjon…
+Informasjonen ble oppdatert
+Kunne ikke redigere informasjon (ingen tillatelse for denne filen)
+Kunne ikke redigere informasjon: 
+fra
+De to PIN-kodene samsvarer ikke
+Sjanger
+Ny PIN-kode (minst 4 sifre)
+Skriv inn ny PIN-kode igjen
+Navn (A-Z)
+Tittel
+Navn (Z-A)
+Navnet kan ikke være tomt
+Gi et navn, f.eks. Hjemme-PC / NAS
+Gi nytt navn
+Rediger navn / informasjon
+Rediger navn / informasjon (metadata)
+Navn: 
+Nederst
+Bruk Opp/Ned for å ordne delene nedenfor på nytt; 
+Du kan velge en .lrc-fil selv.
+Blå
+Fjern fra Favoritter
+Fjernet fra Favoritter
+Legg til i Favoritter
+Lagt til i Favoritter
+Eldste først
+Gå tilbake
+Filen er tom eller uleselig
+Kunne ikke lese filen
+Ingen filvelgerapp funnet
+velg deretter en fil å spille. F.eks. smb://192.168.0.10/Movies/ 
+Mappen vises igjen: 
+Bla gjennom mappe
+Bla gjennom mappe (SMB/FTP)
+Mappeblaing fungerer for SMB/FTP-adresser — for en direktelenke trykk Spill av
+Leser mappe… (serveren må være på og på samme Wi-Fi)
+Mappen ble skjult. Du kan vise den igjen fra Innstillinger.
+Mappe — trykk for å åpne
+Mappe: 
+Bilderute
+Bilderute for bilderute (mens pauset)
+Bilderute tilbake • Bilderute frem
+Av (uten pause)
+eller ftp://user:password@192.168.0.10/
+bengali
+bengali (bn)
+Eksterne undertekster på (
+Opprett
+Lilla
+Høy
+arrangementer osv.). Ingen problem for personlig bruk på din egen telefon.
+Bakgrunn
+Bakgrunnslyd spilles
+Bakgrunnslyd på — lyden fortsetter på startskjermen eller når skjermen er av
+Bakgrunnslyd på — lyden fortsetter på startskjermen, 
+Bakgrunnslyd av
+Kontroller for videolyd som spilles i bakgrunnen
+Videomotor: 
+Videoinformasjon
+Feil PIN-kode — prøv igjen
+ min, musikken stopper
+ min, stopper
+vil bli slettet. Sang-/videofiler slettes ikke.
+Fortsett der du stoppet (automatisk fortsettelse)
+Fortsatte der du stoppet (
+Lagt til: 
+Bytt farge
+Hastighet ved langtrykk: 
+ linjer)
+Rød
+Skjulte mapper
+Laster…
+Artist
+Artist: 
+Bare telefonens medieinformasjon (navn/artist) endres, ikke taggene inne i filen. 
+Sist brukte fane
+Ugyldig lenke — må starte med http://, https://, smb://, ftp:// eller rtsp://
+Alle sanger
+Alltid liggende
+Alltid stående
+Grønn
+Lengste først
+Varighet: 
+Gi en direkte video- / sang- / direktesendingslenke (MP4, MKV, MP3, HLS .m3u8).\n
+Spill direkte
+Hvit
+Nyeste først
+År
+sekunder
+Lagrede nettverkssteder (trykk for å spille, langtrykk for å slette)
+Lagret
+Normal
+Normal (1x)
+Gul
+— Vis igjen
+— sett nå B
+— ingen krasjlogg.
+• Innebygd motor: Media3 ExoPlayer — telefonens maskinvare 
+dekoder, jevn opp til 4K; dette er standarden, i Auto-modus 
+bytter et problem til Power-motoren av seg selv.
+• Krasjloggen blir bare på denne telefonen — fra Innstillinger kan du selv 
+• JAudioTagger (redigering av sangtagger) — GNU Lesser General 
+• Hvis en nettverksstedlenke inneholder et passord, blir den i appen 
+• Feil SMB/FTP-brukernavn/passord, eller serveren er av\n
+• VM Players egen kode er en del av denne appen.\n\n
+• Er serveren/PC-en på? På samme Wi-Fi?\n
+• Er brukernavn/passord riktige? (smb://user:password@host/Share/)\n
+• Nettlenken er feil, utløpt eller ikke en direkte medielenke\n
+• Ingen internettforbindelse
+• Ingen internettforbindelse\n\n
+• Ingen konto trengs, ingen data sendes noe sted.\n
+• Oppdateringskontrollen spør bare GitHub om en nyere versjon finnes; 
+den kan slås av i Innstillinger.\n
+• Musikk: egen forgrunnstjeneste — ekvalisator, sangtekst, 
+• Filen er skadet eller en ufullstendig nedlasting\n
+• Er mappen delt?\n
+• Videokodek (f.eks. noen MKV- / AC3-DTS-lyd) støttes ikke på telefonen\n
+• Langtrykk for flere alternativer
+Forhåndsinnstilling: 
+Bassforsterkning
+Hastighet: %.2fx
+Tonehøyde: %.2fx
+A-B
+Undertekstforsinkelse: 
+Undertekststil
+Undertekststørrelse: 
+Sideforhold
+Innsovningstimer
+Strekk ut
+A-B-gjentakelse: 
+A-B-gjentakelse: A=
+Bokmerke
+VM Player 
+Forsinkelse: 
+Motor: Power (libVLC 
+Innebygd spiller
+Motor
+Lisensmerknad
+Personvern
+Tema
+Aksentfarge
+Standardhastighet
+Overtoning
+Undertekstens tekststørrelse
+Cyan
+Spoling med dobbelttrykk
+Sveipefølsomhet
+Hastighetsøkning ved langtrykk
+Vis igjen
+Spilleliste
+Utseende
+Tilpasset farge
+Velg tema
+Velg språk
+Søk språk
+Farger
+Røde
+Oransje nyanser
+Gule
+Grønne
+Turkis
+Blå
+Lilla
+Rosa
+Brune
+Nøytrale
+Hex-farge
+Bruk
+Forhåndsvisning
+Midnatt
+AMOLED-svart
+Neonring
+Hav
+Solnedgang
+Skog
+Kongelig lilla
+Karminrød
+Gylden
+Sakurarosa
+Islys
+Papirlys
+Ugyldig hex-farge
+Trykk på en farge for å bruke den
+Din egen farge
+Fargetone
+Metning
+Lysstyrke

@@ -1,0 +1,646 @@
+Video
+Music
+Online
+Settings
+Search videos…
+Search songs or artists…
+All
+Favorites
+Continue
+Recent
+Recently Added
+Most Played
+Folders
+Playlists
+Albums
+Artists
+Genres
+Sort
+Grid
+List
+ videos
+ songs
+No videos found.
+No songs found.
+Play
+Pause
+Previous
+Next
+Back
+OK
+Cancel
+Delete
+New Playlist
+Queue
+Lyrics
+Equalizer
+Sleep Timer
+Speed/Pitch
+Brightness
+Volume
+Lock
+Unlock
+More
+Rotate screen
+Picture in Picture
+Cast to TV
+Shuffle
+Repeat
+Subtitles
+Subtitle lines
+Search dialogue…
+Back to current line
+lines
+No dialogue found
+Video engine
+4K performance mode
+Auto (on for 4K video)
+Always on
+Off
+Tunneling (4K, experimental)
+Smoother 4K on some phones; keep off if problems appear
+Hardware decoder
+Software decoder
+Dropped frames
+Buffered
+Built-in engine (Media3 ExoPlayer, hardware decoding)
+This video would not play in the Built-in player, switched to the Power engine (VLC)
+Could not switch engine, staying in this player
+Load a subtitle file first
+Audio track
+Background audio
+Rewind
+Forward
+Playback speed
+Refresh
+Paste
+Save
+Browse folders
+Find DLNA
+A-B Repeat
+Language
+Report a problem
+Safe mode: the Power engine crashed last time, so the Built-in player is in use. You can re-enable Power in Settings.
+Nothing playing.\nPick a song from the Music tab.
+Set album art
+Album art
+Change picture
+Set picture
+Remove picture
+No album art
+The picture changes only when you save.
+Remove album art?
+The picture will be removed from the song file when you save.
+Album art saved
+Album art removed
+Picture not saved, original file unchanged.
+Album art cannot be set for this format. Use an MP3, FLAC, M4A or OGG song.
+Setting album art needs Android 8 or newer.
+Could not read that picture, choose another.
+No picture change to save.
+Reading album art…
+Saving album art…
+Permission denied, picture unchanged.
+No write permission for this file, picture could not be changed.
+Picture verification failed
+Reason: 
+Could not read tags: 
+Could not open permission screen
+Could not write file
+Download
+Downloads
+Downloading
+Download started
+Download complete
+Download failed
+Download cancelled
+Waiting
+Retry
+Copy link
+Open
+Tap to play
+SMB download is not supported yet, stream it instead.
+This live stream cannot be downloaded, stream it instead.
+This link cannot be downloaded. Give a direct file link.
+This file is already downloading
+No downloads yet. Download from a network folder or an online link.
+Saved in the Download folder
+Delete downloaded file?
+The file will be deleted from this phone.
+Downloaded file deleted
+Could not delete the file
+The file is no longer available
+Download progress and results
+Check for updates
+Check updates automatically
+Once a day, only tells you when a new version is out
+Checking for updates…
+You already have the latest version
+Update available
+Current version: 
+New version: 
+Size: 
+Download and install
+Later
+Downloading the update…
+Verifying the download…
+No internet connection. Check your connection and try again.
+Too many checks for now, please try again later.
+Could not check for updates. Please try again.
+The update file was not found.
+The update download failed. Please try again.
+The downloaded file did not pass verification, so it was not installed. Please try again.
+Installing the update needs Android permission. Allow it for VM Player on the next screen, come back, and try again.
+Open settings
+Install now
+Update downloaded and ready to install
+(VLC engine) — software decoding, 
+(in the app private storage). Be careful when handing your phone to someone else.
+(visible in other players too). Leave empty to clear that field. 
+(on)
+(remaining 
+remaining 
+Frame back / Frame forward
+v2.2 or later. The Power engine native library 
+(normal)
+, set B
+Choose .lrc file
+A set — now set B
+A set: 
+A-B Repeat (loop a section)
+A-B Repeat off
+A-B on: 
+Turn off A-B
+Turn off A-B (now 
+AAudio (lower delay on newer phones)
+About and report a problem
+Tap Allow if Android asks for permission.
+App Lock turned on
+Turn off App Lock
+App Lock turned off
+App Lock is on. Enter your PIN.
+Open app on: 
+Auto (hardware first)
+Auto (match video)
+Auto — Built-in first, Power (VLC) if there is a problem (best)
+B is not set
+B must be after A
+Backup and Restore
+Restore from backup
+Could not save backup
+Backup saved
+Bookmark (remember this position)
+Delete bookmark…
+Bookmark deleted
+Bookmark added: 
+Play with Built-in player
+Built-in — light, phone system player
+Clear cache (
+Cache cleared
+Cast (send to TV)
+Could not start Cast search: 
+Casting to: 
+Cast — play where?
+Crash log (only on this phone)
+View crash log
+Send crash log
+Send crash log (you choose where)
+Delete crash log
+Crash log deleted
+With crossfade on, songs blend instead of gapless playback.
+Find DLNA / Network
+Could not set delay
+Double-tap seek: 
+Engine is not ready yet
+Equalizer on
+Could not read the folder over FTP either
+Fill (cover screen)
+Fill — cover screen (edges may crop)
+Fit (original ratio)
+Fit — original ratio
+Gestures (video player)
+Hardware decoding (less battery)
+History and Cache
+Send history
+History cleared
+Customize Home
+Almost every format incl. MKV/AVI/FLV/WMA/AC3/DTS, SMB/FTP/RTSP, Cast.\n
+Save network location
+Network folder
+OpenSL ES (better on older phones)
+PASV failed: 
+PIN must be at least 4 digits
+Turn on App Lock with a PIN
+Change PIN
+Set PIN
+Without permission, videos and songs on this phone cannot be shown. Online links still work.
+Grant permission
+Even without permission, you can play links from the Online tab below.
+Rotate with phone
+Playlist is empty
+Play playlist
+Delete playlist?
+Delete playlist
+Add to playlist
+Added to playlist
+Playlist name
+Could not start Power engine: 
+Starting Power engine…
+Power engine problem
+Power engine • No forced ads • Offline friendly
+Power engine plays MKV/AVI/FLV/WMA/AC3/DTS and SMB/FTP/RTSP links. 
+Power engine also plays SMB / FTP / RTSP links, e.g.\n
+Could not take screenshot in Power engine
+Power engine could not play it, trying Built-in player…
+Power engine did not start, trying Built-in player…
+Not found via Power engine — trying direct FTP…
+This file/link did not play in Power engine either. Possible reasons:\n
+Power — all formats/codecs (VLC engine)
+This is the default; in Auto mode a problem switches to the Power engine by itself.\n
+Preset changed — reopen the dialog to see bands
+Queue (tap to play, long-press to remove)
+Queue is empty
+Add to end of queue
+Added to queue
+Restored
+Enter an SMB/FTP server address and tap Browse to explore folders and 
+Screen locked — tap Unlock to open
+Take screenshot
+Could not take screenshot
+No video to screenshot
+Could not save screenshot
+Screenshot saved: 
+Back up Settings + Playlists + Favorites (JSON)
+Grant it from Settings
+Could not share
+Share
+Largest first
+Change size
+Sleep timer (remaining 
+Sleep timer off
+Sleep timer: music stopped
+Sleep timer: video stopped
+Software decoding (all codecs, more battery)
+Speed and Pitch
+Choose speed
+Stretch — fill screen
+Subtitle delay (show earlier/later)
+Subtitle delay (text earlier/later)
+Change subtitle delay
+Subtitle size / color / position
+Subtitle position: 
+Subtitles on
+Subtitles on (
+Subtitles on: 
+Load subtitle file (.srt/.ass/.ssa/.vtt)
+Subtitles off
+Subtitle color: 
+Subtitle text size: 
+Searching for TV / Cast devices… (must be on same Wi-Fi)
+Saving tags…
+Tags not saved, original file unchanged.\nReason: 
+Tags saved (inside the file)
+Theme / Color
+Track number
+Virtualizer (surround effect)
+YouTube/Facebook page links will not play — a direct media link is needed.
+VM Player is playing
+VM Player video audio
+About VM Player
+About VM Player (version, engine, licenses)
+Reset zoom (pinch to zoom)
+\n(your video/song files are not counted here)
+\nApp files (settings/playlists/crash log): 
+\nTrying Built-in player…
+\n\nWarning: if the link contains a password, it will be saved on this phone 
+\nReason: 
+\nExternal app folder: 
+\nTry again if you only want to rename.
+\n• Is the server on and on the same Wi-Fi?
+\n• Are the user/password correct?
+Paste an https://… link
+Link copied
+Delete link?
+Login failed: 
+you can control it from the notification
+saved in private storage.
+s (change)
+Server is not responding
+it only leaves the phone if you share it.\n
+Tag verification failed (
+v2.1 or later. The Power engine native library 
+Unknown
+Unknown album
+Unknown folder
+Unknown artist
+Audio 
+Audio sync delay
+Audio sync delay (sound earlier/later)
+No audio track found
+Audio track: 
+Audio changed: 
+Choose audio language (Dual Audio)
+You can browse by entering smb://… in the Online tab.
+Permission denied, tags unchanged
+Permission denied, info unchanged
+Try another file or a correct direct link.
+Change position (top/bottom)
+No partly watched videos. Videos you stop midway will appear here.
+Album
+Album: 
+Sky
+Set A first
+first meet LGPL terms (keep license notices, provide library source 
+First enter an SMB/FTP server address, e.g. smb://192.168.0.10/Movies/
+Enter a link first
+Play a song first
+Play a song first, then open Equalizer
+Enter a link above first
+Recent links (tap to play, long-press to delete)
+check it is on, then tap Refresh. If you know the direct address, 
+Horizontal swipe to seek
+VM Player needs media permission to show videos and songs on your phone.\n\n
+Try again
+My Playlist
+More options
+More options — Power engine
+Screenshot is not supported on this Android version
+If this app is ever made public (Play Store / public download / sale), 
+Could not cast to this device
+used under this license.\n
+Save this link (network location)
+This permission is only to list videos/songs on your phone — no file is sent anywhere.
+This playlist is empty. Long-press an item to add it to a playlist.
+Remove from this playlist
+Could not load this subtitle
+Could not load this subtitle file
+Could not play this audio track
+No .lrc file with the same name was found next to this song.\n
+No songs found in this genre.
+This file is not a VM Player backup
+Could not read lyrics from this file (give a .lrc)
+Could not read subtitles from this file (give .srt/.ass/.ssa/.vtt)
+This file/link does not play on this phone. Possible reasons:\n
+Could not play this file (codec may be unsupported)
+Could not start PiP on this phone
+Playing on this phone
+Play on this phone
+Hide this folder
+Hide this folder (
+Nothing found in this folder\n
+No separate audio track found in this video
+This video has only one audio track: 
+The next song fades in before the current one ends. 
+One frame back
+One frame forward
+Searching DLNA/UPnP and network shares on this Wi-Fi…
+Only one audio track: 
+Current PIN
+Current PIN is wrong
+Set A at current position (
+Set B at current position (
+Bookmark at current position (
+Nothing played yet.
+Nothing saved yet.
+No favorites yet. Long-press an item to add it to Favorites.
+Now the real tags inside the file will change 
+Nothing before this
+Will play next
+Play Next
+Nothing after this
+Vertical swipe for brightness / volume
+Top
+Low (changes slowly)
+Orange
+Nothing found yet. Make sure the TV/NAS/PC is on and on the same Wi-Fi, 
+Which bookmark to delete?
+Add to which playlist?
+No TV/Cast device found — check the TV is on and on the same Wi-Fi
+No crash log — good news
+No playlists yet. Create one with the button below, or long-press an item.
+No forced ads • Offline friendly • English / Bangla UI
+No address given.
+No genres found. If song files have genre info, it will show here.
+No hidden folders. Long-press an item to hide its folder.
+None
+Very high
+Could not start search: 
+Searching… wait a moment, results will appear in the list.
+Music / background audio controls
+Music keeps playing with equalizer/lyrics as before.
+Tap to play music
+Music playing
+Music plays in background — even if the app is closed or screen is off.\nControl it from notification / lock screen.
+Music — Crossfade
+Reading song tags…
+Edit song tags
+Could not start browsing: 
+Cannot remove the playing song
+Could not play
+Could not play: 
+Could not start playback: 
+Export playback history (JSON share)
+Clear playback history
+Nothing to play
+ artists
+ albums
+ items
+ items (FTP)
+ found…
+ playlists
+, subtitle tracks: 
+\n
+Untick to hide a section.
+fix it and tap Refresh.
+Default subtitle language: 
+Default speed: 
+Default audio language: 
+Info
+Reading info…
+Info updated
+Could not edit info (no permission for this file)
+Could not edit info: 
+from
+The two PINs do not match
+Genre
+New PIN (at least 4 digits)
+Enter new PIN again
+Name (A-Z)
+Title
+Name (Z-A)
+Name cannot be empty
+Give a name, e.g. Home PC / NAS
+Rename
+Edit name / info
+Edit name / info (Metadata)
+Name: 
+Bottom
+Use Up/Down to reorder the sections below; 
+You can choose a .lrc file yourself.
+Blue
+Remove from Favorites
+Removed from Favorites
+Add to Favorites
+Added to Favorites
+Oldest first
+Go back
+File is empty or unreadable
+Could not read file
+No file picker app found
+then pick a file to play. E.g. smb://192.168.0.10/Movies/ 
+Folder will be shown again: 
+Browse folder
+Browse folder (SMB/FTP)
+Folder browsing works for SMB/FTP addresses — for a direct link tap Play
+Reading folder… (server must be on and on same Wi-Fi)
+Folder hidden. You can show it again from Settings.
+Folder — tap to open
+Folder: 
+Frame
+Frame by frame (while paused)
+Frame back • Frame forward
+Off (gapless)
+or ftp://user:password@192.168.0.10/
+Bangla
+Bangla (bn)
+External subtitles on (
+Create
+Purple
+High
+arrangements etc.). No problem for personal use on your own phone.
+Background
+Background audio playing
+Background audio on — sound continues on Home or screen off
+Background audio on — sound continues on Home, 
+Background audio off
+Controls for video audio playing in background
+Video engine: 
+Video info
+Wrong PIN — try again
+ min, music will stop
+ min, will stop
+will be deleted. Song/video files will not be deleted.
+Resume where you stopped (Auto-Resume)
+Resumed where you stopped (
+Added: 
+Change color
+Hold long-press speed: 
+ lines)
+Red
+Hidden folders
+Loading…
+Artist
+Artist: 
+Only the phone media info (name/artist) will change, not tags inside the file. 
+Last used tab
+Not a valid link — must start with http://, https://, smb://, ftp:// or rtsp://
+All songs
+Always Landscape
+Always Portrait
+Green
+Longest first
+Duration: 
+Give a direct video / song / live stream link (MP4, MKV, MP3, HLS .m3u8).\n
+Play directly
+White
+Recent first
+Year
+seconds
+Saved network locations (tap to play, long-press to delete)
+Saved
+Normal
+Normal (1x)
+Yellow
+— Show again
+— now set B
+— no crash log.
+• Built-in engine: Media3 ExoPlayer — phone hardware 
+decoder, smooth up to 4K; this is the default, in Auto mode 
+a problem switches to the Power engine by itself.
+• Crash log stays only on this phone — from Settings you yourself 
+• JAudioTagger (song tag editing) — GNU Lesser General 
+• If a network location link contains a password, it stays in the app 
+• Wrong SMB/FTP user/password, or server is off\n
+• VM Player own code is part of this app.\n\n
+• Is the server/PC on? On the same Wi-Fi?\n
+• Are user/password correct? (smb://user:password@host/Share/)\n
+• Online link is wrong, expired, or not a direct media link\n
+• No internet connection
+• No internet connection\n\n
+• No account needed, no data is sent anywhere.\n
+• The update check only asks GitHub whether a newer version exists; 
+it can be turned off in Settings.\n
+• Music: own foreground service — equalizer, lyrics, 
+• File is damaged or incomplete download\n
+• Is the folder shared?\n
+• Video codec (e.g. some MKV / AC3-DTS audio) unsupported on phone\n
+• Long-press for more options
+Preset: 
+Bass Boost
+Speed: %.2fx
+Pitch: %.2fx
+A-B
+Subtitle delay: 
+Subtitle style
+Subtitle size: 
+Aspect ratio
+Sleep timer
+Stretch
+A-B Repeat: 
+A-B Repeat: A=
+Bookmark
+VM Player 
+Delay: 
+Engine: Power (libVLC 
+Built-in player
+Engine
+License notice
+Privacy
+Theme
+Accent color
+Default speed
+Crossfade
+Subtitle text size
+Cyan
+Double-tap seek
+Swipe sensitivity
+Long-press speed boost
+Show again
+Playlist
+Appearance
+Custom color
+Choose theme
+Choose language
+Search language
+Colors
+Reds
+Oranges
+Yellows
+Greens
+Teals
+Blues
+Purples
+Pinks
+Browns
+Neutrals
+Hex color
+Apply
+Preview
+Midnight
+AMOLED Black
+Neon Ring
+Ocean
+Sunset
+Forest
+Royal Purple
+Crimson
+Golden
+Sakura Pink
+Ice Light
+Paper Light
+Invalid hex color
+Tap a color to apply it
+Your own color
+Hue
+Saturation
+Brightness

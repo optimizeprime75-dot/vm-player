@@ -1,0 +1,646 @@
+Video
+Musik
+Online
+Indstillinger
+Søg videoer…
+Søg sange eller kunstnere…
+Alle
+Favoritter
+Fortsæt
+Seneste
+Senest tilføjet
+Mest afspillet
+Mapper
+Afspilningslister
+Album
+Kunstnere
+Genrer
+Sortér
+Gitter
+Liste
+ videoer
+ sange
+Ingen videoer fundet.
+Ingen sange fundet.
+Afspil
+Pause
+Forrige
+Næste
+Tilbage
+OK
+Annuller
+Slet
+Ny afspilningsliste
+Kø
+Sangtekst
+Lydudligner
+Dvaletimer
+Hastighed/Tonehøjde
+Lysstyrke
+Lydstyrke
+Lås
+Lås op
+Mere
+Rotér skærmen
+Billede i billede
+Cast til TV
+Bland
+Gentag
+Undertekster
+Undertekstlinjer
+Søg dialog…
+Tilbage til aktuel linje
+linjer
+Ingen dialog fundet
+Videomotor
+4K-ydeevnetilstand
+Auto (til for 4K-video)
+Altid til
+Fra
+Tunnelering (4K, eksperimentel)
+Jævnere 4K på nogle telefoner; hold slået fra hvis der opstår problemer
+Hardwaredekoder
+Softwaredekoder
+Tabte billedrammer
+Bufferet
+Indbygget motor (Media3 ExoPlayer, hardwaredekodning)
+Denne video kunne ikke afspilles i den indbyggede afspiller, skiftede til Power-motoren (VLC)
+Kunne ikke skifte motor, bliver i denne afspiller
+Indlæs først en undertekstfil
+Lydspor
+Baggrundslyd
+Spol tilbage
+Spol frem
+Afspilningshastighed
+Opdater
+Indsæt
+Gem
+Gennemse mapper
+Find DLNA
+A-B-gentagelse
+Sprog
+Rapportér et problem
+Sikker tilstand: Power-motoren gik ned sidste gang, så den indbyggede afspiller bruges. Du kan aktivere Power igen i Indstillinger.
+Intet afspilles.\nVælg en sang på fanen Musik.
+Indstil albumcover
+Albumcover
+Skift billede
+Indstil billede
+Fjern billede
+Intet albumcover
+Billedet ændres kun, når du gemmer.
+Fjerne albumcoveret?
+Billedet fjernes fra sangfilen, når du gemmer.
+Albumcoveret blev gemt
+Albumcoveret blev fjernet
+Billedet blev ikke gemt, originalfilen er uændret.
+Albumcover kan ikke indstilles til dette format. Brug en MP3-, FLAC-, M4A- eller OGG-sang.
+At indstille albumcover kræver Android 8 eller nyere.
+Kunne ikke læse det billede, vælg et andet.
+Ingen billedændring at gemme.
+Læser albumcover…
+Gemmer albumcover…
+Tilladelse afvist, billedet er uændret.
+Ingen skrivetilladelse til denne fil, billedet kunne ikke ændres.
+Billedverificeringen mislykkedes
+Årsag: 
+Kunne ikke læse tags: 
+Kunne ikke åbne tilladelsesskærmen
+Kunne ikke skrive filen
+Download
+Downloads
+Downloader
+Downloaden startede
+Downloaden er færdig
+Downloaden mislykkedes
+Downloaden blev annulleret
+Venter
+Prøv igen
+Kopiér link
+Åbn
+Tryk for at afspille
+SMB-download understøttes ikke endnu, stream den i stedet.
+Denne livestream kan ikke downloades, stream den i stedet.
+Dette link kan ikke downloades. Angiv et direkte fillink.
+Denne fil downloades allerede
+Ingen downloads endnu. Download fra en netværksmappe eller et onlinelink.
+Gemt i mappen Download
+Slette downloadet fil?
+Filen slettes fra denne telefon.
+Downloadet fil blev slettet
+Kunne ikke slette filen
+Filen er ikke længere tilgængelig
+Downloadfremdrift og resultater
+Søg efter opdateringer
+Søg efter opdateringer automatisk
+Én gang om dagen, fortæller kun når en ny version er ude
+Søger efter opdateringer…
+Du har allerede den nyeste version
+Opdatering tilgængelig
+Nuværende version: 
+Ny version: 
+Størrelse: 
+Download og installer
+Senere
+Downloader opdateringen…
+Verificerer downloaden…
+Ingen internetforbindelse. Kontrollér forbindelsen og prøv igen.
+For mange kontroller lige nu, prøv igen senere.
+Kunne ikke søge efter opdateringer. Prøv igen.
+Opdateringsfilen blev ikke fundet.
+Downloaden af opdateringen mislykkedes. Prøv igen.
+Den downloadede fil bestod ikke verificeringen, så den blev ikke installeret. Prøv igen.
+At installere opdateringen kræver Android-tilladelse. Tillad den for VM Player på næste skærm, kom tilbage og prøv igen.
+Åbn indstillinger
+Installer nu
+Opdateringen er downloadet og klar til at installeres
+(VLC-motor) — softwaredekodning, 
+(i appens private lager). Vær forsigtig, når du giver telefonen til en anden.
+(synlig i andre afspillere også). Lad stå tomt for at rydde det felt. 
+(til)
+(tilbage 
+tilbage 
+Billedramme tilbage / Billedramme frem
+v2.2 eller senere. Power-motorens native bibliotek 
+(normal)
+, indstil B
+Vælg .lrc-fil
+A indstillet — indstil nu B
+A indstillet: 
+A-B-gentagelse (gentag en del)
+A-B-gentagelse fra
+A-B til: 
+Slå A-B fra
+Slå A-B fra (nu 
+AAudio (lavere forsinkelse på nyere telefoner)
+Om og rapportér et problem
+Tryk Tillad, hvis Android beder om tilladelse.
+App Lock blev slået til
+Slå App Lock fra
+App Lock blev slået fra
+App Lock er til. Indtast din PIN-kode.
+Åbn appen på: 
+Auto (hardware først)
+Auto (tilpas video)
+Auto — indbygget først, Power (VLC) hvis der opstår et problem (bedst)
+B er ikke indstillet
+B skal være efter A
+Sikkerhedskopiering og gendannelse
+Gendan fra sikkerhedskopi
+Kunne ikke gemme sikkerhedskopien
+Sikkerhedskopien blev gemt
+Bogmærke (husk denne position)
+Slet bogmærke…
+Bogmærket blev slettet
+Bogmærke tilføjet: 
+Afspil med indbygget afspiller
+Indbygget — let, telefonens systemafspiller
+Ryd cache (
+Cachen blev ryddet
+Cast (send til TV)
+Kunne ikke starte Cast-søgning: 
+Caster til: 
+Cast — hvor skal det afspilles?
+Nedbrudslog (kun på denne telefon)
+Se nedbrudslog
+Send nedbrudslog
+Send nedbrudslog (du vælger hvor)
+Slet nedbrudslog
+Nedbrudsloggen blev slettet
+Med overtoning til blandes sange i stedet for afspilning uden pause.
+Find DLNA / Netværk
+Kunne ikke indstille forsinkelse
+Spoling med dobbelttryk: 
+Motoren er ikke klar endnu
+Lydudligneren til
+Kunne ikke læse mappen via FTP heller
+Fyld (dæk skærmen)
+Fyld — dæk skærmen (kanter kan beskæres)
+Tilpas (originalt forhold)
+Tilpas — originalt forhold
+Bevægelser (videoafspiller)
+Hardwaredekodning (mindre batteri)
+Historik og cache
+Send historik
+Historikken blev ryddet
+Tilpas startskærmen
+Næsten alle formater inkl. MKV/AVI/FLV/WMA/AC3/DTS, SMB/FTP/RTSP, Cast.\n
+Gem netværkssted
+Netværksmappe
+OpenSL ES (bedre på ældre telefoner)
+PASV mislykkedes: 
+PIN-koden skal være mindst 4 cifre
+Slå App Lock til med en PIN-kode
+Skift PIN-kode
+Indstil PIN-kode
+Uden tilladelse kan videoer og sange på denne telefon ikke vises. Onlinelinks virker stadig.
+Giv tilladelse
+Selv uden tilladelse kan du afspille links fra fanen Online nedenfor.
+Rotér med telefonen
+Afspilningslisten er tom
+Afspil afspilningsliste
+Slette afspilningslisten?
+Slet afspilningsliste
+Føj til afspilningsliste
+Tilføjet til afspilningsliste
+Afspilningslistens navn
+Kunne ikke starte Power-motoren: 
+Starter Power-motoren…
+Problem med Power-motoren
+Power-motor • Ingen tvungne annoncer • Fungerer offline
+Power-motoren afspiller MKV/AVI/FLV/WMA/AC3/DTS og SMB/FTP/RTSP-links. 
+Power-motoren afspiller også SMB- / FTP- / RTSP-links, f.eks.\n
+Kunne ikke tage skærmbillede i Power-motoren
+Power-motoren kunne ikke afspille den, prøver indbygget afspiller…
+Power-motoren startede ikke, prøver indbygget afspiller…
+Ikke fundet via Power-motoren — prøver direkte FTP…
+Denne fil/dette link blev heller ikke afspillet i Power-motoren. Mulige årsager:\n
+Power — alle formater/codecs (VLC-motor)
+Dette er standarden; i Auto-tilstand skifter et problem til Power-motoren af sig selv.\n
+Forudindstillingen blev ændret — åbn dialogen igen for at se båndene
+Kø (tryk for at afspille, langt tryk for at fjerne)
+Køen er tom
+Føj til slutningen af køen
+Tilføjet til køen
+Gendannet
+Indtast en SMB/FTP-serveradresse og tryk Gennemse for at udforske mapper og 
+Skærmen er låst — tryk Lås op for at åbne
+Tag skærmbillede
+Kunne ikke tage skærmbillede
+Ingen video at tage skærmbillede af
+Kunne ikke gemme skærmbillede
+Skærmbillede gemt: 
+Sikkerhedskopiér Indstillinger + Afspilningslister + Favoritter (JSON)
+Giv den fra Indstillinger
+Kunne ikke dele
+Del
+Største først
+Skift størrelse
+Dvaletimer (tilbage 
+Dvaletimeren fra
+Dvaletimer: musikken stoppede
+Dvaletimer: videoen stoppede
+Softwaredekodning (alle codecs, mere batteri)
+Hastighed og tonehøjde
+Vælg hastighed
+Stræk ud — fyld skærmen
+Undertekstforsinkelse (vis tidligere/senere)
+Undertekstforsinkelse (tekst tidligere/senere)
+Ændr undertekstforsinkelse
+Undertekstens størrelse / farve / position
+Undertekstposition: 
+Undertekster til
+Undertekster til (
+Undertekster til: 
+Indlæs undertekstfil (.srt/.ass/.ssa/.vtt)
+Undertekster fra
+Undertekstfarve: 
+Undertekstens tekststørrelse: 
+Søger efter TV- / Cast-enheder… (skal være på samme Wi-Fi)
+Gemmer tags…
+Tags blev ikke gemt, originalfilen er uændret.\nÅrsag: 
+Tags gemt (inde i filen)
+Tema / Farve
+Spornummer
+Virtualiserer (surroundeffekt)
+YouTube-/Facebook-sidelinks afspilles ikke — et direkte medielink er nødvendigt.
+VM Player afspiller
+VM Players videolyd
+Om VM Player
+Om VM Player (version, motor, licenser)
+Nulstil zoom (knib for at zoome)
+\n(dine video-/sangfiler tælles ikke her)
+\nAppfiler (indstillinger/afspilningslister/nedbrudslog): 
+\nPrøver indbygget afspiller…
+\n\nAdvarsel: hvis linket indeholder en adgangskode, gemmes den på denne telefon 
+\nÅrsag: 
+\nEkstern appmappe: 
+\nPrøv igen, hvis du kun vil omdøbe.
+\n• Er serveren tændt og på samme Wi-Fi?
+\n• Er brugernavn/adgangskode korrekte?
+Indsæt et https://…-link
+Linket blev kopieret
+Slette linket?
+Login mislykkedes: 
+du kan styre den fra notifikationen
+gemt i privat lager.
+s (ændr)
+Serveren svarer ikke
+den forlader kun telefonen, hvis du deler den.\n
+Tagverificeringen mislykkedes (
+v2.1 eller senere. Power-motorens native bibliotek 
+Ukendt
+Ukendt album
+Ukendt mappe
+Ukendt kunstner
+Lyd 
+Lydsynkroniseringsforsinkelse
+Lydsynkroniseringsforsinkelse (lyd tidligere/senere)
+Intet lydspor fundet
+Lydspor: 
+Lyden blev ændret: 
+Vælg lydsprog (dobbelt lyd)
+Du kan gennemse ved at indtaste smb://… på fanen Online.
+Tilladelse afvist, tags er uændrede
+Tilladelse afvist, oplysningerne er uændrede
+Prøv en anden fil eller et korrekt direktelink.
+Skift position (øverst/nederst)
+Ingen delvist sete videoer. Videoer, du stopper midtvejs, vises her.
+Album
+Album: 
+Himmel
+Indstil A først
+først opfylde LGPL-vilkårene (behold licensmeddelelser, giv bibliotekets kildekode 
+Indtast først en SMB/FTP-serveradresse, f.eks. smb://192.168.0.10/Movies/
+Indtast et link først
+Afspil en sang først
+Afspil en sang først, åbn derefter lydudligneren
+Indtast et link ovenfor først
+Seneste links (tryk for at afspille, langt tryk for at slette)
+kontrollér, at den er tændt, tryk derefter Opdater. Hvis du kender direkteadressen, 
+Vandret stryg for at spole
+VM Player har brug for medietilladelse for at vise videoer og sange på din telefon.\n\n
+Prøv igen
+Min afspilningsliste
+Flere muligheder
+Flere muligheder — Power-motor
+Skærmbillede understøttes ikke på denne Android-version
+Hvis denne app nogensinde gøres offentlig (Play Store / offentlig download / salg), 
+Kunne ikke caste til denne enhed
+bruges under denne licens.\n
+Gem dette link (netværkssted)
+Denne tilladelse er kun til at vise videoer/sange på din telefon — ingen fil sendes nogen steder.
+Denne afspilningsliste er tom. Langt tryk på et element for at føje det til en afspilningsliste.
+Fjern fra denne afspilningsliste
+Kunne ikke indlæse denne undertekst
+Kunne ikke indlæse denne undertekstfil
+Kunne ikke afspille dette lydspor
+Ingen .lrc-fil med samme navn blev fundet ved siden af denne sang.\n
+Ingen sange fundet i denne genre.
+Denne fil er ikke en VM Player-sikkerhedskopi
+Kunne ikke læse sangtekst fra denne fil (giv en .lrc)
+Kunne ikke læse undertekster fra denne fil (giv .srt/.ass/.ssa/.vtt)
+Denne fil/dette link afspilles ikke på denne telefon. Mulige årsager:\n
+Kunne ikke afspille denne fil (codec understøttes måske ikke)
+Kunne ikke starte PiP på denne telefon
+Afspilles på denne telefon
+Afspil på denne telefon
+Skjul denne mappe
+Skjul denne mappe (
+Intet fundet i denne mappe\n
+Intet separat lydspor fundet i denne video
+Denne video har kun ét lydspor: 
+Næste sang toner ind, før den nuværende slutter. 
+Én billedramme tilbage
+Én billedramme frem
+Søger efter DLNA/UPnP og netværksdelinger på dette Wi-Fi…
+Kun ét lydspor: 
+Nuværende PIN-kode
+Nuværende PIN-kode er forkert
+Indstil A ved nuværende position (
+Indstil B ved nuværende position (
+Bogmærke ved nuværende position (
+Intet er afspillet endnu.
+Intet gemt endnu.
+Ingen favoritter endnu. Langt tryk på et element for at føje det til Favoritter.
+Nu ændres de rigtige tags inde i filen 
+Intet før dette
+Afspilles næste
+Afspil næste
+Intet efter dette
+Lodret stryg for lysstyrke / lydstyrke
+Øverst
+Lav (ændres langsomt)
+Orange
+Intet fundet endnu. Sørg for, at TV/NAS/PC er tændt og på samme Wi-Fi, 
+Hvilket bogmærke skal slettes?
+Føj til hvilken afspilningsliste?
+Ingen TV-/Cast-enhed fundet — kontrollér, at TV er tændt og på samme Wi-Fi
+Ingen nedbrudslog — gode nyheder
+Ingen afspilningslister endnu. Opret én med knappen nedenfor, eller langt tryk på et element.
+Ingen tvungne annoncer • Fungerer offline • Engelsk / bengalsk grænseflade
+Ingen adresse angivet.
+Ingen genrer fundet. Hvis sangfiler har genreoplysninger, vises de her.
+Ingen skjulte mapper. Langt tryk på et element for at skjule dets mappe.
+Ingen
+Meget høj
+Kunne ikke starte søgningen: 
+Søger… vent et øjeblik, resultaterne vises i listen.
+Musik- / baggrundslydkontroller
+Musikken fortsætter med at afspille med lydudligner/sangtekst som før.
+Tryk for at afspille musik
+Musik afspilles
+Musik afspilles i baggrunden — selv om appen lukkes eller skærmen er slukket.\nStyr den fra notifikationen / låseskærmen.
+Musik — overtoning
+Læser sangtags…
+Redigér sangtags
+Kunne ikke starte gennemse: 
+Kan ikke fjerne sangen, der afspilles
+Kunne ikke afspille
+Kunne ikke afspille: 
+Kunne ikke starte afspilningen: 
+Eksportér afspilningshistorik (JSON-deling)
+Ryd afspilningshistorik
+Intet at afspille
+ kunstnere
+ album
+ elementer
+ elementer (FTP)
+ fundet…
+ afspilningslister
+, undertekstspor: 
+\n
+Fjern markering for at skjule en sektion.
+ret det og tryk Opdater.
+Standard undertekstsprog: 
+Standardhastighed: 
+Standard lydsprog: 
+Oplysninger
+Læser oplysninger…
+Oplysningerne blev opdateret
+Kunne ikke redigere oplysninger (ingen tilladelse til denne fil)
+Kunne ikke redigere oplysninger: 
+fra
+De to PIN-koder stemmer ikke overens
+Genre
+Ny PIN-kode (mindst 4 cifre)
+Indtast ny PIN-kode igen
+Navn (A-Z)
+Titel
+Navn (Z-A)
+Navnet må ikke være tomt
+Angiv et navn, f.eks. Hjemme-PC / NAS
+Omdøb
+Redigér navn / oplysninger
+Redigér navn / oplysninger (metadata)
+Navn: 
+Nederst
+Brug Op/Ned til at omarrangere sektionerne nedenfor; 
+Du kan selv vælge en .lrc-fil.
+Blå
+Fjern fra Favoritter
+Fjernet fra Favoritter
+Føj til Favoritter
+Tilføjet til Favoritter
+Ældste først
+Gå tilbage
+Filen er tom eller ulæselig
+Kunne ikke læse filen
+Ingen filvælgerapp fundet
+vælg derefter en fil at afspille. F.eks. smb://192.168.0.10/Movies/ 
+Mappen vises igen: 
+Gennemse mappe
+Gennemse mappe (SMB/FTP)
+Mappegennemse virker til SMB/FTP-adresser — til et direktelink tryk Afspil
+Læser mappe… (serveren skal være tændt og på samme Wi-Fi)
+Mappen blev skjult. Du kan vise den igen fra Indstillinger.
+Mappe — tryk for at åbne
+Mappe: 
+Billedramme
+Billedramme for billedramme (mens pauset)
+Billedramme tilbage • Billedramme frem
+Fra (uden pause)
+eller ftp://user:password@192.168.0.10/
+bengalsk
+bengalsk (bn)
+Eksterne undertekster til (
+Opret
+Lilla
+Høj
+arrangementer osv.). Intet problem til personlig brug på din egen telefon.
+Baggrund
+Baggrundslyd afspilles
+Baggrundslyd til — lyden fortsætter på startskærmen eller når skærmen er slukket
+Baggrundslyd til — lyden fortsætter på startskærmen, 
+Baggrundslyd fra
+Kontroller til videolyd, der afspilles i baggrunden
+Videomotor: 
+Videooplysninger
+Forkert PIN-kode — prøv igen
+ min, musikken stopper
+ min, stopper
+vil blive slettet. Sang-/videofiler slettes ikke.
+Fortsæt hvor du stoppede (automatisk fortsættelse)
+Fortsatte hvor du stoppede (
+Tilføjet: 
+Skift farve
+Hastighed ved langt tryk: 
+ linjer)
+Rød
+Skjulte mapper
+Indlæser…
+Kunstner
+Kunstner: 
+Kun telefonens medieoplysninger (navn/kunstner) ændres, ikke tags inde i filen. 
+Senest brugte fane
+Ugyldigt link — skal starte med http://, https://, smb://, ftp:// eller rtsp://
+Alle sange
+Altid liggende
+Altid stående
+Grøn
+Længste først
+Varighed: 
+Angiv et direkte video- / sang- / livestreamlink (MP4, MKV, MP3, HLS .m3u8).\n
+Afspil direkte
+Hvid
+Seneste først
+År
+sekunder
+Gemte netværkssteder (tryk for at afspille, langt tryk for at slette)
+Gemt
+Normal
+Normal (1x)
+Gul
+— Vis igen
+— indstil nu B
+— ingen nedbrudslog.
+• Indbygget motor: Media3 ExoPlayer — telefonens hardware 
+dekoder, jævn op til 4K; dette er standarden, i Auto-tilstand 
+skifter et problem til Power-motoren af sig selv.
+• Nedbrudsloggen bliver kun på denne telefon — fra Indstillinger kan du selv 
+• JAudioTagger (redigering af sangtags) — GNU Lesser General 
+• Hvis et netværksstedlink indeholder en adgangskode, bliver den i appen 
+• Forkert SMB/FTP-brugernavn/adgangskode, eller serveren er slukket\n
+• VM Players egen kode er en del af denne app.\n\n
+• Er serveren/PC tændt? På samme Wi-Fi?\n
+• Er brugernavn/adgangskode korrekte? (smb://user:password@host/Share/)\n
+• Onlinelinket er forkert, udløbet eller ikke et direkte medielink\n
+• Ingen internetforbindelse
+• Ingen internetforbindelse\n\n
+• Ingen konto nødvendig, ingen data sendes nogen steder.\n
+• Opdateringskontrollen spørger kun GitHub, om en nyere version findes; 
+den kan slås fra i Indstillinger.\n
+• Musik: egen forgrundstjeneste — lydudligner, sangtekst, 
+• Filen er beskadiget eller en ufuldstændig download\n
+• Er mappen delt?\n
+• Videocodec (f.eks. nogle MKV- / AC3-DTS-lyde) understøttes ikke på telefonen\n
+• Langt tryk for flere muligheder
+Forudindstilling: 
+Basforstærkning
+Hastighed: %.2fx
+Tonehøjde: %.2fx
+A-B
+Undertekstforsinkelse: 
+Undertekststil
+Undertekststørrelse: 
+Billedforhold
+Dvaletimer
+Stræk ud
+A-B-gentagelse: 
+A-B-gentagelse: A=
+Bogmærke
+VM Player 
+Forsinkelse: 
+Motor: Power (libVLC 
+Indbygget afspiller
+Motor
+Licensmeddelelse
+Privatliv
+Tema
+Accentfarve
+Standardhastighed
+Overtoning
+Undertekstens tekststørrelse
+Cyan
+Spoling med dobbelttryk
+Strygefølsomhed
+Hastighedsforøgelse ved langt tryk
+Vis igen
+Afspilningsliste
+Udseende
+Tilpasset farve
+Vælg tema
+Vælg sprog
+Søg sprog
+Farver
+Røde
+Orange nuancer
+Gule
+Grønne
+Turkis
+Blå
+Lilla
+Lyserøde
+Brune
+Neutrale
+Hex-farve
+Anvend
+Forhåndsvisning
+Midnat
+AMOLED-sort
+Neonring
+Hav
+Solnedgang
+Skov
+Kongelig lilla
+Karminrød
+Gylden
+Sakuralyserød
+Islys
+Papirlys
+Ugyldig hex-farve
+Tryk på en farve for at anvende den
+Din egen farve
+Farvetone
+Mætning
+Lysstyrke

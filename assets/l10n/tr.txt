@@ -1,0 +1,646 @@
+Video
+Müzik
+Çevrimiçi
+Ayarlar
+Video ara…
+Şarkı veya sanatçı ara…
+Tümü
+Favoriler
+Devam Et
+Son Kullanılanlar
+Son Eklenenler
+En Çok Çalınanlar
+Klasörler
+Çalma Listeleri
+Albümler
+Sanatçılar
+Türler
+Sırala
+Izgara
+Liste
+ video
+ şarkı
+Video bulunamadı.
+Şarkı bulunamadı.
+Oynat
+Duraklat
+Önceki
+Sonraki
+Geri
+Tamam
+İptal
+Sil
+Yeni Çalma Listesi
+Kuyruk
+Şarkı Sözleri
+Ekolayzer
+Uyku Zamanlayıcısı
+Hız/Perde
+Parlaklık
+Ses
+Kilitle
+Kilidi Aç
+Diğer
+Ekranı döndür
+Resim İçinde Resim
+TV'ye Yayınla
+Karıştır
+Tekrarla
+Altyazılar
+Altyazı satırları
+Diyalog ara…
+Geçerli satıra dön
+satır
+Diyalog bulunamadı
+Video motoru
+4K performans modu
+Otomatik (4K videoda açık)
+Her zaman açık
+Kapalı
+Tünelleme (4K, deneysel)
+Bazı telefonlarda daha akıcı 4K; sorun çıkarsa kapalı tutun
+Donanım kod çözücü
+Yazılım kod çözücü
+Atlanan kareler
+Arabelleğe alınan
+Yerleşik motor (Media3 ExoPlayer, donanım kod çözme)
+Bu video Yerleşik oynatıcıda oynatılamadı, Power motoruna (VLC) geçildi
+Motor değiştirilemedi, bu oynatıcıda kalınıyor
+Önce bir altyazı dosyası yükleyin
+Ses parçası
+Arka plan sesi
+Geri sar
+İleri sar
+Oynatma hızı
+Yenile
+Yapıştır
+Kaydet
+Klasörlere göz at
+DLNA Bul
+A-B Tekrarı
+Dil
+Sorun bildir
+Güvenli mod: Power motoru geçen sefer çöktü, bu yüzden Yerleşik oynatıcı kullanılıyor. Power seçeneğini Ayarlar'dan yeniden etkinleştirebilirsiniz.
+Hiçbir şey çalmıyor.\nMüzik sekmesinden bir şarkı seçin.
+Albüm kapağı ayarla
+Albüm kapağı
+Resmi değiştir
+Resim ayarla
+Resmi kaldır
+Albüm kapağı yok
+Resim yalnızca kaydettiğinizde değişir.
+Albüm kapağı kaldırılsın mı?
+Kaydettiğinizde resim şarkı dosyasından kaldırılacak.
+Albüm kapağı kaydedildi
+Albüm kapağı kaldırıldı
+Resim kaydedilmedi, özgün dosya değişmedi.
+Bu biçim için albüm kapağı ayarlanamaz. MP3, FLAC, M4A veya OGG şarkı kullanın.
+Albüm kapağı ayarlamak Android 8 veya daha yenisi gerekir.
+Bu resim okunamadı, başka birini seçin.
+Kaydedilecek resim değişikliği yok.
+Albüm kapağı okunuyor…
+Albüm kapağı kaydediliyor…
+İzin reddedildi, resim değişmedi.
+Bu dosya için yazma izni yok, resim değiştirilemedi.
+Resim doğrulaması başarısız
+Neden: 
+Etiketler okunamadı: 
+İzin ekranı açılamadı
+Dosya yazılamadı
+İndir
+İndirilenler
+İndiriliyor
+İndirme başladı
+İndirme tamamlandı
+İndirme başarısız
+İndirme iptal edildi
+Bekleniyor
+Yeniden dene
+Bağlantıyı kopyala
+Aç
+Oynatmak için dokunun
+SMB indirme henüz desteklenmiyor, bunun yerine yayınlayın.
+Bu canlı yayın indirilemez, bunun yerine yayınlayın.
+Bu bağlantı indirilemez. Doğrudan dosya bağlantısı verin.
+Bu dosya zaten indiriliyor
+Henüz indirme yok. Ağ klasöründen veya çevrimiçi bağlantıdan indirin.
+İndirme klasörüne kaydedildi
+İndirilen dosya silinsin mi?
+Dosya bu telefondan silinecek.
+İndirilen dosya silindi
+Dosya silinemedi
+Dosya artık kullanılamıyor
+İndirme ilerlemesi ve sonuçları
+Güncellemeleri denetle
+Güncellemeleri otomatik denetle
+Günde bir kez, yalnızca yeni sürüm çıktığında size söyler
+Güncellemeler denetleniyor…
+Zaten en son sürüme sahipsiniz
+Güncelleme kullanılabilir
+Geçerli sürüm: 
+Yeni sürüm: 
+Boyut: 
+İndir ve yükle
+Sonra
+Güncelleme indiriliyor…
+İndirme doğrulanıyor…
+İnternet bağlantısı yok. Bağlantınızı denetleyip yeniden deneyin.
+Şimdilik çok fazla denetim yapıldı, lütfen sonra yeniden deneyin.
+Güncellemeler denetlenemedi. Lütfen yeniden deneyin.
+Güncelleme dosyası bulunamadı.
+Güncelleme indirme başarısız. Lütfen yeniden deneyin.
+İndirilen dosya doğrulamayı geçemedi, bu yüzden yüklenmedi. Lütfen yeniden deneyin.
+Güncellemeyi yüklemek Android izni gerektirir. Sonraki ekranda VM Player için izin verin, geri dönün ve yeniden deneyin.
+Ayarları aç
+Şimdi yükle
+Güncelleme indirildi ve yüklenmeye hazır
+(VLC motoru) — yazılım kod çözme, 
+(uygulamanın özel depolama alanında). Telefonunuzu başkasına verirken dikkatli olun.
+(diğer oynatıcılarda da görünür). O alanı temizlemek için boş bırakın. 
+(açık)
+(kalan 
+kalan 
+Kare geri / Kare ileri
+v2.2 veya daha yenisi. Power motoru yerel kitaplığı 
+(normal)
+, B ayarla
+.lrc dosyası seç
+A ayarlandı — şimdi B ayarlayın
+A ayarlandı: 
+A-B Tekrarı (bir bölümü döngüye al)
+A-B Tekrarı kapalı
+A-B açık: 
+A-B kapat
+A-B kapat (şimdi 
+AAudio (yeni telefonlarda daha düşük gecikme)
+Hakkında ve sorun bildir
+Android izin isterse İzin Ver'e dokunun.
+Uygulama Kilidi açıldı
+Uygulama Kilidini kapat
+Uygulama Kilidi kapatıldı
+Uygulama Kilidi açık. PIN kodunuzu girin.
+Uygulamayı açma: 
+Otomatik (önce donanım)
+Otomatik (videoya uy)
+Otomatik — önce Yerleşik, sorun olursa Power (VLC) (en iyi)
+B ayarlanmadı
+B, A'dan sonra olmalı
+Yedekleme ve Geri Yükleme
+Yedekten geri yükle
+Yedek kaydedilemedi
+Yedek kaydedildi
+Yer işareti (bu konumu hatırla)
+Yer işaretini sil…
+Yer işareti silindi
+Yer işareti eklendi: 
+Yerleşik oynatıcıyla oynat
+Yerleşik — hafif, telefon sistemi oynatıcısı
+Önbelleği temizle (
+Önbellek temizlendi
+Yayınla (TV'ye gönder)
+Yayın araması başlatılamadı: 
+Yayınlanan: 
+Yayınla — nerede oynatılsın?
+Çökme günlüğü (yalnızca bu telefonda)
+Çökme günlüğünü görüntüle
+Çökme günlüğünü gönder
+Çökme günlüğünü gönder (nereye gideceğini siz seçersiniz)
+Çökme günlüğünü sil
+Çökme günlüğü silindi
+Çapraz geçiş açıkken şarkılar boşluksuz oynatma yerine birbirine karışır.
+DLNA / Ağ Bul
+Gecikme ayarlanamadı
+Çift dokunarak arama: 
+Motor henüz hazır değil
+Ekolayzer açık
+Klasör FTP üzerinden de okunamadı
+Doldur (ekranı kapla)
+Doldur — ekranı kapla (kenarlar kırpılabilir)
+Sığdır (özgün oran)
+Sığdır — özgün oran
+Hareketler (video oynatıcı)
+Donanım kod çözme (daha az pil)
+Geçmiş ve Önbellek
+Geçmişi gönder
+Geçmiş temizlendi
+Ana Sayfayı Özelleştir
+MKV/AVI/FLV/WMA/AC3/DTS, SMB/FTP/RTSP, Yayın dahil neredeyse her biçim.\n
+Ağ konumunu kaydet
+Ağ klasörü
+OpenSL ES (eski telefonlarda daha iyi)
+PASV başarısız: 
+PIN en az 4 rakam olmalı
+PIN ile Uygulama Kilidini aç
+PIN değiştir
+PIN ayarla
+İzin olmadan bu telefondaki video ve şarkılar gösterilemez. Çevrimiçi bağlantılar yine çalışır.
+İzin ver
+İzin olmasa bile aşağıdaki Çevrimiçi sekmesinden bağlantıları oynatabilirsiniz.
+Telefonla döndür
+Çalma listesi boş
+Çalma listesini oynat
+Çalma listesi silinsin mi?
+Çalma listesini sil
+Çalma listesine ekle
+Çalma listesine eklendi
+Çalma listesi adı
+Power motoru başlatılamadı: 
+Power motoru başlatılıyor…
+Power motoru sorunu
+Power motoru • Zorunlu reklam yok • Çevrimdışı dostu
+Power motoru MKV/AVI/FLV/WMA/AC3/DTS ve SMB/FTP/RTSP bağlantılarını oynatır. 
+Power motoru ayrıca SMB / FTP / RTSP bağlantılarını oynatır, örn.\n
+Power motorunda ekran görüntüsü alınamadı
+Power motoru oynatamadı, Yerleşik oynatıcı deneniyor…
+Power motoru başlamadı, Yerleşik oynatıcı deneniyor…
+Power motoruyla bulunamadı — doğrudan FTP deneniyor…
+Bu dosya/bağlantı Power motorunda da oynatılmadı. Olası nedenler:\n
+Power — tüm biçimler/kodekler (VLC motoru)
+Bu varsayılandır; Otomatik modda sorun olursa Power motoruna kendiliğinden geçer.\n
+Ön ayar değişti — bantları görmek için iletişim kutusunu yeniden açın
+Kuyruk (oynatmak için dokunun, kaldırmak için basılı tutun)
+Kuyruk boş
+Kuyruğun sonuna ekle
+Kuyruğa eklendi
+Geri yüklendi
+SMB/FTP sunucu adresi girin ve klasörleri keşfetmek için Göz At'a dokunun ve 
+Ekran kilitli — açmak için Kilidi Aç'a dokunun
+Ekran görüntüsü al
+Ekran görüntüsü alınamadı
+Ekran görüntüsü alınacak video yok
+Ekran görüntüsü kaydedilemedi
+Ekran görüntüsü kaydedildi: 
+Ayarlar + Çalma Listeleri + Favorileri yedekle (JSON)
+Ayarlar'dan izin verin
+Paylaşılamadı
+Paylaş
+Önce en büyük
+Boyutu değiştir
+Uyku zamanlayıcısı (kalan 
+Uyku zamanlayıcısı kapalı
+Uyku zamanlayıcısı: müzik durdu
+Uyku zamanlayıcısı: video durdu
+Yazılım kod çözme (tüm kodekler, daha fazla pil)
+Hız ve Perde
+Hız seç
+Genişlet — ekranı doldur
+Altyazı gecikmesi (daha erken/geç göster)
+Altyazı gecikmesi (metin daha erken/geç)
+Altyazı gecikmesini değiştir
+Altyazı boyutu / rengi / konumu
+Altyazı konumu: 
+Altyazılar açık
+Altyazılar açık (
+Altyazılar açık: 
+Altyazı dosyası yükle (.srt/.ass/.ssa/.vtt)
+Altyazılar kapalı
+Altyazı rengi: 
+Altyazı metin boyutu: 
+TV / Yayın cihazları aranıyor… (aynı Wi-Fi'da olmalı)
+Etiketler kaydediliyor…
+Etiketler kaydedilmedi, özgün dosya değişmedi.\nNeden: 
+Etiketler kaydedildi (dosyanın içinde)
+Tema / Renk
+Parça numarası
+Sanallaştırıcı (çevresel ses etkisi)
+YouTube/Facebook sayfa bağlantıları oynatılmaz — doğrudan medya bağlantısı gerekir.
+VM Player çalıyor
+VM Player video sesi
+VM Player Hakkında
+VM Player Hakkında (sürüm, motor, lisanslar)
+Yakınlaştırmayı sıfırla (yakınlaştırmak için kıstırın)
+\n(video/şarkı dosyalarınız burada sayılmaz)
+\nUygulama dosyaları (ayarlar/çalma listeleri/çökme günlüğü): 
+\nYerleşik oynatıcı deneniyor…
+\n\nUyarı: bağlantı parola içeriyorsa bu telefona kaydedilecek 
+\nNeden: 
+\nHarici uygulama klasörü: 
+\nYalnızca yeniden adlandırmak istiyorsanız yeniden deneyin.
+\n• Sunucu açık ve aynı Wi-Fi'da mı?
+\n• Kullanıcı/parola doğru mu?
+https://… bağlantısı yapıştırın
+Bağlantı kopyalandı
+Bağlantı silinsin mi?
+Giriş başarısız: 
+bildirimden kontrol edebilirsiniz
+özel depolamada kaydedildi.
+sn (değiştir)
+Sunucu yanıt vermiyor
+yalnızca paylaşırsanız telefondan ayrılır.\n
+Etiket doğrulaması başarısız (
+v2.1 veya daha yenisi. Power motoru yerel kitaplığı 
+Bilinmeyen
+Bilinmeyen albüm
+Bilinmeyen klasör
+Bilinmeyen sanatçı
+Ses 
+Ses eşzamanlama gecikmesi
+Ses eşzamanlama gecikmesi (ses daha erken/geç)
+Ses parçası bulunamadı
+Ses parçası: 
+Ses değişti: 
+Ses dili seç (Çift Ses)
+Çevrimiçi sekmesinde smb://… girerek göz atabilirsiniz.
+İzin reddedildi, etiketler değişmedi
+İzin reddedildi, bilgiler değişmedi
+Başka dosya veya doğru doğrudan bağlantı deneyin.
+Konumu değiştir (üst/alt)
+Kısmen izlenen video yok. Ortada durdurduğunuz videolar burada görünür.
+Albüm
+Albüm: 
+Gökyüzü
+Önce A ayarlayın
+önce LGPL koşullarını karşılayın (lisans bildirimlerini koruyun, kitaplık kaynağını sağlayın 
+Önce SMB/FTP sunucu adresi girin, örn. smb://192.168.0.10/Movies/
+Önce bağlantı girin
+Önce şarkı oynatın
+Önce şarkı oynatın, sonra Ekolayzeri açın
+Önce yukarıya bağlantı girin
+Son bağlantılar (oynatmak için dokunun, silmek için basılı tutun)
+açık olduğunu denetleyin, sonra Yenile'ye dokunun. Doğrudan adresi biliyorsanız, 
+Aramak için yatay kaydırın
+VM Player, telefonunuzdaki video ve şarkıları göstermek için medya iznine ihtiyaç duyar.\n\n
+Yeniden dene
+Çalma Listem
+Diğer seçenekler
+Diğer seçenekler — Power motoru
+Bu Android sürümünde ekran görüntüsü desteklenmiyor
+Bu uygulama bir gün herkese açık yapılırsa (Play Store / herkese açık indirme / satış), 
+Bu cihaza yayınlanamadı
+bu lisans altında kullanılır.\n
+Bu bağlantıyı kaydet (ağ konumu)
+Bu izin yalnızca telefonunuzdaki video/şarkıları listelemek içindir — hiçbir dosya bir yere gönderilmez.
+Bu çalma listesi boş. Çalma listesine eklemek için öğeyi basılı tutun.
+Bu çalma listesinden kaldır
+Bu altyazı yüklenemedi
+Bu altyazı dosyası yüklenemedi
+Bu ses parçası oynatılamadı
+Bu şarkının yanında aynı adlı .lrc dosyası bulunamadı.\n
+Bu türde şarkı bulunamadı.
+Bu dosya VM Player yedeği değil
+Bu dosyadan şarkı sözleri okunamadı (.lrc verin)
+Bu dosyadan altyazılar okunamadı (.srt/.ass/.ssa/.vtt verin)
+Bu dosya/bağlantı bu telefonda oynatılmıyor. Olası nedenler:\n
+Bu dosya oynatılamadı (kodek desteklenmiyor olabilir)
+Bu telefonda Resim İçinde Resim başlatılamadı
+Bu telefonda oynatılıyor
+Bu telefonda oynat
+Bu klasörü gizle
+Bu klasörü gizle (
+Bu klasörde hiçbir şey bulunamadı\n
+Bu videoda ayrı ses parçası bulunamadı
+Bu videoda yalnızca bir ses parçası var: 
+Sonraki şarkı geçerli şarkı bitmeden önce yavaşça girer. 
+Bir kare geri
+Bir kare ileri
+Bu Wi-Fi'da DLNA/UPnP ve ağ paylaşımları aranıyor…
+Yalnızca bir ses parçası: 
+Geçerli PIN
+Geçerli PIN yanlış
+A'yı geçerli konuma ayarla (
+B'yi geçerli konuma ayarla (
+Geçerli konumda yer işareti (
+Henüz hiçbir şey oynatılmadı.
+Henüz hiçbir şey kaydedilmedi.
+Henüz favori yok. Favorilere eklemek için öğeyi basılı tutun.
+Şimdi dosyanın içindeki gerçek etiketler değişecek 
+Bundan önce hiçbir şey yok
+Sonraki oynatılacak
+Sonrakini Oynat
+Bundan sonra hiçbir şey yok
+Parlaklık / ses için dikey kaydırın
+Üst
+Düşük (yavaş değişir)
+Turuncu
+Henüz hiçbir şey bulunamadı. TV/NAS/PC'nin açık ve aynı Wi-Fi'da olduğundan emin olun, 
+Hangi yer işareti silinsin?
+Hangi çalma listesine eklensin?
+TV/Yayın cihazı bulunamadı — TV'nin açık ve aynı Wi-Fi'da olduğunu denetleyin
+Çökme günlüğü yok — iyi haber
+Henüz çalma listesi yok. Aşağıdaki düğmeyle bir tane oluşturun veya öğeyi basılı tutun.
+Zorunlu reklam yok • Çevrimdışı dostu • İngilizce / Bangla arayüzü
+Adres verilmedi.
+Tür bulunamadı. Şarkı dosyalarında tür bilgisi varsa burada görünür.
+Gizli klasör yok. Klasörünü gizlemek için öğeyi basılı tutun.
+Hiçbiri
+Çok yüksek
+Arama başlatılamadı: 
+Aranıyor… bir an bekleyin, sonuçlar listede görünecek.
+Müzik / arka plan sesi kontrolleri
+Müzik ekolayzer/şarkı sözleriyle eskisi gibi çalmaya devam eder.
+Müziği oynatmak için dokunun
+Müzik çalıyor
+Müzik arka planda çalar — uygulama kapalı veya ekran kapalı olsa bile.\nBildirimden / kilit ekranından kontrol edin.
+Müzik — Çapraz Geçiş
+Şarkı etiketleri okunuyor…
+Şarkı etiketlerini düzenle
+Göz atma başlatılamadı: 
+Çalan şarkı kaldırılamaz
+Oynatılamadı
+Oynatılamadı: 
+Oynatma başlatılamadı: 
+Oynatma geçmişini dışa aktar (JSON paylaşımı)
+Oynatma geçmişini temizle
+Oynatılacak hiçbir şey yok
+ sanatçı
+ albüm
+ öğe
+ öğe (FTP)
+ bulundu…
+ çalma listesi
+, altyazı parçaları: 
+\n
+Bölümü gizlemek için işareti kaldırın.
+düzeltin ve Yenile'ye dokunun.
+Varsayılan altyazı dili: 
+Varsayılan hız: 
+Varsayılan ses dili: 
+Bilgi
+Bilgi okunuyor…
+Bilgi güncellendi
+Bilgi düzenlenemedi (bu dosya için izin yok)
+Bilgi düzenlenemedi: 
+kaynak:
+İki PIN eşleşmiyor
+Tür
+Yeni PIN (en az 4 rakam)
+Yeni PIN'i yeniden girin
+Ad (A-Z)
+Başlık
+Ad (Z-A)
+Ad boş olamaz
+Ad verin, örn. Ev PC / NAS
+Yeniden adlandır
+Adı / bilgiyi düzenle
+Adı / bilgiyi düzenle (Üst Veri)
+Ad: 
+Alt
+Aşağıdaki bölümleri yeniden sıralamak için Yukarı/Aşağı kullanın; 
+.lrc dosyasını kendiniz seçebilirsiniz.
+Mavi
+Favorilerden kaldır
+Favorilerden kaldırıldı
+Favorilere ekle
+Favorilere eklendi
+Önce en eski
+Geri dön
+Dosya boş veya okunamıyor
+Dosya okunamadı
+Dosya seçici uygulama bulunamadı
+sonra oynatılacak dosya seçin. Örn. smb://192.168.0.10/Movies/ 
+Klasör yeniden gösterilecek: 
+Klasöre göz at
+Klasöre göz at (SMB/FTP)
+Klasör göz atma SMB/FTP adresleri için çalışır — doğrudan bağlantı için Oynat'a dokunun
+Klasör okunuyor… (sunucu açık ve aynı Wi-Fi'da olmalı)
+Klasör gizlendi. Ayarlar'dan yeniden gösterebilirsiniz.
+Klasör — açmak için dokunun
+Klasör: 
+Kare
+Kare kare (duraklatılmışken)
+Kare geri • Kare ileri
+Kapalı (boşluksuz)
+veya ftp://user:password@192.168.0.10/
+Bangla
+Bangla (bn)
+Harici altyazılar açık (
+Oluştur
+Mor
+Yüksek
+düzenlemeler vb.). Kendi telefonunuzda kişisel kullanım için sorun yok.
+Arka plan
+Arka plan sesi çalıyor
+Arka plan sesi açık — ses Ana Sayfada veya ekran kapalıyken devam eder
+Arka plan sesi açık — ses Ana Sayfada devam eder, 
+Arka plan sesi kapalı
+Arka planda çalan video sesi kontrolleri
+Video motoru: 
+Video bilgisi
+Yanlış PIN — yeniden deneyin
+ dk, müzik duracak
+ dk, duracak
+silinecek. Şarkı/video dosyaları silinmeyecek.
+Durduğunuz yerden devam et (Otomatik Devam)
+Durduğunuz yerden devam edildi (
+Eklendi: 
+Rengi değiştir
+Basılı tutma hızı: 
+ satır)
+Kırmızı
+Gizli klasörler
+Yükleniyor…
+Sanatçı
+Sanatçı: 
+Yalnızca telefon medya bilgisi (ad/sanatçı) değişecek, dosyanın içindeki etiketler değil. 
+Son kullanılan sekme
+Geçerli bağlantı değil — http://, https://, smb://, ftp:// veya rtsp:// ile başlamalı
+Tüm şarkılar
+Her Zaman Yatay
+Her Zaman Dikey
+Yeşil
+Önce en uzun
+Süre: 
+Doğrudan video / şarkı / canlı yayın bağlantısı verin (MP4, MKV, MP3, HLS .m3u8).\n
+Doğrudan oynat
+Beyaz
+Önce son kullanılan
+Yıl
+saniye
+Kaydedilen ağ konumları (oynatmak için dokunun, silmek için basılı tutun)
+Kaydedildi
+Normal
+Normal (1x)
+Sarı
+— Yeniden göster
+— şimdi B ayarlayın
+— çökme günlüğü yok.
+• Yerleşik motor: Media3 ExoPlayer — telefon donanımı 
+kod çözücü, 4K'ya kadar akıcı; bu varsayılandır, Otomatik modda 
+sorun olursa Power motoruna kendiliğinden geçer.
+• Çökme günlüğü yalnızca bu telefonda kalır — Ayarlar'dan kendiniz 
+• JAudioTagger (şarkı etiketi düzenleme) — GNU Lesser General 
+• Ağ konumu bağlantısı parola içeriyorsa uygulama içinde kalır 
+• Yanlış SMB/FTP kullanıcı/parola veya sunucu kapalı\n
+• VM Player'ın kendi kodu bu uygulamanın parçasıdır.\n\n
+• Sunucu/PC açık mı? Aynı Wi-Fi'da mı?\n
+• Kullanıcı/parola doğru mu? (smb://user:password@host/Share/)\n
+• Çevrimiçi bağlantı yanlış, süresi dolmuş veya doğrudan medya bağlantısı değil\n
+• İnternet bağlantısı yok
+• İnternet bağlantısı yok\n\n
+• Hesap gerekmez, hiçbir veri bir yere gönderilmez.\n
+• Güncelleme denetimi yalnızca GitHub'a daha yeni sürüm olup olmadığını sorar; 
+Ayarlar'dan kapatılabilir.\n
+• Müzik: kendi ön plan hizmeti — ekolayzer, şarkı sözleri, 
+• Dosya bozuk veya eksik indirme\n
+• Klasör paylaşılıyor mu?\n
+• Video kodeki (örn. bazı MKV / AC3-DTS sesi) telefonda desteklenmiyor\n
+• Diğer seçenekler için basılı tutun
+Ön ayar: 
+Bas Güçlendirme
+Hız: %.2fx
+Perde: %.2fx
+A-B
+Altyazı gecikmesi: 
+Altyazı stili
+Altyazı boyutu: 
+En boy oranı
+Uyku zamanlayıcısı
+Genişlet
+A-B Tekrarı: 
+A-B Tekrarı: A=
+Yer işareti
+VM Player 
+Gecikme: 
+Motor: Power (libVLC 
+Yerleşik oynatıcı
+Motor
+Lisans bildirimi
+Gizlilik
+Tema
+Vurgu rengi
+Varsayılan hız
+Çapraz geçiş
+Altyazı metin boyutu
+Camgöbeği
+Çift dokunarak arama
+Kaydırma duyarlılığı
+Basılı tutma hız artışı
+Yeniden göster
+Çalma Listesi
+Görünüm
+Özel renk
+Tema seç
+Dil seç
+Dil ara
+Renkler
+Kırmızılar
+Turuncular
+Sarılar
+Yeşiller
+Deniz mavileri
+Maviler
+Morlar
+Pembeler
+Kahverengiler
+Nötrler
+Onaltılık renk
+Uygula
+Önizleme
+Gece Yarısı
+AMOLED Siyahı
+Neon Halka
+Okyanus
+Gün Batımı
+Orman
+Kraliyet Moru
+Kızıl
+Altın
+Sakura Pembesi
+Buz Açığı
+Kağıt Açığı
+Geçersiz onaltılık renk
+Uygulamak için renge dokunun
+Kendi renginiz
+Ton
+Doygunluk
+Parlaklık

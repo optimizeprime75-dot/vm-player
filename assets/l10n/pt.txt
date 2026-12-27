@@ -1,0 +1,646 @@
+Vídeo
+Música
+Online
+Definições
+Pesquisar vídeos…
+Pesquisar músicas ou artistas…
+Tudo
+Favoritos
+Continuar
+Recentes
+Adicionados recentemente
+Mais reproduzidos
+Pastas
+Listas de reprodução
+Álbuns
+Artistas
+Géneros
+Ordenar
+Grelha
+Lista
+ vídeos
+ músicas
+Nenhum vídeo encontrado.
+Nenhuma música encontrada.
+Reproduzir
+Pausa
+Anterior
+Seguinte
+Voltar
+OK
+Cancelar
+Eliminar
+Nova lista de reprodução
+Fila
+Letra
+Equalizador
+Temporizador de suspensão
+Velocidade/Tom
+Brilho
+Volume
+Bloquear
+Desbloquear
+Mais
+Rodar ecrã
+Imagem na imagem
+Transmitir para a TV
+Aleatório
+Repetir
+Legendas
+Linhas de legendas
+Pesquisar diálogo…
+Voltar à linha atual
+linhas
+Nenhum diálogo encontrado
+Motor de vídeo
+Modo de desempenho 4K
+Automático (ligado para vídeo 4K)
+Sempre ligado
+Desligado
+Tunneling (4K, experimental)
+4K mais suave em alguns telemóveis; deixe desligado se surgirem problemas
+Descodificador de hardware
+Descodificador de software
+Fotogramas perdidos
+Em memória intermédia
+Motor Built-in (Media3 ExoPlayer, descodificação por hardware)
+Este vídeo não foi reproduzido no leitor Built-in, mudou para o motor Power (VLC)
+Não foi possível mudar de motor, a permanecer neste leitor
+Carregue primeiro um ficheiro de legendas
+Faixa de áudio
+Áudio em segundo plano
+Retroceder
+Avançar
+Velocidade de reprodução
+Atualizar
+Colar
+Guardar
+Explorar pastas
+Encontrar DLNA
+Repetição A-B
+Idioma
+Comunicar um problema
+Modo de segurança: o motor Power falhou da última vez, por isso o leitor Built-in está em uso. Pode reativar o Power nas Definições.
+Nada a reproduzir.\nEscolha uma música no separador Música.
+Definir capa do álbum
+Capa do álbum
+Alterar imagem
+Definir imagem
+Remover imagem
+Sem capa do álbum
+A imagem só muda quando guardar.
+Remover a capa do álbum?
+A imagem será removida do ficheiro da música quando guardar.
+Capa do álbum guardada
+Capa do álbum removida
+Imagem não guardada, ficheiro original inalterado.
+A capa do álbum não pode ser definida para este formato. Use uma música MP3, FLAC, M4A ou OGG.
+Definir a capa do álbum requer Android 8 ou mais recente.
+Não foi possível ler essa imagem, escolha outra.
+Sem alteração de imagem para guardar.
+A ler a capa do álbum…
+A guardar a capa do álbum…
+Permissão recusada, imagem inalterada.
+Sem permissão de escrita para este ficheiro, a imagem não pôde ser alterada.
+A verificação da imagem falhou
+Motivo: 
+Não foi possível ler as etiquetas: 
+Não foi possível abrir o ecrã de permissão
+Não foi possível escrever o ficheiro
+Transferir
+Transferências
+A transferir
+Transferência iniciada
+Transferência concluída
+Falha na transferência
+Transferência cancelada
+Em espera
+Tentar novamente
+Copiar ligação
+Abrir
+Toque para reproduzir
+A transferência SMB ainda não é suportada, reproduza em streaming.
+Esta transmissão em direto não pode ser transferida, reproduza em streaming.
+Esta ligação não pode ser transferida. Forneça uma ligação direta para o ficheiro.
+Este ficheiro já está a ser transferido
+Ainda sem transferências. Transfira de uma pasta de rede ou de uma ligação online.
+Guardado na pasta Transferências
+Eliminar o ficheiro transferido?
+O ficheiro será eliminado deste telemóvel.
+Ficheiro transferido eliminado
+Não foi possível eliminar o ficheiro
+O ficheiro já não está disponível
+Progresso e resultados da transferência
+Procurar atualizações
+Procurar atualizações automaticamente
+Uma vez por dia, só avisa quando sai uma nova versão
+A procurar atualizações…
+Já tem a versão mais recente
+Atualização disponível
+Versão atual: 
+Nova versão: 
+Tamanho: 
+Transferir e instalar
+Mais tarde
+A transferir a atualização…
+A verificar a transferência…
+Sem ligação à internet. Verifique a sua ligação e tente novamente.
+Demasiadas verificações por agora, tente novamente mais tarde.
+Não foi possível procurar atualizações. Tente novamente.
+O ficheiro de atualização não foi encontrado.
+A transferência da atualização falhou. Tente novamente.
+O ficheiro transferido não passou na verificação, por isso não foi instalado. Tente novamente.
+Instalar a atualização requer permissão do Android. Permita-a para o VM Player no ecrã seguinte, volte e tente novamente.
+Abrir definições
+Instalar agora
+Atualização transferida e pronta para instalar
+(motor VLC) — descodificação por software, 
+(no armazenamento privado da aplicação). Tenha cuidado ao entregar o seu telemóvel a outra pessoa.
+(visível também noutros leitores). Deixe vazio para limpar esse campo. 
+(ligado)
+(restante 
+restante 
+Fotograma atrás / Fotograma à frente
+v2.2 ou mais recente. A biblioteca nativa do motor Power 
+(normal)
+, definir B
+Escolher ficheiro .lrc
+A definido — agora defina B
+A definido: 
+Repetição A-B (repetir uma secção)
+Repetição A-B desligada
+A-B ligado: 
+Desligar A-B
+Desligar A-B (agora 
+AAudio (menor atraso em telemóveis mais recentes)
+Sobre e comunicar um problema
+Toque em Permitir se o Android pedir permissão.
+Bloqueio da aplicação ligado
+Desligar bloqueio da aplicação
+Bloqueio da aplicação desligado
+O bloqueio da aplicação está ligado. Introduza o seu PIN.
+Abrir aplicação em: 
+Automático (hardware primeiro)
+Automático (corresponder ao vídeo)
+Automático — Built-in primeiro, Power (VLC) se houver um problema (melhor)
+B não está definido
+B deve estar depois de A
+Cópia de segurança e restauro
+Restaurar a partir da cópia de segurança
+Não foi possível guardar a cópia de segurança
+Cópia de segurança guardada
+Marcador (lembrar esta posição)
+Eliminar marcador…
+Marcador eliminado
+Marcador adicionado: 
+Reproduzir com o leitor Built-in
+Built-in — leve, leitor do sistema do telemóvel
+Limpar cache (
+Cache limpa
+Transmitir (enviar para a TV)
+Não foi possível iniciar a pesquisa de transmissão: 
+A transmitir para: 
+Transmitir — reproduzir onde?
+Registo de falhas (apenas neste telemóvel)
+Ver registo de falhas
+Enviar registo de falhas
+Enviar registo de falhas (você escolhe para onde)
+Eliminar registo de falhas
+Registo de falhas eliminado
+Com a transição ligada, as músicas misturam-se em vez de reprodução sem pausas.
+Encontrar DLNA / Rede
+Não foi possível definir o atraso
+Pesquisa com toque duplo: 
+O motor ainda não está pronto
+Equalizador ligado
+Também não foi possível ler a pasta por FTP
+Preencher (cobrir o ecrã)
+Preencher — cobrir o ecrã (as margens podem ser cortadas)
+Ajustar (proporção original)
+Ajustar — proporção original
+Gestos (leitor de vídeo)
+Descodificação por hardware (menos bateria)
+Histórico e cache
+Enviar histórico
+Histórico limpo
+Personalizar início
+Quase todos os formatos, incluindo MKV/AVI/FLV/WMA/AC3/DTS, SMB/FTP/RTSP, transmissão.\n
+Guardar localização de rede
+Pasta de rede
+OpenSL ES (melhor em telemóveis antigos)
+PASV falhou: 
+O PIN deve ter pelo menos 4 dígitos
+Ligar bloqueio da aplicação com um PIN
+Alterar PIN
+Definir PIN
+Sem permissão, os vídeos e músicas neste telemóvel não podem ser mostrados. As ligações online continuam a funcionar.
+Conceder permissão
+Mesmo sem permissão, pode reproduzir ligações a partir do separador Online abaixo.
+Rodar com o telemóvel
+A lista de reprodução está vazia
+Reproduzir lista de reprodução
+Eliminar lista de reprodução?
+Eliminar lista de reprodução
+Adicionar à lista de reprodução
+Adicionado à lista de reprodução
+Nome da lista de reprodução
+Não foi possível iniciar o motor Power: 
+A iniciar o motor Power…
+Problema do motor Power
+Motor Power • Sem anúncios forçados • Amigo do modo offline
+O motor Power reproduz MKV/AVI/FLV/WMA/AC3/DTS e ligações SMB/FTP/RTSP. 
+O motor Power também reproduz ligações SMB / FTP / RTSP, p. ex.\n
+Não foi possível tirar captura de ecrã no motor Power
+O motor Power não conseguiu reproduzir, a tentar o leitor Built-in…
+O motor Power não iniciou, a tentar o leitor Built-in…
+Não encontrado através do motor Power — a tentar FTP direto…
+Este ficheiro/ligação também não foi reproduzido no motor Power. Motivos possíveis:\n
+Power — todos os formatos/codecs (motor VLC)
+Este é o predefinido; no modo Automático, um problema muda por si para o motor Power.\n
+Predefinição alterada — reabra a caixa de diálogo para ver as bandas
+Fila (toque para reproduzir, prima longamente para remover)
+A fila está vazia
+Adicionar ao fim da fila
+Adicionado à fila
+Restaurado
+Introduza um endereço de servidor SMB/FTP e toque em Explorar para ver pastas e 
+Ecrã bloqueado — toque em Desbloquear para abrir
+Tirar captura de ecrã
+Não foi possível tirar a captura de ecrã
+Sem vídeo para capturar
+Não foi possível guardar a captura de ecrã
+Captura de ecrã guardada: 
+Guardar cópia de Definições + Listas de reprodução + Favoritos (JSON)
+Conceda-a nas Definições
+Não foi possível partilhar
+Partilhar
+Maior primeiro
+Alterar tamanho
+Temporizador de suspensão (restante 
+Temporizador de suspensão desligado
+Temporizador de suspensão: música parada
+Temporizador de suspensão: vídeo parado
+Descodificação por software (todos os codecs, mais bateria)
+Velocidade e tom
+Escolher velocidade
+Esticar — preencher o ecrã
+Atraso das legendas (mostrar mais cedo/mais tarde)
+Atraso das legendas (texto mais cedo/mais tarde)
+Alterar atraso das legendas
+Tamanho / cor / posição das legendas
+Posição das legendas: 
+Legendas ligadas
+Legendas ligadas (
+Legendas ligadas: 
+Carregar ficheiro de legendas (.srt/.ass/.ssa/.vtt)
+Legendas desligadas
+Cor das legendas: 
+Tamanho do texto das legendas: 
+A procurar TV / dispositivos de transmissão… (devem estar no mesmo Wi-Fi)
+A guardar etiquetas…
+Etiquetas não guardadas, ficheiro original inalterado.\nMotivo: 
+Etiquetas guardadas (dentro do ficheiro)
+Tema / Cor
+Número da faixa
+Virtualizador (efeito surround)
+Ligações de páginas do YouTube/Facebook não serão reproduzidas — é necessária uma ligação direta ao média.
+O VM Player está a reproduzir
+Áudio de vídeo do VM Player
+Sobre o VM Player
+Sobre o VM Player (versão, motor, licenças)
+Repor zoom (belisque para ampliar)
+\n(os seus ficheiros de vídeo/música não são contados aqui)
+\nFicheiros da aplicação (definições/listas de reprodução/registo de falhas): 
+\nA tentar o leitor Built-in…
+\n\nAviso: se a ligação contiver uma palavra-passe, será guardada neste telemóvel 
+\nMotivo: 
+\nPasta externa da aplicação: 
+\nTente novamente se só quiser renomear.
+\n• O servidor está ligado e no mesmo Wi-Fi?
+\n• O utilizador/palavra-passe estão corretos?
+Cole uma ligação https://…
+Ligação copiada
+Eliminar ligação?
+Falha no início de sessão: 
+pode controlá-lo a partir da notificação
+guardado no armazenamento privado.
+s (alterar)
+O servidor não está a responder
+só sai do telemóvel se o partilhar.\n
+A verificação de etiquetas falhou (
+v2.1 ou mais recente. A biblioteca nativa do motor Power 
+Desconhecido
+Álbum desconhecido
+Pasta desconhecida
+Artista desconhecido
+Áudio 
+Atraso de sincronização de áudio
+Atraso de sincronização de áudio (som mais cedo/mais tarde)
+Nenhuma faixa de áudio encontrada
+Faixa de áudio: 
+Áudio alterado: 
+Escolher idioma de áudio (áudio duplo)
+Pode explorar introduzindo smb://… no separador Online.
+Permissão recusada, etiquetas inalteradas
+Permissão recusada, informações inalteradas
+Tente outro ficheiro ou uma ligação direta correta.
+Alterar posição (cima/baixo)
+Sem vídeos parcialmente vistos. Os vídeos que parar a meio aparecerão aqui.
+Álbum
+Álbum: 
+Céu
+Defina A primeiro
+cumpra primeiro os termos LGPL (manter avisos de licença, fornecer o código-fonte da biblioteca 
+Introduza primeiro um endereço de servidor SMB/FTP, p. ex. smb://192.168.0.10/Filmes/
+Introduza primeiro uma ligação
+Reproduza primeiro uma música
+Reproduza primeiro uma música e depois abra o Equalizador
+Introduza primeiro uma ligação acima
+Ligações recentes (toque para reproduzir, prima longamente para eliminar)
+verifique se está ligado e depois toque em Atualizar. Se souber o endereço direto, 
+Deslize horizontalmente para pesquisar
+O VM Player precisa de permissão de média para mostrar vídeos e músicas no seu telemóvel.\n\n
+Tentar novamente
+A minha lista de reprodução
+Mais opções
+Mais opções — motor Power
+A captura de ecrã não é suportada nesta versão do Android
+Se esta aplicação algum dia se tornar pública (Play Store / transferência pública / venda), 
+Não foi possível transmitir para este dispositivo
+usado sob esta licença.\n
+Guardar esta ligação (localização de rede)
+Esta permissão serve apenas para listar vídeos/músicas no seu telemóvel — nenhum ficheiro é enviado para lado nenhum.
+Esta lista de reprodução está vazia. Prima longamente um item para o adicionar a uma lista de reprodução.
+Remover desta lista de reprodução
+Não foi possível carregar esta legenda
+Não foi possível carregar este ficheiro de legendas
+Não foi possível reproduzir esta faixa de áudio
+Nenhum ficheiro .lrc com o mesmo nome foi encontrado junto a esta música.\n
+Nenhuma música encontrada neste género.
+Este ficheiro não é uma cópia de segurança do VM Player
+Não foi possível ler a letra deste ficheiro (forneça um .lrc)
+Não foi possível ler legendas deste ficheiro (forneça .srt/.ass/.ssa/.vtt)
+Este ficheiro/ligação não é reproduzido neste telemóvel. Motivos possíveis:\n
+Não foi possível reproduzir este ficheiro (o codec pode não ser suportado)
+Não foi possível iniciar PiP neste telemóvel
+A reproduzir neste telemóvel
+Reproduzir neste telemóvel
+Ocultar esta pasta
+Ocultar esta pasta (
+Nada encontrado nesta pasta\n
+Nenhuma faixa de áudio separada encontrada neste vídeo
+Este vídeo tem apenas uma faixa de áudio: 
+A música seguinte entra gradualmente antes de a atual terminar. 
+Um fotograma atrás
+Um fotograma à frente
+A procurar DLNA/UPnP e partilhas de rede neste Wi-Fi…
+Apenas uma faixa de áudio: 
+PIN atual
+O PIN atual está incorreto
+Definir A na posição atual (
+Definir B na posição atual (
+Marcador na posição atual (
+Ainda nada reproduzido.
+Ainda nada guardado.
+Ainda sem favoritos. Prima longamente um item para o adicionar aos Favoritos.
+Agora as etiquetas reais dentro do ficheiro vão mudar 
+Nada antes disto
+Será reproduzido a seguir
+Reproduzir a seguir
+Nada depois disto
+Deslize verticalmente para brilho / volume
+Cima
+Baixo (muda lentamente)
+Laranja
+Ainda nada encontrado. Certifique-se de que a TV/NAS/PC está ligado e no mesmo Wi-Fi, 
+Que marcador eliminar?
+Adicionar a que lista de reprodução?
+Nenhum dispositivo de TV/transmissão encontrado — verifique se a TV está ligada e no mesmo Wi-Fi
+Sem registo de falhas — boas notícias
+Ainda sem listas de reprodução. Crie uma com o botão abaixo ou prima longamente um item.
+Sem anúncios forçados • Amigo do modo offline • Interface em inglês / bengali
+Nenhum endereço fornecido.
+Nenhum género encontrado. Se os ficheiros de música tiverem informações de género, serão mostradas aqui.
+Sem pastas ocultas. Prima longamente um item para ocultar a sua pasta.
+Nenhum
+Muito alto
+Não foi possível iniciar a pesquisa: 
+A pesquisar… aguarde um momento, os resultados aparecerão na lista.
+Controlos de música / áudio em segundo plano
+A música continua a tocar com equalizador/letra como antes.
+Toque para reproduzir música
+Música a tocar
+A música toca em segundo plano — mesmo se a aplicação estiver fechada ou o ecrã desligado.\nControle-a a partir da notificação / ecrã de bloqueio.
+Música — Transição
+A ler etiquetas da música…
+Editar etiquetas da música
+Não foi possível começar a explorar: 
+Não é possível remover a música em reprodução
+Não foi possível reproduzir
+Não foi possível reproduzir: 
+Não foi possível iniciar a reprodução: 
+Exportar histórico de reprodução (partilha JSON)
+Limpar histórico de reprodução
+Nada para reproduzir
+ artistas
+ álbuns
+ itens
+ itens (FTP)
+ encontrados…
+ listas de reprodução
+, faixas de legendas: 
+\n
+Desmarque para ocultar uma secção.
+corrija-o e toque em Atualizar.
+Idioma de legendas predefinido: 
+Velocidade predefinida: 
+Idioma de áudio predefinido: 
+Informações
+A ler informações…
+Informações atualizadas
+Não foi possível editar as informações (sem permissão para este ficheiro)
+Não foi possível editar as informações: 
+de
+Os dois PIN não correspondem
+Género
+Novo PIN (pelo menos 4 dígitos)
+Introduza o novo PIN novamente
+Nome (A-Z)
+Título
+Nome (Z-A)
+O nome não pode estar vazio
+Dê um nome, p. ex. PC de casa / NAS
+Renomear
+Editar nome / informações
+Editar nome / informações (metadados)
+Nome: 
+Baixo
+Use Cima/Baixo para reordenar as secções abaixo; 
+Pode escolher um ficheiro .lrc você mesmo.
+Azul
+Remover dos Favoritos
+Removido dos Favoritos
+Adicionar aos Favoritos
+Adicionado aos Favoritos
+Mais antigo primeiro
+Voltar atrás
+O ficheiro está vazio ou ilegível
+Não foi possível ler o ficheiro
+Nenhuma aplicação de seleção de ficheiros encontrada
+depois escolha um ficheiro para reproduzir. P. ex. smb://192.168.0.10/Filmes/ 
+A pasta será mostrada novamente: 
+Explorar pasta
+Explorar pasta (SMB/FTP)
+Explorar pastas funciona para endereços SMB/FTP — para uma ligação direta toque em Reproduzir
+A ler pasta… (o servidor deve estar ligado e no mesmo Wi-Fi)
+Pasta oculta. Pode mostrá-la novamente nas Definições.
+Pasta — toque para abrir
+Pasta: 
+Fotograma
+Fotograma a fotograma (em pausa)
+Fotograma atrás • Fotograma à frente
+Desligado (sem pausas)
+ou ftp://utilizador:palavra-passe@192.168.0.10/
+Bengali
+Bengali (bn)
+Legendas externas ligadas (
+Criar
+Roxo
+Alto
+acordos, etc.). Sem problema para uso pessoal no seu próprio telemóvel.
+Fundo
+Áudio em segundo plano a tocar
+Áudio em segundo plano ligado — o som continua no Início ou com o ecrã desligado
+Áudio em segundo plano ligado — o som continua no Início, 
+Áudio em segundo plano desligado
+Controlos para o áudio de vídeo em segundo plano
+Motor de vídeo: 
+Informações do vídeo
+PIN incorreto — tente novamente
+ min, a música vai parar
+ min, vai parar
+será eliminado. Os ficheiros de música/vídeo não serão eliminados.
+Retomar onde parou (retoma automática)
+Retomado onde parou (
+Adicionado: 
+Alterar cor
+Velocidade ao premir longamente: 
+ linhas)
+Vermelho
+Pastas ocultas
+A carregar…
+Artista
+Artista: 
+Apenas as informações de média do telemóvel (nome/artista) mudarão, não as etiquetas dentro do ficheiro. 
+Último separador usado
+Ligação inválida — deve começar com http://, https://, smb://, ftp:// ou rtsp://
+Todas as músicas
+Sempre horizontal
+Sempre vertical
+Verde
+Mais longo primeiro
+Duração: 
+Forneça uma ligação direta de vídeo / música / transmissão em direto (MP4, MKV, MP3, HLS .m3u8).\n
+Reproduzir diretamente
+Branco
+Recentes primeiro
+Ano
+segundos
+Localizações de rede guardadas (toque para reproduzir, prima longamente para eliminar)
+Guardado
+Normal
+Normal (1x)
+Amarelo
+— Mostrar novamente
+— agora defina B
+— sem registo de falhas.
+• Motor Built-in: Media3 ExoPlayer — hardware do telemóvel 
+descodificador, suave até 4K; este é o predefinido, no modo Automático 
+um problema muda por si para o motor Power.
+• O registo de falhas fica apenas neste telemóvel — nas Definições você mesmo 
+• JAudioTagger (edição de etiquetas de música) — GNU Lesser General 
+• Se uma ligação de localização de rede contiver uma palavra-passe, fica na aplicação 
+• Utilizador/palavra-passe SMB/FTP incorretos, ou servidor desligado\n
+• O código próprio do VM Player faz parte desta aplicação.\n\n
+• O servidor/PC está ligado? No mesmo Wi-Fi?\n
+• O utilizador/palavra-passe estão corretos? (smb://utilizador:palavra-passe@anfitrião/Partilha/)\n
+• A ligação online está incorreta, expirou ou não é uma ligação direta ao média\n
+• Sem ligação à internet
+• Sem ligação à internet\n\n
+• Não é necessária conta, nenhum dado é enviado para lado nenhum.\n
+• A verificação de atualizações apenas pergunta ao GitHub se existe uma versão mais recente; 
+pode ser desligada nas Definições.\n
+• Música: serviço de primeiro plano próprio — equalizador, letra, 
+• O ficheiro está danificado ou a transferência está incompleta\n
+• A pasta está partilhada?\n
+• Codec de vídeo (p. ex. algum MKV / áudio AC3-DTS) não suportado no telemóvel\n
+• Prima longamente para mais opções
+Predefinição: 
+Reforço de graves
+Velocidade: %.2fx
+Tom: %.2fx
+A-B
+Atraso das legendas: 
+Estilo das legendas
+Tamanho das legendas: 
+Proporção de imagem
+Temporizador de suspensão
+Esticar
+Repetição A-B: 
+Repetição A-B: A=
+Marcador
+VM Player 
+Atraso: 
+Motor: Power (libVLC 
+Leitor Built-in
+Motor
+Aviso de licença
+Privacidade
+Tema
+Cor de destaque
+Velocidade predefinida
+Transição
+Tamanho do texto das legendas
+Ciano
+Pesquisa com toque duplo
+Sensibilidade de deslize
+Aceleração ao premir longamente
+Mostrar novamente
+Lista de reprodução
+Aparência
+Cor personalizada
+Escolher tema
+Escolher idioma
+Pesquisar idioma
+Cores
+Vermelhos
+Laranjas
+Amarelos
+Verdes
+Verdes-azulados
+Azuis
+Roxos
+Rosas
+Castanhos
+Neutros
+Cor hexadecimal
+Aplicar
+Pré-visualização
+Meia-noite
+Preto AMOLED
+Anel de néon
+Oceano
+Pôr do sol
+Floresta
+Roxo real
+Carmesim
+Dourado
+Rosa sakura
+Luz de gelo
+Luz de papel
+Cor hexadecimal inválida
+Toque numa cor para a aplicar
+A sua própria cor
+Matiz
+Saturação
+Brilho

@@ -44,6 +44,7 @@ public class SettingsActivity extends Activity {
         super.onCreate(savedInstanceState);
         CrashLog.install(this);
         Ui.init(this);
+        Ui.applyDirection(this);
         p = getSharedPreferences("settings", MODE_PRIVATE);
         store = new Store(this);
         build();
@@ -215,73 +216,22 @@ public class SettingsActivity extends Activity {
         top.addView(title);
         root.addView(top);
 
-        // Appearance
+        // Appearance (v3.4: 12 themes, 120 colors + custom)
         section("Appearance");
         LinearLayout appearance = card();
-        TextView themeLabel = Ui.text(this, Lang.tr("Theme"), 15, Ui.TEXT, false);
-        themeLabel.setPadding(Ui.dp(this, 10), Ui.dp(this, 6), 0, Ui.dp(this, 8));
-        appearance.addView(themeLabel);
-        String[] themes = {"dark", "light", "amoled"};
-        int themeIdx = "light".equals(Ui.themeName) ? 1
-                : "amoled".equals(Ui.themeName) ? 2 : 0;
-        LinearLayout themeSeg = segmented(new String[]{"Dark", "Light", "AMOLED"},
-                themeIdx, i -> setThemePref("theme", themes[i]));
-        LinearLayout.LayoutParams segLp = new LinearLayout.LayoutParams(-1, -2);
-        segLp.leftMargin = segLp.rightMargin = Ui.dp(this, 6);
-        segLp.bottomMargin = Ui.dp(this, 10);
-        appearance.addView(themeSeg, segLp);
+        String[] curTheme = Customize.theme(Ui.themeName);
+        actionRow(appearance, R.drawable.ic_palette, "Theme",
+                Lang.tr(curTheme[1]), () -> showThemePicker());
         divider(appearance);
-        TextView accentLabel = Ui.text(this, Lang.tr("Accent color"), 15, Ui.TEXT, false);
-        accentLabel.setPadding(Ui.dp(this, 10), Ui.dp(this, 10), 0, Ui.dp(this, 4));
-        appearance.addView(accentLabel);
-        LinearLayout dots = new LinearLayout(this);
-        dots.setOrientation(LinearLayout.HORIZONTAL);
-        dots.setPadding(Ui.dp(this, 6), Ui.dp(this, 4), Ui.dp(this, 6), Ui.dp(this, 8));
-        String[] accentLabels = {"Orange", "Green", "Blue", "Purple", "Red"};
-        for (int i = 0; i < Ui.ACCENT_NAMES.length; i++) {
-            final String name = Ui.ACCENT_NAMES[i];
-            LinearLayout cell = new LinearLayout(this);
-            cell.setOrientation(LinearLayout.VERTICAL);
-            cell.setGravity(Gravity.CENTER);
-            cell.setClickable(true);
-            cell.setContentDescription(Lang.tr(accentLabels[i]));
-            LinearLayout dot = new LinearLayout(this);
-            dot.setGravity(Gravity.CENTER);
-            GradientDrawable circle = new GradientDrawable();
-            circle.setShape(GradientDrawable.OVAL);
-            circle.setColor(Ui.ACCENT_COLORS[i]);
-            if (name.equals(Ui.accentName)) {
-                circle.setStroke(Ui.dp(this, 2), Ui.TEXT);
-            }
-            dot.setBackground(circle);
-            if (name.equals(Ui.accentName)) {
-                ImageView chk = new ImageView(this);
-                chk.setImageResource(R.drawable.ic_check);
-                chk.setColorFilter(Color.WHITE);
-                dot.addView(chk, new LinearLayout.LayoutParams(
-                        Ui.dp(this, 20), Ui.dp(this, 20)));
-            }
-            cell.addView(dot, new LinearLayout.LayoutParams(Ui.dp(this, 40), Ui.dp(this, 40)));
-            TextView lab = Ui.text(this, Lang.tr(accentLabels[i]), 12, Ui.MUTED, false);
-            lab.setGravity(Gravity.CENTER);
-            lab.setSingleLine(true);
-            lab.setPadding(0, Ui.dp(this, 4), 0, 0);
-            cell.addView(lab);
-            cell.setOnClickListener(v -> setThemePref("accent", name));
-            dots.addView(cell, new LinearLayout.LayoutParams(0, -2, 1));
-        }
-        appearance.addView(dots);
+        actionRow(appearance, R.drawable.ic_palette, "Accent color",
+                Ui.accentName, () -> showColorPicker());
 
-        // Language
+        // Language (v3.4: 44 languages, searchable)
         section("Language");
         LinearLayout language = card();
-        LinearLayout langSeg = segmented(new String[]{"English", "বাংলা"},
-                "en".equals(Lang.lang) ? 0 : 1,
-                i -> setThemePref("language", i == 0 ? "en" : "bn"));
-        LinearLayout.LayoutParams langLp = new LinearLayout.LayoutParams(-1, -2);
-        langLp.leftMargin = langLp.rightMargin = Ui.dp(this, 6);
-        langLp.topMargin = langLp.bottomMargin = Ui.dp(this, 6);
-        language.addView(langSeg, langLp);
+        String[] curLang = Customize.language(Lang.lang);
+        actionRow(language, R.drawable.ic_language, "Language",
+                curLang[1] + " (" + curLang[2] + ")", () -> showLanguagePicker());
 
         // Player engine
         section("Player Engine");
@@ -653,9 +603,260 @@ public class SettingsActivity extends Activity {
         setContentView(scroll);
     }
 
+
+    // ---------- v3.4 pickers ----------
+
+    private void showThemePicker() {
+        ScrollView scroll = new ScrollView(this);
+        LinearLayout grid = new LinearLayout(this);
+        grid.setOrientation(LinearLayout.VERTICAL);
+        grid.setPadding(Ui.dp(this, 14), Ui.dp(this, 10), Ui.dp(this, 14), Ui.dp(this, 14));
+        scroll.addView(grid);
+        final android.app.Dialog[] dlg = new android.app.Dialog[1];
+        for (int i = 0; i < Customize.THEMES.length; i += 2) {
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            for (int j = i; j < Math.min(i + 2, Customize.THEMES.length); j++) {
+                final String[] t = Customize.THEMES[j];
+                LinearLayout cell = new LinearLayout(this);
+                cell.setOrientation(LinearLayout.VERTICAL);
+                cell.setPadding(Ui.dp(this, 10), Ui.dp(this, 10), Ui.dp(this, 10), Ui.dp(this, 10));
+                GradientDrawable bg = new GradientDrawable();
+                bg.setColor(Color.parseColor(t[2]));
+                bg.setCornerRadius(Ui.dp(this, 14));
+                bg.setStroke(Ui.dp(this, t[0].equals(Ui.themeName) ? 3 : 1),
+                        t[0].equals(Ui.themeName) ? Ui.ACCENT : Color.parseColor(t[7]));
+                cell.setBackground(bg);
+                cell.setClickable(true);
+                cell.setContentDescription(Lang.tr(t[1]));
+                // Mini mock: surface card + accent bar + text lines.
+                LinearLayout mock = new LinearLayout(this);
+                mock.setOrientation(LinearLayout.VERTICAL);
+                mock.setBackground(Ui.rounded(Color.parseColor(t[3]), 10, this));
+                mock.setPadding(Ui.dp(this, 8), Ui.dp(this, 8), Ui.dp(this, 8), Ui.dp(this, 8));
+                android.view.View bar = new android.view.View(this);
+                bar.setBackground(Ui.rounded(Ui.ACCENT, 4, this));
+                mock.addView(bar, new LinearLayout.LayoutParams(Ui.dp(this, 44), Ui.dp(this, 8)));
+                android.view.View line1 = new android.view.View(this);
+                line1.setBackground(Ui.rounded(Color.parseColor(t[5]), 3, this));
+                LinearLayout.LayoutParams l1 = new LinearLayout.LayoutParams(-1, Ui.dp(this, 6));
+                l1.topMargin = Ui.dp(this, 8);
+                mock.addView(line1, l1);
+                android.view.View line2 = new android.view.View(this);
+                line2.setBackground(Ui.rounded(Color.parseColor(t[6]), 3, this));
+                LinearLayout.LayoutParams l2 = new LinearLayout.LayoutParams(Ui.dp(this, 70), Ui.dp(this, 6));
+                l2.topMargin = Ui.dp(this, 5);
+                mock.addView(line2, l2);
+                cell.addView(mock);
+                TextView name = Ui.text(this, Lang.tr(t[1])
+                       , 14,
+                        Color.parseColor(t[5]), true);
+                name.setPadding(0, Ui.dp(this, 8), 0, 0);
+                cell.addView(name);
+                cell.setOnClickListener(v -> {
+                    if (dlg[0] != null) dlg[0].dismiss();
+                    setThemePref("theme", t[0]);
+                });
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1);
+                lp.leftMargin = lp.rightMargin = Ui.dp(this, 4);
+                lp.bottomMargin = Ui.dp(this, 8);
+                row.addView(cell, lp);
+            }
+            grid.addView(row);
+        }
+        dlg[0] = new AlertDialog.Builder(this)
+                .setTitle(Lang.tr("Choose theme"))
+                .setView(scroll)
+                .setNegativeButton(Lang.t("cancel"), null)
+                .show();
+    }
+
+    private void showColorPicker() {
+        ScrollView scroll = new ScrollView(this);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(Ui.dp(this, 16), Ui.dp(this, 8), Ui.dp(this, 16), Ui.dp(this, 14));
+        scroll.addView(box);
+        final android.app.Dialog[] dlg = new android.app.Dialog[1];
+        TextView hint = Ui.text(this, Lang.tr("Tap a color to apply it"), 13, Ui.MUTED, false);
+        box.addView(hint);
+        for (int g = 0; g < Customize.COLOR_GROUPS.length; g++) {
+            TextView head = Ui.text(this, Lang.tr(Customize.COLOR_GROUPS[g]), 13, Ui.MUTED, true);
+            head.setPadding(0, Ui.dp(this, 14), 0, Ui.dp(this, 6));
+            box.addView(head);
+            LinearLayout row = null;
+            for (int i = 0; i < Customize.COLOR_HEX[g].length; i++) {
+                if (i % 6 == 0) {
+                    row = new LinearLayout(this);
+                    row.setOrientation(LinearLayout.HORIZONTAL);
+                    box.addView(row);
+                }
+                final String hex = Customize.COLOR_HEX[g][i];
+                int color = Color.parseColor(hex);
+                LinearLayout dot = new LinearLayout(this);
+                dot.setGravity(Gravity.CENTER);
+                GradientDrawable circle = new GradientDrawable();
+                circle.setShape(GradientDrawable.OVAL);
+                circle.setColor(color);
+                circle.setStroke(Ui.dp(this, hex.equalsIgnoreCase(Ui.accentName) ? 3 : 1),
+                        hex.equalsIgnoreCase(Ui.accentName) ? Ui.TEXT : Ui.BORDER);
+                dot.setBackground(circle);
+                dot.setClickable(true);
+                dot.setContentDescription(hex);
+                if (hex.equalsIgnoreCase(Ui.accentName)) {
+                    ImageView chk = new ImageView(this);
+                    chk.setImageResource(R.drawable.ic_check);
+                    chk.setColorFilter(Customize.onColor(color));
+                    dot.addView(chk, new LinearLayout.LayoutParams(Ui.dp(this, 20), Ui.dp(this, 20)));
+                }
+                dot.setOnClickListener(v -> {
+                    if (dlg[0] != null) dlg[0].dismiss();
+                    setThemePref("accent", hex);
+                });
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                        Ui.dp(this, 44), Ui.dp(this, 44));
+                lp.leftMargin = lp.rightMargin = Ui.dp(this, 3);
+                lp.bottomMargin = Ui.dp(this, 6);
+                row.addView(dot, lp);
+            }
+        }
+        // Custom color: HSV sliders + hex input + preview.
+        TextView customHead = Ui.text(this, Lang.tr("Custom color"), 15, Ui.TEXT, true);
+        customHead.setPadding(0, Ui.dp(this, 18), 0, Ui.dp(this, 4));
+        box.addView(customHead);
+        TextView own = Ui.text(this, Lang.tr("Your own color"), 13, Ui.MUTED, false);
+        box.addView(own);
+        final float[] hsv = new float[3];
+        Color.colorToHSV(Ui.ACCENT, hsv);
+        final android.view.View preview = new android.view.View(this);
+        final EditText hexField = new EditText(this);
+        hexField.setText(Ui.accentName);
+        hexField.setSingleLine(true);
+        hexField.setHint("#FF7A1A");
+        final Runnable refreshPreview = () -> {
+            int c = Color.HSVToColor(hsv);
+            preview.setBackground(Ui.rounded(c, 12, this));
+            hexField.setText(Customize.hexOf(c));
+        };
+        LinearLayout previewRow = new LinearLayout(this);
+        previewRow.setOrientation(LinearLayout.HORIZONTAL);
+        previewRow.setGravity(Gravity.CENTER_VERTICAL);
+        previewRow.setPadding(0, Ui.dp(this, 10), 0, Ui.dp(this, 4));
+        previewRow.addView(preview, new LinearLayout.LayoutParams(Ui.dp(this, 56), Ui.dp(this, 44)));
+        LinearLayout.LayoutParams hexLp = new LinearLayout.LayoutParams(0, -2, 1);
+        hexLp.leftMargin = Ui.dp(this, 12);
+        previewRow.addView(hexField, hexLp);
+        box.addView(previewRow);
+        String[] sliderNames = {"রঙের ধরন", "রঙের গাঢ়তা", "Brightness"};
+        float[] sliderMax = {360f, 100f, 100f};
+        for (int i = 0; i < 3; i++) {
+            final int idx = i;
+            TextView lab = Ui.text(this, Lang.tr(sliderNames[i]), 13, Ui.MUTED, false);
+            lab.setPadding(0, Ui.dp(this, 8), 0, 0);
+            box.addView(lab);
+            android.widget.SeekBar seek = new android.widget.SeekBar(this);
+            seek.setMax(1000);
+            float val = idx == 0 ? hsv[0] / 360f : hsv[idx];
+            seek.setProgress(Math.round(val * 1000));
+            seek.setOnSeekBarChangeListener(new android.widget.SeekBar.OnSeekBarChangeListener() {
+                @Override public void onProgressChanged(android.widget.SeekBar sb, int prog, boolean user) {
+                    if (!user) return;
+                    if (idx == 0) hsv[0] = prog / 1000f * 360f;
+                    else hsv[idx] = prog / 1000f;
+                    refreshPreview.run();
+                }
+                @Override public void onStartTrackingTouch(android.widget.SeekBar sb) {}
+                @Override public void onStopTrackingTouch(android.widget.SeekBar sb) {}
+            });
+            box.addView(seek);
+        }
+        refreshPreview.run();
+        android.widget.Button apply = Ui.button(this, Lang.tr("Apply"), true);
+        LinearLayout.LayoutParams applyLp = new LinearLayout.LayoutParams(-1, -2);
+        applyLp.topMargin = Ui.dp(this, 12);
+        apply.setLayoutParams(applyLp);
+        apply.setOnClickListener(v -> {
+            Integer parsed = Customize.parseHex(hexField.getText().toString());
+            if (parsed == null) {
+                toast(Lang.tr("Invalid hex color"));
+                return;
+            }
+            if (dlg[0] != null) dlg[0].dismiss();
+            setThemePref("accent", Customize.hexOf(parsed));
+        });
+        box.addView(apply);
+        dlg[0] = new AlertDialog.Builder(this)
+                .setTitle(Lang.tr("Accent color"))
+                .setView(scroll)
+                .setNegativeButton(Lang.t("cancel"), null)
+                .show();
+    }
+
+    private void showLanguagePicker() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(Ui.dp(this, 14), Ui.dp(this, 10), Ui.dp(this, 14), Ui.dp(this, 8));
+        EditText search = new EditText(this);
+        search.setHint(Lang.tr("Search language"));
+        search.setSingleLine(true);
+        box.addView(search);
+        ScrollView scroll = new ScrollView(this);
+        LinearLayout list = new LinearLayout(this);
+        list.setOrientation(LinearLayout.VERTICAL);
+        scroll.addView(list);
+        box.addView(scroll, new LinearLayout.LayoutParams(-1, Ui.dp(this, 420)));
+        final android.app.Dialog[] dlg = new android.app.Dialog[1];
+        final Runnable[] rebuild = new Runnable[1];
+        rebuild[0] = () -> {
+            list.removeAllViews();
+            String q = search.getText().toString().trim().toLowerCase(java.util.Locale.ROOT);
+            for (String[] lang : Customize.LANGUAGES) {
+                if (!q.isEmpty()
+                        && !lang[1].toLowerCase(java.util.Locale.ROOT).contains(q)
+                        && !lang[2].toLowerCase(java.util.Locale.ROOT).contains(q)
+                        && !lang[0].contains(q)) continue;
+                LinearLayout row = new LinearLayout(this);
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                row.setMinimumHeight(Ui.dp(this, 54));
+                row.setPadding(Ui.dp(this, 10), Ui.dp(this, 6), Ui.dp(this, 10), Ui.dp(this, 6));
+                row.setClickable(true);
+                LinearLayout texts = new LinearLayout(this);
+                texts.setOrientation(LinearLayout.VERTICAL);
+                texts.addView(Ui.text(this, lang[1], 16, Ui.TEXT, lang[0].equals(Lang.lang)));
+                texts.addView(Ui.text(this, lang[2], 13, Ui.MUTED, false));
+                row.addView(texts, new LinearLayout.LayoutParams(0, -2, 1));
+                if (lang[0].equals(Lang.lang)) {
+                    ImageView chk = new ImageView(this);
+                    chk.setImageResource(R.drawable.ic_check);
+                    chk.setColorFilter(Ui.ACCENT);
+                    row.addView(chk, new LinearLayout.LayoutParams(Ui.dp(this, 22), Ui.dp(this, 22)));
+                }
+                final String code = lang[0];
+                row.setOnClickListener(v -> {
+                    if (dlg[0] != null) dlg[0].dismiss();
+                    setThemePref("language", code);
+                });
+                list.addView(row);
+            }
+        };
+        search.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
+            @Override public void onTextChanged(CharSequence s, int a, int b, int c) { rebuild[0].run(); }
+            @Override public void afterTextChanged(android.text.Editable s) {}
+        });
+        rebuild[0].run();
+        dlg[0] = new AlertDialog.Builder(this)
+                .setTitle(Lang.tr("Choose language"))
+                .setView(box)
+                .setNegativeButton(Lang.t("cancel"), null)
+                .show();
+    }
+
     private void setThemePref(String key, String value) {
         p.edit().putString(key, value).apply();
         Ui.init(this);
+        Ui.applyDirection(this);
         recreate();
     }
 
@@ -742,7 +943,8 @@ public class SettingsActivity extends Activity {
                 final boolean ok = store.importJson(this, sb.toString());
                 runOnUiThread(() -> {
                     toast(ok ? Lang.tr("Restore হলো") : Lang.tr("এই ফাইল VM Player backup নয়"));
-                    if (ok) { Ui.init(this); recreate(); }
+                    if (ok) { Ui.init(this);
+        Ui.applyDirection(this); recreate(); }
                 });
             }).start();
         }

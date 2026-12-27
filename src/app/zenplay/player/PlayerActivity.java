@@ -158,6 +158,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         super.onCreate(savedInstanceState);
         CrashLog.install(this);
         Ui.init(this);
+        Ui.applyDirection(this);
         // Engine routing (v3.2): Built-in is the DEFAULT player.
         // Auto = Built-in first, auto-switch to Power (VLC) on a
         // problem (see problemDetected). Known Built-in-hostile

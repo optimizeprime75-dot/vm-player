@@ -1,0 +1,646 @@
+Videó
+Zene
+Online
+Beállítások
+Videók keresése…
+Dalok vagy előadók keresése…
+Mind
+Kedvencek
+Folytatás
+Legutóbbiak
+Nemrég hozzáadva
+Legtöbbet játszott
+Mappák
+Lejátszási listák
+Albumok
+Előadók
+Műfajok
+Rendezés
+Rács
+Lista
+ videó
+ dal
+Nem található videó.
+Nem található dal.
+Lejátszás
+Szünet
+Előző
+Következő
+Vissza
+OK
+Mégse
+Törlés
+Új lejátszási lista
+Sor
+Dalszöveg
+Hangszínszabályozó
+Elalvásidőzítő
+Sebesség/Hangmagasság
+Fényerő
+Hangerő
+Zárolás
+Feloldás
+Továbbiak
+Képernyő elforgatása
+Kép a képben
+Küldés tévére
+Keverés
+Ismétlés
+Feliratok
+Feliratsorok
+Párbeszéd keresése…
+Vissza az aktuális sorhoz
+sor
+Nem található párbeszéd
+Videómotor
+4K teljesítményüzemmód
+Automatikus (4K videónál be)
+Mindig be
+Ki
+Alagútkezelés (4K, kísérleti)
+Simább 4K egyes telefonokon; hagyd kikapcsolva, ha problémák jelentkeznek
+Hardveres dekóder
+Szoftveres dekóder
+Eldobott képkockák
+Pufferelt
+Beépített motor (Media3 ExoPlayer, hardveres dekódolás)
+Ez a videó nem játszható le a beépített lejátszóban, átváltottunk a Power motorra (VLC)
+Nem sikerült motort váltani, ebben a lejátszóban maradunk
+Előbb tölts be egy feliratfájlt
+Hangsáv
+Háttérhang
+Visszatekerés
+Előretekerés
+Lejátszási sebesség
+Frissítés
+Beillesztés
+Mentés
+Mappák tallózása
+DLNA keresése
+A-B ismétlés
+Nyelv
+Probléma jelentése
+Biztonságos mód: a Power motor legutóbb összeomlott, ezért a beépített lejátszó van használatban. A Powert újra bekapcsolhatod a Beállításokban.
+Semmi sem szól.\nVálassz dalt a Zene fülön.
+Albumkép beállítása
+Albumkép
+Kép cseréje
+Kép beállítása
+Kép eltávolítása
+Nincs albumkép
+A kép csak mentéskor változik meg.
+Eltávolítod az albumképet?
+A kép mentéskor eltávolításra kerül a dalfájlból.
+Albumkép mentve
+Albumkép eltávolítva
+A kép nem lett mentve, az eredeti fájl változatlan.
+Ehhez a formátumhoz nem állítható be albumkép. Használj MP3, FLAC, M4A vagy OGG dalt.
+Az albumkép beállításához Android 8 vagy újabb szükséges.
+Nem sikerült beolvasni azt a képet, válassz másikat.
+Nincs menthető képváltozás.
+Albumkép olvasása…
+Albumkép mentése…
+Engedély megtagadva, a kép változatlan.
+Nincs írási engedély ehhez a fájlhoz, a képet nem lehetett megváltoztatni.
+A kép ellenőrzése sikertelen
+Ok: 
+Nem sikerült beolvasni a címkéket: 
+Nem sikerült megnyitni az engedélyképernyőt
+Nem sikerült írni a fájlt
+Letöltés
+Letöltések
+Letöltés folyamatban
+Letöltés elindult
+Letöltés kész
+Letöltés sikertelen
+Letöltés megszakítva
+Várakozás
+Újra
+Hivatkozás másolása
+Megnyitás
+Érintsd meg a lejátszáshoz
+Az SMB-letöltés még nem támogatott, inkább streameld.
+Ez az élő közvetítés nem tölthető le, inkább streameld.
+Ez a hivatkozás nem tölthető le. Adj meg közvetlen fájlhivatkozást.
+Ez a fájl már letöltés alatt áll
+Még nincs letöltés. Tölts le hálózati mappából vagy online hivatkozásról.
+Mentve a Download mappába
+Törlöd a letöltött fájlt?
+A fájl törlődik erről a telefonról.
+Letöltött fájl törölve
+Nem sikerült törölni a fájlt
+A fájl már nem érhető el
+Letöltési folyamat és eredmények
+Frissítések keresése
+Frissítések automatikus keresése
+Naponta egyszer, csak akkor szól, ha új verzió jelent meg
+Frissítések keresése…
+Már a legújabb verzióval rendelkezel
+Frissítés elérhető
+Jelenlegi verzió: 
+Új verzió: 
+Méret: 
+Letöltés és telepítés
+Később
+Frissítés letöltése…
+Letöltés ellenőrzése…
+Nincs internetkapcsolat. Ellenőrizd a kapcsolatot, és próbáld újra.
+Túl sok ellenőrzés most, próbáld újra később.
+Nem sikerült frissítéseket keresni. Próbáld újra.
+A frissítési fájl nem található.
+A frissítés letöltése sikertelen. Próbáld újra.
+A letöltött fájl nem ment át az ellenőrzésen, ezért nem lett telepítve. Próbáld újra.
+A frissítés telepítéséhez Android-engedély szükséges. Engedélyezd a VM Player számára a következő képernyőn, gyere vissza, és próbáld újra.
+Beállítások megnyitása
+Telepítés most
+A frissítés letöltve és telepítésre kész
+(VLC motor) — szoftveres dekódolás, 
+(az alkalmazás privát tárhelyén). Légy óvatos, amikor másnak adod a telefonodat.
+(más lejátszókban is látható). Hagyd üresen a mező törléséhez. 
+(be)
+(hátralévő 
+hátralévő 
+Képkocka hátra / Képkocka előre
+v2.2 vagy újabb. A Power motor natív könyvtára 
+(normál)
+, B beállítása
+Válassz .lrc fájlt
+A beállítva — most állítsd be B-t
+A beállítva: 
+A-B ismétlés (szakasz ismétlése)
+A-B ismétlés ki
+A-B be: 
+A-B kikapcsolása
+A-B kikapcsolása (most 
+AAudio (kisebb késleltetés újabb telefonokon)
+Névjegy és probléma jelentése
+Érintsd meg az Engedélyezést, ha az Android engedélyt kér.
+App Lock bekapcsolva
+App Lock kikapcsolása
+App Lock kikapcsolva
+Az App Lock be van kapcsolva. Add meg a PIN-kódodat.
+Alkalmazás megnyitása itt: 
+Automatikus (először hardver)
+Automatikus (videóhoz igazítva)
+Automatikus — először beépített, probléma esetén Power (VLC) (legjobb)
+B nincs beállítva
+B-nek A után kell lennie
+Biztonsági mentés és visszaállítás
+Visszaállítás biztonsági mentésből
+Nem sikerült menteni a biztonsági mentést
+Biztonsági mentés mentve
+Könyvjelző (emlékezzen erre a pozícióra)
+Könyvjelző törlése…
+Könyvjelző törölve
+Könyvjelző hozzáadva: 
+Lejátszás beépített lejátszóval
+Beépített — könnyű, a telefon rendszerlejátszója
+Gyorsítótár ürítése (
+Gyorsítótár ürítve
+Cast (küldés tévére)
+Nem sikerült elindítani a Cast-keresést: 
+Küldés ide: 
+Cast — hol játsszon?
+Összeomlási napló (csak ezen a telefonon)
+Összeomlási napló megtekintése
+Összeomlási napló küldése
+Összeomlási napló küldése (te választod, hova)
+Összeomlási napló törlése
+Összeomlási napló törölve
+Bekapcsolt átúsztatással a dalok egybeolvadnak a szünet nélküli lejátszás helyett.
+DLNA / Hálózat keresése
+Nem sikerült beállítani a késleltetést
+Dupla érintéses tekerés: 
+A motor még nem kész
+Hangszínszabályozó be
+FTP-n keresztül sem sikerült beolvasni a mappát
+Kitöltés (képernyő lefedése)
+Kitöltés — képernyő lefedése (a szélek levágódhatnak)
+Igazítás (eredeti arány)
+Igazítás — eredeti arány
+Mozdulatok (videólejátszó)
+Hardveres dekódolás (kevesebb akkumulátor)
+Előzmények és gyorsítótár
+Előzmények küldése
+Előzmények törölve
+Kezdőképernyő testreszabása
+Szinte minden formátum, köztük MKV/AVI/FLV/WMA/AC3/DTS, SMB/FTP/RTSP, Cast.\n
+Hálózati hely mentése
+Hálózati mappa
+OpenSL ES (jobb régebbi telefonokon)
+PASV sikertelen: 
+A PIN-kódnak legalább 4 számjegyből kell állnia
+App Lock bekapcsolása PIN-kóddal
+PIN-kód módosítása
+PIN-kód beállítása
+Engedély nélkül nem jeleníthetők meg az ezen a telefonon lévő videók és dalok. Az online hivatkozások továbbra is működnek.
+Engedély megadása
+Engedély nélkül is lejátszhatsz hivatkozásokat az alábbi Online fülről.
+Elforgatás a telefonnal
+A lejátszási lista üres
+Lejátszási lista lejátszása
+Törlöd a lejátszási listát?
+Lejátszási lista törlése
+Hozzáadás lejátszási listához
+Hozzáadva a lejátszási listához
+Lejátszási lista neve
+Nem sikerült elindítani a Power motort: 
+Power motor indítása…
+Power motor probléma
+Power motor • Nincsenek kényszerített hirdetések • Offline is működik
+A Power motor lejátssza az MKV/AVI/FLV/WMA/AC3/DTS és SMB/FTP/RTSP hivatkozásokat. 
+A Power motor SMB- / FTP- / RTSP-hivatkozásokat is lejátszik, pl.\n
+Nem sikerült képernyőképet készíteni a Power motorban
+A Power motor nem tudta lejátszani, próbálkozás beépített lejátszóval…
+A Power motor nem indult el, próbálkozás beépített lejátszóval…
+Power motoron keresztül nem található — próbálkozás közvetlen FTP-vel…
+Ez a fájl/hivatkozás a Power motorban sem játszódott le. Lehetséges okok:\n
+Power — minden formátum/kodek (VLC motor)
+Ez az alapértelmezett; automatikus módban egy probléma magától átvált a Power motorra.\n
+Előbeállítás megváltozott — nyisd meg újra a párbeszédablakot a sávok megtekintéséhez
+Sor (érintsd meg a lejátszáshoz, hosszú nyomással eltávolíthatod)
+A sor üres
+Hozzáadás a sor végéhez
+Hozzáadva a sorhoz
+Visszaállítva
+Adj meg egy SMB/FTP kiszolgálócímet, és érintsd meg a Tallózást a mappák felfedezéséhez és 
+A képernyő zárolva van — érintsd meg a Feloldást a megnyitáshoz
+Képernyőkép készítése
+Nem sikerült képernyőképet készíteni
+Nincs videó képernyőképhez
+Nem sikerült menteni a képernyőképet
+Képernyőkép mentve: 
+Beállítások + Lejátszási listák + Kedvencek biztonsági mentése (JSON)
+Add meg a Beállításokból
+Nem sikerült megosztani
+Megosztás
+Legnagyobb elöl
+Méret módosítása
+Elalvásidőzítő (hátralévő 
+Elalvásidőzítő ki
+Elalvásidőzítő: a zene leállt
+Elalvásidőzítő: a videó leállt
+Szoftveres dekódolás (minden kodek, több akkumulátor)
+Sebesség és hangmagasság
+Sebesség választása
+Nyújtás — képernyő kitöltése
+Felirat késleltetése (korábban/később megjelenítés)
+Felirat késleltetése (szöveg korábban/később)
+Felirat késleltetésének módosítása
+Felirat mérete / színe / helyzete
+Felirat helyzete: 
+Feliratok be
+Feliratok be (
+Feliratok be: 
+Feliratfájl betöltése (.srt/.ass/.ssa/.vtt)
+Feliratok ki
+Felirat színe: 
+Felirat szövegmérete: 
+TV- / Cast-eszközök keresése… (azonos Wi-Fi-n kell lenniük)
+Címkék mentése…
+A címkék nem lettek mentve, az eredeti fájl változatlan.\nOk: 
+Címkék mentve (a fájlon belül)
+Téma / Szín
+Sáv száma
+Virtualizáló (térhatású effekt)
+A YouTube-/Facebook-oldalhivatkozások nem játszódnak le — közvetlen médiahivatkozás szükséges.
+A VM Player játszik
+VM Player videóhang
+A VM Playerről
+A VM Playerről (verzió, motor, licencek)
+Nagyítás visszaállítása (csípj a nagyításhoz)
+\n(a videó-/dalfájljaid itt nem számítanak)
+\nAlkalmazásfájlok (beállítások/lejátszási listák/összeomlási napló): 
+\nPróbálkozás beépített lejátszóval…
+\n\nFigyelmeztetés: ha a hivatkozás jelszót tartalmaz, mentésre kerül ezen a telefonon 
+\nOk: 
+\nKülső alkalmazásmappa: 
+\nPróbáld újra, ha csak átnevezni szeretnél.
+\n• Be van kapcsolva a kiszolgáló, és azonos Wi-Fi-n van?
+\n• Helyes a felhasználónév/jelszó?
+Illessz be egy https://… hivatkozást
+Hivatkozás másolva
+Törlöd a hivatkozást?
+Bejelentkezés sikertelen: 
+az értesítésből vezérelheted
+privát tárhelyre mentve.
+mp (módosítás)
+A kiszolgáló nem válaszol
+csak akkor hagyja el a telefont, ha megosztod.\n
+A címkék ellenőrzése sikertelen (
+v2.1 vagy újabb. A Power motor natív könyvtára 
+Ismeretlen
+Ismeretlen album
+Ismeretlen mappa
+Ismeretlen előadó
+Hang 
+Hangszinkronizálási késleltetés
+Hangszinkronizálási késleltetés (hang korábban/később)
+Nem található hangsáv
+Hangsáv: 
+Hang megváltozott: 
+Hangnyelv választása (kettős hang)
+Tallózhatsz az smb://… megadásával az Online fülön.
+Engedély megtagadva, a címkék változatlanok
+Engedély megtagadva, az adatok változatlanok
+Próbálj másik fájlt vagy helyes közvetlen hivatkozást.
+Helyzet módosítása (fent/lent)
+Nincsenek részben megnézett videók. A félbehagyott videók itt jelennek meg.
+Album
+Album: 
+Ég
+Előbb állítsd be A-t
+előbb teljesítsd az LGPL-feltételeket (tartsd meg a licencértesítéseket, add meg a könyvtár forráskódját 
+Előbb adj meg egy SMB/FTP kiszolgálócímet, pl. smb://192.168.0.10/Movies/
+Előbb adj meg egy hivatkozást
+Előbb játssz le egy dalt
+Előbb játssz le egy dalt, majd nyisd meg a hangszínszabályozót
+Előbb adj meg egy hivatkozást fent
+Legutóbbi hivatkozások (érintsd meg a lejátszáshoz, hosszú nyomással törölheted)
+ellenőrizd, hogy be van-e kapcsolva, majd érintsd meg a Frissítést. Ha ismered a közvetlen címet, 
+Vízszintes húzás tekeréshez
+A VM Playernek médiaengedélyre van szüksége a telefonodon lévő videók és dalok megjelenítéséhez.\n\n
+Próbáld újra
+Saját lejátszási lista
+További lehetőségek
+További lehetőségek — Power motor
+A képernyőkép nem támogatott ezen az Android-verzión
+Ha ezt az alkalmazást valaha nyilvánossá teszik (Play Store / nyilvános letöltés / eladás), 
+Nem sikerült erre az eszközre küldeni
+e licenc alatt használják.\n
+Hivatkozás mentése (hálózati hely)
+Ez az engedély csak a telefonodon lévő videók/dalok listázására szolgál — egyetlen fájl sem kerül elküldésre sehova.
+Ez a lejátszási lista üres. Nyomj hosszan egy elemet, hogy hozzáadd egy lejátszási listához.
+Eltávolítás ebből a lejátszási listából
+Nem sikerült betölteni ezt a feliratot
+Nem sikerült betölteni ezt a feliratfájlt
+Nem sikerült lejátszani ezt a hangsávot
+Nem található azonos nevű .lrc fájl e dal mellett.\n
+Ebben a műfajban nem található dal.
+Ez a fájl nem VM Player biztonsági mentés
+Nem sikerült dalszöveget olvasni ebből a fájlból (adj meg .lrc-t)
+Nem sikerült feliratokat olvasni ebből a fájlból (adj meg .srt/.ass/.ssa/.vtt-t)
+Ez a fájl/hivatkozás nem játszódik le ezen a telefonon. Lehetséges okok:\n
+Nem sikerült lejátszani ezt a fájlt (a kodek esetleg nem támogatott)
+Nem sikerült elindítani a PiP-t ezen a telefonon
+Lejátszás ezen a telefonon
+Lejátszás ezen a telefonon
+Mappa elrejtése
+Mappa elrejtése (
+Semmi sem található ebben a mappában\n
+Nem található külön hangsáv ebben a videóban
+Ebben a videóban csak egy hangsáv van: 
+A következő dal beúszik, mielőtt az aktuális véget ér. 
+Egy képkocka hátra
+Egy képkocka előre
+DLNA/UPnP és hálózati megosztások keresése ezen a Wi-Fi-n…
+Csak egy hangsáv: 
+Jelenlegi PIN-kód
+A jelenlegi PIN-kód hibás
+A beállítása az aktuális pozícióban (
+B beállítása az aktuális pozícióban (
+Könyvjelző az aktuális pozícióban (
+Még semmi sem játszódott le.
+Még semmi sincs mentve.
+Még nincsenek kedvencek. Nyomj hosszan egy elemet, hogy hozzáadd a Kedvencekhez.
+Most a fájlon belüli valódi címkék változnak meg 
+Semmi sincs ez előtt
+Következőként játszódik
+Lejátszás következőként
+Semmi sincs ez után
+Függőleges húzás fényerőhöz / hangerőhöz
+Fent
+Alacsony (lassan változik)
+Narancssárga
+Még semmi sem található. Győződj meg róla, hogy a TV/NAS/PC be van kapcsolva és azonos Wi-Fi-n van, 
+Melyik könyvjelzőt töröljük?
+Melyik lejátszási listához adjuk hozzá?
+Nem található TV-/Cast-eszköz — ellenőrizd, hogy a TV be van kapcsolva és azonos Wi-Fi-n van
+Nincs összeomlási napló — jó hír
+Még nincsenek lejátszási listák. Hozz létre egyet az alábbi gombbal, vagy nyomj hosszan egy elemet.
+Nincsenek kényszerített hirdetések • Offline is működik • Angol / bengáli felület
+Nincs megadott cím.
+Nem találhatók műfajok. Ha a dalfájlok tartalmaznak műfajadatot, itt jelenik meg.
+Nincsenek rejtett mappák. Nyomj hosszan egy elemet a mappájának elrejtéséhez.
+Egyik sem
+Nagyon magas
+Nem sikerült elindítani a keresést: 
+Keresés… várj egy pillanatot, az eredmények megjelennek a listában.
+Zene- / háttérhang-vezérlők
+A zene tovább szól hangszínszabályozóval/dalszöveggel, mint korábban.
+Érintsd meg zene lejátszásához
+Zene szól
+A zene a háttérben szól — akkor is, ha az alkalmazás bezárul vagy a képernyő ki van kapcsolva.\nVezéreld az értesítésből / zárolási képernyőről.
+Zene — átúsztatás
+Dal címkéinek olvasása…
+Dal címkéinek szerkesztése
+Nem sikerült elindítani a tallózást: 
+A játszott dal nem távolítható el
+Nem sikerült lejátszani
+Nem sikerült lejátszani: 
+Nem sikerült elindítani a lejátszást: 
+Lejátszási előzmények exportálása (JSON-megosztás)
+Lejátszási előzmények törlése
+Nincs lejátszható
+ előadó
+ album
+ elem
+ elem (FTP)
+ található…
+ lejátszási lista
+, feliratsávok: 
+\n
+Töröld a jelölést egy szakasz elrejtéséhez.
+javítsd ki, és érintsd meg a Frissítést.
+Alapértelmezett feliratnyelv: 
+Alapértelmezett sebesség: 
+Alapértelmezett hangnyelv: 
+Adatok
+Adatok olvasása…
+Adatok frissítve
+Nem sikerült szerkeszteni az adatokat (nincs engedély ehhez a fájlhoz)
+Nem sikerült szerkeszteni az adatokat: 
+innen
+A két PIN-kód nem egyezik
+Műfaj
+Új PIN-kód (legalább 4 számjegy)
+Add meg újra az új PIN-kódot
+Név (A-Z)
+Cím
+Név (Z-A)
+A név nem lehet üres
+Adj meg egy nevet, pl. Otthoni PC / NAS
+Átnevezés
+Név / adatok szerkesztése
+Név / adatok szerkesztése (metaadatok)
+Név: 
+Lent
+A Fel/Le gombokkal rendezheted át az alábbi szakaszokat; 
+Magad is kiválaszthatsz egy .lrc fájlt.
+Kék
+Eltávolítás a Kedvencekből
+Eltávolítva a Kedvencekből
+Hozzáadás a Kedvencekhez
+Hozzáadva a Kedvencekhez
+Legrégebbi elöl
+Visszalépés
+A fájl üres vagy olvashatatlan
+Nem sikerült beolvasni a fájlt
+Nem található fájlválasztó alkalmazás
+majd válassz egy lejátszandó fájlt. Pl. smb://192.168.0.10/Movies/ 
+A mappa újra megjelenik: 
+Mappa tallózása
+Mappa tallózása (SMB/FTP)
+A mappa tallózása SMB/FTP címeknél működik — közvetlen hivatkozásnál érintsd meg a Lejátszást
+Mappa olvasása… (a kiszolgálónak bekapcsolva és azonos Wi-Fi-n kell lennie)
+A mappa elrejtve. Újra megjelenítheted a Beállításokból.
+Mappa — érintsd meg a megnyitáshoz
+Mappa: 
+Képkocka
+Képkockáról képkockára (szüneteltetve)
+Képkocka hátra • Képkocka előre
+Ki (szünet nélkül)
+vagy ftp://user:password@192.168.0.10/
+bengáli
+bengáli (bn)
+Külső feliratok be (
+Létrehozás
+Lila
+Magas
+elrendezések stb.). Nincs probléma a saját telefonodon történő személyes használattal.
+Háttér
+Háttérhang szól
+Háttérhang be — a hang folytatódik a kezdőképernyőn vagy kikapcsolt képernyőnél
+Háttérhang be — a hang folytatódik a kezdőképernyőn, 
+Háttérhang ki
+Háttérben szóló videóhang vezérlői
+Videómotor: 
+Videóadatok
+Hibás PIN-kód — próbáld újra
+ perc, a zene leáll
+ perc, leáll
+törlésre kerül. A dal-/videófájlok nem törlődnek.
+Folytatás ott, ahol abbahagytad (automatikus folytatás)
+Folytatva ott, ahol abbahagytad (
+Hozzáadva: 
+Szín módosítása
+Hosszú nyomás sebessége: 
+ sor)
+Piros
+Rejtett mappák
+Betöltés…
+Előadó
+Előadó: 
+Csak a telefon médiaadatai (név/előadó) változnak meg, nem a fájlon belüli címkék. 
+Utoljára használt fül
+Érvénytelen hivatkozás — http://, https://, smb://, ftp:// vagy rtsp:// kezdetűnek kell lennie
+Minden dal
+Mindig fekvő
+Mindig álló
+Zöld
+Leghosszabb elöl
+Hossz: 
+Adj meg közvetlen videó- / dal- / élő közvetítési hivatkozást (MP4, MKV, MP3, HLS .m3u8).\n
+Közvetlen lejátszás
+Fehér
+Legutóbbi elöl
+Év
+másodperc
+Mentett hálózati helyek (érintsd meg a lejátszáshoz, hosszú nyomással törölheted)
+Mentve
+Normál
+Normál (1x)
+Sárga
+— Újra megjelenítés
+— most állítsd be B-t
+— nincs összeomlási napló.
+• Beépített motor: Media3 ExoPlayer — a telefon hardveres 
+dekódere, sima 4K-ig; ez az alapértelmezett, automatikus módban 
+egy probléma magától átvált a Power motorra.
+• Az összeomlási napló csak ezen a telefonon marad — a Beállításokból te magad 
+• JAudioTagger (dalcímkék szerkesztése) — GNU Lesser General 
+• Ha egy hálózati hely hivatkozása jelszót tartalmaz, az alkalmazásban marad 
+• Hibás SMB/FTP felhasználónév/jelszó, vagy a kiszolgáló ki van kapcsolva\n
+• A VM Player saját kódja része ennek az alkalmazásnak.\n\n
+• Be van kapcsolva a kiszolgáló/PC? Azonos Wi-Fi-n van?\n
+• Helyes a felhasználónév/jelszó? (smb://user:password@host/Share/)\n
+• Az online hivatkozás hibás, lejárt, vagy nem közvetlen médiahivatkozás\n
+• Nincs internetkapcsolat
+• Nincs internetkapcsolat\n\n
+• Nincs szükség fiókra, semmilyen adat nem kerül elküldésre sehova.\n
+• A frissítésellenőrzés csak azt kérdezi meg a GitHubtól, van-e újabb verzió; 
+kikapcsolható a Beállításokban.\n
+• Zene: saját előtérszolgáltatás — hangszínszabályozó, dalszöveg, 
+• A fájl sérült vagy a letöltés hiányos\n
+• Meg van osztva a mappa?\n
+• A videókodek (pl. egyes MKV- / AC3-DTS-hangok) nem támogatott a telefonon\n
+• Hosszú nyomás további lehetőségekért
+Előbeállítás: 
+Mélyhang-erősítés
+Sebesség: %.2fx
+Hangmagasság: %.2fx
+A-B
+Felirat késleltetése: 
+Felirat stílusa
+Felirat mérete: 
+Képarány
+Elalvásidőzítő
+Nyújtás
+A-B ismétlés: 
+A-B ismétlés: A=
+Könyvjelző
+VM Player 
+Késleltetés: 
+Motor: Power (libVLC 
+Beépített lejátszó
+Motor
+Licencértesítés
+Adatvédelem
+Téma
+Kiemelőszín
+Alapértelmezett sebesség
+Átúsztatás
+Felirat szövegmérete
+Cián
+Dupla érintéses tekerés
+Húzás érzékenysége
+Sebességnövelés hosszú nyomásra
+Újra megjelenítés
+Lejátszási lista
+Megjelenés
+Egyéni szín
+Téma választása
+Nyelv választása
+Nyelv keresése
+Színek
+Pirosak
+Narancssárga árnyalatok
+Sárgák
+Zöldek
+Türkizek
+Kékek
+Lilák
+Rózsaszínek
+Barnák
+Semlegesek
+Hex szín
+Alkalmazás
+Előnézet
+Éjfél
+AMOLED fekete
+Neongyűrű
+Óceán
+Naplemente
+Erdő
+Királyi lila
+Karmazsin
+Arany
+Sakura rózsaszín
+Jégfény
+Papírfény
+Érvénytelen hex szín
+Érints meg egy színt az alkalmazásához
+Saját színed
+Árnyalat
+Telítettség
+Fényerő

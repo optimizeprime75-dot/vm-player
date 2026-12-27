@@ -1,0 +1,646 @@
+Video
+Muzik
+Dalam talian
+Tetapan
+Cari video…
+Cari lagu atau artis…
+Semua
+Kegemaran
+Sambung
+Terkini
+Baru Ditambah
+Paling Banyak Dimainkan
+Folder
+Senarai main
+Album
+Artis
+Genre
+Susun
+Grid
+Senarai
+ video
+ lagu
+Tiada video ditemui.
+Tiada lagu ditemui.
+Main
+Jeda
+Sebelumnya
+Seterusnya
+Kembali
+OK
+Batal
+Padam
+Senarai Main Baharu
+Baris gilir
+Lirik
+Penyama bunyi
+Pemasa tidur
+Kelajuan/Pic
+Kecerahan
+Kelantangan
+Kunci
+Buka kunci
+Lagi
+Putar skrin
+Gambar dalam Gambar
+Hantar ke TV
+Rawak
+Ulang
+Sari kata
+Baris sari kata
+Cari dialog…
+Kembali ke baris semasa
+baris
+Tiada dialog ditemui
+Enjin video
+Mod prestasi 4K
+Auto (hidup untuk video 4K)
+Sentiasa hidup
+Mati
+Tunneling (4K, eksperimen)
+4K lebih lancar pada sesetengah telefon; biarkan mati jika masalah timbul
+Penyahkod perkakasan
+Penyahkod perisian
+Bingkai tercicir
+Dipenimbal
+Enjin terbina dalam (Media3 ExoPlayer, penyahkodan perkakasan)
+Video ini tidak dapat dimainkan dalam pemain terbina dalam, bertukar ke enjin Power (VLC)
+Tidak dapat bertukar enjin, kekal dalam pemain ini
+Muatkan fail sari kata dahulu
+Trek audio
+Audio latar belakang
+Undur
+Maju
+Kelajuan main balik
+Muat semula
+Tampal
+Simpan
+Semak imbas folder
+Cari DLNA
+Ulang A-B
+Bahasa
+Laporkan masalah
+Mod selamat: enjin Power ranap kali terakhir, jadi pemain terbina dalam digunakan. Anda boleh menghidupkan semula Power dalam Tetapan.
+Tiada apa-apa dimainkan.\nPilih lagu dari tab Muzik.
+Tetapkan seni album
+Seni album
+Tukar gambar
+Tetapkan gambar
+Buang gambar
+Tiada seni album
+Gambar hanya berubah apabila anda menyimpan.
+Buang seni album?
+Gambar akan dibuang daripada fail lagu apabila anda menyimpan.
+Seni album disimpan
+Seni album dibuang
+Gambar tidak disimpan, fail asal tidak berubah.
+Seni album tidak boleh ditetapkan untuk format ini. Gunakan lagu MP3, FLAC, M4A atau OGG.
+Menetapkan seni album memerlukan Android 8 atau lebih baharu.
+Tidak dapat membaca gambar itu, pilih yang lain.
+Tiada perubahan gambar untuk disimpan.
+Membaca seni album…
+Menyimpan seni album…
+Kebenaran ditolak, gambar tidak berubah.
+Tiada kebenaran menulis untuk fail ini, gambar tidak dapat ditukar.
+Pengesahan gambar gagal
+Sebab: 
+Tidak dapat membaca teg: 
+Tidak dapat membuka skrin kebenaran
+Tidak dapat menulis fail
+Muat turun
+Muat turun
+Sedang memuat turun
+Muat turun bermula
+Muat turun selesai
+Muat turun gagal
+Muat turun dibatalkan
+Menunggu
+Cuba lagi
+Salin pautan
+Buka
+Ketik untuk main
+Muat turun SMB belum disokong, strim sahaja.
+Strim langsung ini tidak boleh dimuat turun, strim sahaja.
+Pautan ini tidak boleh dimuat turun. Berikan pautan fail langsung.
+Fail ini sudah sedang dimuat turun
+Belum ada muat turun. Muat turun dari folder rangkaian atau pautan dalam talian.
+Disimpan dalam folder Muat Turun
+Padam fail yang dimuat turun?
+Fail akan dipadam daripada telefon ini.
+Fail yang dimuat turun dipadam
+Tidak dapat memadam fail
+Fail tidak lagi tersedia
+Kemajuan dan keputusan muat turun
+Semak kemas kini
+Semak kemas kini secara automatik
+Sekali sehari, hanya memberitahu anda apabila versi baharu keluar
+Menyemak kemas kini…
+Anda sudah mempunyai versi terkini
+Kemas kini tersedia
+Versi semasa: 
+Versi baharu: 
+Saiz: 
+Muat turun dan pasang
+Nanti
+Sedang memuat turun kemas kini…
+Mengesahkan muat turun…
+Tiada sambungan internet. Semak sambungan anda dan cuba lagi.
+Terlalu banyak semakan buat masa ini, sila cuba lagi nanti.
+Tidak dapat menyemak kemas kini. Sila cuba lagi.
+Fail kemas kini tidak ditemui.
+Muat turun kemas kini gagal. Sila cuba lagi.
+Fail yang dimuat turun tidak lulus pengesahan, jadi ia tidak dipasang. Sila cuba lagi.
+Memasang kemas kini memerlukan kebenaran Android. Benarkan untuk VM Player pada skrin seterusnya, kembali, dan cuba lagi.
+Buka tetapan
+Pasang sekarang
+Kemas kini dimuat turun dan sedia dipasang
+(enjin VLC) — penyahkodan perisian, 
+(dalam storan peribadi aplikasi). Berhati-hati apabila menyerahkan telefon anda kepada orang lain.
+(kelihatan dalam pemain lain juga). Biarkan kosong untuk mengosongkan medan itu. 
+(hidup)
+(berbaki 
+berbaki 
+Bingkai ke belakang / Bingkai ke hadapan
+v2.2 atau lebih baharu. Pustaka asli enjin Power 
+(biasa)
+, tetapkan B
+Pilih fail .lrc
+A ditetapkan — kini tetapkan B
+A ditetapkan: 
+Ulang A-B (gelung satu bahagian)
+Ulang A-B mati
+A-B hidup: 
+Matikan A-B
+Matikan A-B (kini 
+AAudio (kelewatan lebih rendah pada telefon lebih baharu)
+Perihal dan laporkan masalah
+Ketik Benarkan jika Android meminta kebenaran.
+Kunci Aplikasi dihidupkan
+Matikan Kunci Aplikasi
+Kunci Aplikasi dimatikan
+Kunci Aplikasi hidup. Masukkan PIN anda.
+Buka aplikasi pada: 
+Auto (perkakasan dahulu)
+Auto (padankan video)
+Auto — Terbina dalam dahulu, Power (VLC) jika ada masalah (terbaik)
+B belum ditetapkan
+B mesti selepas A
+Sandaran dan Pulihkan
+Pulihkan daripada sandaran
+Tidak dapat menyimpan sandaran
+Sandaran disimpan
+Penanda buku (ingat kedudukan ini)
+Padam penanda buku…
+Penanda buku dipadam
+Penanda buku ditambah: 
+Main dengan pemain terbina dalam
+Terbina dalam — ringan, pemain sistem telefon
+Kosongkan cache (
+Cache dikosongkan
+Hantar (hantar ke TV)
+Tidak dapat memulakan carian Hantar: 
+Sedang menghantar ke: 
+Hantar — main di mana?
+Log ranap (hanya pada telefon ini)
+Lihat log ranap
+Hantar log ranap
+Hantar log ranap (anda pilih ke mana)
+Padam log ranap
+Log ranap dipadam
+Dengan pudar silang hidup, lagu bercantum dan bukannya main balik tanpa jurang.
+Cari DLNA / Rangkaian
+Tidak dapat menetapkan kelewatan
+Ketik dua kali untuk langkau: 
+Enjin belum sedia
+Penyama bunyi hidup
+Tidak dapat membaca folder melalui FTP juga
+Penuh (tutup skrin)
+Penuh — tutup skrin (tepi mungkin terpotong)
+Muat (nisbah asal)
+Muat — nisbah asal
+Isyarat (pemain video)
+Penyahkodan perkakasan (kurang bateri)
+Sejarah dan Cache
+Hantar sejarah
+Sejarah dikosongkan
+Sesuaikan Laman Utama
+Hampir semua format termasuk MKV/AVI/FLV/WMA/AC3/DTS, SMB/FTP/RTSP, Hantar.\n
+Simpan lokasi rangkaian
+Folder rangkaian
+OpenSL ES (lebih baik pada telefon lama)
+PASV gagal: 
+PIN mesti sekurang-kurangnya 4 digit
+Hidupkan Kunci Aplikasi dengan PIN
+Tukar PIN
+Tetapkan PIN
+Tanpa kebenaran, video dan lagu pada telefon ini tidak dapat ditunjukkan. Pautan dalam talian masih berfungsi.
+Beri kebenaran
+Walaupun tanpa kebenaran, anda boleh memainkan pautan dari tab Dalam talian di bawah.
+Putar mengikut telefon
+Senarai main kosong
+Main senarai main
+Padam senarai main?
+Padam senarai main
+Tambah ke senarai main
+Ditambah ke senarai main
+Nama senarai main
+Tidak dapat memulakan enjin Power: 
+Sedang memulakan enjin Power…
+Masalah enjin Power
+Enjin Power • Tiada iklan paksa • Mesra luar talian
+Enjin Power memainkan MKV/AVI/FLV/WMA/AC3/DTS dan pautan SMB/FTP/RTSP. 
+Enjin Power juga memainkan pautan SMB / FTP / RTSP, contohnya\n
+Tidak dapat mengambil tangkapan skrin dalam enjin Power
+Enjin Power tidak dapat memainkannya, mencuba pemain terbina dalam…
+Enjin Power tidak bermula, mencuba pemain terbina dalam…
+Tidak ditemui melalui enjin Power — mencuba FTP langsung…
+Fail/pautan ini tidak dimainkan dalam enjin Power juga. Sebab yang mungkin:\n
+Power — semua format/kodek (enjin VLC)
+Ini ialah lalai; dalam mod Auto masalah bertukar ke enjin Power dengan sendiri.\n
+Pratetap ditukar — buka semula dialog untuk melihat jalur
+Baris gilir (ketik untuk main, tekan lama untuk buang)
+Baris gilir kosong
+Tambah ke hujung baris gilir
+Ditambah ke baris gilir
+Dipulihkan
+Masukkan alamat pelayan SMB/FTP dan ketik Semak imbas untuk meneroka folder dan 
+Skrin dikunci — ketik Buka kunci untuk membuka
+Ambil tangkapan skrin
+Tidak dapat mengambil tangkapan skrin
+Tiada video untuk tangkapan skrin
+Tidak dapat menyimpan tangkapan skrin
+Tangkapan skrin disimpan: 
+Sandarkan Tetapan + Senarai main + Kegemaran (JSON)
+Beri kebenaran daripada Tetapan
+Tidak dapat berkongsi
+Kongsi
+Paling besar dahulu
+Tukar saiz
+Pemasa tidur (berbaki 
+Pemasa tidur mati
+Pemasa tidur: muzik berhenti
+Pemasa tidur: video berhenti
+Penyahkodan perisian (semua kodek, lebih bateri)
+Kelajuan dan Pic
+Pilih kelajuan
+Regang — penuhi skrin
+Kelewatan sari kata (tunjuk lebih awal/lewat)
+Kelewatan sari kata (teks lebih awal/lewat)
+Tukar kelewatan sari kata
+Saiz / warna / kedudukan sari kata
+Kedudukan sari kata: 
+Sari kata hidup
+Sari kata hidup (
+Sari kata hidup: 
+Muatkan fail sari kata (.srt/.ass/.ssa/.vtt)
+Sari kata mati
+Warna sari kata: 
+Saiz teks sari kata: 
+Mencari TV / peranti Hantar… (mesti pada Wi-Fi sama)
+Menyimpan teg…
+Teg tidak disimpan, fail asal tidak berubah.\nSebab: 
+Teg disimpan (di dalam fail)
+Tema / Warna
+Nombor trek
+Pemaya (kesan bunyi sekeliling)
+Pautan halaman YouTube/Facebook tidak akan dimainkan — pautan media langsung diperlukan.
+VM Player sedang memainkan
+Audio video VM Player
+Perihal VM Player
+Perihal VM Player (versi, enjin, lesen)
+Tetapkan semula zum (picit untuk zum)
+\n(fail video/lagu anda tidak dikira di sini)
+\nFail aplikasi (tetapan/senarai main/log ranap): 
+\nMencuba pemain terbina dalam…
+\n\nAmaran: jika pautan mengandungi kata laluan, ia akan disimpan pada telefon ini 
+\nSebab: 
+\nFolder aplikasi luaran: 
+\nCuba lagi jika anda hanya mahu menamakan semula.
+\n• Adakah pelayan hidup dan pada Wi-Fi sama?
+\n• Adakah pengguna/kata laluan betul?
+Tampal pautan https://…
+Pautan disalin
+Padam pautan?
+Log masuk gagal: 
+anda boleh mengawalnya daripada pemberitahuan
+disimpan dalam storan peribadi.
+saat (tukar)
+Pelayan tidak bertindak balas
+ia hanya meninggalkan telefon jika anda berkongsinya.\n
+Pengesahan teg gagal (
+v2.1 atau lebih baharu. Pustaka asli enjin Power 
+Tidak diketahui
+Album tidak diketahui
+Folder tidak diketahui
+Artis tidak diketahui
+Audio 
+Kelewatan segerak audio
+Kelewatan segerak audio (bunyi lebih awal/lewat)
+Tiada trek audio ditemui
+Trek audio: 
+Audio ditukar: 
+Pilih bahasa audio (Audio Berganda)
+Anda boleh menyemak imbas dengan memasukkan smb://… dalam tab Dalam talian.
+Kebenaran ditolak, teg tidak berubah
+Kebenaran ditolak, maklumat tidak berubah
+Cuba fail lain atau pautan langsung yang betul.
+Tukar kedudukan (atas/bawah)
+Tiada video ditonton separuh. Video yang anda hentikan di pertengahan akan muncul di sini.
+Album
+Album: 
+Langit
+Tetapkan A dahulu
+terlebih dahulu penuhi terma LGPL (simpan notis lesen, sediakan sumber pustaka 
+Masukkan alamat pelayan SMB/FTP dahulu, contohnya smb://192.168.0.10/Movies/
+Masukkan pautan dahulu
+Mainkan lagu dahulu
+Mainkan lagu dahulu, kemudian buka Penyama bunyi
+Masukkan pautan di atas dahulu
+Pautan terkini (ketik untuk main, tekan lama untuk padam)
+semak ia hidup, kemudian ketik Muat semula. Jika anda tahu alamat langsung, 
+Leret mendatar untuk langkau
+VM Player memerlukan kebenaran media untuk menunjukkan video dan lagu pada telefon anda.\n\n
+Cuba lagi
+Senarai Main Saya
+Lagi pilihan
+Lagi pilihan — enjin Power
+Tangkapan skrin tidak disokong pada versi Android ini
+Jika aplikasi ini pernah dijadikan awam (Play Store / muat turun awam / jualan), 
+Tidak dapat menghantar ke peranti ini
+digunakan di bawah lesen ini.\n
+Simpan pautan ini (lokasi rangkaian)
+Kebenaran ini hanya untuk menyenaraikan video/lagu pada telefon anda — tiada fail dihantar ke mana-mana.
+Senarai main ini kosong. Tekan lama item untuk menambahnya ke senarai main.
+Buang daripada senarai main ini
+Tidak dapat memuatkan sari kata ini
+Tidak dapat memuatkan fail sari kata ini
+Tidak dapat memainkan trek audio ini
+Tiada fail .lrc dengan nama sama ditemui di sebelah lagu ini.\n
+Tiada lagu ditemui dalam genre ini.
+Fail ini bukan sandaran VM Player
+Tidak dapat membaca lirik daripada fail ini (berikan .lrc)
+Tidak dapat membaca sari kata daripada fail ini (berikan .srt/.ass/.ssa/.vtt)
+Fail/pautan ini tidak dimainkan pada telefon ini. Sebab yang mungkin:\n
+Tidak dapat memainkan fail ini (kodek mungkin tidak disokong)
+Tidak dapat memulakan PiP pada telefon ini
+Sedang dimainkan pada telefon ini
+Main pada telefon ini
+Sembunyikan folder ini
+Sembunyikan folder ini (
+Tiada apa-apa ditemui dalam folder ini\n
+Tiada trek audio berasingan ditemui dalam video ini
+Video ini hanya mempunyai satu trek audio: 
+Lagu seterusnya memudar masuk sebelum lagu semasa tamat. 
+Satu bingkai ke belakang
+Satu bingkai ke hadapan
+Mencari DLNA/UPnP dan perkongsian rangkaian pada Wi-Fi ini…
+Hanya satu trek audio: 
+PIN semasa
+PIN semasa salah
+Tetapkan A pada kedudukan semasa (
+Tetapkan B pada kedudukan semasa (
+Penanda buku pada kedudukan semasa (
+Belum ada apa-apa dimainkan.
+Belum ada apa-apa disimpan.
+Belum ada kegemaran. Tekan lama item untuk menambahnya ke Kegemaran.
+Kini teg sebenar di dalam fail akan berubah 
+Tiada apa-apa sebelum ini
+Akan dimainkan seterusnya
+Main Seterusnya
+Tiada apa-apa selepas ini
+Leret menegak untuk kecerahan / kelantangan
+Atas
+Rendah (berubah perlahan)
+Jingga
+Belum ada apa-apa ditemui. Pastikan TV/NAS/PC hidup dan pada Wi-Fi sama, 
+Penanda buku mana untuk dipadam?
+Tambah ke senarai main mana?
+Tiada peranti TV/Hantar ditemui — semak TV hidup dan pada Wi-Fi sama
+Tiada log ranap — berita baik
+Belum ada senarai main. Cipta satu dengan butang di bawah, atau tekan lama item.
+Tiada iklan paksa • Mesra luar talian • Antara muka Bahasa Inggeris / Bahasa Benggala
+Tiada alamat diberikan.
+Tiada genre ditemui. Jika fail lagu mempunyai maklumat genre, ia akan ditunjukkan di sini.
+Tiada folder tersembunyi. Tekan lama item untuk menyembunyikan foldernya.
+Tiada
+Sangat tinggi
+Tidak dapat memulakan carian: 
+Mencari… tunggu sebentar, keputusan akan muncul dalam senarai.
+Kawalan muzik / audio latar belakang
+Muzik terus dimainkan dengan penyama bunyi/lirik seperti sebelumnya.
+Ketik untuk main muzik
+Muzik sedang dimainkan
+Muzik dimainkan di latar belakang — walaupun aplikasi ditutup atau skrin mati.\nKawalnya daripada pemberitahuan / skrin kunci.
+Muzik — Pudar silang
+Membaca teg lagu…
+Sunting teg lagu
+Tidak dapat memulakan penyemakan imbas: 
+Tidak dapat membuang lagu yang sedang dimainkan
+Tidak dapat memainkan
+Tidak dapat memainkan: 
+Tidak dapat memulakan main balik: 
+Eksport sejarah main balik (kongsi JSON)
+Kosongkan sejarah main balik
+Tiada apa-apa untuk dimainkan
+ artis
+ album
+ item
+ item (FTP)
+ ditemui…
+ senarai main
+, trek sari kata: 
+\n
+Nyahsemak untuk menyembunyikan bahagian.
+baikinya dan ketik Muat semula.
+Bahasa sari kata lalai: 
+Kelajuan lalai: 
+Bahasa audio lalai: 
+Maklumat
+Membaca maklumat…
+Maklumat dikemas kini
+Tidak dapat menyunting maklumat (tiada kebenaran untuk fail ini)
+Tidak dapat menyunting maklumat: 
+daripada
+Dua PIN tidak sepadan
+Genre
+PIN baharu (sekurang-kurangnya 4 digit)
+Masukkan PIN baharu semula
+Nama (A-Z)
+Tajuk
+Nama (Z-A)
+Nama tidak boleh kosong
+Berikan nama, contohnya PC Rumah / NAS
+Nama semula
+Sunting nama / maklumat
+Sunting nama / maklumat (Metadata)
+Nama: 
+Bawah
+Gunakan Atas/Bawah untuk menyusun semula bahagian di bawah; 
+Anda boleh memilih fail .lrc sendiri.
+Biru
+Buang daripada Kegemaran
+Dibuang daripada Kegemaran
+Tambah ke Kegemaran
+Ditambah ke Kegemaran
+Paling lama dahulu
+Pergi kembali
+Fail kosong atau tidak boleh dibaca
+Tidak dapat membaca fail
+Tiada aplikasi pemilih fail ditemui
+kemudian pilih fail untuk dimainkan. Contohnya smb://192.168.0.10/Movies/ 
+Folder akan ditunjukkan semula: 
+Semak imbas folder
+Semak imbas folder (SMB/FTP)
+Penyemakan imbas folder berfungsi untuk alamat SMB/FTP — untuk pautan langsung ketik Main
+Membaca folder… (pelayan mesti hidup dan pada Wi-Fi sama)
+Folder disembunyikan. Anda boleh menunjukkannya semula daripada Tetapan.
+Folder — ketik untuk buka
+Folder: 
+Bingkai
+Bingkai demi bingkai (semasa jeda)
+Bingkai ke belakang • Bingkai ke hadapan
+Mati (tanpa jurang)
+atau ftp://user:password@192.168.0.10/
+Bahasa Benggala
+Bahasa Benggala (bn)
+Sari kata luaran hidup (
+Cipta
+Ungu
+Tinggi
+susunan dan sebagainya). Tiada masalah untuk kegunaan peribadi pada telefon anda sendiri.
+Latar belakang
+Audio latar belakang sedang dimainkan
+Audio latar belakang hidup — bunyi berterusan di Laman Utama atau skrin mati
+Audio latar belakang hidup — bunyi berterusan di Laman Utama, 
+Audio latar belakang mati
+Kawalan untuk audio video yang dimainkan di latar belakang
+Enjin video: 
+Maklumat video
+PIN salah — cuba lagi
+ min, muzik akan berhenti
+ min, akan berhenti
+akan dipadam. Fail lagu/video tidak akan dipadam.
+Sambung di mana anda berhenti (Sambung Auto)
+Disambung di mana anda berhenti (
+Ditambah: 
+Tukar warna
+Kelajuan tekan lama: 
+ baris)
+Merah
+Folder tersembunyi
+Sedang memuatkan…
+Artis
+Artis: 
+Hanya maklumat media telefon (nama/artis) akan berubah, bukan teg di dalam fail. 
+Tab terakhir digunakan
+Pautan tidak sah — mesti bermula dengan http://, https://, smb://, ftp:// atau rtsp://
+Semua lagu
+Sentiasa Mendatar
+Sentiasa Menegak
+Hijau
+Paling panjang dahulu
+Tempoh: 
+Berikan pautan video / lagu / strim langsung secara langsung (MP4, MKV, MP3, HLS .m3u8).\n
+Main secara langsung
+Putih
+Terkini dahulu
+Tahun
+saat
+Lokasi rangkaian disimpan (ketik untuk main, tekan lama untuk padam)
+Disimpan
+Biasa
+Biasa (1x)
+Kuning
+— Tunjuk semula
+— kini tetapkan B
+— tiada log ranap.
+• Enjin terbina dalam: Media3 ExoPlayer — perkakasan telefon 
+penyahkod, lancar sehingga 4K; ini ialah lalai, dalam mod Auto 
+masalah bertukar ke enjin Power dengan sendiri.
+• Log ranap kekal hanya pada telefon ini — daripada Tetapan anda sendiri 
+• JAudioTagger (penyuntingan teg lagu) — GNU Lesser General 
+• Jika pautan lokasi rangkaian mengandungi kata laluan, ia kekal dalam aplikasi 
+• Pengguna/kata laluan SMB/FTP salah, atau pelayan mati\n
+• Kod VM Player sendiri ialah sebahagian daripada aplikasi ini.\n\n
+• Adakah pelayan/PC hidup? Pada Wi-Fi sama?\n
+• Adakah pengguna/kata laluan betul? (smb://user:password@host/Share/)\n
+• Pautan dalam talian salah, tamat tempoh, atau bukan pautan media langsung\n
+• Tiada sambungan internet
+• Tiada sambungan internet\n\n
+• Tiada akaun diperlukan, tiada data dihantar ke mana-mana.\n
+• Semakan kemas kini hanya bertanya GitHub sama ada versi lebih baharu wujud; 
+ia boleh dimatikan dalam Tetapan.\n
+• Muzik: perkhidmatan latar depan sendiri — penyama bunyi, lirik, 
+• Fail rosak atau muat turun tidak lengkap\n
+• Adakah folder dikongsi?\n
+• Kodek video (contohnya sesetengah audio MKV / AC3-DTS) tidak disokong pada telefon\n
+• Tekan lama untuk lagi pilihan
+Pratetap: 
+Peningkatan Bes
+Kelajuan: %.2fx
+Pic: %.2fx
+A-B
+Kelewatan sari kata: 
+Gaya sari kata
+Saiz sari kata: 
+Nisbah aspek
+Pemasa tidur
+Regang
+Ulang A-B: 
+Ulang A-B: A=
+Penanda buku
+VM Player 
+Kelewatan: 
+Enjin: Power (libVLC 
+Pemain terbina dalam
+Enjin
+Notis lesen
+Privasi
+Tema
+Warna aksen
+Kelajuan lalai
+Pudar silang
+Saiz teks sari kata
+Sian
+Ketik dua kali untuk langkau
+Kepekaan leret
+Peningkatan kelajuan tekan lama
+Tunjuk semula
+Senarai main
+Penampilan
+Warna tersuai
+Pilih tema
+Pilih bahasa
+Cari bahasa
+Warna
+Nada merah
+Nada jingga
+Nada kuning
+Nada hijau
+Nada hijau biru
+Nada biru
+Nada ungu
+Nada merah jambu
+Nada coklat
+Nada neutral
+Warna heks
+Guna
+Pratonton
+Tengah malam
+AMOLED Hitam
+Gelang Neon
+Lautan
+Matahari terbenam
+Hutan
+Ungu Diraja
+Merah tua
+Emas
+Merah Jambu Sakura
+Cahaya Ais
+Cahaya Kertas
+Warna heks tidak sah
+Ketik warna untuk menggunakannya
+Warna anda sendiri
+Rona
+Ketepuan
+Kecerahan

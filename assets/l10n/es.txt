@@ -1,0 +1,646 @@
+Vídeo
+Música
+En línea
+Ajustes
+Buscar vídeos…
+Buscar canciones o artistas…
+Todo
+Favoritos
+Continuar
+Recientes
+Añadidos recientemente
+Más reproducidos
+Carpetas
+Listas de reproducción
+Álbumes
+Artistas
+Géneros
+Ordenar
+Cuadrícula
+Lista
+ vídeos
+ canciones
+No se encontraron vídeos.
+No se encontraron canciones.
+Reproducir
+Pausar
+Anterior
+Siguiente
+Atrás
+Aceptar
+Cancelar
+Eliminar
+Nueva lista de reproducción
+Cola
+Letra
+Ecualizador
+Temporizador de apagado
+Velocidad/Tono
+Brillo
+Volumen
+Bloquear
+Desbloquear
+Más
+Girar pantalla
+Imagen en imagen
+Transmitir al televisor
+Aleatorio
+Repetir
+Subtítulos
+Líneas de subtítulos
+Buscar diálogo…
+Volver a la línea actual
+líneas
+No se encontró diálogo
+Motor de vídeo
+Modo de rendimiento 4K
+Automático (activado para vídeo 4K)
+Siempre activado
+Desactivado
+Tunneling (4K, experimental)
+4K más fluido en algunos teléfonos; déjalo desactivado si aparecen problemas
+Decodificador por hardware
+Decodificador por software
+Fotogramas perdidos
+En búfer
+Motor Built-in (Media3 ExoPlayer, decodificación por hardware)
+Este vídeo no se pudo reproducir en el reproductor Built-in, se cambió al motor Power (VLC)
+No se pudo cambiar de motor, se permanece en este reproductor
+Carga primero un archivo de subtítulos
+Pista de audio
+Audio en segundo plano
+Retroceder
+Avanzar
+Velocidad de reproducción
+Actualizar
+Pegar
+Guardar
+Explorar carpetas
+Buscar DLNA
+Repetición A-B
+Idioma
+Informar de un problema
+Modo seguro: el motor Power falló la última vez, por lo que se usa el reproductor Built-in. Puedes reactivar Power en Ajustes.
+No se está reproduciendo nada.\nElige una canción en la pestaña Música.
+Establecer portada del álbum
+Portada del álbum
+Cambiar imagen
+Establecer imagen
+Quitar imagen
+Sin portada del álbum
+La imagen solo cambia cuando guardas.
+¿Quitar la portada del álbum?
+La imagen se eliminará del archivo de la canción cuando guardes.
+Portada del álbum guardada
+Portada del álbum eliminada
+Imagen no guardada, archivo original sin cambios.
+No se puede establecer la portada del álbum para este formato. Usa una canción MP3, FLAC, M4A u OGG.
+Establecer la portada del álbum requiere Android 8 o posterior.
+No se pudo leer esa imagen, elige otra.
+No hay cambio de imagen para guardar.
+Leyendo portada del álbum…
+Guardando portada del álbum…
+Permiso denegado, imagen sin cambios.
+Sin permiso de escritura para este archivo, no se pudo cambiar la imagen.
+La verificación de la imagen falló
+Motivo: 
+No se pudieron leer las etiquetas: 
+No se pudo abrir la pantalla de permisos
+No se pudo escribir el archivo
+Descargar
+Descargas
+Descargando
+Descarga iniciada
+Descarga completada
+Descarga fallida
+Descarga cancelada
+En espera
+Reintentar
+Copiar enlace
+Abrir
+Toca para reproducir
+La descarga por SMB aún no es compatible, reprodúcelo en streaming.
+Esta transmisión en directo no se puede descargar, reprodúcelo en streaming.
+Este enlace no se puede descargar. Proporciona un enlace directo al archivo.
+Este archivo ya se está descargando
+Aún no hay descargas. Descarga desde una carpeta de red o un enlace en línea.
+Guardado en la carpeta Descargas
+¿Eliminar el archivo descargado?
+El archivo se eliminará de este teléfono.
+Archivo descargado eliminado
+No se pudo eliminar el archivo
+El archivo ya no está disponible
+Progreso y resultados de la descarga
+Buscar actualizaciones
+Buscar actualizaciones automáticamente
+Una vez al día, solo te avisa cuando sale una nueva versión
+Buscando actualizaciones…
+Ya tienes la última versión
+Actualización disponible
+Versión actual: 
+Nueva versión: 
+Tamaño: 
+Descargar e instalar
+Más tarde
+Descargando la actualización…
+Verificando la descarga…
+Sin conexión a internet. Comprueba tu conexión e inténtalo de nuevo.
+Demasiadas comprobaciones por ahora, inténtalo de nuevo más tarde.
+No se pudo buscar actualizaciones. Inténtalo de nuevo.
+No se encontró el archivo de actualización.
+La descarga de la actualización falló. Inténtalo de nuevo.
+El archivo descargado no superó la verificación, por lo que no se instaló. Inténtalo de nuevo.
+Instalar la actualización requiere permiso de Android. Permítelo para VM Player en la siguiente pantalla, vuelve e inténtalo de nuevo.
+Abrir ajustes
+Instalar ahora
+Actualización descargada y lista para instalar
+(motor VLC) — decodificación por software, 
+(en el almacenamiento privado de la aplicación). Ten cuidado al entregar tu teléfono a otra persona.
+(visible también en otros reproductores). Déjalo vacío para borrar ese campo. 
+(activado)
+(restante 
+restante 
+Fotograma atrás / Fotograma adelante
+v2.2 o posterior. La biblioteca nativa del motor Power 
+(normal)
+, establecer B
+Elegir archivo .lrc
+A establecido — ahora establece B
+A establecido: 
+Repetición A-B (repetir una sección)
+Repetición A-B desactivada
+A-B activado: 
+Desactivar A-B
+Desactivar A-B (ahora 
+AAudio (menor retraso en teléfonos más nuevos)
+Acerca de e informar de un problema
+Toca Permitir si Android pide permiso.
+Bloqueo de la aplicación activado
+Desactivar bloqueo de la aplicación
+Bloqueo de la aplicación desactivado
+El bloqueo de la aplicación está activado. Introduce tu PIN.
+Abrir la aplicación en: 
+Automático (hardware primero)
+Automático (coincidir con el vídeo)
+Automático — Built-in primero, Power (VLC) si hay un problema (mejor)
+B no está establecido
+B debe estar después de A
+Copia de seguridad y restauración
+Restaurar desde copia de seguridad
+No se pudo guardar la copia de seguridad
+Copia de seguridad guardada
+Marcador (recordar esta posición)
+Eliminar marcador…
+Marcador eliminado
+Marcador añadido: 
+Reproducir con el reproductor Built-in
+Built-in — ligero, reproductor del sistema del teléfono
+Borrar caché (
+Caché borrada
+Transmitir (enviar al televisor)
+No se pudo iniciar la búsqueda de transmisión: 
+Transmitiendo a: 
+Transmitir — ¿dónde reproducir?
+Registro de fallos (solo en este teléfono)
+Ver registro de fallos
+Enviar registro de fallos
+Enviar registro de fallos (tú eliges dónde)
+Eliminar registro de fallos
+Registro de fallos eliminado
+Con la transición activada, las canciones se mezclan en lugar de reproducirse sin pausas.
+Buscar DLNA / Red
+No se pudo establecer el retraso
+Buscar con doble toque: 
+El motor aún no está listo
+Ecualizador activado
+Tampoco se pudo leer la carpeta por FTP
+Rellenar (cubrir la pantalla)
+Rellenar — cubrir la pantalla (los bordes pueden recortarse)
+Ajustar (proporción original)
+Ajustar — proporción original
+Gestos (reproductor de vídeo)
+Decodificación por hardware (menos batería)
+Historial y caché
+Enviar historial
+Historial borrado
+Personalizar inicio
+Casi todos los formatos, incluidos MKV/AVI/FLV/WMA/AC3/DTS, SMB/FTP/RTSP, transmisión.\n
+Guardar ubicación de red
+Carpeta de red
+OpenSL ES (mejor en teléfonos antiguos)
+PASV falló: 
+El PIN debe tener al menos 4 dígitos
+Activar el bloqueo de la aplicación con un PIN
+Cambiar PIN
+Establecer PIN
+Sin permiso, no se pueden mostrar los vídeos y canciones de este teléfono. Los enlaces en línea siguen funcionando.
+Conceder permiso
+Incluso sin permiso, puedes reproducir enlaces desde la pestaña En línea de abajo.
+Girar con el teléfono
+La lista de reproducción está vacía
+Reproducir lista de reproducción
+¿Eliminar la lista de reproducción?
+Eliminar lista de reproducción
+Añadir a la lista de reproducción
+Añadido a la lista de reproducción
+Nombre de la lista de reproducción
+No se pudo iniciar el motor Power: 
+Iniciando el motor Power…
+Problema con el motor Power
+Motor Power • Sin anuncios forzados • Funciona sin conexión
+El motor Power reproduce MKV/AVI/FLV/WMA/AC3/DTS y enlaces SMB/FTP/RTSP. 
+El motor Power también reproduce enlaces SMB / FTP / RTSP, p. ej.\n
+No se pudo hacer una captura de pantalla en el motor Power
+El motor Power no pudo reproducirlo, probando el reproductor Built-in…
+El motor Power no se inició, probando el reproductor Built-in…
+No encontrado mediante el motor Power — probando FTP directo…
+Este archivo/enlace tampoco se reprodujo en el motor Power. Posibles motivos:\n
+Power — todos los formatos/codecs (motor VLC)
+Este es el predeterminado; en modo automático un problema cambia por sí solo al motor Power.\n
+Preajuste cambiado — vuelve a abrir el diálogo para ver las bandas
+Cola (toca para reproducir, mantén pulsado para quitar)
+La cola está vacía
+Añadir al final de la cola
+Añadido a la cola
+Restaurado
+Introduce una dirección de servidor SMB/FTP y toca Explorar para ver carpetas y 
+Pantalla bloqueada — toca Desbloquear para abrir
+Hacer captura de pantalla
+No se pudo hacer la captura de pantalla
+No hay vídeo para capturar
+No se pudo guardar la captura de pantalla
+Captura de pantalla guardada: 
+Respaldar Ajustes + Listas de reproducción + Favoritos (JSON)
+Concédelo desde Ajustes
+No se pudo compartir
+Compartir
+Más grande primero
+Cambiar tamaño
+Temporizador de apagado (restante 
+Temporizador de apagado desactivado
+Temporizador de apagado: música detenida
+Temporizador de apagado: vídeo detenido
+Decodificación por software (todos los codecs, más batería)
+Velocidad y tono
+Elegir velocidad
+Estirar — llenar la pantalla
+Retraso de subtítulos (mostrar antes/después)
+Retraso de subtítulos (texto antes/después)
+Cambiar retraso de subtítulos
+Tamaño / color / posición de subtítulos
+Posición de subtítulos: 
+Subtítulos activados
+Subtítulos activados (
+Subtítulos activados: 
+Cargar archivo de subtítulos (.srt/.ass/.ssa/.vtt)
+Subtítulos desactivados
+Color de subtítulos: 
+Tamaño del texto de subtítulos: 
+Buscando televisor / dispositivos de transmisión… (deben estar en la misma Wi-Fi)
+Guardando etiquetas…
+Etiquetas no guardadas, archivo original sin cambios.\nMotivo: 
+Etiquetas guardadas (dentro del archivo)
+Tema / Color
+Número de pista
+Virtualizador (efecto envolvente)
+Los enlaces de páginas de YouTube/Facebook no se reproducirán — se necesita un enlace directo al medio.
+VM Player está reproduciendo
+Audio de vídeo de VM Player
+Acerca de VM Player
+Acerca de VM Player (versión, motor, licencias)
+Restablecer zoom (pellizca para acercar)
+\n(tus archivos de vídeo/canciones no se cuentan aquí)
+\nArchivos de la aplicación (ajustes/listas de reproducción/registro de fallos): 
+\nProbando el reproductor Built-in…
+\n\nAdvertencia: si el enlace contiene una contraseña, se guardará en este teléfono 
+\nMotivo: 
+\nCarpeta externa de la aplicación: 
+\nInténtalo de nuevo si solo quieres cambiar el nombre.
+\n• ¿El servidor está encendido y en la misma Wi-Fi?
+\n• ¿El usuario/contraseña son correctos?
+Pega un enlace https://…
+Enlace copiado
+¿Eliminar enlace?
+Inicio de sesión fallido: 
+puedes controlarlo desde la notificación
+guardado en almacenamiento privado.
+s (cambiar)
+El servidor no responde
+solo sale del teléfono si lo compartes.\n
+La verificación de etiquetas falló (
+v2.1 o posterior. La biblioteca nativa del motor Power 
+Desconocido
+Álbum desconocido
+Carpeta desconocida
+Artista desconocido
+Audio 
+Retraso de sincronización de audio
+Retraso de sincronización de audio (sonido antes/después)
+No se encontró pista de audio
+Pista de audio: 
+Audio cambiado: 
+Elegir idioma de audio (audio dual)
+Puedes explorar introduciendo smb://… en la pestaña En línea.
+Permiso denegado, etiquetas sin cambios
+Permiso denegado, información sin cambios
+Prueba otro archivo o un enlace directo correcto.
+Cambiar posición (arriba/abajo)
+No hay vídeos vistos parcialmente. Los vídeos que detengas a mitad aparecerán aquí.
+Álbum
+Álbum: 
+Cielo
+Establece A primero
+primero cumple los términos LGPL (mantén los avisos de licencia, proporciona el código fuente de la biblioteca 
+Primero introduce una dirección de servidor SMB/FTP, p. ej. smb://192.168.0.10/Películas/
+Introduce primero un enlace
+Reproduce primero una canción
+Reproduce primero una canción y luego abre el ecualizador
+Introduce primero un enlace arriba
+Enlaces recientes (toca para reproducir, mantén pulsado para eliminar)
+comprueba que esté encendido y luego toca Actualizar. Si conoces la dirección directa, 
+Desliza horizontalmente para buscar
+VM Player necesita permiso de medios para mostrar vídeos y canciones en tu teléfono.\n\n
+Inténtalo de nuevo
+Mi lista de reproducción
+Más opciones
+Más opciones — motor Power
+La captura de pantalla no es compatible con esta versión de Android
+Si esta aplicación alguna vez se hace pública (Play Store / descarga pública / venta), 
+No se pudo transmitir a este dispositivo
+usado bajo esta licencia.\n
+Guardar este enlace (ubicación de red)
+Este permiso es solo para enumerar vídeos/canciones en tu teléfono — ningún archivo se envía a ningún sitio.
+Esta lista de reproducción está vacía. Mantén pulsado un elemento para añadirlo a una lista de reproducción.
+Quitar de esta lista de reproducción
+No se pudo cargar este subtítulo
+No se pudo cargar este archivo de subtítulos
+No se pudo reproducir esta pista de audio
+No se encontró ningún archivo .lrc con el mismo nombre junto a esta canción.\n
+No se encontraron canciones en este género.
+Este archivo no es una copia de seguridad de VM Player
+No se pudo leer la letra de este archivo (proporciona un .lrc)
+No se pudieron leer los subtítulos de este archivo (proporciona .srt/.ass/.ssa/.vtt)
+Este archivo/enlace no se reproduce en este teléfono. Posibles motivos:\n
+No se pudo reproducir este archivo (el codec puede no ser compatible)
+No se pudo iniciar PiP en este teléfono
+Reproduciendo en este teléfono
+Reproducir en este teléfono
+Ocultar esta carpeta
+Ocultar esta carpeta (
+No se encontró nada en esta carpeta\n
+No se encontró una pista de audio separada en este vídeo
+Este vídeo solo tiene una pista de audio: 
+La siguiente canción entra gradualmente antes de que termine la actual. 
+Un fotograma atrás
+Un fotograma adelante
+Buscando DLNA/UPnP y recursos compartidos de red en esta Wi-Fi…
+Solo una pista de audio: 
+PIN actual
+El PIN actual es incorrecto
+Establecer A en la posición actual (
+Establecer B en la posición actual (
+Marcador en la posición actual (
+Aún no se ha reproducido nada.
+Aún no se ha guardado nada.
+Aún no hay favoritos. Mantén pulsado un elemento para añadirlo a Favoritos.
+Ahora las etiquetas reales dentro del archivo cambiarán 
+Nada antes de esto
+Se reproducirá a continuación
+Reproducir a continuación
+Nada después de esto
+Desliza verticalmente para brillo / volumen
+Arriba
+Bajo (cambia lentamente)
+Naranja
+Aún no se encontró nada. Asegúrate de que el televisor/NAS/PC esté encendido y en la misma Wi-Fi, 
+¿Qué marcador eliminar?
+¿A qué lista de reproducción añadir?
+No se encontró dispositivo de televisor/transmisión — comprueba que el televisor esté encendido y en la misma Wi-Fi
+Sin registro de fallos — buenas noticias
+Aún no hay listas de reproducción. Crea una con el botón de abajo o mantén pulsado un elemento.
+Sin anuncios forzados • Funciona sin conexión • Interfaz en inglés / bengalí
+No se dio ninguna dirección.
+No se encontraron géneros. Si los archivos de canciones tienen información de género, se mostrará aquí.
+No hay carpetas ocultas. Mantén pulsado un elemento para ocultar su carpeta.
+Ninguno
+Muy alto
+No se pudo iniciar la búsqueda: 
+Buscando… espera un momento, los resultados aparecerán en la lista.
+Controles de música / audio en segundo plano
+La música sigue reproduciéndose con ecualizador/letra como antes.
+Toca para reproducir música
+Música reproduciéndose
+La música se reproduce en segundo plano — incluso si la aplicación está cerrada o la pantalla apagada.\nContrólala desde la notificación / pantalla de bloqueo.
+Música — Transición
+Leyendo etiquetas de la canción…
+Editar etiquetas de la canción
+No se pudo iniciar la exploración: 
+No se puede quitar la canción que se está reproduciendo
+No se pudo reproducir
+No se pudo reproducir: 
+No se pudo iniciar la reproducción: 
+Exportar historial de reproducción (compartir JSON)
+Borrar historial de reproducción
+Nada para reproducir
+ artistas
+ álbumes
+ elementos
+ elementos (FTP)
+ encontrados…
+ listas de reproducción
+, pistas de subtítulos: 
+\n
+Desmarca para ocultar una sección.
+corrígelo y toca Actualizar.
+Idioma de subtítulos predeterminado: 
+Velocidad predeterminada: 
+Idioma de audio predeterminado: 
+Información
+Leyendo información…
+Información actualizada
+No se pudo editar la información (sin permiso para este archivo)
+No se pudo editar la información: 
+de
+Los dos PIN no coinciden
+Género
+Nuevo PIN (al menos 4 dígitos)
+Introduce el nuevo PIN otra vez
+Nombre (A-Z)
+Título
+Nombre (Z-A)
+El nombre no puede estar vacío
+Da un nombre, p. ej. PC de casa / NAS
+Cambiar nombre
+Editar nombre / información
+Editar nombre / información (metadatos)
+Nombre: 
+Abajo
+Usa Arriba/Abajo para reordenar las secciones de abajo; 
+Puedes elegir un archivo .lrc tú mismo.
+Azul
+Quitar de Favoritos
+Eliminado de Favoritos
+Añadir a Favoritos
+Añadido a Favoritos
+Más antiguo primero
+Volver
+El archivo está vacío o es ilegible
+No se pudo leer el archivo
+No se encontró aplicación selectora de archivos
+luego elige un archivo para reproducir. P. ej. smb://192.168.0.10/Películas/ 
+La carpeta se mostrará de nuevo: 
+Explorar carpeta
+Explorar carpeta (SMB/FTP)
+La exploración de carpetas funciona para direcciones SMB/FTP — para un enlace directo toca Reproducir
+Leyendo carpeta… (el servidor debe estar encendido y en la misma Wi-Fi)
+Carpeta oculta. Puedes mostrarla de nuevo desde Ajustes.
+Carpeta — toca para abrir
+Carpeta: 
+Fotograma
+Fotograma a fotograma (en pausa)
+Fotograma atrás • Fotograma adelante
+Desactivado (sin pausas)
+o ftp://usuario:contraseña@192.168.0.10/
+Bengalí
+Bengalí (bn)
+Subtítulos externos activados (
+Crear
+Morado
+Alto
+acuerdos, etc.). Sin problema para uso personal en tu propio teléfono.
+Fondo
+Audio en segundo plano reproduciéndose
+Audio en segundo plano activado — el sonido continúa en Inicio o con la pantalla apagada
+Audio en segundo plano activado — el sonido continúa en Inicio, 
+Audio en segundo plano desactivado
+Controles para el audio de vídeo que se reproduce en segundo plano
+Motor de vídeo: 
+Información del vídeo
+PIN incorrecto — inténtalo de nuevo
+ min, la música se detendrá
+ min, se detendrá
+se eliminará. Los archivos de canciones/vídeos no se eliminarán.
+Reanudar donde te detuviste (reanudación automática)
+Reanudado donde te detuviste (
+Añadido: 
+Cambiar color
+Velocidad al mantener pulsado: 
+ líneas)
+Rojo
+Carpetas ocultas
+Cargando…
+Artista
+Artista: 
+Solo cambiará la información multimedia del teléfono (nombre/artista), no las etiquetas dentro del archivo. 
+Última pestaña usada
+Enlace no válido — debe empezar con http://, https://, smb://, ftp:// o rtsp://
+Todas las canciones
+Siempre horizontal
+Siempre vertical
+Verde
+Más largo primero
+Duración: 
+Proporciona un enlace directo de vídeo / canción / transmisión en directo (MP4, MKV, MP3, HLS .m3u8).\n
+Reproducir directamente
+Blanco
+Recientes primero
+Año
+segundos
+Ubicaciones de red guardadas (toca para reproducir, mantén pulsado para eliminar)
+Guardado
+Normal
+Normal (1x)
+Amarillo
+— Mostrar de nuevo
+— ahora establece B
+— sin registro de fallos.
+• Motor Built-in: Media3 ExoPlayer — hardware del teléfono 
+decodificador, fluido hasta 4K; este es el predeterminado, en modo automático 
+un problema cambia por sí solo al motor Power.
+• El registro de fallos permanece solo en este teléfono — desde Ajustes tú mismo 
+• JAudioTagger (edición de etiquetas de canciones) — GNU Lesser General 
+• Si un enlace de ubicación de red contiene una contraseña, permanece en la aplicación 
+• Usuario/contraseña SMB/FTP incorrectos, o el servidor está apagado\n
+• El código propio de VM Player es parte de esta aplicación.\n\n
+• ¿El servidor/PC está encendido? ¿En la misma Wi-Fi?\n
+• ¿El usuario/contraseña son correctos? (smb://usuario:contraseña@host/Compartido/)\n
+• El enlace en línea es incorrecto, caducó o no es un enlace directo al medio\n
+• Sin conexión a internet
+• Sin conexión a internet\n\n
+• No se necesita cuenta, no se envían datos a ningún sitio.\n
+• La comprobación de actualizaciones solo pregunta a GitHub si existe una versión más nueva; 
+se puede desactivar en Ajustes.\n
+• Música: servicio en primer plano propio — ecualizador, letra, 
+• El archivo está dañado o la descarga está incompleta\n
+• ¿La carpeta está compartida?\n
+• Codec de vídeo (p. ej. algunos MKV / audio AC3-DTS) no compatible en el teléfono\n
+• Mantén pulsado para más opciones
+Preajuste: 
+Refuerzo de graves
+Velocidad: %.2fx
+Tono: %.2fx
+A-B
+Retraso de subtítulos: 
+Estilo de subtítulos
+Tamaño de subtítulos: 
+Relación de aspecto
+Temporizador de apagado
+Estirar
+Repetición A-B: 
+Repetición A-B: A=
+Marcador
+VM Player 
+Retraso: 
+Motor: Power (libVLC 
+Reproductor Built-in
+Motor
+Aviso de licencia
+Privacidad
+Tema
+Color de acento
+Velocidad predeterminada
+Transición
+Tamaño del texto de subtítulos
+Cian
+Buscar con doble toque
+Sensibilidad de deslizamiento
+Aumento de velocidad al mantener pulsado
+Mostrar de nuevo
+Lista de reproducción
+Apariencia
+Color personalizado
+Elegir tema
+Elegir idioma
+Buscar idioma
+Colores
+Rojos
+Naranjas
+Amarillos
+Verdes
+Verdes azulados
+Azules
+Morados
+Rosas
+Marrones
+Neutros
+Color hexadecimal
+Aplicar
+Vista previa
+Medianoche
+Negro AMOLED
+Anillo de neón
+Océano
+Atardecer
+Bosque
+Morado real
+Carmesí
+Dorado
+Rosa sakura
+Luz de hielo
+Luz de papel
+Color hexadecimal no válido
+Toca un color para aplicarlo
+Tu propio color
+Tono
+Saturación
+Brillo

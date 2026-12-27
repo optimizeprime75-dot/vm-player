@@ -1,0 +1,646 @@
+Video
+Âm nhạc
+Trực tuyến
+Cài đặt
+Tìm video…
+Tìm bài hát hoặc nghệ sĩ…
+Tất cả
+Yêu thích
+Tiếp tục
+Gần đây
+Mới thêm gần đây
+Phát nhiều nhất
+Thư mục
+Danh sách phát
+Album
+Nghệ sĩ
+Thể loại
+Sắp xếp
+Lưới
+Danh sách
+ video
+ bài hát
+Không tìm thấy video nào.
+Không tìm thấy bài hát nào.
+Phát
+Tạm dừng
+Trước
+Tiếp theo
+Quay lại
+OK
+Hủy
+Xóa
+Danh sách phát mới
+Hàng đợi
+Lời bài hát
+Bộ chỉnh âm
+Hẹn giờ tắt
+Tốc độ/Cao độ
+Độ sáng
+Âm lượng
+Khóa
+Mở khóa
+Thêm
+Xoay màn hình
+Hình trong hình
+Truyền lên TV
+Phát ngẫu nhiên
+Lặp lại
+Phụ đề
+Dòng phụ đề
+Tìm lời thoại…
+Quay lại dòng hiện tại
+dòng
+Không tìm thấy lời thoại
+Bộ máy video
+Chế độ hiệu năng 4K
+Tự động (bật cho video 4K)
+Luôn bật
+Tắt
+Tunneling (4K, thử nghiệm)
+4K mượt hơn trên một số điện thoại; hãy tắt nếu có vấn đề
+Bộ giải mã phần cứng
+Bộ giải mã phần mềm
+Khung hình bị bỏ
+Đã đệm
+Bộ máy tích hợp sẵn (Media3 ExoPlayer, giải mã phần cứng)
+Video này không phát được trong trình phát tích hợp sẵn, đã chuyển sang bộ máy Power (VLC)
+Không thể chuyển bộ máy, vẫn ở trình phát này
+Hãy tải tệp phụ đề trước
+Rãnh âm thanh
+Âm thanh nền
+Tua lại
+Tua tới
+Tốc độ phát
+Làm mới
+Dán
+Lưu
+Duyệt thư mục
+Tìm DLNA
+Lặp lại A-B
+Ngôn ngữ
+Báo cáo sự cố
+Chế độ an toàn: bộ máy Power đã gặp sự cố lần trước, nên đang dùng trình phát tích hợp sẵn. Bạn có thể bật lại Power trong Cài đặt.
+Không có gì đang phát.\nHãy chọn một bài hát từ thẻ Âm nhạc.
+Đặt ảnh bìa album
+Ảnh bìa album
+Thay đổi hình ảnh
+Đặt hình ảnh
+Xóa hình ảnh
+Không có ảnh bìa album
+Hình ảnh chỉ thay đổi khi bạn lưu.
+Xóa ảnh bìa album?
+Hình ảnh sẽ bị xóa khỏi tệp bài hát khi bạn lưu.
+Đã lưu ảnh bìa album
+Đã xóa ảnh bìa album
+Hình ảnh chưa được lưu, tệp gốc không thay đổi.
+Không thể đặt ảnh bìa album cho định dạng này. Hãy dùng bài hát MP3, FLAC, M4A hoặc OGG.
+Đặt ảnh bìa album cần Android 8 trở lên.
+Không đọc được hình ảnh đó, hãy chọn hình khác.
+Không có thay đổi hình ảnh để lưu.
+Đang đọc ảnh bìa album…
+Đang lưu ảnh bìa album…
+Quyền bị từ chối, hình ảnh không thay đổi.
+Không có quyền ghi cho tệp này, không thể thay đổi hình ảnh.
+Xác minh hình ảnh thất bại
+Lý do: 
+Không thể đọc thẻ: 
+Không thể mở màn hình quyền
+Không thể ghi tệp
+Tải xuống
+Tải xuống
+Đang tải xuống
+Đã bắt đầu tải xuống
+Tải xuống hoàn tất
+Tải xuống thất bại
+Đã hủy tải xuống
+Đang chờ
+Thử lại
+Sao chép liên kết
+Mở
+Nhấn để phát
+Chưa hỗ trợ tải xuống SMB, hãy phát trực tuyến thay thế.
+Luồng trực tiếp này không thể tải xuống, hãy phát trực tuyến thay thế.
+Liên kết này không thể tải xuống. Hãy đưa liên kết tệp trực tiếp.
+Tệp này đã đang được tải xuống
+Chưa có lượt tải xuống nào. Hãy tải xuống từ thư mục mạng hoặc liên kết trực tuyến.
+Đã lưu trong thư mục Tải xuống
+Xóa tệp đã tải xuống?
+Tệp sẽ bị xóa khỏi điện thoại này.
+Đã xóa tệp đã tải xuống
+Không thể xóa tệp
+Tệp không còn khả dụng
+Tiến trình và kết quả tải xuống
+Kiểm tra cập nhật
+Tự động kiểm tra cập nhật
+Mỗi ngày một lần, chỉ báo cho bạn khi có phiên bản mới
+Đang kiểm tra cập nhật…
+Bạn đã có phiên bản mới nhất
+Có bản cập nhật
+Phiên bản hiện tại: 
+Phiên bản mới: 
+Kích thước: 
+Tải xuống và cài đặt
+Để sau
+Đang tải bản cập nhật xuống…
+Đang xác minh bản tải xuống…
+Không có kết nối internet. Kiểm tra kết nối của bạn và thử lại.
+Đã kiểm tra quá nhiều lần lúc này, vui lòng thử lại sau.
+Không thể kiểm tra cập nhật. Vui lòng thử lại.
+Không tìm thấy tệp cập nhật.
+Tải bản cập nhật xuống thất bại. Vui lòng thử lại.
+Tệp đã tải xuống không qua được xác minh, nên chưa được cài đặt. Vui lòng thử lại.
+Cài đặt bản cập nhật cần quyền Android. Hãy cho phép VM Player ở màn hình tiếp theo, quay lại và thử lại.
+Mở cài đặt
+Cài đặt ngay
+Bản cập nhật đã tải xuống và sẵn sàng cài đặt
+(bộ máy VLC) — giải mã phần mềm, 
+(trong bộ nhớ riêng của ứng dụng). Hãy cẩn thận khi đưa điện thoại cho người khác.
+(cũng hiển thị trong các trình phát khác). Để trống để xóa trường đó. 
+(bật)
+(còn lại 
+còn lại 
+Khung trước / Khung sau
+v2.2 trở lên. Thư viện gốc của bộ máy Power 
+(bình thường)
+, đặt B
+Chọn tệp .lrc
+Đã đặt A — giờ đặt B
+Đã đặt A: 
+Lặp lại A-B (lặp một đoạn)
+Đã tắt lặp lại A-B
+A-B đang bật: 
+Tắt A-B
+Tắt A-B (hiện 
+AAudio (độ trễ thấp hơn trên điện thoại mới hơn)
+Giới thiệu và báo cáo sự cố
+Nhấn Cho phép nếu Android hỏi quyền.
+Đã bật Khóa ứng dụng
+Tắt Khóa ứng dụng
+Đã tắt Khóa ứng dụng
+Khóa ứng dụng đang bật. Nhập mã PIN của bạn.
+Mở ứng dụng vào: 
+Tự động (phần cứng trước)
+Tự động (khớp với video)
+Tự động — Tích hợp sẵn trước, Power (VLC) nếu có vấn đề (tốt nhất)
+Chưa đặt B
+B phải ở sau A
+Sao lưu và Khôi phục
+Khôi phục từ bản sao lưu
+Không thể lưu bản sao lưu
+Đã lưu bản sao lưu
+Dấu trang (ghi nhớ vị trí này)
+Xóa dấu trang…
+Đã xóa dấu trang
+Đã thêm dấu trang: 
+Phát bằng trình phát tích hợp sẵn
+Tích hợp sẵn — nhẹ, trình phát hệ thống của điện thoại
+Xóa bộ nhớ đệm (
+Đã xóa bộ nhớ đệm
+Truyền (gửi lên TV)
+Không thể bắt đầu tìm kiếm Truyền: 
+Đang truyền tới: 
+Truyền — phát ở đâu?
+Nhật ký sự cố (chỉ trên điện thoại này)
+Xem nhật ký sự cố
+Gửi nhật ký sự cố
+Gửi nhật ký sự cố (bạn chọn nơi gửi)
+Xóa nhật ký sự cố
+Đã xóa nhật ký sự cố
+Khi bật pha trộn chéo, các bài hát hòa vào nhau thay vì phát không khoảng lặng.
+Tìm DLNA / Mạng
+Không thể đặt độ trễ
+Tua bằng nhấn đúp: 
+Bộ máy chưa sẵn sàng
+Bộ chỉnh âm đang bật
+Cũng không thể đọc thư mục qua FTP
+Lấp đầy (phủ màn hình)
+Lấp đầy — phủ màn hình (các cạnh có thể bị cắt)
+Vừa (tỷ lệ gốc)
+Vừa — tỷ lệ gốc
+Cử chỉ (trình phát video)
+Giải mã phần cứng (ít tốn pin hơn)
+Lịch sử và Bộ nhớ đệm
+Gửi lịch sử
+Đã xóa lịch sử
+Tùy chỉnh Trang chủ
+Gần như mọi định dạng gồm MKV/AVI/FLV/WMA/AC3/DTS, SMB/FTP/RTSP, Truyền.\n
+Lưu vị trí mạng
+Thư mục mạng
+OpenSL ES (tốt hơn trên điện thoại cũ hơn)
+PASV thất bại: 
+Mã PIN phải có ít nhất 4 chữ số
+Bật Khóa ứng dụng bằng mã PIN
+Thay đổi mã PIN
+Đặt mã PIN
+Không có quyền, video và bài hát trên điện thoại này không thể hiển thị. Liên kết trực tuyến vẫn hoạt động.
+Cấp quyền
+Ngay cả không có quyền, bạn vẫn có thể phát liên kết từ thẻ Trực tuyến bên dưới.
+Xoay theo điện thoại
+Danh sách phát trống
+Phát danh sách phát
+Xóa danh sách phát?
+Xóa danh sách phát
+Thêm vào danh sách phát
+Đã thêm vào danh sách phát
+Tên danh sách phát
+Không thể khởi động bộ máy Power: 
+Đang khởi động bộ máy Power…
+Sự cố bộ máy Power
+Bộ máy Power • Không quảng cáo bắt buộc • Thân thiện ngoại tuyến
+Bộ máy Power phát MKV/AVI/FLV/WMA/AC3/DTS và liên kết SMB/FTP/RTSP. 
+Bộ máy Power cũng phát liên kết SMB / FTP / RTSP, ví dụ\n
+Không thể chụp màn hình trong bộ máy Power
+Bộ máy Power không phát được, đang thử trình phát tích hợp sẵn…
+Bộ máy Power không khởi động được, đang thử trình phát tích hợp sẵn…
+Không tìm thấy qua bộ máy Power — đang thử FTP trực tiếp…
+Tệp/liên kết này cũng không phát được trong bộ máy Power. Lý do có thể:\n
+Power — mọi định dạng/bộ mã hóa (bộ máy VLC)
+Đây là mặc định; ở chế độ Tự động, khi có vấn đề sẽ tự chuyển sang bộ máy Power.\n
+Đã thay đổi cài đặt sẵn — mở lại hộp thoại để xem các dải
+Hàng đợi (nhấn để phát, nhấn giữ để xóa)
+Hàng đợi trống
+Thêm vào cuối hàng đợi
+Đã thêm vào hàng đợi
+Đã khôi phục
+Nhập địa chỉ máy chủ SMB/FTP và nhấn Duyệt để khám phá thư mục và 
+Màn hình đã khóa — nhấn Mở khóa để mở
+Chụp màn hình
+Không thể chụp màn hình
+Không có video để chụp màn hình
+Không thể lưu ảnh chụp màn hình
+Đã lưu ảnh chụp màn hình: 
+Sao lưu Cài đặt + Danh sách phát + Yêu thích (JSON)
+Cấp quyền từ Cài đặt
+Không thể chia sẻ
+Chia sẻ
+Lớn nhất trước
+Thay đổi kích thước
+Hẹn giờ tắt (còn lại 
+Đã tắt hẹn giờ tắt
+Hẹn giờ tắt: nhạc đã dừng
+Hẹn giờ tắt: video đã dừng
+Giải mã phần mềm (mọi bộ mã hóa, tốn pin hơn)
+Tốc độ và Cao độ
+Chọn tốc độ
+Kéo giãn — lấp đầy màn hình
+Độ trễ phụ đề (hiển thị sớm hơn/muộn hơn)
+Độ trễ phụ đề (văn bản sớm hơn/muộn hơn)
+Thay đổi độ trễ phụ đề
+Kích thước / màu / vị trí phụ đề
+Vị trí phụ đề: 
+Phụ đề đang bật
+Phụ đề đang bật (
+Phụ đề đang bật: 
+Tải tệp phụ đề (.srt/.ass/.ssa/.vtt)
+Phụ đề đang tắt
+Màu phụ đề: 
+Kích thước chữ phụ đề: 
+Đang tìm TV / thiết bị Truyền… (phải cùng Wi-Fi)
+Đang lưu thẻ…
+Thẻ chưa được lưu, tệp gốc không thay đổi.\nLý do: 
+Đã lưu thẻ (bên trong tệp)
+Chủ đề / Màu sắc
+Số rãnh
+Bộ ảo hóa (hiệu ứng âm thanh vòm)
+Liên kết trang YouTube/Facebook sẽ không phát — cần liên kết phương tiện trực tiếp.
+VM Player đang phát
+Âm thanh video VM Player
+Giới thiệu VM Player
+Giới thiệu VM Player (phiên bản, bộ máy, giấy phép)
+Đặt lại thu phóng (chụm để thu phóng)
+\n(các tệp video/bài hát của bạn không được tính ở đây)
+\nTệp ứng dụng (cài đặt/danh sách phát/nhật ký sự cố): 
+\nĐang thử trình phát tích hợp sẵn…
+\n\nCảnh báo: nếu liên kết chứa mật khẩu, nó sẽ được lưu trên điện thoại này 
+\nLý do: 
+\nThư mục ứng dụng bên ngoài: 
+\nThử lại nếu bạn chỉ muốn đổi tên.
+\n• Máy chủ có đang bật và cùng Wi-Fi không?
+\n• Người dùng/mật khẩu có đúng không?
+Dán liên kết https://…
+Đã sao chép liên kết
+Xóa liên kết?
+Đăng nhập thất bại: 
+bạn có thể điều khiển từ thông báo
+được lưu trong bộ nhớ riêng.
+giây (thay đổi)
+Máy chủ không phản hồi
+nó chỉ rời khỏi điện thoại nếu bạn chia sẻ.\n
+Xác minh thẻ thất bại (
+v2.1 trở lên. Thư viện gốc của bộ máy Power 
+Không rõ
+Album không rõ
+Thư mục không rõ
+Nghệ sĩ không rõ
+Âm thanh 
+Độ trễ đồng bộ âm thanh
+Độ trễ đồng bộ âm thanh (âm thanh sớm hơn/muộn hơn)
+Không tìm thấy rãnh âm thanh
+Rãnh âm thanh: 
+Đã thay đổi âm thanh: 
+Chọn ngôn ngữ âm thanh (Âm thanh kép)
+Bạn có thể duyệt bằng cách nhập smb://… trong thẻ Trực tuyến.
+Quyền bị từ chối, thẻ không thay đổi
+Quyền bị từ chối, thông tin không thay đổi
+Thử tệp khác hoặc liên kết trực tiếp đúng.
+Thay đổi vị trí (trên/dưới)
+Không có video xem dở nào. Video bạn dừng giữa chừng sẽ xuất hiện ở đây.
+Album
+Album: 
+Bầu trời
+Đặt A trước
+trước tiên đáp ứng điều khoản LGPL (giữ thông báo giấy phép, cung cấp mã nguồn thư viện 
+Trước tiên nhập địa chỉ máy chủ SMB/FTP, ví dụ smb://192.168.0.10/Movies/
+Nhập liên kết trước
+Phát một bài hát trước
+Phát một bài hát trước, rồi mở Bộ chỉnh âm
+Nhập liên kết ở trên trước
+Liên kết gần đây (nhấn để phát, nhấn giữ để xóa)
+kiểm tra nó đang bật, rồi nhấn Làm mới. Nếu bạn biết địa chỉ trực tiếp, 
+Vuốt ngang để tua
+VM Player cần quyền phương tiện để hiển thị video và bài hát trên điện thoại của bạn.\n\n
+Thử lại
+Danh sách phát của tôi
+Thêm tùy chọn
+Thêm tùy chọn — bộ máy Power
+Chụp màn hình không được hỗ trợ trên phiên bản Android này
+Nếu ứng dụng này từng được công khai (Play Store / tải xuống công khai / bán), 
+Không thể truyền tới thiết bị này
+được sử dụng theo giấy phép này.\n
+Lưu liên kết này (vị trí mạng)
+Quyền này chỉ để liệt kê video/bài hát trên điện thoại của bạn — không tệp nào được gửi đi đâu.
+Danh sách phát này trống. Nhấn giữ một mục để thêm vào danh sách phát.
+Xóa khỏi danh sách phát này
+Không thể tải phụ đề này
+Không thể tải tệp phụ đề này
+Không thể phát rãnh âm thanh này
+Không tìm thấy tệp .lrc cùng tên bên cạnh bài hát này.\n
+Không tìm thấy bài hát nào trong thể loại này.
+Tệp này không phải bản sao lưu của VM Player
+Không thể đọc lời bài hát từ tệp này (hãy đưa .lrc)
+Không thể đọc phụ đề từ tệp này (hãy đưa .srt/.ass/.ssa/.vtt)
+Tệp/liên kết này không phát được trên điện thoại này. Lý do có thể:\n
+Không thể phát tệp này (bộ mã hóa có thể không được hỗ trợ)
+Không thể khởi động PiP trên điện thoại này
+Đang phát trên điện thoại này
+Phát trên điện thoại này
+Ẩn thư mục này
+Ẩn thư mục này (
+Không tìm thấy gì trong thư mục này\n
+Không tìm thấy rãnh âm thanh riêng trong video này
+Video này chỉ có một rãnh âm thanh: 
+Bài hát tiếp theo mờ dần vào trước khi bài hiện tại kết thúc. 
+Lùi một khung hình
+Tới một khung hình
+Đang tìm DLNA/UPnP và chia sẻ mạng trên Wi-Fi này…
+Chỉ một rãnh âm thanh: 
+Mã PIN hiện tại
+Mã PIN hiện tại sai
+Đặt A tại vị trí hiện tại (
+Đặt B tại vị trí hiện tại (
+Dấu trang tại vị trí hiện tại (
+Chưa phát gì.
+Chưa lưu gì.
+Chưa có mục yêu thích nào. Nhấn giữ một mục để thêm vào Yêu thích.
+Bây giờ các thẻ thật bên trong tệp sẽ thay đổi 
+Không có gì trước mục này
+Sẽ phát tiếp theo
+Phát tiếp theo
+Không có gì sau mục này
+Vuốt dọc để chỉnh độ sáng / âm lượng
+Trên
+Thấp (thay đổi chậm)
+Màu cam
+Chưa tìm thấy gì. Đảm bảo TV/NAS/PC đang bật và cùng Wi-Fi, 
+Xóa dấu trang nào?
+Thêm vào danh sách phát nào?
+Không tìm thấy thiết bị TV/Truyền — kiểm tra TV đang bật và cùng Wi-Fi
+Không có nhật ký sự cố — tin tốt
+Chưa có danh sách phát nào. Tạo một danh sách bằng nút bên dưới, hoặc nhấn giữ một mục.
+Không quảng cáo bắt buộc • Thân thiện ngoại tuyến • Giao diện tiếng Anh / tiếng Bengal
+Không có địa chỉ được đưa ra.
+Không tìm thấy thể loại nào. Nếu tệp bài hát có thông tin thể loại, nó sẽ hiển thị ở đây.
+Không có thư mục ẩn nào. Nhấn giữ một mục để ẩn thư mục của nó.
+Không có
+Rất cao
+Không thể bắt đầu tìm kiếm: 
+Đang tìm… chờ một chút, kết quả sẽ xuất hiện trong danh sách.
+Điều khiển nhạc / âm thanh nền
+Nhạc tiếp tục phát với bộ chỉnh âm/lời bài hát như trước.
+Nhấn để phát nhạc
+Nhạc đang phát
+Nhạc phát trong nền — ngay cả khi ứng dụng đã đóng hoặc màn hình tắt.\nĐiều khiển từ thông báo / màn hình khóa.
+Nhạc — Pha trộn chéo
+Đang đọc thẻ bài hát…
+Chỉnh sửa thẻ bài hát
+Không thể bắt đầu duyệt: 
+Không thể xóa bài hát đang phát
+Không thể phát
+Không thể phát: 
+Không thể bắt đầu phát: 
+Xuất lịch sử phát (chia sẻ JSON)
+Xóa lịch sử phát
+Không có gì để phát
+ nghệ sĩ
+ album
+ mục
+ mục (FTP)
+ đã tìm thấy…
+ danh sách phát
+, rãnh phụ đề: 
+\n
+Bỏ chọn để ẩn một phần.
+sửa nó và nhấn Làm mới.
+Ngôn ngữ phụ đề mặc định: 
+Tốc độ mặc định: 
+Ngôn ngữ âm thanh mặc định: 
+Thông tin
+Đang đọc thông tin…
+Đã cập nhật thông tin
+Không thể chỉnh sửa thông tin (không có quyền cho tệp này)
+Không thể chỉnh sửa thông tin: 
+từ
+Hai mã PIN không khớp
+Thể loại
+Mã PIN mới (ít nhất 4 chữ số)
+Nhập lại mã PIN mới
+Tên (A-Z)
+Tiêu đề
+Tên (Z-A)
+Tên không thể trống
+Đưa tên, ví dụ PC tại nhà / NAS
+Đổi tên
+Chỉnh sửa tên / thông tin
+Chỉnh sửa tên / thông tin (Siêu dữ liệu)
+Tên: 
+Dưới
+Dùng Lên/Xuống để sắp xếp lại các phần bên dưới; 
+Bạn có thể tự chọn tệp .lrc.
+Màu xanh dương
+Xóa khỏi Yêu thích
+Đã xóa khỏi Yêu thích
+Thêm vào Yêu thích
+Đã thêm vào Yêu thích
+Cũ nhất trước
+Quay lại
+Tệp trống hoặc không đọc được
+Không thể đọc tệp
+Không tìm thấy ứng dụng chọn tệp
+rồi chọn một tệp để phát. Ví dụ smb://192.168.0.10/Movies/ 
+Thư mục sẽ được hiển thị lại: 
+Duyệt thư mục
+Duyệt thư mục (SMB/FTP)
+Duyệt thư mục hoạt động với địa chỉ SMB/FTP — với liên kết trực tiếp hãy nhấn Phát
+Đang đọc thư mục… (máy chủ phải đang bật và cùng Wi-Fi)
+Đã ẩn thư mục. Bạn có thể hiển thị lại từ Cài đặt.
+Thư mục — nhấn để mở
+Thư mục: 
+Khung hình
+Từng khung hình (khi tạm dừng)
+Khung trước • Khung sau
+Tắt (không khoảng lặng)
+hoặc ftp://user:password@192.168.0.10/
+Tiếng Bengal
+Tiếng Bengal (bn)
+Phụ đề ngoài đang bật (
+Tạo
+Màu tím
+Cao
+các sắp xếp v.v.). Không vấn đề cho dùng cá nhân trên điện thoại của bạn.
+Nền
+Âm thanh nền đang phát
+Âm thanh nền đang bật — âm thanh tiếp tục ở Trang chủ hoặc khi màn hình tắt
+Âm thanh nền đang bật — âm thanh tiếp tục ở Trang chủ, 
+Âm thanh nền đang tắt
+Điều khiển cho âm thanh video phát trong nền
+Bộ máy video: 
+Thông tin video
+Mã PIN sai — thử lại
+ phút, nhạc sẽ dừng
+ phút, sẽ dừng
+sẽ bị xóa. Tệp bài hát/video sẽ không bị xóa.
+Tiếp tục nơi bạn đã dừng (Tự động tiếp tục)
+Đã tiếp tục nơi bạn đã dừng (
+Đã thêm: 
+Thay đổi màu
+Tốc độ nhấn giữ lâu: 
+ dòng)
+Màu đỏ
+Thư mục ẩn
+Đang tải…
+Nghệ sĩ
+Nghệ sĩ: 
+Chỉ thông tin phương tiện của điện thoại (tên/nghệ sĩ) sẽ thay đổi, không phải thẻ bên trong tệp. 
+Thẻ dùng lần cuối
+Liên kết không hợp lệ — phải bắt đầu bằng http://, https://, smb://, ftp:// hoặc rtsp://
+Tất cả bài hát
+Luôn nằm ngang
+Luôn dọc
+Màu xanh lá
+Dài nhất trước
+Thời lượng: 
+Đưa liên kết video / bài hát / luồng trực tiếp trực tiếp (MP4, MKV, MP3, HLS .m3u8).\n
+Phát trực tiếp
+Màu trắng
+Gần đây nhất trước
+Năm
+giây
+Vị trí mạng đã lưu (nhấn để phát, nhấn giữ để xóa)
+Đã lưu
+Bình thường
+Bình thường (1x)
+Màu vàng
+— Hiển thị lại
+— giờ đặt B
+— không có nhật ký sự cố.
+• Bộ máy tích hợp sẵn: Media3 ExoPlayer — phần cứng điện thoại 
+bộ giải mã, mượt tới 4K; đây là mặc định, ở chế độ Tự động 
+khi có vấn đề sẽ tự chuyển sang bộ máy Power.
+• Nhật ký sự cố chỉ ở trên điện thoại này — từ Cài đặt chính bạn 
+• JAudioTagger (chỉnh sửa thẻ bài hát) — GNU Lesser General 
+• Nếu liên kết vị trí mạng chứa mật khẩu, nó ở trong ứng dụng 
+• Người dùng/mật khẩu SMB/FTP sai, hoặc máy chủ đang tắt\n
+• Mã riêng của VM Player là một phần của ứng dụng này.\n\n
+• Máy chủ/PC có đang bật không? Cùng Wi-Fi không?\n
+• Người dùng/mật khẩu có đúng không? (smb://user:password@host/Share/)\n
+• Liên kết trực tuyến sai, hết hạn, hoặc không phải liên kết phương tiện trực tiếp\n
+• Không có kết nối internet
+• Không có kết nối internet\n\n
+• Không cần tài khoản, không dữ liệu nào được gửi đi đâu.\n
+• Kiểm tra cập nhật chỉ hỏi GitHub xem có phiên bản mới hơn không; 
+có thể tắt trong Cài đặt.\n
+• Âm nhạc: dịch vụ tiền cảnh riêng — bộ chỉnh âm, lời bài hát, 
+• Tệp bị hỏng hoặc tải xuống chưa hoàn tất\n
+• Thư mục có được chia sẻ không?\n
+• Bộ mã hóa video (ví dụ một số âm thanh MKV / AC3-DTS) không được hỗ trợ trên điện thoại\n
+• Nhấn giữ để thêm tùy chọn
+Cài đặt sẵn: 
+Tăng âm trầm
+Tốc độ: %.2fx
+Cao độ: %.2fx
+A-B
+Độ trễ phụ đề: 
+Kiểu phụ đề
+Kích thước phụ đề: 
+Tỷ lệ khung hình
+Hẹn giờ tắt
+Kéo giãn
+Lặp lại A-B: 
+Lặp lại A-B: A=
+Dấu trang
+VM Player 
+Độ trễ: 
+Bộ máy: Power (libVLC 
+Trình phát tích hợp sẵn
+Bộ máy
+Thông báo giấy phép
+Quyền riêng tư
+Chủ đề
+Màu nhấn
+Tốc độ mặc định
+Pha trộn chéo
+Kích thước chữ phụ đề
+Màu xanh lơ
+Tua bằng nhấn đúp
+Độ nhạy vuốt
+Tăng tốc độ khi nhấn giữ
+Hiển thị lại
+Danh sách phát
+Giao diện
+Màu tùy chỉnh
+Chọn chủ đề
+Chọn ngôn ngữ
+Tìm ngôn ngữ
+Màu sắc
+Tông đỏ
+Tông cam
+Tông vàng
+Tông xanh lá
+Tông xanh mòng két
+Tông xanh dương
+Tông tím
+Tông hồng
+Tông nâu
+Tông trung tính
+Màu hex
+Áp dụng
+Xem trước
+Nửa đêm
+AMOLED Đen
+Vòng Neon
+Đại dương
+Hoàng hôn
+Rừng
+Tím hoàng gia
+Đỏ thẫm
+Vàng
+Hồng Sakura
+Ánh sáng băng
+Ánh sáng giấy
+Màu hex không hợp lệ
+Nhấn một màu để áp dụng
+Màu riêng của bạn
+Sắc độ
+Độ bão hòa
+Độ sáng

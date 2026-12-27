@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Build VMPlayer.apk manually (renamed from ZenPlay in v2.8; no Gradle):
-# aapt2 + javac + d8 + zipalign + apksigner.
+# Build VMPlayer.apk manually (renamed from ZenPlay in v2.8; no Gradle/AndroidX): aapt2 + javac + d8 (multidex)
+# + zipalign + apksigner. Set TOOLS to a folder with jdk/ and android-sdk/.
 # v2.0 adds libVLC (Power engine) from libs/libvlc-all-3.7.8.aar
 # (fetch/verify with libs/fetch-libvlc.sh). Only arm64-v8a + armeabi-v7a
 # native libs are packaged; x86/x86_64 are stripped to keep the APK smaller.
@@ -12,11 +12,10 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-# Toolchain: set JAVA_HOME (JDK 17+) and ANDROID_SDK (or ANDROID_HOME)
-# in your environment. Needs Android SDK platform 34 + build-tools 34.0.0.
-export JAVA_HOME="${JAVA_HOME:?set JAVA_HOME to a JDK 17+}"
+TOOLS="${TOOLS:?set TOOLS to a folder containing jdk/ and android-sdk/}"
+export JAVA_HOME="$TOOLS/jdk"
 export PATH="$JAVA_HOME/bin:$PATH"
-SDK="${ANDROID_SDK:-${ANDROID_HOME:?set ANDROID_SDK or ANDROID_HOME}}"
+SDK="$TOOLS/android-sdk"
 BT="$SDK/build-tools/34.0.0"
 ANDROID_JAR="$SDK/platforms/android-34/android.jar"
 BUILD="$PWD/build"
@@ -93,7 +92,7 @@ done
   --java "$BUILD/gen" \
   --extra-packages androidx.media3.exoplayer:androidx.core:androidx.lifecycle.runtime \
   --min-sdk-version 24 --target-sdk-version 34 \
-  --version-code 17 --version-name 3.3.1 \
+  --version-code 18 --version-name 3.4 \
   "$BUILD/compiled/res.zip" \
   "$BUILD/compiled/media3-exoplayer-res.zip" \
   "$BUILD/compiled/core-res.zip" \
@@ -119,18 +118,17 @@ mkdir -p "$BUILD/pkg/lib" "$BUILD/pkg/assets"
 cp -r "$BUILD/vlc/jni/arm64-v8a" "$BUILD/pkg/lib/"
 cp -r "$BUILD/vlc/jni/armeabi-v7a" "$BUILD/pkg/lib/"
 cp -r "$BUILD/vlc/assets/." "$BUILD/pkg/assets/"
+# v3.4: app assets (42 language tables in assets/l10n/)
+if [ -d "$PWD/assets" ]; then cp -r "$PWD/assets/." "$BUILD/pkg/assets/"; fi
 (cd "$BUILD/pkg" && zip -q -r "$BUILD/app-with-dex.apk" lib assets)
 
 # 5. Align + sign (same keystore as v1.x so it installs as an update)
 "$BT/zipalign" -f -p 4 "$BUILD/app-with-dex.apk" "$BUILD/app-aligned.apk"
-# Signing: point KEYSTORE / KEY_ALIAS / KEYSTORE_PASSWORD_FILE at your own
-# keystore. The release keystore is private and is NOT in this repository;
-# without it you can still build, you just sign with your own key.
 "$BT/apksigner" sign \
-  --ks "${KEYSTORE:-keystore/zenplay.keystore}" \
-  --ks-key-alias "${KEY_ALIAS:-vmplayer}" \
-  --ks-pass "file:${KEYSTORE_PASSWORD_FILE:-keystore/password.txt}" \
-  --key-pass "file:${KEYSTORE_PASSWORD_FILE:-keystore/password.txt}" \
+  --ks "${KEYSTORE:?set KEYSTORE to your keystore path}" \
+  --ks-key-alias "${KEY_ALIAS:-zenplay}" \
+  --ks-pass "file:${KEYSTORE_PASSWORD_FILE:?set KEYSTORE_PASSWORD_FILE}" \
+  --key-pass "file:${KEYSTORE_PASSWORD_FILE}" \
   --out VMPlayer.apk "$BUILD/app-aligned.apk"
 
 "$BT/apksigner" verify --verbose VMPlayer.apk

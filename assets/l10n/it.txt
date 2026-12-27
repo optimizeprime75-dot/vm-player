@@ -1,0 +1,646 @@
+Video
+Musica
+In linea
+Impostazioni
+Cerca video…
+Cerca brani o artisti…
+Tutti
+Preferiti
+Continua
+Recenti
+Aggiunti di recente
+Più riprodotti
+Cartelle
+Playlist
+Album
+Artisti
+Generi
+Ordina
+Griglia
+Elenco
+ video
+ brani
+Nessun video trovato.
+Nessun brano trovato.
+Riproduci
+Pausa
+Precedente
+Successivo
+Indietro
+OK
+Annulla
+Elimina
+Nuova playlist
+Coda
+Testi
+Equalizzatore
+Timer di spegnimento
+Velocità/Tonalità
+Luminosità
+Volume
+Blocca
+Sblocca
+Altro
+Ruota schermo
+Picture in Picture
+Trasmetti a TV
+Casuale
+Ripeti
+Sottotitoli
+Righe dei sottotitoli
+Cerca dialogo…
+Torna alla riga corrente
+righe
+Nessun dialogo trovato
+Motore video
+Modalità prestazioni 4K
+Automatico (attivo per video 4K)
+Sempre attivo
+Disattivato
+Tunneling (4K, sperimentale)
+4K più fluido su alcuni telefoni; tienilo disattivato se compaiono problemi
+Decoder hardware
+Decoder software
+Fotogrammi persi
+Nel buffer
+Motore integrato (Media3 ExoPlayer, decodifica hardware)
+Questo video non veniva riprodotto nel lettore Integrato, passaggio al motore Power (VLC)
+Impossibile cambiare motore, resto in questo lettore
+Carica prima un file di sottotitoli
+Traccia audio
+Audio in background
+Indietro
+Avanti
+Velocità di riproduzione
+Aggiorna
+Incolla
+Salva
+Sfoglia cartelle
+Trova DLNA
+Ripetizione A-B
+Lingua
+Segnala un problema
+Modalità sicura: il motore Power si è bloccato l'ultima volta, quindi è in uso il lettore Integrato. Puoi riattivare Power in Impostazioni.
+Nessuna riproduzione.\nScegli un brano dalla scheda Musica.
+Imposta copertina album
+Copertina album
+Cambia immagine
+Imposta immagine
+Rimuovi immagine
+Nessuna copertina album
+L'immagine cambia solo quando salvi.
+Rimuovere la copertina album?
+L'immagine sarà rimossa dal file del brano quando salverai.
+Copertina album salvata
+Copertina album rimossa
+Immagine non salvata, file originale invariato.
+Impossibile impostare la copertina per questo formato. Usa un brano MP3, FLAC, M4A o OGG.
+Impostare la copertina richiede Android 8 o successivo.
+Impossibile leggere quell'immagine, scegline un'altra.
+Nessuna modifica all'immagine da salvare.
+Lettura copertina album…
+Salvataggio copertina album…
+Permesso negato, immagine invariata.
+Nessun permesso di scrittura per questo file, immagine non modificata.
+Verifica immagine non riuscita
+Motivo: 
+Impossibile leggere i tag: 
+Impossibile aprire la schermata dei permessi
+Impossibile scrivere il file
+Scarica
+Download
+Download in corso
+Download avviato
+Download completato
+Download non riuscito
+Download annullato
+In attesa
+Riprova
+Copia collegamento
+Apri
+Tocca per riprodurre
+Il download SMB non è ancora supportato, trasmettilo invece.
+Questa diretta non può essere scaricata, trasmettila invece.
+Questo collegamento non può essere scaricato. Fornisci un collegamento diretto al file.
+Questo file è già in download
+Ancora nessun download. Scarica da una cartella di rete o da un collegamento in linea.
+Salvato nella cartella Download
+Eliminare il file scaricato?
+Il file sarà eliminato da questo telefono.
+File scaricato eliminato
+Impossibile eliminare il file
+Il file non è più disponibile
+Avanzamento e risultati del download
+Controlla aggiornamenti
+Controlla aggiornamenti automaticamente
+Una volta al giorno, ti avvisa solo quando esce una nuova versione
+Controllo aggiornamenti…
+Hai già la versione più recente
+Aggiornamento disponibile
+Versione corrente: 
+Nuova versione: 
+Dimensione: 
+Scarica e installa
+Più tardi
+Download dell'aggiornamento…
+Verifica del download…
+Nessuna connessione a Internet. Controlla la connessione e riprova.
+Troppi controlli per ora, riprova più tardi.
+Impossibile controllare gli aggiornamenti. Riprova.
+File di aggiornamento non trovato.
+Download dell'aggiornamento non riuscito. Riprova.
+Il file scaricato non ha superato la verifica, quindi non è stato installato. Riprova.
+Installare l'aggiornamento richiede il permesso di Android. Consenti per VM Player nella schermata successiva, torna indietro e riprova.
+Apri impostazioni
+Installa ora
+Aggiornamento scaricato e pronto da installare
+(motore VLC) — decodifica software, 
+(nell'archivio privato dell'app). Fai attenzione quando dai il telefono a qualcun altro.
+(visibile anche in altri lettori). Lascia vuoto per cancellare quel campo. 
+(attivo)
+(restano 
+restano 
+Fotogramma indietro / Fotogramma avanti
+v2.2 o successiva. La libreria nativa del motore Power 
+(normale)
+, imposta B
+Scegli file .lrc
+A impostato — ora imposta B
+A impostato: 
+Ripetizione A-B (ripeti una sezione)
+Ripetizione A-B disattivata
+A-B attivo: 
+Disattiva A-B
+Disattiva A-B (ora 
+AAudio (ritardo inferiore sui telefoni più recenti)
+Informazioni e segnalazione problemi
+Tocca Consenti se Android chiede il permesso.
+Blocco app attivato
+Disattiva Blocco app
+Blocco app disattivato
+Blocco app attivo. Inserisci il PIN.
+Apri app su: 
+Automatico (prima hardware)
+Automatico (adatta al video)
+Automatico — prima Integrato, Power (VLC) se c'è un problema (migliore)
+B non impostato
+B deve essere dopo A
+Backup e ripristino
+Ripristina da backup
+Impossibile salvare il backup
+Backup salvato
+Segnalibro (ricorda questa posizione)
+Elimina segnalibro…
+Segnalibro eliminato
+Segnalibro aggiunto: 
+Riproduci con lettore Integrato
+Integrato — leggero, lettore di sistema del telefono
+Svuota cache (
+Cache svuotata
+Trasmetti (invia a TV)
+Impossibile avviare la ricerca di trasmissione: 
+Trasmissione a: 
+Trasmetti — dove riprodurre?
+Registro arresti anomali (solo su questo telefono)
+Visualizza registro arresti anomali
+Invia registro arresti anomali
+Invia registro arresti anomali (scegli tu dove)
+Elimina registro arresti anomali
+Registro arresti anomali eliminato
+Con la dissolvenza incrociata attiva, i brani si fondono invece della riproduzione senza interruzioni.
+Trova DLNA / Rete
+Impossibile impostare il ritardo
+Scorrimento con doppio tocco: 
+Motore non ancora pronto
+Equalizzatore attivo
+Impossibile leggere la cartella neppure tramite FTP
+Riempi (copri lo schermo)
+Riempi — copri lo schermo (i bordi possono essere tagliati)
+Adatta (proporzioni originali)
+Adatta — proporzioni originali
+Gesti (lettore video)
+Decodifica hardware (meno batteria)
+Cronologia e cache
+Invia cronologia
+Cronologia cancellata
+Personalizza Home
+Quasi ogni formato incl. MKV/AVI/FLV/WMA/AC3/DTS, SMB/FTP/RTSP, trasmissione.\n
+Salva posizione di rete
+Cartella di rete
+OpenSL ES (meglio sui telefoni più vecchi)
+PASV non riuscito: 
+Il PIN deve avere almeno 4 cifre
+Attiva Blocco app con PIN
+Cambia PIN
+Imposta PIN
+Senza permesso, video e brani su questo telefono non possono essere mostrati. I collegamenti in linea funzionano ancora.
+Concedi permesso
+Anche senza permesso, puoi riprodurre collegamenti dalla scheda In linea qui sotto.
+Ruota con il telefono
+Playlist vuota
+Riproduci playlist
+Eliminare la playlist?
+Elimina playlist
+Aggiungi a playlist
+Aggiunto a playlist
+Nome playlist
+Impossibile avviare il motore Power: 
+Avvio motore Power…
+Problema del motore Power
+Motore Power • Nessuna pubblicità forzata • Adatto fuori linea
+Il motore Power riproduce MKV/AVI/FLV/WMA/AC3/DTS e collegamenti SMB/FTP/RTSP. 
+Il motore Power riproduce anche collegamenti SMB / FTP / RTSP, es.\n
+Impossibile acquisire schermata nel motore Power
+Il motore Power non è riuscito a riprodurlo, provo il lettore Integrato…
+Il motore Power non si è avviato, provo il lettore Integrato…
+Non trovato tramite motore Power — provo FTP diretto…
+Questo file/collegamento non è stato riprodotto neppure nel motore Power. Possibili motivi:\n
+Power — tutti i formati/codec (motore VLC)
+Questo è il predefinito; in modalità Automatico un problema passa da solo al motore Power.\n
+Preimpostazione cambiata — riapri la finestra per vedere le bande
+Coda (tocca per riprodurre, tieni premuto per rimuovere)
+Coda vuota
+Aggiungi alla fine della coda
+Aggiunto alla coda
+Ripristinato
+Inserisci un indirizzo server SMB/FTP e tocca Sfoglia per esplorare le cartelle e 
+Schermo bloccato — tocca Sblocca per aprire
+Acquisisci schermata
+Impossibile acquisire schermata
+Nessun video da acquisire
+Impossibile salvare la schermata
+Schermata salvata: 
+Backup di Impostazioni + Playlist + Preferiti (JSON)
+Concedilo da Impostazioni
+Impossibile condividere
+Condividi
+Prima i più grandi
+Cambia dimensione
+Timer di spegnimento (restano 
+Timer di spegnimento disattivato
+Timer di spegnimento: musica fermata
+Timer di spegnimento: video fermato
+Decodifica software (tutti i codec, più batteria)
+Velocità e tonalità
+Scegli velocità
+Allunga — riempi schermo
+Ritardo sottotitoli (mostra prima/dopo)
+Ritardo sottotitoli (testo prima/dopo)
+Cambia ritardo sottotitoli
+Dimensione / colore / posizione sottotitoli
+Posizione sottotitoli: 
+Sottotitoli attivi
+Sottotitoli attivi (
+Sottotitoli attivi: 
+Carica file sottotitoli (.srt/.ass/.ssa/.vtt)
+Sottotitoli disattivati
+Colore sottotitoli: 
+Dimensione testo sottotitoli: 
+Ricerca dispositivi TV / trasmissione… (devono essere sullo stesso Wi-Fi)
+Salvataggio tag…
+Tag non salvati, file originale invariato.\nMotivo: 
+Tag salvati (all'interno del file)
+Tema / Colore
+Numero traccia
+Virtualizzatore (effetto surround)
+I collegamenti a pagine YouTube/Facebook non verranno riprodotti — serve un collegamento diretto al media.
+VM Player sta riproducendo
+Audio video VM Player
+Informazioni su VM Player
+Informazioni su VM Player (versione, motore, licenze)
+Reimposta zoom (pizzica per ingrandire)
+\n(i tuoi file video/brani non sono conteggiati qui)
+\nFile app (impostazioni/playlist/registro arresti anomali): 
+\nProvo il lettore Integrato…
+\n\nAvviso: se il collegamento contiene una password, sarà salvata su questo telefono 
+\nMotivo: 
+\nCartella app esterna: 
+\nRiprova se vuoi solo rinominare.
+\n• Il server è acceso e sullo stesso Wi-Fi?
+\n• Utente/password sono corretti?
+Incolla un collegamento https://…
+Collegamento copiato
+Eliminare il collegamento?
+Accesso non riuscito: 
+puoi controllarlo dalla notifica
+salvato nell'archivio privato.
+s (cambia)
+Il server non risponde
+lascia il telefono solo se lo condividi.\n
+Verifica tag non riuscita (
+v2.1 o successiva. La libreria nativa del motore Power 
+Sconosciuto
+Album sconosciuto
+Cartella sconosciuta
+Artista sconosciuto
+Audio 
+Ritardo sincronizzazione audio
+Ritardo sincronizzazione audio (suono prima/dopo)
+Nessuna traccia audio trovata
+Traccia audio: 
+Audio cambiato: 
+Scegli lingua audio (doppio audio)
+Puoi sfogliare inserendo smb://… nella scheda In linea.
+Permesso negato, tag invariati
+Permesso negato, informazioni invariate
+Prova un altro file o un collegamento diretto corretto.
+Cambia posizione (alto/basso)
+Nessun video guardato in parte. I video che fermi a metà appariranno qui.
+Album
+Album: 
+Cielo
+Imposta prima A
+prima soddisfare i termini LGPL (conservare gli avvisi di licenza, fornire il sorgente della libreria 
+Prima inserisci un indirizzo server SMB/FTP, es. smb://192.168.0.10/Movies/
+Prima inserisci un collegamento
+Prima riproduci un brano
+Prima riproduci un brano, poi apri l'Equalizzatore
+Prima inserisci un collegamento qui sopra
+Collegamenti recenti (tocca per riprodurre, tieni premuto per eliminare)
+controlla che sia acceso, poi tocca Aggiorna. Se conosci l'indirizzo diretto, 
+Scorri orizzontalmente per cercare
+VM Player ha bisogno del permesso media per mostrare video e brani sul telefono.\n\n
+Riprova
+La mia playlist
+Altre opzioni
+Altre opzioni — motore Power
+Schermata non supportata su questa versione Android
+Se questa app un giorno sarà resa pubblica (Play Store / download pubblico / vendita), 
+Impossibile trasmettere a questo dispositivo
+usato sotto questa licenza.\n
+Salva questo collegamento (posizione di rete)
+Questo permesso serve solo a elencare video/brani sul telefono — nessun file viene inviato da nessuna parte.
+Questa playlist è vuota. Tieni premuto un elemento per aggiungerlo a una playlist.
+Rimuovi da questa playlist
+Impossibile caricare questi sottotitoli
+Impossibile caricare questo file di sottotitoli
+Impossibile riprodurre questa traccia audio
+Nessun file .lrc con lo stesso nome trovato accanto a questo brano.\n
+Nessun brano trovato in questo genere.
+Questo file non è un backup di VM Player
+Impossibile leggere i testi da questo file (fornisci un .lrc)
+Impossibile leggere i sottotitoli da questo file (fornisci .srt/.ass/.ssa/.vtt)
+Questo file/collegamento non viene riprodotto su questo telefono. Possibili motivi:\n
+Impossibile riprodurre questo file (codec forse non supportato)
+Impossibile avviare Picture in Picture su questo telefono
+Riproduzione su questo telefono
+Riproduci su questo telefono
+Nascondi questa cartella
+Nascondi questa cartella (
+Niente trovato in questa cartella\n
+Nessuna traccia audio separata trovata in questo video
+Questo video ha solo una traccia audio: 
+Il brano successivo entra in dissolvenza prima che finisca quello corrente. 
+Un fotogramma indietro
+Un fotogramma avanti
+Ricerca DLNA/UPnP e condivisioni di rete su questo Wi-Fi…
+Solo una traccia audio: 
+PIN corrente
+PIN corrente errato
+Imposta A alla posizione corrente (
+Imposta B alla posizione corrente (
+Segnalibro alla posizione corrente (
+Ancora niente riprodotto.
+Ancora niente salvato.
+Ancora nessun preferito. Tieni premuto un elemento per aggiungerlo ai Preferiti.
+Ora i veri tag all'interno del file cambieranno 
+Niente prima di questo
+Sarà riprodotto dopo
+Riproduci dopo
+Niente dopo questo
+Scorri verticalmente per luminosità / volume
+Alto
+Bassa (cambia lentamente)
+Arancione
+Ancora niente trovato. Assicurati che TV/NAS/PC sia acceso e sullo stesso Wi-Fi, 
+Quale segnalibro eliminare?
+A quale playlist aggiungere?
+Nessun dispositivo TV/trasmissione trovato — controlla che la TV sia accesa e sullo stesso Wi-Fi
+Nessun registro arresti anomali — buona notizia
+Ancora nessuna playlist. Creane una con il pulsante qui sotto, o tieni premuto un elemento.
+Nessuna pubblicità forzata • Adatto fuori linea • Interfaccia inglese / bangla
+Nessun indirizzo fornito.
+Nessun genere trovato. Se i file dei brani hanno informazioni sul genere, appariranno qui.
+Nessuna cartella nascosta. Tieni premuto un elemento per nascondere la sua cartella.
+Nessuno
+Molto alta
+Impossibile avviare la ricerca: 
+Ricerca… aspetta un momento, i risultati appariranno nell'elenco.
+Controlli musica / audio in background
+La musica continua a suonare con equalizzatore/testi come prima.
+Tocca per riprodurre musica
+Musica in riproduzione
+La musica suona in background — anche se l'app è chiusa o lo schermo è spento.\nControllala da notifica / schermata di blocco.
+Musica — Dissolvenza incrociata
+Lettura tag brano…
+Modifica tag brano
+Impossibile avviare la navigazione: 
+Impossibile rimuovere il brano in riproduzione
+Impossibile riprodurre
+Impossibile riprodurre: 
+Impossibile avviare la riproduzione: 
+Esporta cronologia riproduzione (condivisione JSON)
+Cancella cronologia riproduzione
+Niente da riprodurre
+ artisti
+ album
+ elementi
+ elementi (FTP)
+ trovati…
+ playlist
+, tracce sottotitoli: 
+\n
+Deseleziona per nascondere una sezione.
+correggilo e tocca Aggiorna.
+Lingua sottotitoli predefinita: 
+Velocità predefinita: 
+Lingua audio predefinita: 
+Informazioni
+Lettura informazioni…
+Informazioni aggiornate
+Impossibile modificare le informazioni (nessun permesso per questo file)
+Impossibile modificare le informazioni: 
+da
+I due PIN non corrispondono
+Genere
+Nuovo PIN (almeno 4 cifre)
+Inserisci di nuovo il nuovo PIN
+Nome (A-Z)
+Titolo
+Nome (Z-A)
+Il nome non può essere vuoto
+Dai un nome, es. PC di casa / NAS
+Rinomina
+Modifica nome / informazioni
+Modifica nome / informazioni (metadati)
+Nome: 
+Basso
+Usa Su/Giù per riordinare le sezioni qui sotto; 
+Puoi scegliere tu stesso un file .lrc.
+Blu
+Rimuovi dai Preferiti
+Rimosso dai Preferiti
+Aggiungi ai Preferiti
+Aggiunto ai Preferiti
+Prima i più vecchi
+Torna indietro
+File vuoto o illeggibile
+Impossibile leggere il file
+Nessuna app selettore file trovata
+poi scegli un file da riprodurre. Es. smb://192.168.0.10/Movies/ 
+La cartella sarà mostrata di nuovo: 
+Sfoglia cartella
+Sfoglia cartella (SMB/FTP)
+La navigazione cartelle funziona per indirizzi SMB/FTP — per un collegamento diretto tocca Riproduci
+Lettura cartella… (il server deve essere acceso e sullo stesso Wi-Fi)
+Cartella nascosta. Puoi mostrarla di nuovo da Impostazioni.
+Cartella — tocca per aprire
+Cartella: 
+Fotogramma
+Fotogramma per fotogramma (in pausa)
+Fotogramma indietro • Fotogramma avanti
+Disattivato (senza interruzioni)
+o ftp://user:password@192.168.0.10/
+Bangla
+Bangla (bn)
+Sottotitoli esterni attivi (
+Crea
+Viola
+Alta
+disposizioni ecc.). Nessun problema per uso personale sul tuo telefono.
+Sfondo
+Audio in background in riproduzione
+Audio in background attivo — il suono continua in Home o a schermo spento
+Audio in background attivo — il suono continua in Home, 
+Audio in background disattivato
+Controlli per audio video in riproduzione in background
+Motore video: 
+Informazioni video
+PIN errato — riprova
+ min, la musica si fermerà
+ min, si fermerà
+sarà eliminato. I file brani/video non saranno eliminati.
+Riprendi da dove hai fermato (ripresa automatica)
+Ripreso da dove hai fermato (
+Aggiunto: 
+Cambia colore
+Velocità pressione prolungata: 
+ righe)
+Rosso
+Cartelle nascoste
+Caricamento…
+Artista
+Artista: 
+Cambieranno solo le informazioni media del telefono (nome/artista), non i tag all'interno del file. 
+Ultima scheda usata
+Collegamento non valido — deve iniziare con http://, https://, smb://, ftp:// o rtsp://
+Tutti i brani
+Sempre orizzontale
+Sempre verticale
+Verde
+Prima i più lunghi
+Durata: 
+Fornisci un collegamento diretto a video / brano / diretta (MP4, MKV, MP3, HLS .m3u8).\n
+Riproduci direttamente
+Bianco
+Prima i recenti
+Anno
+secondi
+Posizioni di rete salvate (tocca per riprodurre, tieni premuto per eliminare)
+Salvato
+Normale
+Normale (1x)
+Giallo
+— Mostra di nuovo
+— ora imposta B
+— nessun registro arresti anomali.
+• Motore integrato: Media3 ExoPlayer — hardware del telefono 
+decoder, fluido fino a 4K; questo è il predefinito, in modalità Automatico 
+un problema passa da solo al motore Power.
+• Il registro arresti anomali resta solo su questo telefono — da Impostazioni tu stesso 
+• JAudioTagger (modifica tag brani) — GNU Lesser General 
+• Se un collegamento a posizione di rete contiene una password, resta nell'app 
+• Utente/password SMB/FTP errati, o server spento\n
+• Il codice proprio di VM Player fa parte di questa app.\n\n
+• Il server/PC è acceso? Sullo stesso Wi-Fi?\n
+• Utente/password sono corretti? (smb://user:password@host/Share/)\n
+• Collegamento in linea errato, scaduto o non collegamento diretto al media\n
+• Nessuna connessione a Internet
+• Nessuna connessione a Internet\n\n
+• Nessun account necessario, nessun dato viene inviato da nessuna parte.\n
+• Il controllo aggiornamenti chiede solo a GitHub se esiste una versione più recente; 
+può essere disattivato in Impostazioni.\n
+• Musica: servizio in primo piano proprio — equalizzatore, testi, 
+• File danneggiato o download incompleto\n
+• La cartella è condivisa?\n
+• Codec video (es. audio di alcuni MKV / AC3-DTS) non supportato sul telefono\n
+• Tieni premuto per altre opzioni
+Preimpostazione: 
+Potenziamento bassi
+Velocità: %.2fx
+Tonalità: %.2fx
+A-B
+Ritardo sottotitoli: 
+Stile sottotitoli
+Dimensione sottotitoli: 
+Proporzioni
+Timer di spegnimento
+Allunga
+Ripetizione A-B: 
+Ripetizione A-B: A=
+Segnalibro
+VM Player 
+Ritardo: 
+Motore: Power (libVLC 
+Lettore integrato
+Motore
+Avviso di licenza
+Privacy
+Tema
+Colore di accento
+Velocità predefinita
+Dissolvenza incrociata
+Dimensione testo sottotitoli
+Ciano
+Scorrimento con doppio tocco
+Sensibilità scorrimento
+Aumento velocità pressione prolungata
+Mostra di nuovo
+Playlist
+Aspetto
+Colore personalizzato
+Scegli tema
+Scegli lingua
+Cerca lingua
+Colori
+Rossi
+Arancioni
+Gialli
+Verdi
+Verde acqua
+Blu
+Viola
+Rosa
+Marroni
+Neutri
+Colore esadecimale
+Applica
+Anteprima
+Mezzanotte
+Nero AMOLED
+Anello neon
+Oceano
+Tramonto
+Foresta
+Viola reale
+Cremisi
+Dorato
+Rosa Sakura
+Luce ghiaccio
+Luce carta
+Colore esadecimale non valido
+Tocca un colore per applicarlo
+Il tuo colore
+Tonalità
+Saturazione
+Luminosità

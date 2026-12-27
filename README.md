@@ -6,9 +6,9 @@ links/streams — in a single app, with no forced ads and no tracking.
 একটাই app-এ ফোনের ভিডিও, গান আর অনলাইন link/stream চালানোর player।
 কোনো জোর করে বিজ্ঞাপন নেই, কোনো tracking নেই, offline-friendly।
 
-**Latest release: v3.3.1** (versionCode 17) · Android 7.0 (API 24) or newer ·
+**Latest release: v3.4** (versionCode 18) · Android 7.0 (API 24) or newer ·
 APK size ~47 MB · SHA-256 of `VMPlayer.apk`:
-`b0c45dc27f5c3c982302d45fe6bda9f114954b2a036794b2aa4c0ebb22d7cd30`
+`1ac4d5627983a62780510a6dc5f6cbab821db24cd6fcae92d43781d96bbbe0fd`
 
 ## Download / Install
 

@@ -158,6 +158,7 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
         CrashLog.install(this);
         Ui.init(this);
+        Ui.applyDirection(this);
         store = new Store(this);
         if (store.hasPin() && !unlocked) {
             showLockScreen();

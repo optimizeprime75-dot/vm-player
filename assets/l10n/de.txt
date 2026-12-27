@@ -1,0 +1,646 @@
+Video
+Musik
+Online
+Einstellungen
+Videos suchen…
+Songs oder Künstler suchen…
+Alle
+Favoriten
+Fortsetzen
+Zuletzt
+Zuletzt hinzugefügt
+Am häufigsten gespielt
+Ordner
+Wiedergabelisten
+Alben
+Künstler
+Genres
+Sortieren
+Raster
+Liste
+ Videos
+ Songs
+Keine Videos gefunden.
+Keine Songs gefunden.
+Abspielen
+Pause
+Vorheriger
+Nächster
+Zurück
+OK
+Abbrechen
+Löschen
+Neue Wiedergabeliste
+Warteschlange
+Songtext
+Equalizer
+Schlaf-Timer
+Geschwindigkeit/Tonhöhe
+Helligkeit
+Lautstärke
+Sperren
+Entsperren
+Mehr
+Bildschirm drehen
+Bild im Bild
+Auf Fernseher übertragen
+Zufällig
+Wiederholen
+Untertitel
+Untertitelzeilen
+Dialog suchen…
+Zurück zur aktuellen Zeile
+Zeilen
+Kein Dialog gefunden
+Video-Engine
+4K-Leistungsmodus
+Automatisch (an für 4K-Video)
+Immer an
+Aus
+Tunneling (4K, experimentell)
+Flüssigeres 4K auf manchen Telefonen; aus lassen, wenn Probleme auftreten
+Hardware-Decoder
+Software-Decoder
+Verlorene Bilder
+Gepuffert
+Built-in-Engine (Media3 ExoPlayer, Hardware-Decodierung)
+Dieses Video ließ sich im Built-in-Player nicht abspielen, zur Power-Engine (VLC) gewechselt
+Engine konnte nicht gewechselt werden, in diesem Player bleiben
+Zuerst eine Untertiteldatei laden
+Audiospur
+Hintergrund-Audio
+Zurückspulen
+Vorspulen
+Wiedergabegeschwindigkeit
+Aktualisieren
+Einfügen
+Speichern
+Ordner durchsuchen
+DLNA finden
+A-B-Wiederholung
+Sprache
+Problem melden
+Sicherer Modus: Die Power-Engine ist letztes Mal abgestürzt, daher wird der Built-in-Player verwendet. Du kannst Power in den Einstellungen wieder aktivieren.
+Nichts wird abgespielt.\nWähle einen Song im Musik-Tab.
+Albumcover setzen
+Albumcover
+Bild ändern
+Bild setzen
+Bild entfernen
+Kein Albumcover
+Das Bild ändert sich erst beim Speichern.
+Albumcover entfernen?
+Das Bild wird beim Speichern aus der Songdatei entfernt.
+Albumcover gespeichert
+Albumcover entfernt
+Bild nicht gespeichert, Originaldatei unverändert.
+Albumcover kann für dieses Format nicht gesetzt werden. Verwende einen MP3-, FLAC-, M4A- oder OGG-Song.
+Albumcover setzen erfordert Android 8 oder neuer.
+Dieses Bild konnte nicht gelesen werden, wähle ein anderes.
+Keine Bildänderung zu speichern.
+Albumcover wird gelesen…
+Albumcover wird gespeichert…
+Berechtigung verweigert, Bild unverändert.
+Keine Schreibberechtigung für diese Datei, Bild konnte nicht geändert werden.
+Bildprüfung fehlgeschlagen
+Grund: 
+Tags konnten nicht gelesen werden: 
+Berechtigungsbildschirm konnte nicht geöffnet werden
+Datei konnte nicht geschrieben werden
+Herunterladen
+Downloads
+Wird heruntergeladen
+Download gestartet
+Download abgeschlossen
+Download fehlgeschlagen
+Download abgebrochen
+Wartend
+Erneut versuchen
+Link kopieren
+Öffnen
+Zum Abspielen tippen
+SMB-Download wird noch nicht unterstützt, stattdessen streamen.
+Dieser Livestream kann nicht heruntergeladen werden, stattdessen streamen.
+Dieser Link kann nicht heruntergeladen werden. Gib einen direkten Dateilink an.
+Diese Datei wird bereits heruntergeladen
+Noch keine Downloads. Lade aus einem Netzwerkordner oder über einen Online-Link herunter.
+Im Download-Ordner gespeichert
+Heruntergeladene Datei löschen?
+Die Datei wird von diesem Telefon gelöscht.
+Heruntergeladene Datei gelöscht
+Datei konnte nicht gelöscht werden
+Die Datei ist nicht mehr verfügbar
+Download-Fortschritt und Ergebnisse
+Nach Updates suchen
+Automatisch nach Updates suchen
+Einmal täglich, meldet sich nur, wenn eine neue Version erscheint
+Suche nach Updates…
+Du hast bereits die neueste Version
+Update verfügbar
+Aktuelle Version: 
+Neue Version: 
+Größe: 
+Herunterladen und installieren
+Später
+Update wird heruntergeladen…
+Download wird geprüft…
+Keine Internetverbindung. Prüfe deine Verbindung und versuche es erneut.
+Zu viele Prüfungen für jetzt, bitte später erneut versuchen.
+Nach Updates konnte nicht gesucht werden. Bitte erneut versuchen.
+Die Update-Datei wurde nicht gefunden.
+Der Update-Download ist fehlgeschlagen. Bitte erneut versuchen.
+Die heruntergeladene Datei hat die Prüfung nicht bestanden und wurde daher nicht installiert. Bitte erneut versuchen.
+Das Installieren des Updates erfordert Android-Berechtigung. Erlaube sie für VM Player auf dem nächsten Bildschirm, komme zurück und versuche es erneut.
+Einstellungen öffnen
+Jetzt installieren
+Update heruntergeladen und bereit zur Installation
+(VLC-Engine) — Software-Decodierung, 
+(im privaten App-Speicher). Sei vorsichtig, wenn du dein Telefon jemand anderem gibst.
+(auch in anderen Playern sichtbar). Leer lassen, um dieses Feld zu löschen. 
+(an)
+(verbleibend 
+verbleibend 
+Bild zurück / Bild vor
+v2.2 oder neuer. Die native Bibliothek der Power-Engine 
+(normal)
+, B setzen
+.lrc-Datei wählen
+A gesetzt — jetzt B setzen
+A gesetzt: 
+A-B-Wiederholung (Abschnitt wiederholen)
+A-B-Wiederholung aus
+A-B an: 
+A-B ausschalten
+A-B ausschalten (jetzt 
+AAudio (geringere Verzögerung auf neueren Telefonen)
+Über und Problem melden
+Tippe auf Erlauben, wenn Android nach Berechtigung fragt.
+App-Sperre eingeschaltet
+App-Sperre ausschalten
+App-Sperre ausgeschaltet
+App-Sperre ist an. Gib deine PIN ein.
+App öffnen auf: 
+Automatisch (Hardware zuerst)
+Automatisch (Video entsprechen)
+Automatisch — Built-in zuerst, Power (VLC) bei Problemen (am besten)
+B ist nicht gesetzt
+B muss nach A liegen
+Sicherung und Wiederherstellung
+Aus Sicherung wiederherstellen
+Sicherung konnte nicht gespeichert werden
+Sicherung gespeichert
+Lesezeichen (diese Position merken)
+Lesezeichen löschen…
+Lesezeichen gelöscht
+Lesezeichen hinzugefügt: 
+Mit Built-in-Player abspielen
+Built-in — leicht, Systemplayer des Telefons
+Cache leeren (
+Cache geleert
+Übertragen (an Fernseher senden)
+Übertragungssuche konnte nicht gestartet werden: 
+Übertragung an: 
+Übertragen — wo abspielen?
+Absturzprotokoll (nur auf diesem Telefon)
+Absturzprotokoll ansehen
+Absturzprotokoll senden
+Absturzprotokoll senden (du wählst wohin)
+Absturzprotokoll löschen
+Absturzprotokoll gelöscht
+Bei eingeschalteter Überblendung vermischen sich Songs statt lückenloser Wiedergabe.
+DLNA / Netzwerk finden
+Verzögerung konnte nicht gesetzt werden
+Doppeltipp-Suchen: 
+Engine ist noch nicht bereit
+Equalizer an
+Ordner konnte auch über FTP nicht gelesen werden
+Füllen (Bildschirm abdecken)
+Füllen — Bildschirm abdecken (Ränder können abgeschnitten werden)
+Einpassen (Originalverhältnis)
+Einpassen — Originalverhältnis
+Gesten (Videoplayer)
+Hardware-Decodierung (weniger Akku)
+Verlauf und Cache
+Verlauf senden
+Verlauf gelöscht
+Start anpassen
+Fast jedes Format einschl. MKV/AVI/FLV/WMA/AC3/DTS, SMB/FTP/RTSP, Übertragung.\n
+Netzwerkstandort speichern
+Netzwerkordner
+OpenSL ES (besser auf älteren Telefonen)
+PASV fehlgeschlagen: 
+PIN muss mindestens 4 Ziffern haben
+App-Sperre mit PIN einschalten
+PIN ändern
+PIN setzen
+Ohne Berechtigung können Videos und Songs auf diesem Telefon nicht gezeigt werden. Online-Links funktionieren weiterhin.
+Berechtigung erteilen
+Auch ohne Berechtigung kannst du Links aus dem Online-Tab unten abspielen.
+Mit Telefon drehen
+Wiedergabeliste ist leer
+Wiedergabeliste abspielen
+Wiedergabeliste löschen?
+Wiedergabeliste löschen
+Zur Wiedergabeliste hinzufügen
+Zur Wiedergabeliste hinzugefügt
+Name der Wiedergabeliste
+Power-Engine konnte nicht gestartet werden: 
+Power-Engine wird gestartet…
+Problem mit der Power-Engine
+Power-Engine • Keine erzwungenen Anzeigen • Offline-freundlich
+Power-Engine spielt MKV/AVI/FLV/WMA/AC3/DTS und SMB/FTP/RTSP-Links. 
+Power-Engine spielt auch SMB- / FTP- / RTSP-Links, z. B.\n
+Screenshot in der Power-Engine konnte nicht aufgenommen werden
+Power-Engine konnte es nicht abspielen, Built-in-Player wird versucht…
+Power-Engine startete nicht, Built-in-Player wird versucht…
+Über Power-Engine nicht gefunden — direktes FTP wird versucht…
+Diese Datei/dieser Link spielte auch in der Power-Engine nicht. Mögliche Gründe:\n
+Power — alle Formate/Codecs (VLC-Engine)
+Dies ist die Standardeinstellung; im Auto-Modus wechselt ein Problem von selbst zur Power-Engine.\n
+Voreinstellung geändert — Dialog erneut öffnen, um Bänder zu sehen
+Warteschlange (tippen zum Abspielen, lang drücken zum Entfernen)
+Warteschlange ist leer
+Ans Ende der Warteschlange hinzufügen
+Zur Warteschlange hinzugefügt
+Wiederhergestellt
+Gib eine SMB/FTP-Serveradresse ein und tippe auf Durchsuchen, um Ordner zu erkunden und 
+Bildschirm gesperrt — tippe auf Entsperren zum Öffnen
+Screenshot aufnehmen
+Screenshot konnte nicht aufgenommen werden
+Kein Video für Screenshot
+Screenshot konnte nicht gespeichert werden
+Screenshot gespeichert: 
+Einstellungen + Wiedergabelisten + Favoriten sichern (JSON)
+Erteile sie in den Einstellungen
+Teilen nicht möglich
+Teilen
+Größte zuerst
+Größe ändern
+Schlaf-Timer (verbleibend 
+Schlaf-Timer aus
+Schlaf-Timer: Musik gestoppt
+Schlaf-Timer: Video gestoppt
+Software-Decodierung (alle Codecs, mehr Akku)
+Geschwindigkeit und Tonhöhe
+Geschwindigkeit wählen
+Strecken — Bildschirm füllen
+Untertitelverzögerung (früher/später zeigen)
+Untertitelverzögerung (Text früher/später)
+Untertitelverzögerung ändern
+Untertitelgröße / -farbe / -position
+Untertitelposition: 
+Untertitel an
+Untertitel an (
+Untertitel an: 
+Untertiteldatei laden (.srt/.ass/.ssa/.vtt)
+Untertitel aus
+Untertitelfarbe: 
+Untertitel-Textgröße: 
+Suche nach Fernseher / Übertragungsgeräten… (müssen im selben Wi-Fi sein)
+Tags werden gespeichert…
+Tags nicht gespeichert, Originaldatei unverändert.\nGrund: 
+Tags gespeichert (in der Datei)
+Design / Farbe
+Titelnummer
+Virtualizer (Surround-Effekt)
+YouTube/Facebook-Seitenlinks spielen nicht — ein direkter Medienlink ist nötig.
+VM Player spielt
+VM Player Video-Audio
+Über VM Player
+Über VM Player (Version, Engine, Lizenzen)
+Zoom zurücksetzen (zum Zoomen kneifen)
+\n(deine Video-/Songdateien werden hier nicht gezählt)
+\nApp-Dateien (Einstellungen/Wiedergabelisten/Absturzprotokoll): 
+\nBuilt-in-Player wird versucht…
+\n\nWarnung: Wenn der Link ein Passwort enthält, wird er auf diesem Telefon gespeichert 
+\nGrund: 
+\nExterner App-Ordner: 
+\nVersuche es erneut, wenn du nur umbenennen willst.
+\n• Ist der Server an und im selben Wi-Fi?
+\n• Sind Benutzer/Passwort richtig?
+Füge einen https://…-Link ein
+Link kopiert
+Link löschen?
+Anmeldung fehlgeschlagen: 
+du kannst es über die Benachrichtigung steuern
+im privaten Speicher gespeichert.
+s (ändern)
+Server antwortet nicht
+es verlässt das Telefon nur, wenn du es teilst.\n
+Tag-Prüfung fehlgeschlagen (
+v2.1 oder neuer. Die native Bibliothek der Power-Engine 
+Unbekannt
+Unbekanntes Album
+Unbekannter Ordner
+Unbekannter Künstler
+Audio 
+Audio-Synchronverzögerung
+Audio-Synchronverzögerung (Ton früher/später)
+Keine Audiospur gefunden
+Audiospur: 
+Audio geändert: 
+Audiosprache wählen (Dual Audio)
+Du kannst durch Eingabe von smb://… im Online-Tab durchsuchen.
+Berechtigung verweigert, Tags unverändert
+Berechtigung verweigert, Infos unverändert
+Versuche eine andere Datei oder einen korrekten direkten Link.
+Position ändern (oben/unten)
+Keine teilweise angesehenen Videos. Videos, die du mittendrin stoppst, erscheinen hier.
+Album
+Album: 
+Himmel
+Zuerst A setzen
+zuerst LGPL-Bedingungen erfüllen (Lizenzhinweise behalten, Bibliotheks-Quellcode bereitstellen 
+Gib zuerst eine SMB/FTP-Serveradresse ein, z. B. smb://192.168.0.10/Filme/
+Zuerst einen Link eingeben
+Zuerst einen Song abspielen
+Zuerst einen Song abspielen, dann Equalizer öffnen
+Zuerst oben einen Link eingeben
+Zuletzt verwendete Links (tippen zum Abspielen, lang drücken zum Löschen)
+prüfe, ob er an ist, dann tippe auf Aktualisieren. Wenn du die direkte Adresse kennst, 
+Horizontal wischen zum Suchen
+VM Player braucht Medienberechtigung, um Videos und Songs auf deinem Telefon zu zeigen.\n\n
+Erneut versuchen
+Meine Wiedergabeliste
+Weitere Optionen
+Weitere Optionen — Power-Engine
+Screenshot wird auf dieser Android-Version nicht unterstützt
+Falls diese App jemals öffentlich wird (Play Store / öffentlicher Download / Verkauf), 
+Auf dieses Gerät konnte nicht übertragen werden
+unter dieser Lizenz verwendet.\n
+Diesen Link speichern (Netzwerkstandort)
+Diese Berechtigung dient nur zum Auflisten von Videos/Songs auf deinem Telefon — keine Datei wird irgendwohin gesendet.
+Diese Wiedergabeliste ist leer. Drücke lange auf ein Element, um es zu einer Wiedergabeliste hinzuzufügen.
+Aus dieser Wiedergabeliste entfernen
+Dieser Untertitel konnte nicht geladen werden
+Diese Untertiteldatei konnte nicht geladen werden
+Diese Audiospur konnte nicht abgespielt werden
+Keine .lrc-Datei mit demselben Namen neben diesem Song gefunden.\n
+Keine Songs in diesem Genre gefunden.
+Diese Datei ist keine VM Player-Sicherung
+Songtext konnte aus dieser Datei nicht gelesen werden (gib eine .lrc an)
+Untertitel konnten aus dieser Datei nicht gelesen werden (gib .srt/.ass/.ssa/.vtt an)
+Diese Datei/dieser Link spielt auf diesem Telefon nicht. Mögliche Gründe:\n
+Diese Datei konnte nicht abgespielt werden (Codec evtl. nicht unterstützt)
+PiP konnte auf diesem Telefon nicht gestartet werden
+Wiedergabe auf diesem Telefon
+Auf diesem Telefon abspielen
+Diesen Ordner ausblenden
+Diesen Ordner ausblenden (
+Nichts in diesem Ordner gefunden\n
+Keine separate Audiospur in diesem Video gefunden
+Dieses Video hat nur eine Audiospur: 
+Der nächste Song blendet ein, bevor der aktuelle endet. 
+Ein Bild zurück
+Ein Bild vor
+Suche nach DLNA/UPnP und Netzwerkfreigaben in diesem Wi-Fi…
+Nur eine Audiospur: 
+Aktuelle PIN
+Aktuelle PIN ist falsch
+A an aktueller Position setzen (
+B an aktueller Position setzen (
+Lesezeichen an aktueller Position (
+Noch nichts abgespielt.
+Noch nichts gespeichert.
+Noch keine Favoriten. Drücke lange auf ein Element, um es zu Favoriten hinzuzufügen.
+Jetzt ändern sich die echten Tags in der Datei 
+Nichts davor
+Wird als Nächstes abgespielt
+Als Nächstes abspielen
+Nichts danach
+Vertikal wischen für Helligkeit / Lautstärke
+Oben
+Niedrig (ändert sich langsam)
+Orange
+Noch nichts gefunden. Stelle sicher, dass Fernseher/NAS/PC an und im selben Wi-Fi ist, 
+Welches Lesezeichen löschen?
+Zu welcher Wiedergabeliste hinzufügen?
+Kein Fernseher/Übertragungsgerät gefunden — prüfe, ob der Fernseher an und im selben Wi-Fi ist
+Kein Absturzprotokoll — gute Nachrichten
+Noch keine Wiedergabelisten. Erstelle eine mit der Schaltfläche unten oder drücke lange auf ein Element.
+Keine erzwungenen Anzeigen • Offline-freundlich • Englische / bengalische Oberfläche
+Keine Adresse angegeben.
+Keine Genres gefunden. Wenn Songdateien Genre-Infos haben, werden sie hier gezeigt.
+Keine ausgeblendeten Ordner. Drücke lange auf ein Element, um seinen Ordner auszublenden.
+Keine
+Sehr hoch
+Suche konnte nicht gestartet werden: 
+Suche… warte einen Moment, Ergebnisse erscheinen in der Liste.
+Musik- / Hintergrund-Audio-Steuerung
+Musik spielt mit Equalizer/Songtext wie bisher weiter.
+Tippen, um Musik abzuspielen
+Musik spielt
+Musik spielt im Hintergrund — auch wenn die App geschlossen oder der Bildschirm aus ist.\nSteuere sie über Benachrichtigung / Sperrbildschirm.
+Musik — Überblendung
+Song-Tags werden gelesen…
+Song-Tags bearbeiten
+Durchsuchen konnte nicht gestartet werden: 
+Der spielende Song kann nicht entfernt werden
+Konnte nicht abspielen
+Konnte nicht abspielen: 
+Wiedergabe konnte nicht gestartet werden: 
+Wiedergabeverlauf exportieren (JSON teilen)
+Wiedergabeverlauf löschen
+Nichts zum Abspielen
+ Künstler
+ Alben
+ Elemente
+ Elemente (FTP)
+ gefunden…
+ Wiedergabelisten
+, Untertitelspuren: 
+\n
+Häkchen entfernen, um einen Abschnitt auszublenden.
+korrigiere es und tippe auf Aktualisieren.
+Standard-Untertitelsprache: 
+Standardgeschwindigkeit: 
+Standard-Audiosprache: 
+Infos
+Infos werden gelesen…
+Infos aktualisiert
+Infos konnten nicht bearbeitet werden (keine Berechtigung für diese Datei)
+Infos konnten nicht bearbeitet werden: 
+von
+Die beiden PINs stimmen nicht überein
+Genre
+Neue PIN (mindestens 4 Ziffern)
+Neue PIN erneut eingeben
+Name (A-Z)
+Titel
+Name (Z-A)
+Name darf nicht leer sein
+Gib einen Namen an, z. B. Heim-PC / NAS
+Umbenennen
+Name / Infos bearbeiten
+Name / Infos bearbeiten (Metadaten)
+Name: 
+Unten
+Verwende Hoch/Runter, um die Abschnitte unten neu zu ordnen; 
+Du kannst selbst eine .lrc-Datei wählen.
+Blau
+Aus Favoriten entfernen
+Aus Favoriten entfernt
+Zu Favoriten hinzufügen
+Zu Favoriten hinzugefügt
+Älteste zuerst
+Zurückgehen
+Datei ist leer oder unlesbar
+Datei konnte nicht gelesen werden
+Keine Dateiauswahl-App gefunden
+dann wähle eine Datei zum Abspielen. Z. B. smb://192.168.0.10/Filme/ 
+Ordner wird wieder gezeigt: 
+Ordner durchsuchen
+Ordner durchsuchen (SMB/FTP)
+Ordner durchsuchen funktioniert für SMB/FTP-Adressen — für einen direkten Link tippe auf Abspielen
+Ordner wird gelesen… (Server muss an und im selben Wi-Fi sein)
+Ordner ausgeblendet. Du kannst ihn in den Einstellungen wieder zeigen.
+Ordner — tippen zum Öffnen
+Ordner: 
+Bild
+Bild für Bild (während Pause)
+Bild zurück • Bild vor
+Aus (lückenlos)
+oder ftp://Benutzer:Passwort@192.168.0.10/
+Bengalisch
+Bengalisch (bn)
+Externe Untertitel an (
+Erstellen
+Lila
+Hoch
+Vereinbarungen usw.). Kein Problem für private Nutzung auf deinem eigenen Telefon.
+Hintergrund
+Hintergrund-Audio spielt
+Hintergrund-Audio an — Ton läuft auf Start oder bei ausgeschaltetem Bildschirm weiter
+Hintergrund-Audio an — Ton läuft auf Start weiter, 
+Hintergrund-Audio aus
+Steuerung für Video-Audio im Hintergrund
+Video-Engine: 
+Video-Infos
+Falsche PIN — erneut versuchen
+ Min., Musik stoppt
+ Min., stoppt
+wird gelöscht. Song-/Videodateien werden nicht gelöscht.
+Fortsetzen, wo du gestoppt hast (Auto-Fortsetzung)
+Fortgesetzt, wo du gestoppt hast (
+Hinzugefügt: 
+Farbe ändern
+Geschwindigkeit bei langem Drücken halten: 
+ Zeilen)
+Rot
+Ausgeblendete Ordner
+Wird geladen…
+Künstler
+Künstler: 
+Nur die Medieninfos des Telefons (Name/Künstler) ändern sich, nicht die Tags in der Datei. 
+Zuletzt verwendeter Tab
+Kein gültiger Link — muss mit http://, https://, smb://, ftp:// oder rtsp:// beginnen
+Alle Songs
+Immer Querformat
+Immer Hochformat
+Grün
+Längste zuerst
+Dauer: 
+Gib einen direkten Video- / Song- / Livestream-Link an (MP4, MKV, MP3, HLS .m3u8).\n
+Direkt abspielen
+Weiß
+Zuletzt zuerst
+Jahr
+Sekunden
+Gespeicherte Netzwerkstandorte (tippen zum Abspielen, lang drücken zum Löschen)
+Gespeichert
+Normal
+Normal (1x)
+Gelb
+— Wieder zeigen
+— jetzt B setzen
+— kein Absturzprotokoll.
+• Built-in-Engine: Media3 ExoPlayer — Telefon-Hardware 
+Decoder, flüssig bis 4K; dies ist die Standardeinstellung, im Auto-Modus 
+wechselt ein Problem von selbst zur Power-Engine.
+• Absturzprotokoll bleibt nur auf diesem Telefon — aus den Einstellungen kannst du selbst 
+• JAudioTagger (Song-Tag-Bearbeitung) — GNU Lesser General 
+• Wenn ein Netzwerkstandort-Link ein Passwort enthält, bleibt es in der App 
+• Falscher SMB/FTP-Benutzer/Passwort oder Server ist aus\n
+• Eigener Code von VM Player ist Teil dieser App.\n\n
+• Ist der Server/PC an? Im selben Wi-Fi?\n
+• Sind Benutzer/Passwort richtig? (smb://Benutzer:Passwort@Host/Freigabe/)\n
+• Online-Link ist falsch, abgelaufen oder kein direkter Medienlink\n
+• Keine Internetverbindung
+• Keine Internetverbindung\n\n
+• Kein Konto nötig, keine Daten werden irgendwohin gesendet.\n
+• Die Update-Prüfung fragt nur GitHub, ob eine neuere Version existiert; 
+sie kann in den Einstellungen ausgeschaltet werden.\n
+• Musik: eigener Vordergrunddienst — Equalizer, Songtext, 
+• Datei ist beschädigt oder Download unvollständig\n
+• Ist der Ordner freigegeben?\n
+• Video-Codec (z. B. manches MKV / AC3-DTS-Audio) auf dem Telefon nicht unterstützt\n
+• Lang drücken für weitere Optionen
+Voreinstellung: 
+Bassverstärkung
+Geschwindigkeit: %.2fx
+Tonhöhe: %.2fx
+A-B
+Untertitelverzögerung: 
+Untertitelstil
+Untertitelgröße: 
+Seitenverhältnis
+Schlaf-Timer
+Strecken
+A-B-Wiederholung: 
+A-B-Wiederholung: A=
+Lesezeichen
+VM Player 
+Verzögerung: 
+Motor: Power (libVLC 
+Built-in-Player
+Motor
+Lizenzhinweis
+Datenschutz
+Design
+Akzentfarbe
+Standardgeschwindigkeit
+Überblendung
+Untertitel-Textgröße
+Cyan
+Doppeltipp-Suchen
+Wischempfindlichkeit
+Geschwindigkeitsschub bei langem Drücken
+Wieder zeigen
+Wiedergabeliste
+Erscheinungsbild
+Benutzerdefinierte Farbe
+Design wählen
+Sprache wählen
+Sprache suchen
+Farben
+Rottöne
+Orangetöne
+Gelbtöne
+Grüntöne
+Blaugrüntöne
+Blautöne
+Lilatöne
+Rosatöne
+Brauntöne
+Neutraltöne
+Hex-Farbe
+Anwenden
+Vorschau
+Mitternacht
+AMOLED-Schwarz
+Neonring
+Ozean
+Sonnenuntergang
+Wald
+Königslila
+Karmesin
+Gold
+Sakura-Rosa
+Eislicht
+Papierlicht
+Ungültige Hex-Farbe
+Tippe auf eine Farbe, um sie anzuwenden
+Deine eigene Farbe
+Farbton
+Sättigung
+Helligkeit

@@ -1,0 +1,646 @@
+Video
+Musiikki
+Verkko
+Asetukset
+Hae videoita…
+Hae kappaleita tai artisteja…
+Kaikki
+Suosikit
+Jatka
+Viimeisimmät
+Viimeksi lisätyt
+Eniten toistetut
+Kansiot
+Soittolistat
+Albumit
+Artistit
+Lajityypit
+Lajittele
+Ruudukko
+Luettelo
+ videota
+ kappaletta
+Videoita ei löytynyt.
+Kappaleita ei löytynyt.
+Toista
+Keskeytä
+Edellinen
+Seuraava
+Takaisin
+OK
+Peruuta
+Poista
+Uusi soittolista
+Jono
+Sanoitukset
+Taajuuskorjain
+Uniajastin
+Nopeus/Sävelkorkeus
+Kirkkaus
+Äänenvoimakkuus
+Lukitse
+Avaa lukitus
+Lisää
+Käännä näyttöä
+Kuva kuvassa
+Lähetä televisioon
+Sekoita
+Toista uudelleen
+Tekstitykset
+Tekstitysrivit
+Hae vuoropuhelua…
+Takaisin nykyiselle riville
+riviä
+Vuoropuhelua ei löytynyt
+Videomoottori
+4K-suorituskykytila
+Automaattinen (päällä 4K-videolle)
+Aina päällä
+Pois päältä
+Tunnelointi (4K, kokeellinen)
+Tasaisempi 4K joissakin puhelimissa; pidä pois päältä, jos ongelmia ilmenee
+Laitteistodekooderi
+Ohjelmistodekooderi
+Hylätyt ruudut
+Puskuroitu
+Sisäänrakennettu moottori (Media3 ExoPlayer, laitteistopurku)
+Tätä videota ei voitu toistaa sisäänrakennetulla soittimella, vaihdettiin Power-moottoriin (VLC)
+Moottoria ei voitu vaihtaa, pysytään tässä soittimessa
+Lataa ensin tekstitystiedosto
+Ääniraita
+Taustaääni
+Kelaa taaksepäin
+Kelaa eteenpäin
+Toistonopeus
+Päivitä
+Liitä
+Tallenna
+Selaa kansioita
+Etsi DLNA
+A-B-toisto
+Kieli
+Ilmoita ongelmasta
+Turvatila: Power-moottori kaatui viime kerralla, joten sisäänrakennettu soitin on käytössä. Voit ottaa Powerin uudelleen käyttöön Asetuksissa.
+Mitään ei toisteta.\nValitse kappale Musiikki-välilehdeltä.
+Aseta albumin kansikuva
+Albumin kansikuva
+Vaihda kuva
+Aseta kuva
+Poista kuva
+Ei albumin kansikuvaa
+Kuva muuttuu vain, kun tallennat.
+Poistetaanko albumin kansikuva?
+Kuva poistetaan kappaletiedostosta, kun tallennat.
+Albumin kansikuva tallennettiin
+Albumin kansikuva poistettiin
+Kuvaa ei tallennettu, alkuperäinen tiedosto on ennallaan.
+Albumin kansikuvaa ei voi asettaa tälle muodolle. Käytä MP3-, FLAC-, M4A- tai OGG-kappaletta.
+Albumin kansikuvan asettaminen vaatii Android 8:n tai uudemman.
+Tuota kuvaa ei voitu lukea, valitse toinen.
+Ei kuvamuutosta tallennettavaksi.
+Luetaan albumin kansikuvaa…
+Tallennetaan albumin kansikuvaa…
+Lupa evättiin, kuva on ennallaan.
+Ei kirjoituslupaa tähän tiedostoon, kuvaa ei voitu muuttaa.
+Kuvan vahvistus epäonnistui
+Syy: 
+Tunnisteita ei voitu lukea: 
+Lupanäyttöä ei voitu avata
+Tiedostoa ei voitu kirjoittaa
+Lataa
+Lataukset
+Ladataan
+Lataus alkoi
+Lataus valmis
+Lataus epäonnistui
+Lataus peruutettiin
+Odottaa
+Yritä uudelleen
+Kopioi linkki
+Avaa
+Napauta toistaaksesi
+SMB-latausta ei tueta vielä, suoratoista sen sijaan.
+Tätä suoraa lähetystä ei voi ladata, suoratoista sen sijaan.
+Tätä linkkiä ei voi ladata. Anna suora tiedostolinkki.
+Tätä tiedostoa ladataan jo
+Ei latauksia vielä. Lataa verkkokansiosta tai verkkolinkistä.
+Tallennettu Download-kansioon
+Poistetaanko ladattu tiedosto?
+Tiedosto poistetaan tästä puhelimesta.
+Ladattu tiedosto poistettiin
+Tiedostoa ei voitu poistaa
+Tiedosto ei ole enää saatavilla
+Latauksen edistyminen ja tulokset
+Tarkista päivitykset
+Tarkista päivitykset automaattisesti
+Kerran päivässä, kertoo vain kun uusi versio on julkaistu
+Tarkistetaan päivityksiä…
+Sinulla on jo uusin versio
+Päivitys saatavilla
+Nykyinen versio: 
+Uusi versio: 
+Koko: 
+Lataa ja asenna
+Myöhemmin
+Ladataan päivitystä…
+Vahvistetaan latausta…
+Ei internetyhteyttä. Tarkista yhteys ja yritä uudelleen.
+Liian monta tarkistusta nyt, yritä myöhemmin uudelleen.
+Päivityksiä ei voitu tarkistaa. Yritä uudelleen.
+Päivitystiedostoa ei löytynyt.
+Päivityksen lataus epäonnistui. Yritä uudelleen.
+Ladattu tiedosto ei läpäissyt vahvistusta, joten sitä ei asennettu. Yritä uudelleen.
+Päivityksen asentaminen vaatii Android-luvan. Salli se VM Playerille seuraavalla näytöllä, palaa ja yritä uudelleen.
+Avaa asetukset
+Asenna nyt
+Päivitys on ladattu ja valmis asennettavaksi
+(VLC-moottori) — ohjelmistopurku, 
+(sovelluksen yksityisessä tallennustilassa). Ole varovainen antaessasi puhelimesi toiselle.
+(näkyy myös muissa soittimissa). Jätä tyhjäksi tyhjentääksesi kentän. 
+(päällä)
+(jäljellä 
+jäljellä 
+Ruutu taaksepäin / Ruutu eteenpäin
+v2.2 tai uudempi. Power-moottorin natiivikirjasto 
+(normaali)
+, aseta B
+Valitse .lrc-tiedosto
+A asetettu — aseta nyt B
+A asetettu: 
+A-B-toisto (toista osa)
+A-B-toisto pois päältä
+A-B päällä: 
+Sammuta A-B
+Sammuta A-B (nyt 
+AAudio (pienempi viive uudemmissa puhelimissa)
+Tietoja ja ilmoita ongelmasta
+Napauta Salli, jos Android pyytää lupaa.
+App Lock otettiin käyttöön
+Sammuta App Lock
+App Lock sammutettiin
+App Lock on päällä. Anna PIN-koodisi.
+Avaa sovellus: 
+Automaattinen (laitteisto ensin)
+Automaattinen (vastaa videota)
+Automaattinen — sisäänrakennettu ensin, Power (VLC) jos ongelma ilmenee (paras)
+B:tä ei ole asetettu
+B:n on oltava A:n jälkeen
+Varmuuskopiointi ja palautus
+Palauta varmuuskopiosta
+Varmuuskopiota ei voitu tallentaa
+Varmuuskopio tallennettiin
+Kirjanmerkki (muista tämä kohta)
+Poista kirjanmerkki…
+Kirjanmerkki poistettiin
+Kirjanmerkki lisätty: 
+Toista sisäänrakennetulla soittimella
+Sisäänrakennettu — kevyt, puhelimen järjestelmäsoitin
+Tyhjennä välimuisti (
+Välimuisti tyhjennettiin
+Cast (lähetä televisioon)
+Cast-hakua ei voitu aloittaa: 
+Lähetetään: 
+Cast — missä toistetaan?
+Kaatuiluloki (vain tässä puhelimessa)
+Näytä kaatuiluloki
+Lähetä kaatuiluloki
+Lähetä kaatuiluloki (valitset minne)
+Poista kaatuiluloki
+Kaatuiluloki poistettiin
+Kun ristihäivytys on päällä, kappaleet sulautuvat tauottoman toiston sijaan.
+Etsi DLNA / Verkko
+Viivettä ei voitu asettaa
+Kelaus kaksoisnapautuksella: 
+Moottori ei ole vielä valmis
+Taajuuskorjain päällä
+Kansiota ei voitu lukea FTP:nkään kautta
+Täytä (peitä näyttö)
+Täytä — peitä näyttö (reunat voivat rajautua)
+Sovita (alkuperäinen suhde)
+Sovita — alkuperäinen suhde
+Eleet (videosoitin)
+Laitteistopurku (vähemmän akkua)
+Historia ja välimuisti
+Lähetä historia
+Historia tyhjennettiin
+Mukauta aloitusnäyttöä
+Melkein kaikki muodot, mukaan lukien MKV/AVI/FLV/WMA/AC3/DTS, SMB/FTP/RTSP, Cast.\n
+Tallenna verkkosijainti
+Verkkokansio
+OpenSL ES (parempi vanhemmissa puhelimissa)
+PASV epäonnistui: 
+PIN-koodin on oltava vähintään 4 numeroa
+Ota App Lock käyttöön PIN-koodilla
+Vaihda PIN-koodi
+Aseta PIN-koodi
+Ilman lupaa tämän puhelimen videoita ja kappaleita ei voi näyttää. Verkkolinkit toimivat silti.
+Myönnä lupa
+Ilman lupaakin voit toistaa linkkejä alla olevalta Verkko-välilehdeltä.
+Käännä puhelimen mukana
+Soittolista on tyhjä
+Toista soittolista
+Poistetaanko soittolista?
+Poista soittolista
+Lisää soittolistaan
+Lisätty soittolistaan
+Soittolistan nimi
+Power-moottoria ei voitu käynnistää: 
+Käynnistetään Power-moottoria…
+Power-moottorin ongelma
+Power-moottori • Ei pakotettuja mainoksia • Toimii ilman verkkoa
+Power-moottori toistaa MKV/AVI/FLV/WMA/AC3/DTS- ja SMB/FTP/RTSP-linkit. 
+Power-moottori toistaa myös SMB- / FTP- / RTSP-linkit, esim.\n
+Kuvakaappausta ei voitu ottaa Power-moottorissa
+Power-moottori ei voinut toistaa sitä, kokeillaan sisäänrakennettua soitinta…
+Power-moottori ei käynnistynyt, kokeillaan sisäänrakennettua soitinta…
+Ei löytynyt Power-moottorin kautta — kokeillaan suoraa FTP:tä…
+Tämä tiedosto/linkki ei toistunut Power-moottorissakaan. Mahdolliset syyt:\n
+Power — kaikki muodot/koodekit (VLC-moottori)
+Tämä on oletus; automaattisessa tilassa ongelma vaihtaa itse Power-moottoriin.\n
+Esiasetus muuttui — avaa valintaikkuna uudelleen nähdäksesi kaistat
+Jono (napauta toistaaksesi, pitkä painallus poistaa)
+Jono on tyhjä
+Lisää jonon loppuun
+Lisätty jonoon
+Palautettu
+Anna SMB/FTP-palvelimen osoite ja napauta Selaa tutkiaksesi kansioita ja 
+Näyttö on lukittu — napauta Avaa lukitus avataksesi
+Ota kuvakaappaus
+Kuvakaappausta ei voitu ottaa
+Ei videota kuvakaappaukseen
+Kuvakaappausta ei voitu tallentaa
+Kuvakaappaus tallennettiin: 
+Varmuuskopioi Asetukset + Soittolistat + Suosikit (JSON)
+Myönnä se Asetuksista
+Ei voitu jakaa
+Jaa
+Suurin ensin
+Vaihda kokoa
+Uniajastin (jäljellä 
+Uniajastin pois päältä
+Uniajastin: musiikki pysähtyi
+Uniajastin: video pysähtyi
+Ohjelmistopurku (kaikki koodekit, enemmän akkua)
+Nopeus ja sävelkorkeus
+Valitse nopeus
+Venytä — täytä näyttö
+Tekstityksen viive (näytä aiemmin/myöhemmin)
+Tekstityksen viive (teksti aiemmin/myöhemmin)
+Muuta tekstityksen viivettä
+Tekstityksen koko / väri / sijainti
+Tekstityksen sijainti: 
+Tekstitykset päällä
+Tekstitykset päällä (
+Tekstitykset päällä: 
+Lataa tekstitystiedosto (.srt/.ass/.ssa/.vtt)
+Tekstitykset pois päältä
+Tekstityksen väri: 
+Tekstityksen tekstikoko: 
+Etsitään TV- / Cast-laitteita… (on oltava samassa Wi-Fi-verkossa)
+Tallennetaan tunnisteita…
+Tunnisteita ei tallennettu, alkuperäinen tiedosto on ennallaan.\nSyy: 
+Tunnisteet tallennettiin (tiedoston sisään)
+Teema / Väri
+Raidan numero
+Virtualisoija (surround-tehoste)
+YouTube-/Facebook-sivulinkit eivät toistu — tarvitaan suora medialinkki.
+VM Player toistaa
+VM Playerin videoääni
+Tietoja VM Playerista
+Tietoja VM Playerista (versio, moottori, lisenssit)
+Palauta zoomaus (nipistä zoomataksesi)
+\n(video-/kappaletiedostojasi ei lasketa tässä)
+\nSovellustiedostot (asetukset/soittolistat/kaatuiluloki): 
+\nKokeillaan sisäänrakennettua soitinta…
+\n\nVaroitus: jos linkki sisältää salasanan, se tallennetaan tähän puhelimeen 
+\nSyy: 
+\nUlkoinen sovelluskansio: 
+\nYritä uudelleen, jos haluat vain nimetä uudelleen.
+\n• Onko palvelin päällä ja samassa Wi-Fi-verkossa?
+\n• Ovatko käyttäjätunnus/salasana oikein?
+Liitä https://…-linkki
+Linkki kopioitiin
+Poistetaanko linkki?
+Kirjautuminen epäonnistui: 
+voit hallita sitä ilmoituksesta
+tallennettu yksityiseen tallennustilaan.
+s (muuta)
+Palvelin ei vastaa
+se lähtee puhelimesta vain, jos jaat sen.\n
+Tunnisteiden vahvistus epäonnistui (
+v2.1 tai uudempi. Power-moottorin natiivikirjasto 
+Tuntematon
+Tuntematon albumi
+Tuntematon kansio
+Tuntematon artisti
+Ääni 
+Äänen synkronointiviive
+Äänen synkronointiviive (ääni aiemmin/myöhemmin)
+Ääniraitaa ei löytynyt
+Ääniraita: 
+Ääni muutettiin: 
+Valitse äänen kieli (kaksoisääni)
+Voit selata antamalla smb://… Verkko-välilehdellä.
+Lupa evättiin, tunnisteet ovat ennallaan
+Lupa evättiin, tiedot ovat ennallaan
+Kokeile toista tiedostoa tai oikeaa suoraa linkkiä.
+Vaihda sijaintia (ylä/ala)
+Ei osittain katsottuja videoita. Videot, jotka pysäytät kesken, näkyvät tässä.
+Albumi
+Albumi: 
+Taivas
+Aseta A ensin
+täytä ensin LGPL-ehdot (säilytä lisenssi-ilmoitukset, anna kirjaston lähdekoodi 
+Anna ensin SMB/FTP-palvelimen osoite, esim. smb://192.168.0.10/Movies/
+Anna ensin linkki
+Toista ensin kappale
+Toista ensin kappale ja avaa sitten taajuuskorjain
+Anna ensin linkki yllä
+Viimeisimmät linkit (napauta toistaaksesi, pitkä painallus poistaa)
+tarkista, että se on päällä, ja napauta sitten Päivitä. Jos tiedät suoran osoitteen, 
+Vaakasuora pyyhkäisy kelaukseen
+VM Player tarvitsee medialuvan näyttääkseen puhelimesi videoita ja kappaleita.\n\n
+Yritä uudelleen
+Oma soittolista
+Lisää vaihtoehtoja
+Lisää vaihtoehtoja — Power-moottori
+Kuvakaappausta ei tueta tässä Android-versiossa
+Jos tämä sovellus joskus tehdään julkiseksi (Play Store / julkinen lataus / myynti), 
+Tähän laitteeseen ei voitu lähettää
+käytetään tämän lisenssin alaisena.\n
+Tallenna tämä linkki (verkkosijainti)
+Tämä lupa on vain puhelimesi videoiden/kappaleiden luetteloimiseen — mitään tiedostoa ei lähetetä minnekään.
+Tämä soittolista on tyhjä. Paina pitkään kohdetta lisätäksesi sen soittolistaan.
+Poista tästä soittolistasta
+Tätä tekstitystä ei voitu ladata
+Tätä tekstitystiedostoa ei voitu ladata
+Tätä ääniraitaa ei voitu toistaa
+Samannimistä .lrc-tiedostoa ei löytynyt tämän kappaleen vierestä.\n
+Tästä lajityypistä ei löytynyt kappaleita.
+Tämä tiedosto ei ole VM Player -varmuuskopio
+Sanoituksia ei voitu lukea tästä tiedostosta (anna .lrc)
+Tekstityksiä ei voitu lukea tästä tiedostosta (anna .srt/.ass/.ssa/.vtt)
+Tämä tiedosto/linkki ei toistu tässä puhelimessa. Mahdolliset syyt:\n
+Tätä tiedostoa ei voitu toistaa (koodekkia ei ehkä tueta)
+PiP:tä ei voitu käynnistää tässä puhelimessa
+Toistetaan tässä puhelimessa
+Toista tässä puhelimessa
+Piilota tämä kansio
+Piilota tämä kansio (
+Tästä kansiosta ei löytynyt mitään\n
+Erillistä ääniraitaa ei löytynyt tästä videosta
+Tässä videossa on vain yksi ääniraita: 
+Seuraava kappale häivyttyy sisään ennen nykyisen loppumista. 
+Yksi ruutu taaksepäin
+Yksi ruutu eteenpäin
+Etsitään DLNA/UPnP- ja verkkjakoja tässä Wi-Fi-verkossa…
+Vain yksi ääniraita: 
+Nykyinen PIN-koodi
+Nykyinen PIN-koodi on väärä
+Aseta A nykyiseen kohtaan (
+Aseta B nykyiseen kohtaan (
+Kirjanmerkki nykyiseen kohtaan (
+Mitään ei ole vielä toistettu.
+Mitään ei ole vielä tallennettu.
+Ei suosikkeja vielä. Paina pitkään kohdetta lisätäksesi sen Suosikkeihin.
+Nyt tiedoston sisällä olevat oikeat tunnisteet muuttuvat 
+Ei mitään ennen tätä
+Toistetaan seuraavaksi
+Toista seuraavaksi
+Ei mitään tämän jälkeen
+Pystysuora pyyhkäisy kirkkaudelle / äänenvoimakkuudelle
+Yläosa
+Matala (muuttuu hitaasti)
+Oranssi
+Mitään ei löytynyt vielä. Varmista, että TV/NAS/PC on päällä ja samassa Wi-Fi-verkossa, 
+Mikä kirjanmerkki poistetaan?
+Lisätään mihin soittolistaan?
+TV-/Cast-laitetta ei löytynyt — tarkista, että TV on päällä ja samassa Wi-Fi-verkossa
+Ei kaatuilulokia — hyviä uutisia
+Ei soittolistoja vielä. Luo yksi alla olevalla painikkeella tai paina pitkään kohdetta.
+Ei pakotettuja mainoksia • Toimii ilman verkkoa • Englannin- / bengalinkielinen käyttöliittymä
+Osoitetta ei annettu.
+Lajityyppejä ei löytynyt. Jos kappaletiedostoissa on lajityyppitietoja, ne näkyvät tässä.
+Ei piilotettuja kansioita. Paina pitkään kohdetta piilottaaksesi sen kansion.
+Ei mitään
+Erittäin korkea
+Hakua ei voitu aloittaa: 
+Haetaan… odota hetki, tulokset näkyvät luettelossa.
+Musiikin / taustaäänen säätimet
+Musiikki jatkaa toistumista taajuuskorjaimella/sanoituksilla kuten ennen.
+Napauta toistaaksesi musiikkia
+Musiikki toistuu
+Musiikki toistuu taustalla — vaikka sovellus suljetaan tai näyttö on pois päältä.\nHallitse sitä ilmoituksesta / lukitusnäytöltä.
+Musiikki — ristihäivytys
+Luetaan kappaleen tunnisteita…
+Muokkaa kappaleen tunnisteita
+Selausta ei voitu aloittaa: 
+Toistettavaa kappaletta ei voi poistaa
+Ei voitu toistaa
+Ei voitu toistaa: 
+Toistoa ei voitu aloittaa: 
+Vie toistohistoria (JSON-jako)
+Tyhjennä toistohistoria
+Ei mitään toistettavaa
+ artistia
+ albumia
+ kohdetta
+ kohdetta (FTP)
+ löytyi…
+ soittolistaa
+, tekstitysraidat: 
+\n
+Poista valinta piilottaaksesi osion.
+korjaa se ja napauta Päivitä.
+Oletustekstityskieli: 
+Oletusnopeus: 
+Oletusäänikieli: 
+Tiedot
+Luetaan tietoja…
+Tiedot päivitettiin
+Tietoja ei voitu muokata (ei lupaa tähän tiedostoon)
+Tietoja ei voitu muokata: 
+kohteesta
+Kaksi PIN-koodia eivät täsmää
+Lajityyppi
+Uusi PIN-koodi (vähintään 4 numeroa)
+Anna uusi PIN-koodi uudelleen
+Nimi (A-Z)
+Otsikko
+Nimi (Z-A)
+Nimi ei voi olla tyhjä
+Anna nimi, esim. Kotitietokone / NAS
+Nimeä uudelleen
+Muokkaa nimeä / tietoja
+Muokkaa nimeä / tietoja (metatiedot)
+Nimi: 
+Alaosa
+Järjestä alla olevat osiot uudelleen Ylös/Alas-painikkeilla; 
+Voit valita .lrc-tiedoston itse.
+Sininen
+Poista Suosikeista
+Poistettu Suosikeista
+Lisää Suosikkeihin
+Lisätty Suosikkeihin
+Vanhin ensin
+Palaa
+Tiedosto on tyhjä tai lukukelvoton
+Tiedostoa ei voitu lukea
+Tiedostonvalitsinsovellusta ei löytynyt
+valitse sitten toistettava tiedosto. Esim. smb://192.168.0.10/Movies/ 
+Kansio näytetään uudelleen: 
+Selaa kansiota
+Selaa kansiota (SMB/FTP)
+Kansion selaus toimii SMB/FTP-osoitteille — suoralle linkille napauta Toista
+Luetaan kansiota… (palvelimen on oltava päällä ja samassa Wi-Fi-verkossa)
+Kansio piilotettiin. Voit näyttää sen uudelleen Asetuksista.
+Kansio — napauta avataksesi
+Kansio: 
+Ruutu
+Ruutu ruudulta (keskeytettynä)
+Ruutu taaksepäin • Ruutu eteenpäin
+Pois päältä (tauoton)
+tai ftp://user:password@192.168.0.10/
+bengali
+bengali (bn)
+Ulkoiset tekstitykset päällä (
+Luo
+Violetti
+Korkea
+järjestelyjä jne.). Ei ongelmaa henkilökohtaiseen käyttöön omassa puhelimessasi.
+Tausta
+Taustaääni toistuu
+Taustaääni päällä — ääni jatkuu aloitusnäytöllä tai näytön ollessa pois päältä
+Taustaääni päällä — ääni jatkuu aloitusnäytöllä, 
+Taustaääni pois päältä
+Taustalla toistuvan videoäänen säätimet
+Videomoottori: 
+Videotiedot
+Väärä PIN-koodi — yritä uudelleen
+ min, musiikki pysähtyy
+ min, pysähtyy
+poistetaan. Kappale-/videotiedostoja ei poisteta.
+Jatka siitä, mihin pysähdyit (automaattinen jatkaminen)
+Jatkettiin siitä, mihin pysähdyit (
+Lisätty: 
+Vaihda väriä
+Pitkän painalluksen nopeus: 
+ riviä)
+Punainen
+Piilotetut kansiot
+Ladataan…
+Artisti
+Artisti: 
+Vain puhelimen mediatiedot (nimi/artisti) muuttuvat, eivät tiedoston sisällä olevat tunnisteet. 
+Viimeksi käytetty välilehti
+Virheellinen linkki — on alettava http://, https://, smb://, ftp:// tai rtsp://
+Kaikki kappaleet
+Aina vaakasuunnassa
+Aina pystysuunnassa
+Vihreä
+Pisin ensin
+Kesto: 
+Anna suora video- / kappale- / suoratoistolinkki (MP4, MKV, MP3, HLS .m3u8).\n
+Toista suoraan
+Valkoinen
+Viimeisin ensin
+Vuosi
+sekuntia
+Tallennetut verkkosijainnit (napauta toistaaksesi, pitkä painallus poistaa)
+Tallennettu
+Normaali
+Normaali (1x)
+Keltainen
+— Näytä uudelleen
+— aseta nyt B
+— ei kaatuilulokia.
+• Sisäänrakennettu moottori: Media3 ExoPlayer — puhelimen laitteisto 
+dekooderi, tasainen 4K:hon asti; tämä on oletus, automaattisessa tilassa 
+ongelma vaihtaa itse Power-moottoriin.
+• Kaatuiluloki pysyy vain tässä puhelimessa — Asetuksista voit itse 
+• JAudioTagger (kappaletunnisteiden muokkaus) — GNU Lesser General 
+• Jos verkkosijainnin linkki sisältää salasanan, se pysyy sovelluksessa 
+• Väärä SMB/FTP-käyttäjätunnus/salasana tai palvelin on pois päältä\n
+• VM Playerin oma koodi on osa tätä sovellusta.\n\n
+• Onko palvelin/PC päällä? Samassa Wi-Fi-verkossa?\n
+• Ovatko käyttäjätunnus/salasana oikein? (smb://user:password@host/Share/)\n
+• Verkkolinkki on väärä, vanhentunut tai ei suora medialinkki\n
+• Ei internetyhteyttä
+• Ei internetyhteyttä\n\n
+• Tiliä ei tarvita, tietoja ei lähetetä minnekään.\n
+• Päivitystarkistus kysyy vain GitHubilta, onko uudempi versio olemassa; 
+sen voi sammuttaa Asetuksista.\n
+• Musiikki: oma etualapalvelu — taajuuskorjain, sanoitukset, 
+• Tiedosto on vioittunut tai lataus on keskeneräinen\n
+• Onko kansio jaettu?\n
+• Videokoodekkia (esim. joitakin MKV- / AC3-DTS-ääniä) ei tueta puhelimessa\n
+• Pitkä painallus näyttää lisää vaihtoehtoja
+Esiasetus: 
+Bassovahvistus
+Nopeus: %.2fx
+Sävelkorkeus: %.2fx
+A-B
+Tekstityksen viive: 
+Tekstityksen tyyli
+Tekstityksen koko: 
+Kuvasuhde
+Uniajastin
+Venytä
+A-B-toisto: 
+A-B-toisto: A=
+Kirjanmerkki
+VM Player 
+Viive: 
+Moottori: Power (libVLC 
+Sisäänrakennettu soitin
+Moottori
+Lisenssi-ilmoitus
+Yksityisyys
+Teema
+Korostusväri
+Oletusnopeus
+Ristihäivytys
+Tekstityksen tekstikoko
+Syaani
+Kelaus kaksoisnapautuksella
+Pyyhkäisyherkkyys
+Nopeuden lisäys pitkällä painalluksella
+Näytä uudelleen
+Soittolista
+Ulkoasu
+Mukautettu väri
+Valitse teema
+Valitse kieli
+Hae kieltä
+Värit
+Punaiset
+Oranssit sävyt
+Keltaiset
+Vihreät
+Turkoosit
+Siniset
+Violetit
+Vaaleanpunaiset
+Ruskeat
+Neutraali
+Hex-väri
+Käytä
+Esikatselu
+Keskiyö
+AMOLED-musta
+Neonrengas
+Valtameri
+Auringonlasku
+Metsä
+Kuninkaallinen violetti
+Karmiininpunainen
+Kultainen
+Sakuranvaaleanpunainen
+Jäänvalo
+Paperinvalo
+Virheellinen hex-väri
+Napauta väriä käyttääksesi sitä
+Oma värisi
+Sävy
+Kylläisyys
+Kirkkaus

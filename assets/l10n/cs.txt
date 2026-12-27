@@ -1,0 +1,646 @@
+Video
+Hudba
+Internet
+Nastavení
+Hledat videa…
+Hledat skladby nebo interprety…
+Vše
+Oblíbené
+Pokračovat
+Nedávné
+Nedávno přidané
+Nejčastěji přehrávané
+Složky
+Seznamy přehrávání
+Alba
+Interpreti
+Žánry
+Řazení
+Mřížka
+Seznam
+ videí
+ skladeb
+Žádná videa nebyla nalezena.
+Žádné skladby nebyly nalezeny.
+Přehrát
+Pozastavit
+Předchozí
+Další
+Zpět
+OK
+Zrušit
+Smazat
+Nový seznam přehrávání
+Fronta
+Text skladby
+Ekvalizér
+Časovač spánku
+Rychlost/Výška tónu
+Jas
+Hlasitost
+Zamknout
+Odemknout
+Více
+Otočit obrazovku
+Obraz v obraze
+Odeslat do televize
+Zamíchat
+Opakovat
+Titulky
+Řádky titulků
+Hledat dialog…
+Zpět na aktuální řádek
+řádků
+Dialog nebyl nalezen
+Videojádro
+Výkonnostní režim 4K
+Automaticky (zap. pro video 4K)
+Vždy zapnuto
+Vypnuto
+Tunelování (4K, experimentální)
+Plynulejší 4K na některých telefonech; nezapínejte, pokud se objeví problémy
+Hardwarový dekodér
+Softwarový dekodér
+Zahozené snímky
+Načteno do vyrovnávací paměti
+Vestavěné jádro (Media3 ExoPlayer, hardwarové dekódování)
+Toto video se ve vestavěném přehrávači nepřehrálo, přepnuto na jádro Power (VLC)
+Jádro se nepodařilo změnit, zůstáváme v tomto přehrávači
+Nejprve načtěte soubor titulků
+Zvuková stopa
+Zvuk na pozadí
+Přetočit zpět
+Přetočit vpřed
+Rychlost přehrávání
+Obnovit
+Vložit
+Uložit
+Procházet složky
+Najít DLNA
+Opakování A-B
+Jazyk
+Nahlásit problém
+Nouzový režim: jádro Power minule havarovalo, proto se používá vestavěný přehrávač. Power lze znovu zapnout v nastavení.
+Nic se nepřehrává.\nVyberte skladbu na kartě Hudba.
+Nastavit obal alba
+Obal alba
+Změnit obrázek
+Nastavit obrázek
+Odebrat obrázek
+Žádný obal alba
+Obrázek se změní až po uložení.
+Odebrat obal alba?
+Obrázek bude při uložení odebrán ze souboru skladby.
+Obal alba uložen
+Obal alba odebrán
+Obrázek nebyl uložen, původní soubor beze změny.
+Pro tento formát nelze nastavit obal alba. Použijte skladbu MP3, FLAC, M4A nebo OGG.
+Nastavení obalu alba vyžaduje Android 8 nebo novější.
+Tento obrázek se nepodařilo přečíst, vyberte jiný.
+Žádná změna obrázku k uložení.
+Čtení obalu alba…
+Ukládání obalu alba…
+Oprávnění zamítnuto, obrázek beze změny.
+Žádné oprávnění k zápisu tohoto souboru, obrázek se nepodařilo změnit.
+Ověření obrázku selhalo
+Důvod: 
+Značky se nepodařilo přečíst: 
+Obrazovku oprávnění se nepodařilo otevřít
+Soubor se nepodařilo zapsat
+Stáhnout
+Stahování
+Stahování
+Stahování začalo
+Stahování dokončeno
+Stahování selhalo
+Stahování zrušeno
+Čekání
+Zkusit znovu
+Kopírovat odkaz
+Otevřít
+Klepněte pro přehrání
+Stahování přes SMB zatím není podporováno, přehrajte proudově.
+Tento živý přenos nelze stáhnout, přehrajte proudově.
+Tento odkaz nelze stáhnout. Zadejte přímý odkaz na soubor.
+Tento soubor se již stahuje
+Zatím žádná stahování. Stáhněte ze síťové složky nebo z internetového odkazu.
+Uloženo ve složce Stažené
+Smazat stažený soubor?
+Soubor bude z tohoto telefonu smazán.
+Stažený soubor smazán
+Soubor se nepodařilo smazat
+Soubor již není dostupný
+Průběh a výsledky stahování
+Zkontrolovat aktualizace
+Kontrolovat aktualizace automaticky
+Jednou denně, oznámí jen novou verzi
+Kontrola aktualizací…
+Již máte nejnovější verzi
+Dostupná aktualizace
+Aktuální verze: 
+Nová verze: 
+Velikost: 
+Stáhnout a nainstalovat
+Později
+Stahování aktualizace…
+Ověřování staženého souboru…
+Žádné připojení k internetu. Zkontrolujte připojení a zkuste to znovu.
+Příliš mnoho kontrol, zkuste to prosím později.
+Aktualizace se nepodařilo zkontrolovat. Zkuste to prosím znovu.
+Soubor aktualizace nebyl nalezen.
+Stahování aktualizace selhalo. Zkuste to prosím znovu.
+Stažený soubor neprošel ověřením, proto nebyl nainstalován. Zkuste to prosím znovu.
+Instalace aktualizace vyžaduje oprávnění Androidu. Povolte je pro VM Player na další obrazovce, vraťte se a zkuste to znovu.
+Otevřít nastavení
+Nainstalovat nyní
+Aktualizace stažena a připravena k instalaci
+(jádro VLC) — softwarové dekódování, 
+(v soukromém úložišti aplikace). Buďte opatrní při předávání telefonu někomu jinému.
+(viditelné i v jiných přehrávačích). Nechte prázdné pro vymazání tohoto pole. 
+(zap.)
+(zbývá 
+zbývá 
+Snímek zpět / Snímek vpřed
+v2.2 nebo novější. Nativní knihovna jádra Power 
+(normální)
+, nastavit B
+Vybrat soubor .lrc
+A nastaveno — nyní nastavte B
+A nastaveno: 
+Opakování A-B (smyčka úseku)
+Opakování A-B vypnuto
+A-B zapnuto: 
+Vypnout A-B
+Vypnout A-B (nyní 
+AAudio (menší zpoždění na novějších telefonech)
+Informace a nahlášení problému
+Klepněte na Povolit, pokud Android požádá o oprávnění.
+Zámek aplikace zapnut
+Vypnout zámek aplikace
+Zámek aplikace vypnut
+Zámek aplikace je zapnutý. Zadejte kód PIN.
+Otevřít aplikaci na: 
+Automaticky (nejprve hardwarový)
+Automaticky (jako video)
+Automaticky — nejprve vestavěný, při problému Power (VLC) (nejlepší)
+B není nastaveno
+B musí být po A
+Zálohování a obnovení
+Obnovit ze zálohy
+Zálohu se nepodařilo uložit
+Záloha uložena
+Záložka (zapamatovat tuto pozici)
+Smazat záložku…
+Záložka smazána
+Záložka přidána: 
+Přehrát vestavěným přehrávačem
+Vestavěný — lehký, systémový přehrávač telefonu
+Vymazat mezipaměť (
+Mezipaměť vymazána
+Odesílání (odeslat do televize)
+Hledání Cast se nepodařilo spustit: 
+Odesílání na: 
+Odesílání — kde přehrávat?
+Záznam havárií (jen na tomto telefonu)
+Zobrazit záznam havárií
+Odeslat záznam havárií
+Odeslat záznam havárií (vybíráte kam)
+Smazat záznam havárií
+Záznam havárií smazán
+Při zapnutém plynulém přechodu se skladby míchají místo přehrávání bez mezer.
+Najít DLNA / síť
+Zpoždění se nepodařilo nastavit
+Přetáčení dvojitým klepnutím: 
+Jádro ještě není připravené
+Ekvalizér zapnut
+Složku se nepodařilo přečíst ani přes FTP
+Vyplnění (pokrýt obrazovku)
+Vyplnění — pokrýt obrazovku (okraje se mohou oříznout)
+Přizpůsobení (původní poměr)
+Přizpůsobení — původní poměr
+Gesta (přehrávač videa)
+Hardwarové dekódování (menší spotřeba baterie)
+Historie a mezipaměť
+Odeslat historii
+Historie vymazána
+Přizpůsobit domovskou obrazovku
+Téměř všechny formáty včetně MKV/AVI/FLV/WMA/AC3/DTS, SMB/FTP/RTSP, Cast.\n
+Uložit síťové umístění
+Síťová složka
+OpenSL ES (lepší na starších telefonech)
+Chyba PASV: 
+Kód PIN musí mít alespoň 4 číslice
+Zapnout zámek aplikace kódem PIN
+Změnit kód PIN
+Nastavit kód PIN
+Bez oprávnění nelze zobrazit videa a skladby na tomto telefonu. Internetové odkazy stále fungují.
+Udělit oprávnění
+I bez oprávnění můžete přehrávat odkazy na kartě Internet níže.
+Otáčet s telefonem
+Seznam přehrávání je prázdný
+Přehrát seznam přehrávání
+Smazat seznam přehrávání?
+Smazat seznam přehrávání
+Přidat do seznamu přehrávání
+Přidáno do seznamu přehrávání
+Název seznamu přehrávání
+Jádro Power se nepodařilo spustit: 
+Spouštění jádra Power…
+Problém s jádrem Power
+Jádro Power • Žádné vnucené reklamy • Funguje bez připojení
+Jádro Power přehrává MKV/AVI/FLV/WMA/AC3/DTS a odkazy SMB/FTP/RTSP. 
+Jádro Power přehrává také odkazy SMB / FTP / RTSP, např.\n
+Ve jádru Power se nepodařilo pořídit snímek obrazovky
+Jádro Power to nemohlo přehrát, zkoušíme vestavěný přehrávač…
+Jádro Power se nespustilo, zkoušíme vestavěný přehrávač…
+Nenalezeno přes jádro Power — zkoušíme přímé FTP…
+Tento soubor/odkaz se nepřehrál ani ve jádru Power. Možné důvody:\n
+Power — všechny formáty/kodeky (jádro VLC)
+Toto je výchozí; v automatickém režimu problém sám přepne na jádro Power.\n
+Předvolba změněna — znovu otevřete dialog pro zobrazení pásem
+Fronta (klepnutí — přehrát, dlouhé stisknutí — odebrat)
+Fronta je prázdná
+Přidat na konec fronty
+Přidáno do fronty
+Obnoveno
+Zadejte adresu serveru SMB/FTP a klepněte na Procházet pro procházení složek a 
+Obrazovka zamčena — klepněte na Odemknout pro otevření
+Pořídit snímek obrazovky
+Snímek obrazovky se nepodařilo pořídit
+Žádné video pro snímek obrazovky
+Snímek obrazovky se nepodařilo uložit
+Snímek obrazovky uložen: 
+Záloha nastavení + seznamů přehrávání + oblíbených (JSON)
+Udělit v nastavení
+Sdílení se nepodařilo
+Sdílet
+Nejprve největší
+Změnit velikost
+Časovač spánku (zbývá 
+Časovač spánku vypnut
+Časovač spánku: hudba zastavena
+Časovač spánku: video zastaveno
+Softwarové dekódování (všechny kodeky, větší spotřeba baterie)
+Rychlost a výška tónu
+Vybrat rychlost
+Roztažení — vyplnit obrazovku
+Zpoždění titulků (zobrazovat dříve/později)
+Zpoždění titulků (text dříve/později)
+Změnit zpoždění titulků
+Velikost / barva / pozice titulků
+Pozice titulků: 
+Titulky zapnuty
+Titulky zapnuty (
+Titulky zapnuty: 
+Načíst soubor titulků (.srt/.ass/.ssa/.vtt)
+Titulky vypnuty
+Barva titulků: 
+Velikost textu titulků: 
+Hledání televizorů / zařízení Cast… (musí být ve stejné síti Wi-Fi)
+Ukládání značek…
+Značky nebyly uloženy, původní soubor beze změny.\nDůvod: 
+Značky uloženy (uvnitř souboru)
+Motiv / Barva
+Číslo stopy
+Virtualizátor (efekt prostorového zvuku)
+Odkazy na stránky YouTube/Facebook se nepřehrájí — je potřeba přímý odkaz na mediální soubor.
+VM Player přehrává
+Zvuk videa VM Player
+Informace o VM Player
+Informace o VM Player (verze, jádro, licence)
+Obnovit přiblížení (sevřením přiblížit)
+\n(vaše soubory videí/skladeb se sem nepočítají)
+\nSoubory aplikace (nastavení/seznamy přehrávání/záznam havárií): 
+\nZkoušíme vestavěný přehrávač…
+\n\nVarování: pokud odkaz obsahuje heslo, bude uloženo na tomto telefonu 
+\nDůvod: 
+\nSložka externí aplikace: 
+\nZkuste to znovu, pokud chcete jen přejmenovat.
+\n• Je server zapnutý a ve stejné síti Wi-Fi?
+\n• Jsou uživatelské jméno/heslo správné?
+Vložte odkaz https://…
+Odkaz zkopírován
+Smazat odkaz?
+Přihlášení selhalo: 
+lze jej ovládat z oznámení
+uloženo v soukromém úložišti.
+ s (změnit)
+Server neodpovídá
+telefon opustí jen tehdy, když jej budete sdílet.\n
+Ověření značek selhalo (
+v2.1 nebo novější. Nativní knihovna jádra Power 
+Neznámé
+Neznámé album
+Neznámá složka
+Neznámý interpret
+Zvuk 
+Zpoždění synchronizace zvuku
+Zpoždění synchronizace zvuku (zvuk dříve/později)
+Zvuková stopa nebyla nalezena
+Zvuková stopa: 
+Zvuk změněn: 
+Vybrat jazyk zvuku (dvojitý zvuk)
+Můžete procházet zadáním smb://… na kartě Internet.
+Oprávnění zamítnuto, značky beze změny
+Oprávnění zamítnuto, informace beze změny
+Zkuste jiný soubor nebo správný přímý odkaz.
+Změnit pozici (nahoře/dole)
+Žádná částečně zhlédnutá videa. Videa zastavená uprostřed se objeví zde.
+Album
+Album: 
+Nebesky modrá
+Nejprve nastavte A
+nejprve splňte podmínky LGPL (zachovejte licenční oznámení, poskytněte zdrojový kód knihovny 
+Nejprve zadejte adresu serveru SMB/FTP, např. smb://192.168.0.10/Movies/
+Nejprve zadejte odkaz
+Nejprve přehrajte skladbu
+Nejprve přehrajte skladbu, pak otevřete ekvalizér
+Nejprve zadejte odkaz výše
+Nedávné odkazy (klepnutí — přehrát, dlouhé stisknutí — smazat)
+zkontrolujte, že je zapnutý, pak klepněte na Obnovit. Pokud znáte přímou adresu, 
+Vodorovné přejetí pro přetáčení
+VM Player potřebuje oprávnění k mediálním souborům, aby zobrazil videa a skladby na vašem telefonu.\n\n
+Zkusit znovu
+Můj seznam přehrávání
+Více možností
+Více možností — jádro Power
+Snímek obrazovky není v této verzi Androidu podporován
+Pokud by se tato aplikace někdy stala veřejnou (Play Store / veřejné stažení / prodej), 
+Odeslání na toto zařízení se nepodařilo
+používáno podle této licence.\n
+Uložit tento odkaz (síťové umístění)
+Toto oprávnění slouží jen k výpisu videí/skladeb na vašem telefonu — žádný soubor se nikam neodesílá.
+Tento seznam přehrávání je prázdný. Dlouhým stisknutím přidejte položku do seznamu přehrávání.
+Odebrat z tohoto seznamu přehrávání
+Tyto titulky se nepodařilo načíst
+Tento soubor titulků se nepodařilo načíst
+Tuto zvukovou stopu se nepodařilo přehrát
+Vedle této skladby nebyl nalezen soubor .lrc se stejným názvem.\n
+V tomto žánru nebyly nalezeny žádné skladby.
+Tento soubor není zálohou VM Player
+Text skladby se z tohoto souboru nepodařilo přečíst (zadejte .lrc)
+Titulky se z tohoto souboru nepodařilo přečíst (zadejte .srt/.ass/.ssa/.vtt)
+Tento soubor/odkaz se na tomto telefonu nepřehrává. Možné důvody:\n
+Tento soubor se nepodařilo přehrát (kodek nemusí být podporován)
+PiP se na tomto telefonu nepodařilo spustit
+Přehrávání na tomto telefonu
+Přehrát na tomto telefonu
+Skrýt tuto složku
+Skrýt tuto složku (
+V této složce nebylo nic nalezeno\n
+V tomto videu nebyla nalezena samostatná zvuková stopa
+Toto video má jen jednu zvukovou stopu: 
+Další skladba plynule začne před koncem aktuální. 
+Jeden snímek zpět
+Jeden snímek vpřed
+Hledání DLNA/UPnP a síťových sdílení v této síti Wi-Fi…
+Jen jedna zvuková stopa: 
+Aktuální kód PIN
+Aktuální kód PIN je nesprávný
+Nastavit A na aktuální pozici (
+Nastavit B na aktuální pozici (
+Záložka na aktuální pozici (
+Zatím nic nebylo přehráno.
+Zatím nic nebylo uloženo.
+Zatím žádné oblíbené. Dlouhým stisknutím přidejte položku do oblíbených.
+Nyní se skutečné značky uvnitř souboru změní 
+Nic před tím
+Bude přehráno jako další
+Přehrát jako další
+Nic po tom
+Svislé přejetí pro jas / hlasitost
+Nahoře
+Nízká (mění se pomalu)
+Oranžová
+Zatím nic nebylo nalezeno. Ujistěte se, že televizor/NAS/počítač je zapnutý a ve stejné síti Wi-Fi, 
+Kterou záložku smazat?
+Do kterého seznamu přehrávání přidat?
+Zařízení televizoru/Cast nebylo nalezeno — zkontrolujte, že je televizor zapnutý a ve stejné síti Wi-Fi
+Žádný záznam havárií — dobrá zpráva
+Zatím žádné seznamy přehrávání. Vytvořte tlačítkem níže nebo dlouhým stisknutím položky.
+Žádné vnucené reklamy • Funguje bez připojení • Rozhraní anglicky / bengálsky
+Nebyla zadána žádná adresa.
+Žádné žánry nebyly nalezeny. Pokud soubory skladeb mají informace o žánru, objeví se zde.
+Žádné skryté složky. Dlouhým stisknutím položky skryjte její složku.
+Žádný
+Velmi vysoká
+Hledání se nepodařilo spustit: 
+Hledání… chvíli počkejte, výsledky se objeví v seznamu.
+Ovládání hudby / zvuku na pozadí
+Hudba hraje dál s ekvalizérem/textem jako dříve.
+Klepněte pro přehrání hudby
+Hudba se přehrává
+Hudba hraje na pozadí — i když je aplikace zavřená nebo obrazovka vypnutá.\nOvládejte ji z oznámení / zamykací obrazovky.
+Hudba — plynulý přechod
+Čtení značek skladby…
+Upravit značky skladby
+Procházení se nepodařilo spustit: 
+Přehrávanou skladbu nelze odebrat
+Přehrání se nepodařilo
+Přehrání se nepodařilo: 
+Přehrávání se nepodařilo spustit: 
+Exportovat historii přehrávání (sdílet JSON)
+Vymazat historii přehrávání
+Nic k přehrání
+ interpretů
+ alb
+ položek
+ položek (FTP)
+ nalezeno…
+ seznamů přehrávání
+, stop titulků: 
+\n
+Zrušte zaškrtnutí pro skrytí sekce.
+opravte a klepněte na Obnovit.
+Výchozí jazyk titulků: 
+Výchozí rychlost: 
+Výchozí jazyk zvuku: 
+Informace
+Čtení informací…
+Informace aktualizovány
+Informace se nepodařilo upravit (žádné oprávnění pro tento soubor)
+Informace se nepodařilo upravit: 
+z
+Dva kódy PIN se neshodují
+Žánr
+Nový kód PIN (alespoň 4 číslice)
+Zadejte nový kód PIN znovu
+Název (A-Z)
+Název
+Název (Z-A)
+Název nemůže být prázdný
+Zadejte název, např. Domácí počítač / NAS
+Přejmenovat
+Upravit název / informace
+Upravit název / informace (metadata)
+Název: 
+Dole
+Použijte Nahoru/Dolů pro změnu pořadí sekcí níže; 
+Soubor .lrc můžete vybrat sami.
+Modrá
+Odebrat z oblíbených
+Odebráno z oblíbených
+Přidat do oblíbených
+Přidáno do oblíbených
+Nejprve nejstarší
+Zpět
+Soubor je prázdný nebo nečitelný
+Soubor se nepodařilo přečíst
+Aplikace pro výběr souboru nebyla nalezena
+pak vyberte soubor k přehrání. Např. smb://192.168.0.10/Movies/ 
+Složka se bude znovu zobrazovat: 
+Procházet složku
+Procházet složku (SMB/FTP)
+Procházení složek funguje pro adresy SMB/FTP — pro přímý odkaz klepněte na Přehrát
+Čtení složky… (server musí být zapnutý a ve stejné síti Wi-Fi)
+Složka skryta. Můžete ji znovu zobrazit v nastavení.
+Složka — klepněte pro otevření
+Složka: 
+Snímek
+Snímek po snímku (během pozastavení)
+Snímek zpět • Snímek vpřed
+Vypnuto (bez mezer)
+nebo ftp://user:password@192.168.0.10/
+Bengálština
+Bengálština (bn)
+Externí titulky zapnuty (
+Vytvořit
+Fialová
+Vysoká
+ujednání apod.). Žádný problém při osobním použití na vlastním telefonu.
+Pozadí
+Zvuk na pozadí se přehrává
+Zvuk na pozadí zapnut — zvuk pokračuje na domovské obrazovce nebo při vypnuté obrazovce
+Zvuk na pozadí zapnut — zvuk pokračuje na domovské obrazovce, 
+Zvuk na pozadí vypnut
+Ovládání zvuku videa přehrávaného na pozadí
+Videojádro: 
+Informace o videu
+Nesprávný kód PIN — zkuste to znovu
+ min, hudba se zastaví
+ min, zastaví se
+bude smazáno. Soubory skladeb/videí smazány nebudou.
+Pokračovat od místa zastavení (automatické pokračování)
+Pokračováno od místa zastavení (
+Přidáno: 
+Změnit barvu
+Rychlost dlouhého stisknutí: 
+ řádků)
+Červená
+Skryté složky
+Načítání…
+Interpret
+Interpret: 
+Změní se jen mediální informace telefonu (název/interpret), ne značky uvnitř souboru. 
+Poslední použitá karta
+Neplatný odkaz — musí začínat http://, https://, smb://, ftp:// nebo rtsp://
+Všechny skladby
+Vždy na šířku
+Vždy na výšku
+Zelená
+Nejprve nejdelší
+Délka: 
+Zadejte přímý odkaz na video / skladbu / živý přenos (MP4, MKV, MP3, HLS .m3u8).\n
+Přehrát přímo
+Bílá
+Nejprve nedávné
+Rok
+sekund
+Uložená síťová umístění (klepnutí — přehrát, dlouhé stisknutí — smazat)
+Uloženo
+Normální
+Normální (1x)
+Žlutá
+— Zobrazit znovu
+— nyní nastavte B
+— žádný záznam havárií.
+• Vestavěné jádro: Media3 ExoPlayer — hardwarový 
+dekodér telefonu, plynule až do 4K; toto je výchozí, v automatickém režimu 
+problém sám přepne na jádro Power.
+• Záznam havárií zůstává jen na tomto telefonu — v nastavení sami 
+• JAudioTagger (úprava značek skladeb) — GNU Lesser General 
+• Pokud odkaz síťového umístění obsahuje heslo, zůstává v aplikaci 
+• Nesprávné uživatelské jméno/heslo SMB/FTP nebo server je vypnutý\n
+• Vlastní kód VM Player je součástí této aplikace.\n\n
+• Je server/počítač zapnutý? Ve stejné síti Wi-Fi?\n
+• Jsou uživatelské jméno/heslo správné? (smb://user:password@host/Share/)\n
+• Internetový odkaz je nesprávný, vypršel nebo není přímým mediálním odkazem\n
+• Žádné připojení k internetu
+• Žádné připojení k internetu\n\n
+• Účet není potřeba, žádná data se nikam neodesílají.\n
+• Kontrola aktualizací se jen ptá GitHub, zda existuje novější verze; 
+lze ji vypnout v nastavení.\n
+• Hudba: vlastní služba v popředí — ekvalizér, text skladby, 
+• Soubor je poškozený nebo neúplně stažený\n
+• Je složka sdílená?\n
+• Videokodek (např. některé MKV / zvuk AC3-DTS) není na telefonu podporován\n
+• Dlouhé stisknutí — více možností
+Předvolba: 
+Zesílení basů
+Rychlost: %.2fx
+Výška tónu: %.2fx
+A-B
+Zpoždění titulků: 
+Styl titulků
+Velikost titulků: 
+Poměr stran
+Časovač spánku
+Roztažení
+Opakování A-B: 
+Opakování A-B: A=
+Záložka
+VM Player 
+Zpoždění: 
+Jádro: Power (libVLC 
+Vestavěný přehrávač
+Jádro
+Licenční oznámení
+Soukromí
+Motiv
+Barva zvýraznění
+Výchozí rychlost
+Plynulý přechod
+Velikost textu titulků
+Tyrkysová
+Přetáčení dvojitým klepnutím
+Citlivost přejetí
+Zrychlení dlouhým stisknutím
+Zobrazit znovu
+Seznam přehrávání
+Vzhled
+Vlastní barva
+Vybrat motiv
+Vybrat jazyk
+Hledat jazyk
+Barvy
+Červené
+Oranžové
+Žluté
+Zelené
+Tyrkysové
+Modré
+Fialové
+Růžové
+Hnědé
+Neutrální
+Šestnáctková barva
+Použít
+Náhled
+Půlnoc
+Černá AMOLED
+Neonový prsten
+Oceán
+Západ slunce
+Les
+Královská fialová
+Karmínová
+Zlatá
+Růžová sakura
+Ledově světlá
+Papírově světlá
+Neplatná šestnáctková barva
+Klepněte na barvu pro její použití
+Vaše vlastní barva
+Odstín
+Sytost
+Jas

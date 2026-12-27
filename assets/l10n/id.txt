@@ -1,0 +1,646 @@
+Video
+Musik
+Daring
+Pengaturan
+Cari video…
+Cari lagu atau artis…
+Semua
+Favorit
+Lanjutkan
+Terbaru
+Baru Ditambahkan
+Paling Sering Diputar
+Folder
+Daftar Putar
+Album
+Artis
+Genre
+Urutkan
+Kisi
+Daftar
+ video
+ lagu
+Tidak ada video ditemukan.
+Tidak ada lagu ditemukan.
+Putar
+Jeda
+Sebelumnya
+Berikutnya
+Kembali
+OK
+Batal
+Hapus
+Daftar Putar Baru
+Antrean
+Lirik
+Penyama Audio
+Pengatur Waktu Tidur
+Kecepatan/Nada
+Kecerahan
+Volume
+Kunci
+Buka Kunci
+Lainnya
+Putar layar
+Gambar dalam Gambar
+Kirim ke TV
+Acak
+Ulangi
+Subjudul
+Baris subjudul
+Cari dialog…
+Kembali ke baris saat ini
+baris
+Tidak ada dialog ditemukan
+Mesin video
+Mode performa 4K
+Otomatis (aktif untuk video 4K)
+Selalu aktif
+Mati
+Mode Terowongan (4K, eksperimental)
+4K lebih mulus di beberapa ponsel; biarkan mati jika muncul masalah
+Dekoder perangkat keras
+Dekoder perangkat lunak
+Bingkai terlewat
+Tersimpan sementara
+Mesin Built-in (Media3 ExoPlayer, dekode perangkat keras)
+Video ini tidak dapat diputar di pemutar Built-in, beralih ke mesin Power (VLC)
+Tidak dapat beralih mesin, tetap di pemutar ini
+Muat berkas subjudul terlebih dahulu
+Trek audio
+Audio latar
+Mundur
+Maju
+Kecepatan putar
+Muat ulang
+Tempel
+Simpan
+Jelajahi folder
+Temukan DLNA
+Ulang A-B
+Bahasa
+Laporkan masalah
+Mode aman: mesin Power mogok terakhir kali, jadi pemutar Built-in digunakan. Anda dapat mengaktifkan Power lagi di Pengaturan.
+Tidak ada yang diputar.\nPilih lagu dari tab Musik.
+Atur sampul album
+Sampul album
+Ganti gambar
+Atur gambar
+Hapus gambar
+Tidak ada sampul album
+Gambar hanya berubah saat Anda menyimpan.
+Hapus sampul album?
+Gambar akan dihapus dari berkas lagu saat Anda menyimpan.
+Sampul album disimpan
+Sampul album dihapus
+Gambar tidak disimpan, berkas asli tidak berubah.
+Sampul album tidak dapat diatur untuk format ini. Gunakan lagu MP3, FLAC, M4A, atau OGG.
+Mengatur sampul album memerlukan Android 8 atau lebih baru.
+Tidak dapat membaca gambar itu, pilih yang lain.
+Tidak ada perubahan gambar untuk disimpan.
+Membaca sampul album…
+Menyimpan sampul album…
+Izin ditolak, gambar tidak berubah.
+Tidak ada izin tulis untuk berkas ini, gambar tidak dapat diubah.
+Verifikasi gambar gagal
+Alasan: 
+Tidak dapat membaca tag: 
+Tidak dapat membuka layar izin
+Tidak dapat menulis berkas
+Unduh
+Unduhan
+Mengunduh
+Unduhan dimulai
+Unduhan selesai
+Unduhan gagal
+Unduhan dibatalkan
+Menunggu
+Coba lagi
+Salin tautan
+Buka
+Ketuk untuk memutar
+Unduhan SMB belum didukung, putar sebagai aliran saja.
+Aliran langsung ini tidak dapat diunduh, putar sebagai aliran saja.
+Tautan ini tidak dapat diunduh. Berikan tautan berkas langsung.
+Berkas ini sudah sedang diunduh
+Belum ada unduhan. Unduh dari folder jaringan atau tautan daring.
+Disimpan di folder Unduhan
+Hapus berkas yang diunduh?
+Berkas akan dihapus dari ponsel ini.
+Berkas unduhan dihapus
+Tidak dapat menghapus berkas
+Berkas tidak lagi tersedia
+Kemajuan dan hasil unduhan
+Periksa pembaruan
+Periksa pembaruan otomatis
+Sekali sehari, hanya memberi tahu saat versi baru keluar
+Memeriksa pembaruan…
+Anda sudah memiliki versi terbaru
+Pembaruan tersedia
+Versi saat ini: 
+Versi baru: 
+Ukuran: 
+Unduh dan pasang
+Nanti
+Mengunduh pembaruan…
+Memverifikasi unduhan…
+Tidak ada koneksi internet. Periksa koneksi Anda dan coba lagi.
+Terlalu banyak pemeriksaan untuk saat ini, coba lagi nanti.
+Tidak dapat memeriksa pembaruan. Coba lagi.
+Berkas pembaruan tidak ditemukan.
+Unduhan pembaruan gagal. Coba lagi.
+Berkas yang diunduh tidak lulus verifikasi, jadi tidak dipasang. Coba lagi.
+Memasang pembaruan memerlukan izin Android. Izinkan untuk VM Player di layar berikutnya, kembali, lalu coba lagi.
+Buka pengaturan
+Pasang sekarang
+Pembaruan diunduh dan siap dipasang
+(mesin VLC) — dekode perangkat lunak, 
+(di penyimpanan pribadi aplikasi). Berhati-hatilah saat menyerahkan ponsel kepada orang lain.
+(terlihat di pemutar lain juga). Kosongkan untuk menghapus kolom itu. 
+(aktif)
+(tersisa 
+tersisa 
+Bingkai mundur / Bingkai maju
+v2.2 atau lebih baru. Pustaka asli mesin Power 
+(normal)
+, atur B
+Pilih berkas .lrc
+A diatur — sekarang atur B
+A diatur: 
+Ulang A-B (ulangi satu bagian)
+Ulang A-B mati
+A-B aktif: 
+Matikan A-B
+Matikan A-B (sekarang 
+AAudio (jeda lebih rendah di ponsel lebih baru)
+Tentang dan laporkan masalah
+Ketuk Izinkan jika Android meminta izin.
+App Lock diaktifkan
+Matikan App Lock
+App Lock dimatikan
+App Lock aktif. Masukkan PIN Anda.
+Buka aplikasi di: 
+Otomatis (perangkat keras dulu)
+Otomatis (sesuai video)
+Otomatis — Built-in dulu, Power (VLC) jika ada masalah (terbaik)
+B belum diatur
+B harus setelah A
+Cadangkan dan Pulihkan
+Pulihkan dari cadangan
+Tidak dapat menyimpan cadangan
+Cadangan disimpan
+Penanda (ingat posisi ini)
+Hapus penanda…
+Penanda dihapus
+Penanda ditambahkan: 
+Putar dengan pemutar Built-in
+Built-in — ringan, pemutar sistem ponsel
+Bersihkan singgahan (
+Singgahan dibersihkan
+Cast (kirim ke TV)
+Tidak dapat memulai pencarian Cast: 
+Mengirim ke: 
+Cast — putar di mana?
+Log mogok (hanya di ponsel ini)
+Lihat log mogok
+Kirim log mogok
+Kirim log mogok (Anda memilih ke mana)
+Hapus log mogok
+Log mogok dihapus
+Dengan pudar silang aktif, lagu menyatu alih-alih diputar tanpa jeda.
+Temukan DLNA / Jaringan
+Tidak dapat mengatur jeda
+Ketuk dua kali untuk melompat: 
+Mesin belum siap
+Penyama audio aktif
+Tidak dapat membaca folder melalui FTP juga
+Isi (tutup layar)
+Isi — tutup layar (tepi mungkin terpotong)
+Pas (rasio asli)
+Pas — rasio asli
+Gerakan (pemutar video)
+Dekode perangkat keras (hemat baterai)
+Riwayat dan Singgahan
+Kirim riwayat
+Riwayat dibersihkan
+Sesuaikan Beranda
+Hampir semua format termasuk MKV/AVI/FLV/WMA/AC3/DTS, SMB/FTP/RTSP, Cast.\n
+Simpan lokasi jaringan
+Folder jaringan
+OpenSL ES (lebih baik di ponsel lama)
+PASV gagal: 
+PIN harus minimal 4 digit
+Aktifkan App Lock dengan PIN
+Ubah PIN
+Atur PIN
+Tanpa izin, video dan lagu di ponsel ini tidak dapat ditampilkan. Tautan daring tetap berfungsi.
+Beri izin
+Bahkan tanpa izin, Anda dapat memutar tautan dari tab Daring di bawah.
+Putar mengikuti ponsel
+Daftar putar kosong
+Putar daftar putar
+Hapus daftar putar?
+Hapus daftar putar
+Tambahkan ke daftar putar
+Ditambahkan ke daftar putar
+Nama daftar putar
+Tidak dapat memulai mesin Power: 
+Memulai mesin Power…
+Masalah mesin Power
+Mesin Power • Tanpa iklan paksa • Ramah luring
+Mesin Power memutar MKV/AVI/FLV/WMA/AC3/DTS dan tautan SMB/FTP/RTSP. 
+Mesin Power juga memutar tautan SMB / FTP / RTSP, misalnya\n
+Tidak dapat mengambil tangkapan layar di mesin Power
+Mesin Power tidak dapat memutarnya, mencoba pemutar Built-in…
+Mesin Power tidak mulai, mencoba pemutar Built-in…
+Tidak ditemukan melalui mesin Power — mencoba FTP langsung…
+Berkas/tautan ini juga tidak diputar di mesin Power. Kemungkinan alasan:\n
+Power — semua format/kodek (mesin VLC)
+Ini adalah bawaan; dalam mode Otomatis masalah akan beralih ke mesin Power dengan sendirinya.\n
+Prasetel diubah — buka lagi dialog untuk melihat pita
+Antrean (ketuk untuk memutar, tekan lama untuk menghapus)
+Antrean kosong
+Tambahkan ke akhir antrean
+Ditambahkan ke antrean
+Dipulihkan
+Masukkan alamat server SMB/FTP dan ketuk Jelajahi untuk menjelajahi folder dan 
+Layar terkunci — ketuk Buka Kunci untuk membuka
+Ambil tangkapan layar
+Tidak dapat mengambil tangkapan layar
+Tidak ada video untuk ditangkap layarnya
+Tidak dapat menyimpan tangkapan layar
+Tangkapan layar disimpan: 
+Cadangkan Pengaturan + Daftar Putar + Favorit (JSON)
+Beri dari Pengaturan
+Tidak dapat membagikan
+Bagikan
+Terbesar dulu
+Ubah ukuran
+Pengatur waktu tidur (tersisa 
+Pengatur waktu tidur mati
+Pengatur waktu tidur: musik berhenti
+Pengatur waktu tidur: video berhenti
+Dekode perangkat lunak (semua kodek, baterai lebih boros)
+Kecepatan dan Nada
+Pilih kecepatan
+Regangkan — penuhi layar
+Jeda subjudul (tampilkan lebih awal/lambat)
+Jeda subjudul (teks lebih awal/lambat)
+Ubah jeda subjudul
+Ukuran / warna / posisi subjudul
+Posisi subjudul: 
+Subjudul aktif
+Subjudul aktif (
+Subjudul aktif: 
+Muat berkas subjudul (.srt/.ass/.ssa/.vtt)
+Subjudul mati
+Warna subjudul: 
+Ukuran teks subjudul: 
+Mencari TV / perangkat Cast… (harus di Wi-Fi yang sama)
+Menyimpan tag…
+Tag tidak disimpan, berkas asli tidak berubah.\nAlasan: 
+Tag disimpan (di dalam berkas)
+Tema / Warna
+Nomor trek
+Pengolah ruang (efek keliling)
+Tautan halaman YouTube/Facebook tidak akan diputar — tautan media langsung diperlukan.
+VM Player sedang memutar
+Audio video VM Player
+Tentang VM Player
+Tentang VM Player (versi, mesin, lisensi)
+Atur ulang zum (cubit untuk memperbesar)
+\n(berkas video/lagu Anda tidak dihitung di sini)
+\nBerkas aplikasi (pengaturan/daftar putar/log mogok): 
+\nMencoba pemutar Built-in…
+\n\nPeringatan: jika tautan berisi kata sandi, tautan akan disimpan di ponsel ini 
+\nAlasan: 
+\nFolder aplikasi eksternal: 
+\nCoba lagi jika Anda hanya ingin mengganti nama.
+\n• Apakah server aktif dan di Wi-Fi yang sama?
+\n• Apakah pengguna/kata sandi benar?
+Tempel tautan https://…
+Tautan disalin
+Hapus tautan?
+Masuk gagal: 
+Anda dapat mengontrolnya dari notifikasi
+disimpan di penyimpanan pribadi.
+d (ubah)
+Server tidak merespons
+hanya keluar dari ponsel jika Anda membagikannya.\n
+Verifikasi tag gagal (
+v2.1 atau lebih baru. Pustaka asli mesin Power 
+Tidak diketahui
+Album tidak diketahui
+Folder tidak diketahui
+Artis tidak diketahui
+Audio 
+Jeda sinkronisasi audio
+Jeda sinkronisasi audio (suara lebih awal/lambat)
+Tidak ada trek audio ditemukan
+Trek audio: 
+Audio diubah: 
+Pilih bahasa audio (Audio Ganda)
+Anda dapat menjelajah dengan memasukkan smb://… di tab Daring.
+Izin ditolak, tag tidak berubah
+Izin ditolak, info tidak berubah
+Coba berkas lain atau tautan langsung yang benar.
+Ubah posisi (atas/bawah)
+Tidak ada video yang ditonton sebagian. Video yang Anda hentikan di tengah akan muncul di sini.
+Album
+Album: 
+Langit
+Atur A dulu
+penuhi dulu ketentuan LGPL (simpan pemberitahuan lisensi, sediakan sumber pustaka 
+Masukkan dulu alamat server SMB/FTP, misalnya smb://192.168.0.10/Movies/
+Masukkan tautan dulu
+Putar lagu dulu
+Putar lagu dulu, lalu buka Penyama Audio
+Masukkan tautan di atas dulu
+Tautan terbaru (ketuk untuk memutar, tekan lama untuk menghapus)
+pastikan aktif, lalu ketuk Muat ulang. Jika Anda tahu alamat langsungnya, 
+Geser mendatar untuk melompat
+VM Player memerlukan izin media untuk menampilkan video dan lagu di ponsel Anda.\n\n
+Coba lagi
+Daftar Putar Saya
+Opsi lainnya
+Opsi lainnya — mesin Power
+Tangkapan layar tidak didukung di versi Android ini
+Jika aplikasi ini pernah dibuat publik (Play Store / unduhan publik / penjualan), 
+Tidak dapat mengirim ke perangkat ini
+digunakan berdasarkan lisensi ini.\n
+Simpan tautan ini (lokasi jaringan)
+Izin ini hanya untuk mencantumkan video/lagu di ponsel Anda — tidak ada berkas yang dikirim ke mana pun.
+Daftar putar ini kosong. Tekan lama item untuk menambahkannya ke daftar putar.
+Hapus dari daftar putar ini
+Tidak dapat memuat subjudul ini
+Tidak dapat memuat berkas subjudul ini
+Tidak dapat memutar trek audio ini
+Tidak ada berkas .lrc dengan nama yang sama ditemukan di samping lagu ini.\n
+Tidak ada lagu ditemukan dalam genre ini.
+Berkas ini bukan cadangan VM Player
+Tidak dapat membaca lirik dari berkas ini (berikan .lrc)
+Tidak dapat membaca subjudul dari berkas ini (berikan .srt/.ass/.ssa/.vtt)
+Berkas/tautan ini tidak diputar di ponsel ini. Kemungkinan alasan:\n
+Tidak dapat memutar berkas ini (kodek mungkin tidak didukung)
+Tidak dapat memulai PiP di ponsel ini
+Diputar di ponsel ini
+Putar di ponsel ini
+Sembunyikan folder ini
+Sembunyikan folder ini (
+Tidak ada yang ditemukan di folder ini\n
+Tidak ada trek audio terpisah ditemukan dalam video ini
+Video ini hanya memiliki satu trek audio: 
+Lagu berikutnya memudar masuk sebelum lagu saat ini berakhir. 
+Satu bingkai mundur
+Satu bingkai maju
+Mencari DLNA/UPnP dan berbagi jaringan di Wi-Fi ini…
+Hanya satu trek audio: 
+PIN saat ini
+PIN saat ini salah
+Atur A di posisi saat ini (
+Atur B di posisi saat ini (
+Penanda di posisi saat ini (
+Belum ada yang diputar.
+Belum ada yang disimpan.
+Belum ada favorit. Tekan lama item untuk menambahkannya ke Favorit.
+Sekarang tag sebenarnya di dalam berkas akan berubah 
+Tidak ada sebelum ini
+Akan diputar berikutnya
+Putar Berikutnya
+Tidak ada setelah ini
+Geser vertikal untuk kecerahan / volume
+Atas
+Rendah (berubah perlahan)
+Jingga
+Belum ada yang ditemukan. Pastikan TV/NAS/PC aktif dan di Wi-Fi yang sama, 
+Penanda mana yang akan dihapus?
+Tambahkan ke daftar putar mana?
+Tidak ada perangkat TV/Cast ditemukan — periksa TV aktif dan di Wi-Fi yang sama
+Tidak ada log mogok — kabar baik
+Belum ada daftar putar. Buat satu dengan tombol di bawah, atau tekan lama item.
+Tanpa iklan paksa • Ramah luring • UI Inggris / Bangla
+Tidak ada alamat diberikan.
+Tidak ada genre ditemukan. Jika berkas lagu memiliki info genre, akan ditampilkan di sini.
+Tidak ada folder tersembunyi. Tekan lama item untuk menyembunyikan foldernya.
+Tidak ada
+Sangat tinggi
+Tidak dapat memulai pencarian: 
+Mencari… tunggu sebentar, hasil akan muncul dalam daftar.
+Kontrol musik / audio latar
+Musik terus diputar dengan penyama audio/lirik seperti sebelumnya.
+Ketuk untuk memutar musik
+Musik diputar
+Musik diputar di latar — bahkan jika aplikasi ditutup atau layar mati.\nKontrol dari notifikasi / layar kunci.
+Musik — Pudar Silang
+Membaca tag lagu…
+Sunting tag lagu
+Tidak dapat memulai penjelajahan: 
+Tidak dapat menghapus lagu yang diputar
+Tidak dapat memutar
+Tidak dapat memutar: 
+Tidak dapat memulai pemutaran: 
+Ekspor riwayat pemutaran (bagikan JSON)
+Bersihkan riwayat pemutaran
+Tidak ada untuk diputar
+ artis
+ album
+ item
+ item (FTP)
+ ditemukan…
+ daftar putar
+, trek subjudul: 
+\n
+Hapus centang untuk menyembunyikan bagian.
+perbaiki dan ketuk Muat ulang.
+Bahasa subjudul bawaan: 
+Kecepatan bawaan: 
+Bahasa audio bawaan: 
+Informasi
+Membaca informasi…
+Informasi diperbarui
+Tidak dapat menyunting informasi (tidak ada izin untuk berkas ini)
+Tidak dapat menyunting informasi: 
+dari
+Kedua PIN tidak cocok
+Genre
+PIN baru (minimal 4 digit)
+Masukkan PIN baru lagi
+Nama (A-Z)
+Judul
+Nama (Z-A)
+Nama tidak boleh kosong
+Beri nama, misalnya PC Rumah / NAS
+Ganti nama
+Sunting nama / informasi
+Sunting nama / informasi (Metadata)
+Nama: 
+Bawah
+Gunakan Atas/Bawah untuk mengurutkan ulang bagian di bawah; 
+Anda dapat memilih berkas .lrc sendiri.
+Biru
+Hapus dari Favorit
+Dihapus dari Favorit
+Tambahkan ke Favorit
+Ditambahkan ke Favorit
+Terlama dulu
+Kembali
+Berkas kosong atau tidak dapat dibaca
+Tidak dapat membaca berkas
+Tidak ada aplikasi pemilih berkas ditemukan
+lalu pilih berkas untuk diputar. Misalnya smb://192.168.0.10/Movies/ 
+Folder akan ditampilkan lagi: 
+Jelajahi folder
+Jelajahi folder (SMB/FTP)
+Penjelajahan folder berfungsi untuk alamat SMB/FTP — untuk tautan langsung ketuk Putar
+Membaca folder… (server harus aktif dan di Wi-Fi yang sama)
+Folder disembunyikan. Anda dapat menampilkannya lagi dari Pengaturan.
+Folder — ketuk untuk membuka
+Folder: 
+Bingkai
+Bingkai demi bingkai (saat dijeda)
+Bingkai mundur • Bingkai maju
+Mati (tanpa jeda)
+atau ftp://user:password@192.168.0.10/
+Bangla
+Bangla (bn)
+Subjudul eksternal aktif (
+Buat
+Ungu
+Tinggi
+pengaturan dll.). Tidak masalah untuk penggunaan pribadi di ponsel Anda sendiri.
+Latar
+Audio latar diputar
+Audio latar aktif — suara berlanjut di Beranda atau layar mati
+Audio latar aktif — suara berlanjut di Beranda, 
+Audio latar mati
+Kontrol untuk audio video yang diputar di latar
+Mesin video: 
+Informasi video
+PIN salah — coba lagi
+ menit, musik akan berhenti
+ menit, akan berhenti
+akan dihapus. Berkas lagu/video tidak akan dihapus.
+Lanjutkan dari tempat berhenti (Lanjut Otomatis)
+Dilanjutkan dari tempat berhenti (
+Ditambahkan: 
+Ubah warna
+Kecepatan tekan lama: 
+ baris)
+Merah
+Folder tersembunyi
+Memuat…
+Artis
+Artis: 
+Hanya info media ponsel (nama/artis) yang akan berubah, bukan tag di dalam berkas. 
+Tab terakhir digunakan
+Tautan tidak valid — harus dimulai dengan http://, https://, smb://, ftp://, atau rtsp://
+Semua lagu
+Selalu Lanskap
+Selalu Potret
+Hijau
+Terpanjang dulu
+Durasi: 
+Berikan tautan video / lagu / aliran langsung langsung (MP4, MKV, MP3, HLS .m3u8).\n
+Putar langsung
+Putih
+Terbaru dulu
+Tahun
+detik
+Lokasi jaringan tersimpan (ketuk untuk memutar, tekan lama untuk menghapus)
+Disimpan
+Normal
+Normal (1x)
+Kuning
+— Tampilkan lagi
+— sekarang atur B
+— tidak ada log mogok.
+• Mesin Built-in: Media3 ExoPlayer — perangkat keras ponsel 
+dekoder, mulus hingga 4K; ini adalah bawaan, dalam mode Otomatis 
+masalah akan beralih ke mesin Power dengan sendirinya.
+• Log mogok hanya tetap di ponsel ini — dari Pengaturan Anda sendiri 
+• JAudioTagger (pengeditan tag lagu) — GNU Lesser General 
+• Jika tautan lokasi jaringan berisi kata sandi, tautan tetap di aplikasi 
+• Pengguna/kata sandi SMB/FTP salah, atau server mati\n
+• Kode VM Player sendiri adalah bagian dari aplikasi ini.\n\n
+• Apakah server/PC aktif? Di Wi-Fi yang sama?\n
+• Apakah pengguna/kata sandi benar? (smb://user:password@host/Share/)\n
+• Tautan daring salah, kedaluwarsa, atau bukan tautan media langsung\n
+• Tidak ada koneksi internet
+• Tidak ada koneksi internet\n\n
+• Tidak perlu akun, tidak ada data yang dikirim ke mana pun.\n
+• Pemeriksaan pembaruan hanya menanyakan GitHub apakah versi lebih baru ada; 
+dapat dimatikan di Pengaturan.\n
+• Musik: layanan latar depan sendiri — penyama audio, lirik, 
+• Berkas rusak atau unduhan tidak lengkap\n
+• Apakah folder dibagikan?\n
+• Kodek video (misalnya beberapa audio MKV / AC3-DTS) tidak didukung di ponsel\n
+• Tekan lama untuk opsi lainnya
+Prasetel: 
+Penguat Bas
+Kecepatan: %.2fx
+Nada: %.2fx
+A-B
+Jeda subjudul: 
+Gaya subjudul
+Ukuran subjudul: 
+Rasio aspek
+Pengatur waktu tidur
+Regangkan
+Ulang A-B: 
+Ulang A-B: A=
+Penanda
+VM Player 
+Jeda: 
+Mesin: Power (libVLC 
+Pemutar Built-in
+Mesin
+Pemberitahuan lisensi
+Privasi
+Tema
+Warna aksen
+Kecepatan bawaan
+Pudar Silang
+Ukuran teks subjudul
+Sian
+Ketuk dua kali untuk melompat
+Sensitivitas geser
+Peningkatan kecepatan tekan lama
+Tampilkan lagi
+Daftar Putar
+Penampilan
+Warna khusus
+Pilih tema
+Pilih bahasa
+Cari bahasa
+Warna
+Merah
+Jingga
+Kuning
+Hijau
+Toska
+Biru
+Ungu
+Merah Muda
+Cokelat
+Netral
+Warna heksadesimal
+Terapkan
+Pratinjau
+Tengah Malam
+AMOLED Hitam
+Cincin Neon
+Samudra
+Matahari Terbenam
+Hutan
+Ungu Kerajaan
+Merah Tua
+Keemasan
+Merah Muda Sakura
+Es Terang
+Kertas Terang
+Warna heksadesimal tidak valid
+Ketuk warna untuk menerapkannya
+Warna Anda sendiri
+Rona
+Saturasi
+Kecerahan

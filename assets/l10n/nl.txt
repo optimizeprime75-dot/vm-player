@@ -1,0 +1,646 @@
+Video
+Muziek
+Online
+Instellingen
+Video's zoeken…
+Nummers of artiesten zoeken…
+Alles
+Favorieten
+Doorgaan
+Recent
+Recent toegevoegd
+Meest afgespeeld
+Mappen
+Afspeellijsten
+Albums
+Artiesten
+Genres
+Sorteren
+Raster
+Lijst
+ video's
+ nummers
+Geen video's gevonden.
+Geen nummers gevonden.
+Afspelen
+Pauzeren
+Vorige
+Volgende
+Terug
+OK
+Annuleren
+Verwijderen
+Nieuwe afspeellijst
+Wachtrij
+Songteksten
+Equalizer
+Slaaptimer
+Snelheid/Toonhoogte
+Helderheid
+Volume
+Vergrendelen
+Ontgrendelen
+Meer
+Scherm draaien
+Beeld in beeld
+Naar tv casten
+Shuffelen
+Herhalen
+Ondertitels
+Ondertitelregels
+Dialoog zoeken…
+Terug naar huidige regel
+regels
+Geen dialoog gevonden
+Videomotor
+4K-prestatiemodus
+Automatisch (aan voor 4K-video)
+Altijd aan
+Uit
+Tunneling (4K, experimenteel)
+Vloeiendere 4K op sommige telefoons; houd uit als er problemen ontstaan
+Hardwaredecoder
+Softwaredecoder
+Verloren frames
+Gebufferd
+Ingebouwde motor (Media3 ExoPlayer, hardwaredecodering)
+Deze video speelde niet in de Ingebouwde speler, overgeschakeld naar de Power-motor (VLC)
+Motor wisselen mislukt, blijf in deze speler
+Laad eerst een ondertitelbestand
+Audiotrack
+Achtergrondaudio
+Terugspoelen
+Vooruitspoelen
+Afspeelsnelheid
+Vernieuwen
+Plakken
+Opslaan
+Mappen bladeren
+DLNA zoeken
+A-B-herhaling
+Taal
+Probleem melden
+Veilige modus: de Power-motor crashte vorige keer, dus de Ingebouwde speler wordt gebruikt. Je kunt Power opnieuw inschakelen in Instellingen.
+Niets speelt.\nKies een nummer op het tabblad Muziek.
+Albumhoes instellen
+Albumhoes
+Afbeelding wijzigen
+Afbeelding instellen
+Afbeelding verwijderen
+Geen albumhoes
+De afbeelding verandert alleen wanneer je opslaat.
+Albumhoes verwijderen?
+De afbeelding wordt bij opslaan uit het nummerbestand verwijderd.
+Albumhoes opgeslagen
+Albumhoes verwijderd
+Afbeelding niet opgeslagen, origineel bestand ongewijzigd.
+Albumhoes kan niet voor dit formaat worden ingesteld. Gebruik een MP3-, FLAC-, M4A- of OGG-nummer.
+Albumhoes instellen vereist Android 8 of nieuwer.
+Die afbeelding kon niet worden gelezen, kies een andere.
+Geen afbeeldingswijziging om op te slaan.
+Albumhoes lezen…
+Albumhoes opslaan…
+Toestemming geweigerd, afbeelding ongewijzigd.
+Geen schrijfrechten voor dit bestand, afbeelding kon niet worden gewijzigd.
+Afbeeldingsverificatie mislukt
+Reden: 
+Tags konden niet worden gelezen: 
+Toestemmingsscherm kon niet worden geopend
+Bestand kon niet worden geschreven
+Downloaden
+Downloads
+Downloaden bezig
+Download gestart
+Download voltooid
+Download mislukt
+Download geannuleerd
+Wachten
+Opnieuw proberen
+Link kopiëren
+Openen
+Tik om af te spelen
+SMB-download wordt nog niet ondersteund, stream het in plaats daarvan.
+Deze livestream kan niet worden gedownload, stream hem in plaats daarvan.
+Deze link kan niet worden gedownload. Geef een directe bestandslink.
+Dit bestand wordt al gedownload
+Nog geen downloads. Download uit een netwerkmap of via een online link.
+Opgeslagen in de map Download
+Gedownload bestand verwijderen?
+Het bestand wordt van deze telefoon verwijderd.
+Gedownload bestand verwijderd
+Bestand kon niet worden verwijderd
+Het bestand is niet langer beschikbaar
+Downloadvoortgang en resultaten
+Controleren op updates
+Automatisch controleren op updates
+Eén keer per dag, vertelt je alleen wanneer er een nieuwe versie is
+Controleren op updates…
+Je hebt al de nieuwste versie
+Update beschikbaar
+Huidige versie: 
+Nieuwe versie: 
+Grootte: 
+Downloaden en installeren
+Later
+Update downloaden…
+Download verifiëren…
+Geen internetverbinding. Controleer je verbinding en probeer opnieuw.
+Te veel controles voor nu, probeer het later opnieuw.
+Controleren op updates mislukt. Probeer opnieuw.
+Updatebestand niet gevonden.
+Downloaden van update mislukt. Probeer opnieuw.
+Het gedownloade bestand doorstond de verificatie niet, dus het werd niet geïnstalleerd. Probeer opnieuw.
+De update installeren vereist Android-toestemming. Sta het toe voor VM Player op het volgende scherm, kom terug en probeer opnieuw.
+Instellingen openen
+Nu installeren
+Update gedownload en klaar om te installeren
+(VLC-motor) — softwaredecodering, 
+(in de privéopslag van de app). Wees voorzichtig als je je telefoon aan iemand anders geeft.
+(ook zichtbaar in andere spelers). Laat leeg om dat veld te wissen. 
+(aan)
+(resterend 
+resterend 
+Frame terug / Frame vooruit
+v2.2 of later. De native bibliotheek van de Power-motor 
+(normaal)
+, B instellen
+.lrc-bestand kiezen
+A ingesteld — stel nu B in
+A ingesteld: 
+A-B-herhaling (een deel herhalen)
+A-B-herhaling uit
+A-B aan: 
+A-B uitzetten
+A-B uitzetten (nu 
+AAudio (lagere vertraging op nieuwere telefoons)
+Over en probleem melden
+Tik op Toestaan als Android om toestemming vraagt.
+App-vergrendeling ingeschakeld
+App-vergrendeling uitschakelen
+App-vergrendeling uitgeschakeld
+App-vergrendeling is aan. Voer je pincode in.
+App openen op: 
+Automatisch (eerst hardware)
+Automatisch (video volgen)
+Automatisch — eerst Ingebouwd, Power (VLC) als er een probleem is (beste)
+B is niet ingesteld
+B moet na A zijn
+Back-up en herstel
+Herstellen uit back-up
+Back-up kon niet worden opgeslagen
+Back-up opgeslagen
+Bladwijzer (deze positie onthouden)
+Bladwijzer verwijderen…
+Bladwijzer verwijderd
+Bladwijzer toegevoegd: 
+Afspelen met Ingebouwde speler
+Ingebouwd — licht, telefoonsysteemspeler
+Cache wissen (
+Cache gewist
+Casten (naar tv sturen)
+Castzoekopdracht kon niet worden gestart: 
+Casten naar: 
+Casten — waar afspelen?
+Crashlog (alleen op deze telefoon)
+Crashlog bekijken
+Crashlog verzenden
+Crashlog verzenden (jij kiest waarheen)
+Crashlog verwijderen
+Crashlog verwijderd
+Met crossfade aan mengen nummers in plaats van naadloos afspelen.
+DLNA / Netwerk zoeken
+Vertraging kon niet worden ingesteld
+Dubbel tikken om te zoeken: 
+Motor is nog niet klaar
+Equalizer aan
+Map kon ook via FTP niet worden gelezen
+Vullen (scherm bedekken)
+Vullen — scherm bedekken (randen kunnen worden bijgesneden)
+Passend (originele verhouding)
+Passend — originele verhouding
+Gebaren (videospeler)
+Hardwaredecodering (minder batterij)
+Geschiedenis en cache
+Geschiedenis verzenden
+Geschiedenis gewist
+Startscherm aanpassen
+Bijna elk formaat incl. MKV/AVI/FLV/WMA/AC3/DTS, SMB/FTP/RTSP, Cast.\n
+Netwerklocatie opslaan
+Netwerkmap
+OpenSL ES (beter op oudere telefoons)
+PASV mislukt: 
+Pincode moet minstens 4 cijfers hebben
+App-vergrendeling inschakelen met pincode
+Pincode wijzigen
+Pincode instellen
+Zonder toestemming kunnen video's en nummers op deze telefoon niet worden getoond. Online links werken nog steeds.
+Toestemming geven
+Ook zonder toestemming kun je links afspelen via het tabblad Online hieronder.
+Met telefoon draaien
+Afspeellijst is leeg
+Afspeellijst afspelen
+Afspeellijst verwijderen?
+Afspeellijst verwijderen
+Aan afspeellijst toevoegen
+Toegevoegd aan afspeellijst
+Naam afspeellijst
+Power-motor kon niet worden gestart: 
+Power-motor starten…
+Probleem met Power-motor
+Power-motor • Geen geforceerde advertenties • Offlinevriendelijk
+Power-motor speelt MKV/AVI/FLV/WMA/AC3/DTS en SMB/FTP/RTSP-links. 
+Power-motor speelt ook SMB / FTP / RTSP-links, bijv.\n
+Screenshot maken in Power-motor mislukt
+Power-motor kon het niet afspelen, Ingebouwde speler proberen…
+Power-motor startte niet, Ingebouwde speler proberen…
+Niet gevonden via Power-motor — directe FTP proberen…
+Dit bestand/deze link speelde ook niet in Power-motor. Mogelijke redenen:\n
+Power — alle formaten/codecs (VLC-motor)
+Dit is de standaard; in Automatische modus schakelt een probleem vanzelf naar de Power-motor.\n
+Voorinstelling gewijzigd — open het dialoogvenster opnieuw om banden te zien
+Wachtrij (tik om af te spelen, lang indrukken om te verwijderen)
+Wachtrij is leeg
+Aan einde van wachtrij toevoegen
+Toegevoegd aan wachtrij
+Hersteld
+Voer een SMB/FTP-serveradres in en tik op Bladeren om mappen te verkennen en 
+Scherm vergrendeld — tik op Ontgrendelen om te openen
+Screenshot maken
+Screenshot maken mislukt
+Geen video voor screenshot
+Screenshot kon niet worden opgeslagen
+Screenshot opgeslagen: 
+Instellingen + Afspeellijsten + Favorieten back-uppen (JSON)
+Geef het via Instellingen
+Delen mislukt
+Delen
+Grootste eerst
+Grootte wijzigen
+Slaaptimer (resterend 
+Slaaptimer uit
+Slaaptimer: muziek gestopt
+Slaaptimer: video gestopt
+Softwaredecodering (alle codecs, meer batterij)
+Snelheid en toonhoogte
+Snelheid kiezen
+Uitrekken — scherm vullen
+Ondertitelvertraging (eerder/later tonen)
+Ondertitelvertraging (tekst eerder/later)
+Ondertitelvertraging wijzigen
+Ondertitelgrootte / kleur / positie
+Ondertitelpositie: 
+Ondertitels aan
+Ondertitels aan (
+Ondertitels aan: 
+Ondertitelbestand laden (.srt/.ass/.ssa/.vtt)
+Ondertitels uit
+Ondertitelkleur: 
+Ondertiteltekstgrootte: 
+Zoeken naar tv- / castapparaten… (moeten op dezelfde wifi zitten)
+Tags opslaan…
+Tags niet opgeslagen, origineel bestand ongewijzigd.\nReden: 
+Tags opgeslagen (in het bestand)
+Thema / Kleur
+Tracknummer
+Virtualizer (surroundeffect)
+YouTube/Facebook-paginalinks spelen niet — een directe medialink is nodig.
+VM Player speelt
+VM Player-videoaudio
+Over VM Player
+Over VM Player (versie, motor, licenties)
+Zoom resetten (knijp om te zoomen)
+\n(je video-/nummerbestanden worden hier niet meegeteld)
+\nApp-bestanden (instellingen/afspeellijsten/crashlog): 
+\nIngebouwde speler proberen…
+\n\nWaarschuwing: als de link een wachtwoord bevat, wordt het op deze telefoon opgeslagen 
+\nReden: 
+\nExterne app-map: 
+\nProbeer opnieuw als je alleen wilt hernoemen.
+\n• Staat de server aan en op dezelfde wifi?
+\n• Zijn gebruiker/wachtwoord correct?
+Plak een https://… link
+Link gekopieerd
+Link verwijderen?
+Inloggen mislukt: 
+je kunt het bedienen vanuit de melding
+opgeslagen in privéopslag.
+s (wijzigen)
+Server reageert niet
+het verlaat de telefoon alleen als je het deelt.\n
+Tagverificatie mislukt (
+v2.1 of later. De native bibliotheek van de Power-motor 
+Onbekend
+Onbekend album
+Onbekende map
+Onbekende artiest
+Audio 
+Audiosynchronisatievertraging
+Audiosynchronisatievertraging (geluid eerder/later)
+Geen audiotrack gevonden
+Audiotrack: 
+Audio gewijzigd: 
+Audiotaal kiezen (dubbele audio)
+Je kunt bladeren door smb://… in te voeren op het tabblad Online.
+Toestemming geweigerd, tags ongewijzigd
+Toestemming geweigerd, info ongewijzigd
+Probeer een ander bestand of een correcte directe link.
+Positie wijzigen (boven/onder)
+Geen deels bekeken video's. Video's die je halverwege stopt, verschijnen hier.
+Album
+Album: 
+Lucht
+Stel eerst A in
+voldoe eerst aan LGPL-voorwaarden (bewaar licentiemeldingen, lever bibliotheekbron 
+Voer eerst een SMB/FTP-serveradres in, bijv. smb://192.168.0.10/Movies/
+Voer eerst een link in
+Speel eerst een nummer
+Speel eerst een nummer, open dan Equalizer
+Voer eerst hierboven een link in
+Recente links (tik om af te spelen, lang indrukken om te verwijderen)
+controleer of hij aanstaat, tik dan op Vernieuwen. Als je het directe adres weet, 
+Horizontaal vegen om te zoeken
+VM Player heeft mediatoestemming nodig om video's en nummers op je telefoon te tonen.\n\n
+Opnieuw proberen
+Mijn afspeellijst
+Meer opties
+Meer opties — Power-motor
+Screenshot wordt niet ondersteund op deze Android-versie
+Als deze app ooit openbaar wordt gemaakt (Play Store / openbare download / verkoop), 
+Casten naar dit apparaat mislukt
+gebruikt onder deze licentie.\n
+Deze link opslaan (netwerklocatie)
+Deze toestemming is alleen om video's/nummers op je telefoon te vermelden — geen bestand wordt ergens heen gestuurd.
+Deze afspeellijst is leeg. Druk lang op een item om het aan een afspeellijst toe te voegen.
+Uit deze afspeellijst verwijderen
+Deze ondertitel kon niet worden geladen
+Dit ondertitelbestand kon niet worden geladen
+Deze audiotrack kon niet worden afgespeeld
+Geen .lrc-bestand met dezelfde naam gevonden naast dit nummer.\n
+Geen nummers gevonden in dit genre.
+Dit bestand is geen VM Player-back-up
+Songteksten konden niet uit dit bestand worden gelezen (geef een .lrc)
+Ondertitels konden niet uit dit bestand worden gelezen (geef .srt/.ass/.ssa/.vtt)
+Dit bestand/deze link speelt niet op deze telefoon. Mogelijke redenen:\n
+Dit bestand kon niet worden afgespeeld (codec mogelijk niet ondersteund)
+Beeld in beeld kon niet worden gestart op deze telefoon
+Afspelen op deze telefoon
+Afspelen op deze telefoon
+Deze map verbergen
+Deze map verbergen (
+Niets gevonden in deze map\n
+Geen aparte audiotrack gevonden in deze video
+Deze video heeft maar één audiotrack: 
+Het volgende nummer fade-in voordat het huidige eindigt. 
+Eén frame terug
+Eén frame vooruit
+DLNA/UPnP en netwerkshares zoeken op deze wifi…
+Slechts één audiotrack: 
+Huidige pincode
+Huidige pincode is fout
+A instellen op huidige positie (
+B instellen op huidige positie (
+Bladwijzer op huidige positie (
+Nog niets afgespeeld.
+Nog niets opgeslagen.
+Nog geen favorieten. Druk lang op een item om het aan Favorieten toe te voegen.
+Nu veranderen de echte tags in het bestand 
+Niets hiervoor
+Wordt hierna afgespeeld
+Hierna afspelen
+Niets hierna
+Verticaal vegen voor helderheid / volume
+Boven
+Laag (verandert langzaam)
+Oranje
+Nog niets gevonden. Zorg dat de tv/NAS/pc aanstaat en op dezelfde wifi zit, 
+Welk bladwijzer verwijderen?
+Aan welke afspeellijst toevoegen?
+Geen tv-/castapparaat gevonden — controleer of de tv aanstaat en op dezelfde wifi zit
+Geen crashlog — goed nieuws
+Nog geen afspeellijsten. Maak er een met de knop hieronder, of druk lang op een item.
+Geen geforceerde advertenties • Offlinevriendelijk • Engelse / Bengaalse interface
+Geen adres opgegeven.
+Geen genres gevonden. Als nummerbestanden genre-info hebben, verschijnt het hier.
+Geen verborgen mappen. Druk lang op een item om de map ervan te verbergen.
+Geen
+Zeer hoog
+Zoekopdracht kon niet worden gestart: 
+Zoeken… wacht even, resultaten verschijnen in de lijst.
+Muziek- / achtergrondaudiobediening
+Muziek blijft spelen met equalizer/songteksten zoals voorheen.
+Tik om muziek af te spelen
+Muziek speelt
+Muziek speelt op de achtergrond — zelfs als de app gesloten is of het scherm uit is.\nBedien het vanuit melding / vergrendelscherm.
+Muziek — Crossfade
+Nummer-tags lezen…
+Nummer-tags bewerken
+Bladeren kon niet worden gestart: 
+Spelend nummer kan niet worden verwijderd
+Afspelen mislukt
+Afspelen mislukt: 
+Afspelen kon niet worden gestart: 
+Afspeelgeschiedenis exporteren (JSON delen)
+Afspeelgeschiedenis wissen
+Niets om af te spelen
+ artiesten
+ albums
+ items
+ items (FTP)
+ gevonden…
+ afspeellijsten
+, ondertiteltracks: 
+\n
+Vink uit om een sectie te verbergen.
+herstel het en tik op Vernieuwen.
+Standaard ondertiteltaal: 
+Standaardsnelheid: 
+Standaard audiotaal: 
+Info
+Info lezen…
+Info bijgewerkt
+Info kon niet worden bewerkt (geen toestemming voor dit bestand)
+Info kon niet worden bewerkt: 
+van
+De twee pincodes komen niet overeen
+Genre
+Nieuwe pincode (minstens 4 cijfers)
+Voer nieuwe pincode opnieuw in
+Naam (A-Z)
+Titel
+Naam (Z-A)
+Naam mag niet leeg zijn
+Geef een naam, bijv. Thuis-pc / NAS
+Hernoemen
+Naam / info bewerken
+Naam / info bewerken (metadata)
+Naam: 
+Onder
+Gebruik Omhoog/Omlaag om de secties hieronder te herschikken; 
+Je kunt zelf een .lrc-bestand kiezen.
+Blauw
+Uit Favorieten verwijderen
+Verwijderd uit Favorieten
+Aan Favorieten toevoegen
+Toegevoegd aan Favorieten
+Oudste eerst
+Teruggaan
+Bestand is leeg of onleesbaar
+Bestand kon niet worden gelezen
+Geen bestandskeuze-app gevonden
+kies dan een bestand om af te spelen. Bijv. smb://192.168.0.10/Movies/ 
+Map wordt opnieuw getoond: 
+Map bladeren
+Map bladeren (SMB/FTP)
+Map bladeren werkt voor SMB/FTP-adressen — voor een directe link tik op Afspelen
+Map lezen… (server moet aanstaan en op dezelfde wifi zitten)
+Map verborgen. Je kunt hem opnieuw tonen via Instellingen.
+Map — tik om te openen
+Map: 
+Frame
+Frame voor frame (tijdens pauze)
+Frame terug • Frame vooruit
+Uit (naadloos)
+of ftp://user:password@192.168.0.10/
+Bengaals
+Bengaals (bn)
+Externe ondertitels aan (
+Maken
+Paars
+Hoog
+regelingen enz.). Geen probleem voor persoonlijk gebruik op je eigen telefoon.
+Achtergrond
+Achtergrondaudio speelt
+Achtergrondaudio aan — geluid gaat door op Startscherm of scherm uit
+Achtergrondaudio aan — geluid gaat door op Startscherm, 
+Achtergrondaudio uit
+Bediening voor videoaudio die op achtergrond speelt
+Videomotor: 
+Video-info
+Foute pincode — probeer opnieuw
+ min, muziek stopt
+ min, stopt
+wordt verwijderd. Nummer-/videobestanden worden niet verwijderd.
+Hervatten waar je stopte (automatisch hervatten)
+Hervat waar je stopte (
+Toegevoegd: 
+Kleur wijzigen
+Lang indrukken snelheid: 
+ regels)
+Rood
+Verborgen mappen
+Laden…
+Artiest
+Artiest: 
+Alleen de telefoonmedia-info (naam/artiest) verandert, niet de tags in het bestand. 
+Laatst gebruikt tabblad
+Geen geldige link — moet beginnen met http://, https://, smb://, ftp:// of rtsp://
+Alle nummers
+Altijd liggend
+Altijd staand
+Groen
+Langste eerst
+Duur: 
+Geef een directe video- / nummer- / livestreamlink (MP4, MKV, MP3, HLS .m3u8).\n
+Direct afspelen
+Wit
+Recent eerst
+Jaar
+seconden
+Opgeslagen netwerklocaties (tik om af te spelen, lang indrukken om te verwijderen)
+Opgeslagen
+Normaal
+Normaal (1x)
+Geel
+— Opnieuw tonen
+— stel nu B in
+— geen crashlog.
+• Ingebouwde motor: Media3 ExoPlayer — telefoonhardware 
+decoder, vloeiend tot 4K; dit is de standaard, in Automatische modus 
+schakelt een probleem vanzelf naar de Power-motor.
+• Crashlog blijft alleen op deze telefoon — vanuit Instellingen kun je zelf 
+• JAudioTagger (nummer-tags bewerken) — GNU Lesser General 
+• Als een netwerklocatielink een wachtwoord bevat, blijft het in de app 
+• Foute SMB/FTP-gebruiker/wachtwoord, of server staat uit\n
+• Eigen code van VM Player maakt deel uit van deze app.\n\n
+• Staat de server/pc aan? Op dezelfde wifi?\n
+• Zijn gebruiker/wachtwoord correct? (smb://user:password@host/Share/)\n
+• Online link is fout, verlopen of geen directe medialink\n
+• Geen internetverbinding
+• Geen internetverbinding\n\n
+• Geen account nodig, geen gegevens worden ergens heen gestuurd.\n
+• De updatecontrole vraagt alleen aan GitHub of er een nieuwere versie bestaat; 
+het kan worden uitgeschakeld in Instellingen.\n
+• Muziek: eigen voorgronddienst — equalizer, songteksten, 
+• Bestand is beschadigd of onvolledige download\n
+• Is de map gedeeld?\n
+• Videocodec (bijv. sommige MKV- / AC3-DTS-audio) niet ondersteund op telefoon\n
+• Druk lang voor meer opties
+Voorinstelling: 
+Basversterking
+Snelheid: %.2fx
+Toonhoogte: %.2fx
+A-B
+Ondertitelvertraging: 
+Ondertitelstijl
+Ondertitelgrootte: 
+Beeldverhouding
+Slaaptimer
+Uitrekken
+A-B-herhaling: 
+A-B-herhaling: A=
+Bladwijzer
+VM Player 
+Vertraging: 
+Motor: Power (libVLC 
+Ingebouwde speler
+Motor
+Licentiemelding
+Privacy
+Thema
+Accentkleur
+Standaardsnelheid
+Crossfade
+Ondertiteltekstgrootte
+Cyaan
+Dubbel tikken om te zoeken
+Veeggevoeligheid
+Snelheidsboost bij lang indrukken
+Opnieuw tonen
+Afspeellijst
+Uiterlijk
+Aangepaste kleur
+Thema kiezen
+Taal kiezen
+Taal zoeken
+Kleuren
+Roden
+Oranjes
+Gelen
+Groenen
+Teals
+Blauwen
+Paarsen
+Rozen
+Bruinen
+Neutralen
+Hexkleur
+Toepassen
+Voorbeeld
+Middernacht
+AMOLED-zwart
+Neonring
+Oceaan
+Zonsondergang
+Bos
+Koninklijk paars
+Karmozijn
+Gouden
+Sakura-roze
+IJslicht
+Papierlicht
+Ongeldige hexkleur
+Tik op een kleur om toe te passen
+Je eigen kleur
+Tint
+Verzadiging
+Helderheid

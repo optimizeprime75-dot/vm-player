@@ -1,5 +1,16 @@
 # Changelog
 
+## v3.4 — 2026-12-27
+- Customization update: 44 languages (English, Bangla + 42 new,
+  searchable picker with native names, RTL for Arabic/Urdu/Persian/
+  Hebrew; translations are best-effort), 12 selectable UI themes
+  with preview cards (Midnight, AMOLED Black, Neon Ring, Ocean,
+  Sunset, Forest, Royal Purple, Crimson, Golden, Sakura Pink, Ice
+  Light, Paper Light; old Dark/Light/AMOLED choices migrate), and
+  120 accent colors in 10 groups plus a custom color picker
+  (HSV sliders + hex input). Accent is independent of theme; text
+  on the accent auto-switches black/white for readability.
+
 ## v3.3.1 — 2026-12-27
 - Hotfix: v3.3 crashed on every video start
   (NoClassDefFoundError: androidx/collection/CircularIntArray).

@@ -1,0 +1,646 @@
+Wideo
+Muzyka
+Sieć
+Ustawienia
+Szukaj wideo…
+Szukaj utworów lub wykonawców…
+Wszystkie
+Ulubione
+Kontynuuj
+Ostatnie
+Ostatnio dodane
+Najczęściej odtwarzane
+Foldery
+Playlisty
+Albumy
+Wykonawcy
+Gatunki
+Sortowanie
+Siatka
+Lista
+ wideo
+ utworów
+Nie znaleziono wideo.
+Nie znaleziono utworów.
+Odtwarzaj
+Wstrzymaj
+Poprzedni
+Następny
+Wstecz
+OK
+Anuluj
+Usuń
+Nowa playlista
+Kolejka
+Tekst utworu
+Korektor
+Minutnik snu
+Prędkość/Wysokość dźwięku
+Jasność
+Głośność
+Zablokuj
+Odblokuj
+Więcej
+Obróć ekran
+Obraz w obrazie
+Przesyłaj na telewizor
+Losowo
+Powtarzaj
+Napisy
+Linie napisów
+Szukaj dialogu…
+Wróć do bieżącej linii
+linii
+Nie znaleziono dialogu
+Silnik wideo
+Tryb wydajności 4K
+Automatyczny (wł. dla wideo 4K)
+Zawsze włączony
+Wyłączony
+Tunelowanie (4K, eksperymentalne)
+Płynniejsze 4K w niektórych telefonach; nie włączaj, jeśli pojawiają się problemy
+Dekoder sprzętowy
+Dekoder programowy
+Pominięte klatki
+Zbuforowano
+Wbudowany silnik (Media3 ExoPlayer, dekodowanie sprzętowe)
+To wideo nie odtworzyło się we wbudowanym odtwarzaczu, przełączono na silnik Power (VLC)
+Nie udało się zmienić silnika, pozostajemy w tym odtwarzaczu
+Najpierw wczytaj plik napisów
+Ścieżka dźwiękowa
+Dźwięk w tle
+Przewiń wstecz
+Przewiń do przodu
+Prędkość odtwarzania
+Odśwież
+Wklej
+Zapisz
+Przeglądaj foldery
+Znajdź DLNA
+Powtarzanie A-B
+Język
+Zgłoś problem
+Tryb bezpieczny: silnik Power ostatnio uległ awarii, więc używany jest wbudowany odtwarzacz. Power można ponownie włączyć w ustawieniach.
+Nic nie jest odtwarzane.\nWybierz utwór na karcie Muzyka.
+Ustaw okładkę albumu
+Okładka albumu
+Zmień obraz
+Ustaw obraz
+Usuń obraz
+Brak okładki albumu
+Obraz zmieni się dopiero po zapisaniu.
+Usunąć okładkę albumu?
+Obraz zostanie usunięty z pliku utworu podczas zapisywania.
+Zapisano okładkę albumu
+Usunięto okładkę albumu
+Nie zapisano obrazu, oryginalny plik bez zmian.
+Dla tego formatu nie można ustawić okładki albumu. Użyj utworu MP3, FLAC, M4A lub OGG.
+Ustawienie okładki albumu wymaga Androida 8 lub nowszego.
+Nie udało się odczytać tego obrazu, wybierz inny.
+Brak zmiany obrazu do zapisania.
+Odczytywanie okładki albumu…
+Zapisywanie okładki albumu…
+Odmówiono uprawnienia, obraz bez zmian.
+Brak uprawnienia do zapisu tego pliku, nie udało się zmienić obrazu.
+Weryfikacja obrazu nie powiodła się
+Powód: 
+Nie udało się odczytać znaczników: 
+Nie udało się otworzyć ekranu uprawnień
+Nie udało się zapisać pliku
+Pobierz
+Pobrane
+Pobieranie
+Rozpoczęto pobieranie
+Pobieranie zakończone
+Pobieranie nie powiodło się
+Pobieranie anulowane
+Oczekiwanie
+Ponów
+Kopiuj łącze
+Otwórz
+Dotknij, aby odtworzyć
+Pobieranie przez SMB nie jest jeszcze obsługiwane, odtwórz strumieniowo.
+Tej transmisji na żywo nie można pobrać, odtwórz strumieniowo.
+Tego łącza nie można pobrać. Podaj bezpośrednie łącze do pliku.
+Ten plik jest już pobierany
+Brak pobranych plików. Pobierz z folderu sieciowego lub łącza internetowego.
+Zapisano w folderze Pobrane
+Usunąć pobrany plik?
+Plik zostanie usunięty z tego telefonu.
+Usunięto pobrany plik
+Nie udało się usunąć pliku
+Plik nie jest już dostępny
+Postęp i wyniki pobierania
+Sprawdź aktualizacje
+Sprawdzaj aktualizacje automatycznie
+Raz dziennie, informuje tylko o nowej wersji
+Sprawdzanie aktualizacji…
+Masz już najnowszą wersję
+Dostępna aktualizacja
+Bieżąca wersja: 
+Nowa wersja: 
+Rozmiar: 
+Pobierz i zainstaluj
+Później
+Pobieranie aktualizacji…
+Weryfikowanie pobranego pliku…
+Brak połączenia z internetem. Sprawdź połączenie i spróbuj ponownie.
+Zbyt wiele sprawdzeń, spróbuj ponownie później.
+Nie udało się sprawdzić aktualizacji. Spróbuj ponownie.
+Nie znaleziono pliku aktualizacji.
+Pobieranie aktualizacji nie powiodło się. Spróbuj ponownie.
+Pobrany plik nie przeszedł weryfikacji, więc nie został zainstalowany. Spróbuj ponownie.
+Instalacja aktualizacji wymaga uprawnienia Androida. Zezwól na nie dla VM Player na następnym ekranie, wróć i spróbuj ponownie.
+Otwórz ustawienia
+Zainstaluj teraz
+Aktualizacja pobrana i gotowa do instalacji
+(silnik VLC) — dekodowanie programowe, 
+(w prywatnej pamięci aplikacji). Uważaj, przekazując telefon innej osobie.
+(widoczne także w innych odtwarzaczach). Pozostaw puste, aby wyczyścić to pole. 
+(wł.)
+(pozostało 
+pozostało 
+Klatka wstecz / Klatka do przodu
+v2.2 lub nowsza. Natywna biblioteka silnika Power 
+(normalna)
+, ustaw B
+Wybierz plik .lrc
+Ustawiono A — teraz ustaw B
+Ustawiono A: 
+Powtarzanie A-B (zapętlij fragment)
+Powtarzanie A-B wyłączone
+A-B włączone: 
+Wyłącz A-B
+Wyłącz A-B (teraz 
+AAudio (mniejsze opóźnienie w nowszych telefonach)
+Informacje i zgłaszanie problemu
+Dotknij Zezwól, jeśli Android zapyta o uprawnienie.
+Blokada aplikacji włączona
+Wyłącz blokadę aplikacji
+Blokada aplikacji wyłączona
+Blokada aplikacji jest włączona. Wprowadź kod PIN.
+Otwórz aplikację w: 
+Automatyczny (najpierw sprzętowy)
+Automatyczny (jak wideo)
+Automatyczny — najpierw wbudowany, w razie problemu Power (VLC) (najlepszy)
+B nie jest ustawione
+B musi być po A
+Kopia zapasowa i przywracanie
+Przywróć z kopii zapasowej
+Nie udało się zapisać kopii zapasowej
+Zapisano kopię zapasową
+Zakładka (zapamiętaj tę pozycję)
+Usuń zakładkę…
+Usunięto zakładkę
+Dodano zakładkę: 
+Odtwarzaj wbudowanym odtwarzaczem
+Wbudowany — lekki, systemowy odtwarzacz telefonu
+Wyczyść pamięć podręczną (
+Wyczyszczono pamięć podręczną
+Przesyłanie (wyślij na telewizor)
+Nie udało się rozpocząć wyszukiwania Cast: 
+Przesyłanie na: 
+Przesyłanie — gdzie odtwarzać?
+Dziennik awarii (tylko na tym telefonie)
+Zobacz dziennik awarii
+Wyślij dziennik awarii
+Wyślij dziennik awarii (sam wybierasz dokąd)
+Usuń dziennik awarii
+Usunięto dziennik awarii
+Przy włączonym płynnym przejściu utwory mieszają się zamiast odtwarzać bez przerw.
+Znajdź DLNA / sieć
+Nie udało się ustawić opóźnienia
+Przewijanie podwójnym dotknięciem: 
+Silnik nie jest jeszcze gotowy
+Korektor włączony
+Nie udało się odczytać folderu także przez FTP
+Wypełnienie (pokryj ekran)
+Wypełnienie — pokryj ekran (krawędzie mogą zostać przycięte)
+Dopasowanie (oryginalne proporcje)
+Dopasowanie — oryginalne proporcje
+Gesty (odtwarzacz wideo)
+Dekodowanie sprzętowe (mniejsze zużycie baterii)
+Historia i pamięć podręczna
+Wyślij historię
+Wyczyszczono historię
+Dostosuj ekran główny
+Prawie wszystkie formaty, w tym MKV/AVI/FLV/WMA/AC3/DTS, SMB/FTP/RTSP, Cast.\n
+Zapisz lokalizację sieciową
+Folder sieciowy
+OpenSL ES (lepszy w starszych telefonach)
+Błąd PASV: 
+Kod PIN musi mieć co najmniej 4 cyfry
+Włącz blokadę aplikacji kodem PIN
+Zmień kod PIN
+Ustaw kod PIN
+Bez uprawnienia nie można pokazać wideo i utworów na tym telefonie. Łącza internetowe nadal działają.
+Przyznaj uprawnienie
+Nawet bez uprawnienia możesz odtwarzać łącza na karcie Sieć poniżej.
+Obracaj wraz z telefonem
+Playlista jest pusta
+Odtwarzaj playlistę
+Usunąć playlistę?
+Usuń playlistę
+Dodaj do playlisty
+Dodano do playlisty
+Nazwa playlisty
+Nie udało się uruchomić silnika Power: 
+Uruchamianie silnika Power…
+Problem z silnikiem Power
+Silnik Power • Bez wymuszonych reklam • Działa bez sieci
+Silnik Power odtwarza MKV/AVI/FLV/WMA/AC3/DTS oraz łącza SMB/FTP/RTSP. 
+Silnik Power odtwarza także łącza SMB / FTP / RTSP, np.\n
+Nie udało się zrobić zrzutu ekranu w silniku Power
+Silnik Power nie mógł tego odtworzyć, próbujemy wbudowany odtwarzacz…
+Silnik Power nie uruchomił się, próbujemy wbudowany odtwarzacz…
+Nie znaleziono przez silnik Power — próbujemy bezpośredni FTP…
+Ten plik/łącze nie odtworzyło się także w silniku Power. Możliwe przyczyny:\n
+Power — wszystkie formaty/kodeki (silnik VLC)
+To ustawienie domyślne; w trybie automatycznym problem sam przełącza na silnik Power.\n
+Zmieniono ustawienie wstępne — otwórz okno ponownie, aby zobaczyć pasma
+Kolejka (dotknięcie — odtwarzaj, długie naciśnięcie — usuń)
+Kolejka jest pusta
+Dodaj na koniec kolejki
+Dodano do kolejki
+Przywrócono
+Wprowadź adres serwera SMB/FTP i dotknij Przeglądaj, aby przeglądać foldery i 
+Ekran zablokowany — dotknij Odblokuj, aby otworzyć
+Zrób zrzut ekranu
+Nie udało się zrobić zrzutu ekranu
+Brak wideo do zrzutu ekranu
+Nie udało się zapisać zrzutu ekranu
+Zapisano zrzut ekranu: 
+Kopia zapasowa ustawień + playlist + ulubionych (JSON)
+Przyznaj w ustawieniach
+Nie udało się udostępnić
+Udostępnij
+Najpierw największe
+Zmień rozmiar
+Minutnik snu (pozostało 
+Minutnik snu wyłączony
+Minutnik snu: zatrzymano muzykę
+Minutnik snu: zatrzymano wideo
+Dekodowanie programowe (wszystkie kodeki, większe zużycie baterii)
+Prędkość i wysokość dźwięku
+Wybierz prędkość
+Rozciągnięcie — wypełnij ekran
+Opóźnienie napisów (pokazuj wcześniej/później)
+Opóźnienie napisów (tekst wcześniej/później)
+Zmień opóźnienie napisów
+Rozmiar / kolor / pozycja napisów
+Pozycja napisów: 
+Napisy włączone
+Napisy włączone (
+Napisy włączone: 
+Wczytaj plik napisów (.srt/.ass/.ssa/.vtt)
+Napisy wyłączone
+Kolor napisów: 
+Rozmiar tekstu napisów: 
+Wyszukiwanie telewizorów / urządzeń Cast… (muszą być w tej samej sieci Wi-Fi)
+Zapisywanie znaczników…
+Nie zapisano znaczników, oryginalny plik bez zmian.\nPowód: 
+Zapisano znaczniki (wewnątrz pliku)
+Motyw / Kolor
+Numer ścieżki
+Wirtualizator (efekt dźwięku przestrzennego)
+Łącza do stron YouTube/Facebook nie zostaną odtworzone — potrzebne jest bezpośrednie łącze do pliku multimedialnego.
+VM Player odtwarza
+Dźwięk wideo VM Player
+Informacje o VM Player
+Informacje o VM Player (wersja, silnik, licencje)
+Zresetuj powiększenie (uszczypnij, aby powiększyć)
+\n(twoje pliki wideo/utworów nie są tu liczone)
+\nPliki aplikacji (ustawienia/playlisty/dziennik awarii): 
+\nPróbujemy wbudowany odtwarzacz…
+\n\nOstrzeżenie: jeśli łącze zawiera hasło, zostanie ono zapisane na tym telefonie 
+\nPowód: 
+\nFolder aplikacji zewnętrznej: 
+\nSpróbuj ponownie, jeśli chcesz tylko zmienić nazwę.
+\n• Czy serwer jest włączony i w tej samej sieci Wi-Fi?
+\n• Czy nazwa użytkownika/hasło są poprawne?
+Wklej łącze https://…
+Skopiowano łącze
+Usunąć łącze?
+Logowanie nie powiodło się: 
+można nim sterować z powiadomienia
+zapisano w prywatnej pamięci.
+ s (zmień)
+Serwer nie odpowiada
+opuści telefon tylko wtedy, gdy go udostępnisz.\n
+Weryfikacja znaczników nie powiodła się (
+v2.1 lub nowsza. Natywna biblioteka silnika Power 
+Nieznane
+Nieznany album
+Nieznany folder
+Nieznany wykonawca
+Dźwięk 
+Opóźnienie synchronizacji dźwięku
+Opóźnienie synchronizacji dźwięku (dźwięk wcześniej/później)
+Nie znaleziono ścieżki dźwiękowej
+Ścieżka dźwiękowa: 
+Zmieniono dźwięk: 
+Wybierz język dźwięku (podwójny dźwięk)
+Możesz przeglądać, wpisując smb://… na karcie Sieć.
+Odmówiono uprawnienia, znaczniki bez zmian
+Odmówiono uprawnienia, informacje bez zmian
+Spróbuj innego pliku lub poprawnego bezpośredniego łącza.
+Zmień pozycję (góra/dół)
+Brak częściowo obejrzanych wideo. Wideo zatrzymane w połowie pojawią się tutaj.
+Album
+Album: 
+Błękitny
+Najpierw ustaw A
+najpierw spełnij warunki LGPL (zachowaj informacje o licencji, udostępnij kod źródłowy biblioteki 
+Najpierw wprowadź adres serwera SMB/FTP, np. smb://192.168.0.10/Movies/
+Najpierw wprowadź łącze
+Najpierw odtwórz utwór
+Najpierw odtwórz utwór, potem otwórz korektor
+Najpierw wprowadź łącze powyżej
+Ostatnie łącza (dotknięcie — odtwarzaj, długie naciśnięcie — usuń)
+sprawdź, czy jest włączony, potem dotknij Odśwież. Jeśli znasz bezpośredni adres, 
+Przesunięcie poziome, aby przewijać
+VM Player potrzebuje uprawnienia do plików multimedialnych, aby pokazać wideo i utwory na twoim telefonie.\n\n
+Spróbuj ponownie
+Moja playlista
+Więcej opcji
+Więcej opcji — silnik Power
+Zrzut ekranu nie jest obsługiwany w tej wersji Androida
+Jeśli ta aplikacja kiedykolwiek stanie się publiczna (Play Store / publiczne pobieranie / sprzedaż), 
+Nie udało się przesłać na to urządzenie
+używane na podstawie tej licencji.\n
+Zapisz to łącze (lokalizacja sieciowa)
+To uprawnienie służy tylko do wyświetlenia listy wideo/utworów na twoim telefonie — żaden plik nie jest nigdzie wysyłany.
+Ta playlista jest pusta. Długim naciśnięciem dodaj element do playlisty.
+Usuń z tej playlisty
+Nie udało się wczytać tych napisów
+Nie udało się wczytać tego pliku napisów
+Nie udało się odtworzyć tej ścieżki dźwiękowej
+Nie znaleziono pliku .lrc o tej samej nazwie obok tego utworu.\n
+Nie znaleziono utworów w tym gatunku.
+Ten plik nie jest kopią zapasową VM Player
+Nie udało się odczytać tekstu utworu z tego pliku (podaj .lrc)
+Nie udało się odczytać napisów z tego pliku (podaj .srt/.ass/.ssa/.vtt)
+Ten plik/łącze nie odtwarza się na tym telefonie. Możliwe przyczyny:\n
+Nie udało się odtworzyć tego pliku (kodek może być nieobsługiwany)
+Nie udało się uruchomić PiP na tym telefonie
+Odtwarzanie na tym telefonie
+Odtwarzaj na tym telefonie
+Ukryj ten folder
+Ukryj ten folder (
+Nic nie znaleziono w tym folderze\n
+Nie znaleziono osobnej ścieżki dźwiękowej w tym wideo
+To wideo ma tylko jedną ścieżkę dźwiękową: 
+Następny utwór płynnie zaczyna się przed końcem bieżącego. 
+Jedna klatka wstecz
+Jedna klatka do przodu
+Wyszukiwanie DLNA/UPnP i udziałów sieciowych w tej sieci Wi-Fi…
+Tylko jedna ścieżka dźwiękowa: 
+Bieżący kod PIN
+Bieżący kod PIN jest błędny
+Ustaw A w bieżącej pozycji (
+Ustaw B w bieżącej pozycji (
+Zakładka w bieżącej pozycji (
+Nic jeszcze nie odtworzono.
+Nic jeszcze nie zapisano.
+Brak ulubionych. Długim naciśnięciem dodaj element do ulubionych.
+Teraz prawdziwe znaczniki wewnątrz pliku zmienią się 
+Nic przed tym
+Zostanie odtworzone jako następne
+Odtwarzaj jako następne
+Nic po tym
+Przesunięcie pionowe dla jasności / głośności
+Góra
+Niska (zmienia się powoli)
+Pomarańczowy
+Nic jeszcze nie znaleziono. Upewnij się, że telewizor/NAS/komputer jest włączony i w tej samej sieci Wi-Fi, 
+Którą zakładkę usunąć?
+Do której playlisty dodać?
+Nie znaleziono urządzenia telewizora/Cast — sprawdź, czy telewizor jest włączony i w tej samej sieci Wi-Fi
+Brak dziennika awarii — dobre wieści
+Brak playlist. Utwórz przyciskiem poniżej lub długim naciśnięciem elementu.
+Bez wymuszonych reklam • Działa bez sieci • Interfejs angielski / bengalski
+Nie podano adresu.
+Nie znaleziono gatunków. Jeśli pliki utworów mają informacje o gatunku, pojawią się tutaj.
+Brak ukrytych folderów. Długim naciśnięciem elementu ukryj jego folder.
+Brak
+Bardzo wysoka
+Nie udało się rozpocząć wyszukiwania: 
+Wyszukiwanie… poczekaj chwilę, wyniki pojawią się na liście.
+Sterowanie muzyką / dźwiękiem w tle
+Muzyka nadal gra z korektorem/tekstem jak wcześniej.
+Dotknij, aby odtworzyć muzykę
+Muzyka jest odtwarzana
+Muzyka gra w tle — nawet gdy aplikacja jest zamknięta lub ekran wyłączony.\nSteruj nią z powiadomienia / ekranu blokady.
+Muzyka — płynne przejście
+Odczytywanie znaczników utworu…
+Edytuj znaczniki utworu
+Nie udało się rozpocząć przeglądania: 
+Nie można usunąć odtwarzanego utworu
+Nie udało się odtworzyć
+Nie udało się odtworzyć: 
+Nie udało się rozpocząć odtwarzania: 
+Eksportuj historię odtwarzania (udostępnij JSON)
+Wyczyść historię odtwarzania
+Nie ma czego odtwarzać
+ wykonawców
+ albumów
+ elementów
+ elementów (FTP)
+ znaleziono…
+ playlist
+, ścieżek napisów: 
+\n
+Odznacz, aby ukryć sekcję.
+popraw i dotknij Odśwież.
+Domyślny język napisów: 
+Domyślna prędkość: 
+Domyślny język dźwięku: 
+Informacje
+Odczytywanie informacji…
+Zaktualizowano informacje
+Nie udało się edytować informacji (brak uprawnienia do tego pliku)
+Nie udało się edytować informacji: 
+z
+Dwa kody PIN nie są zgodne
+Gatunek
+Nowy kod PIN (co najmniej 4 cyfry)
+Wprowadź nowy kod PIN ponownie
+Nazwa (A-Z)
+Tytuł
+Nazwa (Z-A)
+Nazwa nie może być pusta
+Podaj nazwę, np. Domowy komputer / NAS
+Zmień nazwę
+Edytuj nazwę / informacje
+Edytuj nazwę / informacje (metadane)
+Nazwa: 
+Dół
+Użyj Góra/Dół, aby zmienić kolejność sekcji poniżej; 
+Możesz sam wybrać plik .lrc.
+Niebieski
+Usuń z ulubionych
+Usunięto z ulubionych
+Dodaj do ulubionych
+Dodano do ulubionych
+Najpierw najstarsze
+Wróć
+Plik jest pusty lub nieczytelny
+Nie udało się odczytać pliku
+Nie znaleziono aplikacji wyboru pliku
+potem wybierz plik do odtworzenia. Np. smb://192.168.0.10/Movies/ 
+Folder będzie ponownie pokazywany: 
+Przeglądaj folder
+Przeglądaj folder (SMB/FTP)
+Przeglądanie folderów działa dla adresów SMB/FTP — dla bezpośredniego łącza dotknij Odtwarzaj
+Odczytywanie folderu… (serwer musi być włączony i w tej samej sieci Wi-Fi)
+Ukryto folder. Możesz pokazać go ponownie w ustawieniach.
+Folder — dotknij, aby otworzyć
+Folder: 
+Klatka
+Klatka po klatce (podczas pauzy)
+Klatka wstecz • Klatka do przodu
+Wyłączone (bez przerw)
+lub ftp://user:password@192.168.0.10/
+Bengalski
+Bengalski (bn)
+Napisy zewnętrzne włączone (
+Utwórz
+Fioletowy
+Wysoka
+ustalenia itp.). Brak problemu przy użytku osobistym na własnym telefonie.
+Tło
+Dźwięk w tle jest odtwarzany
+Dźwięk w tle włączony — dźwięk trwa na ekranie głównym lub przy wyłączonym ekranie
+Dźwięk w tle włączony — dźwięk trwa na ekranie głównym, 
+Dźwięk w tle wyłączony
+Sterowanie dźwiękiem wideo odtwarzanego w tle
+Silnik wideo: 
+Informacje o wideo
+Błędny kod PIN — spróbuj ponownie
+ min, muzyka się zatrzyma
+ min, zatrzyma się
+zostanie usunięte. Pliki utworów/wideo nie zostaną usunięte.
+Wznawiaj od miejsca zatrzymania (automatyczne wznawianie)
+Wznowiono od miejsca zatrzymania (
+Dodano: 
+Zmień kolor
+Prędkość długiego naciśnięcia: 
+ linii)
+Czerwony
+Ukryte foldery
+Wczytywanie…
+Wykonawca
+Wykonawca: 
+Zmienią się tylko informacje multimedialne telefonu (nazwa/wykonawca), nie znaczniki wewnątrz pliku. 
+Ostatnio używana karta
+Nieprawidłowe łącze — musi zaczynać się od http://, https://, smb://, ftp:// lub rtsp://
+Wszystkie utwory
+Zawsze poziomo
+Zawsze pionowo
+Zielony
+Najpierw najdłuższe
+Czas trwania: 
+Podaj bezpośrednie łącze do wideo / utworu / transmisji na żywo (MP4, MKV, MP3, HLS .m3u8).\n
+Odtwarzaj bezpośrednio
+Biały
+Najpierw ostatnie
+Rok
+sekund
+Zapisane lokalizacje sieciowe (dotknięcie — odtwarzaj, długie naciśnięcie — usuń)
+Zapisano
+Normalna
+Normalna (1x)
+Żółty
+— Pokaż ponownie
+— teraz ustaw B
+— brak dziennika awarii.
+• Wbudowany silnik: Media3 ExoPlayer — sprzętowy 
+dekoder telefonu, płynnie do 4K; to ustawienie domyślne, w trybie automatycznym 
+problem sam przełącza na silnik Power.
+• Dziennik awarii pozostaje tylko na tym telefonie — w ustawieniach sam 
+• JAudioTagger (edycja znaczników utworów) — GNU Lesser General 
+• Jeśli łącze lokalizacji sieciowej zawiera hasło, pozostaje ono w aplikacji 
+• Błędna nazwa użytkownika/hasło SMB/FTP lub serwer jest wyłączony\n
+• Własny kod VM Player jest częścią tej aplikacji.\n\n
+• Czy serwer/komputer jest włączony? W tej samej sieci Wi-Fi?\n
+• Czy nazwa użytkownika/hasło są poprawne? (smb://user:password@host/Share/)\n
+• Łącze internetowe jest błędne, wygasłe lub nie jest bezpośrednim łączem multimedialnym\n
+• Brak połączenia z internetem
+• Brak połączenia z internetem\n\n
+• Konto nie jest potrzebne, żadne dane nie są nigdzie wysyłane.\n
+• Sprawdzanie aktualizacji tylko pyta GitHub, czy istnieje nowsza wersja; 
+można je wyłączyć w ustawieniach.\n
+• Muzyka: własna usługa pierwszoplanowa — korektor, tekst utworu, 
+• Plik jest uszkodzony lub pobrany niekompletnie\n
+• Czy folder jest udostępniony?\n
+• Kodek wideo (np. niektóre MKV / dźwięk AC3-DTS) nieobsługiwany na telefonie\n
+• Długie naciśnięcie — więcej opcji
+Ustawienie wstępne: 
+Wzmocnienie basów
+Prędkość: %.2fx
+Wysokość dźwięku: %.2fx
+A-B
+Opóźnienie napisów: 
+Styl napisów
+Rozmiar napisów: 
+Proporcje obrazu
+Minutnik snu
+Rozciągnięcie
+Powtarzanie A-B: 
+Powtarzanie A-B: A=
+Zakładka
+VM Player 
+Opóźnienie: 
+Silnik: Power (libVLC 
+Wbudowany odtwarzacz
+Silnik
+Informacja o licencji
+Prywatność
+Motyw
+Kolor akcentu
+Domyślna prędkość
+Płynne przejście
+Rozmiar tekstu napisów
+Turkusowy
+Przewijanie podwójnym dotknięciem
+Czułość przesunięcia
+Przyspieszenie długim naciśnięciem
+Pokaż ponownie
+Playlista
+Wygląd
+Kolor niestandardowy
+Wybierz motyw
+Wybierz język
+Szukaj języka
+Kolory
+Czerwienie
+Pomarańcze
+Żółcie
+Zielenie
+Turkusy
+Błękity
+Fiolety
+Róże
+Brązy
+Neutralne
+Kolor szesnastkowy
+Zastosuj
+Podgląd
+Północ
+Czerń AMOLED
+Neonowy pierścień
+Ocean
+Zachód słońca
+Las
+Królewska purpura
+Karmazynowy
+Złoty
+Różowa sakura
+Lodowy jasny
+Papierowy jasny
+Nieprawidłowy kolor szesnastkowy
+Dotknij koloru, aby go zastosować
+Twój własny kolor
+Odcień
+Nasycenie
+Jasność
