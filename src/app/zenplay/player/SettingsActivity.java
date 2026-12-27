@@ -422,6 +422,17 @@ public class SettingsActivity extends Activity {
         choiceRow(subs, R.drawable.ic_aspect, "Subtitle position",
                 new String[][]{{"bottom", Lang.tr("Bottom")}, {"top", Lang.tr("Top")}},
                 "subPos", "bottom");
+        divider(subs);
+        // v4.0.9: dragged subtitle position + reset.
+        LinearLayout subResetRow = rowBase(subs, R.drawable.ic_subtitles,
+                "Reset subtitle position",
+                "Long-press the subtitle for 3 seconds in the player to drag it anywhere");
+        subResetRow.setOnClickListener(v -> {
+            SubtitleDrag.reset(this);
+            android.widget.Toast.makeText(this,
+                    Lang.t("subtitle_reset_position"),
+                    android.widget.Toast.LENGTH_SHORT).show();
+        });
 
         // Gestures
         section("Gestures");

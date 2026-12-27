@@ -757,3 +757,9 @@ A formatação foi removida; só o texto é mostrado.
 Vídeo HEVC — a reproduzir com o descodificador incorporado
 Documentos
 Vídeo, música e documentos numa só aplicação
+Continue segurando para mover a legenda…
+Arraste a legenda para movê-la
+Redefinir posição da legenda
+O GitHub está limitando as verificações de atualização agora. Tente novamente em cerca de %d minutos ou abra a página de versões.
+Abrir página de versões
+Pressione e segure a legenda por 3 segundos no player para arrastá-la para qualquer lugar

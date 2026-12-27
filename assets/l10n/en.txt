@@ -757,3 +757,9 @@ Formatting was removed; only the text is shown.
 HEVC video — playing with the built-in decoder
 Documents
 Video, music and documents in one app
+Keep holding to move the subtitle…
+Drag the subtitle to move it
+Reset subtitle position
+GitHub is limiting update checks right now. Try again in about %d minutes, or open the releases page.
+Open releases page
+Long-press the subtitle for 3 seconds in the player to drag it anywhere

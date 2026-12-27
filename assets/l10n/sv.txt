@@ -757,3 +757,9 @@ Formateringen har tagits bort; bara texten visas.
 HEVC-video — spelas upp med den inbyggda avkodaren
 Dokument
 Video, musik och dokument i en app
+Fortsätt hålla för att flytta undertexten…
+Dra undertexten för att flytta den
+Återställ undertextens position
+GitHub begränsar uppdateringskontroller just nu. Försök igen om cirka %d minuter, eller öppna utgåvesidan.
+Öppna utgåvesidan
+Håll undertexten intryckt i 3 sekunder i spelaren för att dra den var som helst

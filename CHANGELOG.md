@@ -1,5 +1,20 @@
 # Changelog
 
+## v4.0.9 — 2026-12-27
+- Subtitle drag position: hold subtitle text 3 seconds
+  (progress border, early release cancels), drag anywhere,
+  release saves centre fraction per orientation; re-grab
+  in drag mode, tap-outside/Back exits, Reset in subtitle
+  panel + Settings. Both engines, no subtitle background,
+  exact size kept.
+- Update check: cache last good release, manual check
+  bypasses cache but respects GitHub rate-limit reset,
+  retry-minutes message + Open releases page fallback,
+  cached newer release still offered.
+- 6 new strings, 44 languages. Logic tests 12/12.
+  Compile x2, dex 0 missing (8950 types). APK 50,926,847
+  bytes, SHA-256 a2061b62ea8e5cf01a39e443fd216805b587fcde781687a464982b2843e7fa06.
+
 ## v4.0.8 — 2026-12-27
 - Subtitle background fully removed (user repeated:
   still saw one). Own overlay in both engines + Settings

@@ -757,3 +757,9 @@ Inalis ang formatting; teksto lang ang ipinapakita.
 HEVC video — pinapatugtog gamit ang built-in na decoder
 Mga Dokumento
 Video, musika at mga dokumento sa isang app
+Patuloy na hawakan para ilipat ang subtitle…
+I-drag ang subtitle para ilipat ito
+I-reset ang posisyon ng subtitle
+Nililimitahan ng GitHub ang mga update check ngayon. Subukan ulit sa loob ng mga %d minuto, o buksan ang releases page.
+Buksan ang releases page
+Pindutin nang matagal ang subtitle nang 3 segundo sa player para i-drag ito kahit saan

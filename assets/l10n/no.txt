@@ -757,3 +757,9 @@ Formatering er fjernet; bare teksten vises.
 HEVC-video — spilles av med den innebygde dekoderen
 Dokumenter
 Video, musikk og dokumenter i én app
+Hold inne for å flytte underteksten…
+Dra underteksten for å flytte den
+Tilbakestill undertekstposisjon
+GitHub begrenser oppdateringssjekker akkurat nå. Prøv igjen om cirka %d minutter, eller åpne utgivelsessiden.
+Åpne utgivelsessiden
+Trykk lenge på underteksten i 3 sekunder i spilleren for å dra den hvor som helst

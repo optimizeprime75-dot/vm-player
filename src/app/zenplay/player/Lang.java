@@ -286,6 +286,12 @@ public class Lang {
         put("update_verifying", "ডাউনলোড যাচাই করা হচ্ছে…", "Verifying the download…");
         put("update_no_internet", "ইন্টারনেট পাওয়া যাচ্ছে না। সংযোগ দেখে আবার চেষ্টা করুন।", "No internet connection. Check your connection and try again.");
         put("update_rate_limited", "অনেকবার চেক করা হয়েছে, কিছুক্ষণ পরে আবার চেষ্টা করুন।", "Too many checks for now, please try again later.");
+        // v4.0.9: subtitle drag + update rate-limit clarity.
+        put("subtitle_hold_to_move", "সাবটাইটেল সরাতে চেপে ধরে রাখুন…", "Keep holding to move the subtitle…");
+        put("subtitle_drag_move", "সাবটাইটেল টেনে সরান", "Drag the subtitle to move it");
+        put("subtitle_reset_position", "সাবটাইটেলের অবস্থান আগের মতো করুন", "Reset subtitle position");
+        put("update_rate_retry", "GitHub এখন আপডেট চেক সীমিত করেছে। প্রায় %d মিনিট পরে আবার চেষ্টা করুন, অথবা releases পেজ খুলুন।", "GitHub is limiting update checks right now. Try again in about %d minutes, or open the releases page.");
+        put("open_releases_page", "Releases পেজ খুলুন", "Open releases page");
         put("update_check_failed", "আপডেট চেক করা গেল না। আবার চেষ্টা করুন।", "Could not check for updates. Please try again.");
         put("update_no_apk", "নতুন সংস্করণের ফাইল পাওয়া গেল না।", "The update file was not found.");
         put("update_download_failed", "আপডেট ডাউনলোড হয়নি। আবার চেষ্টা করুন।", "The update download failed. Please try again.");

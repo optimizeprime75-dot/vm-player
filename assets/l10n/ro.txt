@@ -757,3 +757,9 @@ Formatarea a fost eliminată; este afișat doar textul.
 Video HEVC — redare cu decodorul încorporat
 Documente
 Video, muzică și documente într-o singură aplicație
+Țineți apăsat pentru a muta subtitrarea…
+Trageți subtitrarea pentru a o muta
+Resetați poziția subtitrării
+GitHub limitează acum verificările de actualizare. Încercați din nou în aproximativ %d minute sau deschideți pagina de lansări.
+Deschideți pagina de lansări
+Țineți apăsată subtitrarea 3 secunde în player pentru a o trage oriunde

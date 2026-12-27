@@ -757,3 +757,9 @@ Formatowanie zostało usunięte; pokazany jest tylko tekst.
 Wideo HEVC — odtwarzanie wbudowanym dekoderem
 Dokumenty
 Wideo, muzyka i dokumenty w jednej aplikacji
+Przytrzymaj, aby przenieść napisy…
+Przeciągnij napisy, aby je przenieść
+Resetuj położenie napisów
+GitHub ogranicza teraz sprawdzanie aktualizacji. Spróbuj ponownie za około %d minut lub otwórz stronę wydań.
+Otwórz stronę wydań
+Przytrzymaj napisy przez 3 sekundy w odtwarzaczu, aby przeciągnąć je w dowolne miejsce

@@ -84,6 +84,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
 
     private FrameLayout controls;
     private TextView titleView, curTime, totalTime, subtitleView, gestureLabel;
+    private SubtitleDrag subtitleDrag; // v4.0.9
     private SideIndicator brightBar, volumeBar;
     private SeekSideIndicator seekIndicator;
     // v3.2: Built-in is the default engine; Auto switches to Power
@@ -379,6 +380,16 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         root.addView(subtitleView, new FrameLayout.LayoutParams(-2, -2,
                 Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL));
         applySubtitleStyle();
+        // v4.0.9: hold subtitle 3s, then drag it anywhere.
+        subtitleDrag = new SubtitleDrag(this, subtitleView,
+                this::showGestureLabel,
+                () -> {
+                    if (!locked) {
+                        setControlsVisible(!controlsVisible);
+                        if (controlsVisible) scheduleHide();
+                    }
+                },
+                () -> locked);
 
         View gestureView = new View(this);
         gestureView.setOnTouchListener(new GestureTouch());
@@ -1193,6 +1204,13 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
     }
 
     // ---------- Controls / lock / PiP ----------
+    @Override
+    public void onBackPressed() {
+        // v4.0.9: Back exits subtitle drag mode first.
+        if (subtitleDrag != null && subtitleDrag.handleBack()) return;
+        super.onBackPressed();
+    }
+
     private void setControlsVisible(boolean visible) {
         controlsVisible = visible;
         controls.setVisibility(visible && !locked ? View.VISIBLE : View.GONE);
@@ -2103,6 +2121,11 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         } else {
             subtitleView.setText(t);
             if (!isInPip()) subtitleView.setVisibility(View.VISIBLE);
+            // v4.0.9: keep dragged centre when cue width changes.
+            if (subtitleDrag == null || !subtitleDrag.isDragMode()) {
+                subtitleView.post(
+                        () -> SubtitleDrag.applyPosition(subtitleView));
+            }
         }
     }
 
@@ -2123,6 +2146,9 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         else if ("green".equals(color)) c = Color.parseColor("#7CFC00");
         else if ("cyan".equals(color)) c = Color.CYAN;
         subtitleView.setTextColor(c);
+        // v4.0.9: dragged position wins over top/bottom.
+        if ((subtitleDrag == null || !subtitleDrag.isDragMode())
+                && SubtitleDrag.applyPosition(subtitleView)) return;
         boolean top = "top".equals(p.getString("subPos", "bottom"));
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-2, -2,
                 (top ? Gravity.TOP : Gravity.BOTTOM) | Gravity.CENTER_HORIZONTAL);
@@ -2153,7 +2179,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
 
     private void showSubStyleDialog() {
         final SharedPreferences p = getSharedPreferences("settings", MODE_PRIVATE);
-        String[] labels = {Lang.tr("Size বদলান"), Lang.tr("রঙ বদলান"), Lang.tr("অবস্থান বদলান (ওপরে/নিচে)")};
+        String[] labels = {Lang.tr("Size বদলান"), Lang.tr("রঙ বদলান"), Lang.tr("অবস্থান বদলান (ওপরে/নিচে)"), Lang.t("subtitle_reset_position")};
         Ui.showSideChoice(this, Lang.tr("Subtitle style"), R.drawable.ic_subtitles,
                         labels, -1, which -> {
                     if (which == 0) {
@@ -2194,6 +2220,12 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                         String next = colors[(idx + 1) % colors.length];
                         p.edit().putString("subColor", next).apply();
                         Toast.makeText(this, Lang.tr("Subtitle রঙ: ") + next, Toast.LENGTH_SHORT).show();
+                    } else if (which == 3) {
+                        // v4.0.9: clear dragged position.
+                        SubtitleDrag.reset(this);
+                        Toast.makeText(this,
+                                Lang.t("subtitle_reset_position"),
+                                Toast.LENGTH_SHORT).show();
                     } else {
                         String cur = p.getString("subPos", "bottom");
                         String next = "bottom".equals(cur) ? "top" : "bottom";
@@ -2728,6 +2760,11 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         @Override
         public boolean onTouch(View v, MotionEvent e) {
             if (locked) return true;
+            // v4.0.9: touches starting on the subtitle text
+            // belong to hold-to-drag, not the other gestures.
+            if (subtitleDrag != null && subtitleDrag.handleTouch(e)) {
+                return true;
+            }
             scaleDetector.onTouchEvent(e);
             if (e.getPointerCount() > 1) return true;
             detector.onTouchEvent(e);

@@ -757,3 +757,9 @@ Se eliminó el formato; solo se muestra el texto.
 Vídeo HEVC — reproduciendo con el decodificador integrado
 Documentos
 Vídeo, música y documentos en una sola app
+Sigue manteniendo para mover el subtítulo…
+Arrastra el subtítulo para moverlo
+Restablecer posición del subtítulo
+GitHub está limitando las comprobaciones de actualización ahora. Inténtalo de nuevo en unos %d minutos o abre la página de versiones.
+Abrir página de versiones
+Mantén presionado el subtítulo durante 3 segundos en el reproductor para arrastrarlo a cualquier lugar

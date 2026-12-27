@@ -757,3 +757,9 @@ A formázás eltávolítva; csak a szöveg jelenik meg.
 HEVC-videó — lejátszás a beépített dekóderrel
 Dokumentumok
 Videó, zene és dokumentumok egy alkalmazásban
+Tartsa nyomva a felirat mozgatásához…
+Húzza a feliratot a mozgatáshoz
+Felirat helyzetének visszaállítása
+A GitHub jelenleg korlátozza a frissítés-ellenőrzést. Próbálja újra körülbelül %d perc múlva, vagy nyissa meg a kiadások oldalát.
+Kiadások oldal megnyitása
+Tartsa nyomva a feliratot 3 másodpercig a lejátszóban, hogy bárhová húzhassa

@@ -757,3 +757,9 @@ Pemformatan dialih keluar; hanya teks ditunjukkan.
 Video HEVC — dimainkan dengan penyahkod terbina dalam
 Dokumen
 Video, muzik dan dokumen dalam satu aplikasi
+Terus tekan untuk mengalihkan sari kata…
+Seret sari kata untuk mengalihkannya
+Tetapkan semula kedudukan sari kata
+GitHub sedang mengehadkan semakan kemas kini sekarang. Cuba lagi dalam kira-kira %d minit, atau buka halaman keluaran.
+Buka halaman keluaran
+Tekan lama sari kata selama 3 saat dalam pemain untuk menyeretnya ke mana-mana

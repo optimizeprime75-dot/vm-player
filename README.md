@@ -6,9 +6,25 @@ links/streams — in a single app, with no forced ads and no tracking.
 একটাই app-এ ফোনের ভিডিও, গান আর অনলাইন link/stream চালানোর player।
 কোনো জোর করে বিজ্ঞাপন নেই, কোনো tracking নেই, offline-friendly।
 
-**Latest release: v4.0.8** (versionCode 33) · Android 7.0 (API 24) or newer ·
+**Latest release: v4.0.9** (versionCode 34) · Android 7.0 (API 24) or newer ·
 APK size ~49 MB · SHA-256 of `VMPlayer.apk`:
-`59f8110eed80597dfb9e791aa715e4eda4ac8b4090d7a345e6325f51e576c759`
+`a2061b62ea8e5cf01a39e443fd216805b587fcde781687a464982b2843e7fa06`
+
+## What's new in v4.0.9
+
+- Drag the subtitle anywhere: press and hold the subtitle
+  text for 3 seconds in the player (progress border,
+  release early to cancel), then drag it to any position.
+  Release saves it — kept after restart and engine switch,
+  separately for portrait and landscape. Tap outside or
+  Back leaves drag mode; Reset subtitle position in the
+  subtitle panel or Settings restores the default. Both
+  engines, no background behind subtitles, exact size.
+- Update check clarity: last good GitHub answer cached,
+  manual checks try fresh but respect GitHub's rate
+  limit, with retry-minutes message and an Open releases
+  page fallback instead of a dead-end error.
+- APK size 50,926,847 bytes, SHA-256 a2061b62ea8e5cf01a39e443fd216805b587fcde781687a464982b2843e7fa06.
 
 ## What's new in v4.0.8
 

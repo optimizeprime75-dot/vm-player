@@ -757,3 +757,9 @@ Tệp này trống.
 Video HEVC — đang phát bằng bộ giải mã tích hợp
 Tài liệu
 Video, nhạc và tài liệu trong một ứng dụng
+Tiếp tục giữ để di chuyển phụ đề…
+Kéo phụ đề để di chuyển
+Đặt lại vị trí phụ đề
+GitHub đang giới hạn kiểm tra cập nhật lúc này. Thử lại sau khoảng %d phút, hoặc mở trang phát hành.
+Mở trang phát hành
+Nhấn giữ phụ đề 3 giây trong trình phát để kéo đến bất cứ đâu

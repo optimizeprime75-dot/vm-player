@@ -757,3 +757,9 @@ Pemformatan dihapus; hanya teks yang ditampilkan.
 Video HEVC — diputar dengan dekoder bawaan
 Dokumen
 Video, musik, dan dokumen dalam satu aplikasi
+Terus tahan untuk memindahkan subtitle…
+Seret subtitle untuk memindahkannya
+Atur ulang posisi subtitle
+GitHub sedang membatasi pemeriksaan pembaruan. Coba lagi dalam sekitar %d menit, atau buka halaman rilis.
+Buka halaman rilis
+Tekan lama subtitle selama 3 detik di pemutar untuk menyeretnya ke mana saja

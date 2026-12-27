@@ -47,13 +47,22 @@ public final class UpdateManager {
     private static final String KEY_AUTO = "autoUpdateCheck";
     private static final String KEY_LAST_CHECK = "lastUpdateCheck";
     private static final String KEY_NOTIFIED = "updateNotifiedVersion";
+    // v4.0.9: cache last good answer + GitHub rate-limit reset,
+    // so repeated checks do not burn the unauthenticated quota
+    // (60/hour/IP) and the user sees when to retry.
+    private static final String KEY_CACHE_JSON = "updateCacheJson";
+    private static final String KEY_CACHE_AT = "updateCacheAt";
+    private static final String KEY_RATE_RESET = "updateRateResetAt";
+    public static final String RELEASES_URL =
+            "https://github.com/optimizeprime75-dot/vm-player/releases";
     private static final long AUTO_INTERVAL_MS = 24L * 60 * 60 * 1000;
 
     private static final Handler UI = new Handler(Looper.getMainLooper());
     private static final AtomicBoolean BUSY = new AtomicBoolean(false);
 
     private interface Callback {
-        void onResult(UpdateCore.Release release, String errorKey);
+        void onResult(UpdateCore.Release release, String errorKey,
+                      long retryAtMs);
     }
 
     // ---------- Entry points ----------
@@ -66,12 +75,22 @@ public final class UpdateManager {
                 .setView(progressBox(act, Lang.t("checking_updates"), -1))
                 .setCancelable(true)
                 .show();
-        fetch(act, (release, errorKey) -> {
+        fetch(act, true, (release, errorKey, retryAtMs) -> {
             BUSY.set(false);
             if (act.isFinishing() || act.isDestroyed()) return;
             checking.dismiss();
             if (errorKey != null) {
-                errorDialog(act, errorKey, () -> checkManually(act));
+                // Rate-limited but a cached newer release exists:
+                // still offer it instead of a dead end.
+                String cur = CrashLog.versionName(act);
+                if ("update_rate_limited".equals(errorKey)
+                        && release != null && !release.draft
+                        && UpdateCore.isNewer(release.version, cur)) {
+                    showUpdateDialog(act, release, false);
+                    return;
+                }
+                errorDialog(act, errorKey, retryAtMs,
+                        () -> checkManually(act));
                 return;
             }
             String current = CrashLog.versionName(act);
@@ -101,7 +120,7 @@ public final class UpdateManager {
         if (now - p.getLong(KEY_LAST_CHECK, 0) < AUTO_INTERVAL_MS) return;
         if (!BUSY.compareAndSet(false, true)) return;
         p.edit().putLong(KEY_LAST_CHECK, now).apply();
-        fetch(act, (release, errorKey) -> {
+        fetch(act, false, (release, errorKey, retryAtMs) -> {
             BUSY.set(false);
             if (errorKey != null || release == null || release.draft) return;
             if (act.isFinishing() || act.isDestroyed()) return;
@@ -117,9 +136,35 @@ public final class UpdateManager {
 
     // ---------- Network ----------
 
-    private static void fetch(final Activity act, final Callback cb) {
+    /**
+     * Manual checks bypass the cache (fresh answer) but still
+     * respect a known GitHub rate-limit reset: no network call
+     * is made until then, the cached release is used instead.
+     * Automatic checks may reuse a cache younger than a day.
+     */
+    private static void fetch(final Activity act, final boolean manual,
+                              final Callback cb) {
+        final SharedPreferences prefs = act.getSharedPreferences(
+                PREFS, Context.MODE_PRIVATE);
+        long now = System.currentTimeMillis();
+        long rateReset = prefs.getLong(KEY_RATE_RESET, 0);
+        String cachedJson = prefs.getString(KEY_CACHE_JSON, "");
+        UpdateCore.Release cached = cachedJson.isEmpty() ? null
+                : UpdateCore.parseRelease(cachedJson);
+        if (rateReset > now) {
+            UI.post(() -> cb.onResult(cached,
+                    "update_rate_limited", rateReset));
+            return;
+        }
+        if (!manual && cached != null
+                && now - prefs.getLong(KEY_CACHE_AT, 0)
+                        < AUTO_INTERVAL_MS) {
+            UI.post(() -> cb.onResult(cached, null, 0));
+            return;
+        }
         new Thread(() -> {
             String errorKey = null;
+            long retryAt = 0;
             UpdateCore.Release release = null;
             HttpURLConnection conn = null;
             try {
@@ -132,6 +177,10 @@ public final class UpdateManager {
                 int code = conn.getResponseCode();
                 if (code == 403 || code == 429) {
                     errorKey = "update_rate_limited";
+                    retryAt = rateResetFrom(conn);
+                    prefs.edit().putLong(KEY_RATE_RESET, retryAt)
+                            .apply();
+                    release = cached; // may still offer update
                 } else if (code != 200) {
                     errorKey = "update_check_failed";
                 } else {
@@ -143,7 +192,16 @@ public final class UpdateManager {
                         while ((n = r.read(buf)) > 0) b.append(buf, 0, n);
                     }
                     release = UpdateCore.parseRelease(b.toString());
-                    if (release == null) errorKey = "update_check_failed";
+                    if (release == null) {
+                        errorKey = "update_check_failed";
+                    } else {
+                        prefs.edit()
+                                .putString(KEY_CACHE_JSON, b.toString())
+                                .putLong(KEY_CACHE_AT,
+                                        System.currentTimeMillis())
+                                .remove(KEY_RATE_RESET)
+                                .apply();
+                    }
                 }
             } catch (java.net.UnknownHostException | java.net.ConnectException
                      | java.net.SocketTimeoutException e) {
@@ -155,8 +213,28 @@ public final class UpdateManager {
             }
             final UpdateCore.Release fr = release;
             final String fe = errorKey;
-            UI.post(() -> cb.onResult(fr, fe));
+            final long frt = retryAt;
+            UI.post(() -> cb.onResult(fr, fe, frt));
         }, "vm-update-check").start();
+    }
+
+    /** When GitHub will accept checks again (epoch ms). */
+    private static long rateResetFrom(HttpURLConnection conn) {
+        long now = System.currentTimeMillis();
+        try {
+            String retryAfter = conn.getHeaderField("Retry-After");
+            if (retryAfter != null && !retryAfter.trim().isEmpty()) {
+                return now + Long.parseLong(retryAfter.trim()) * 1000L;
+            }
+        } catch (Exception ignored) {}
+        try {
+            String reset = conn.getHeaderField("X-RateLimit-Reset");
+            if (reset != null && !reset.trim().isEmpty()) {
+                long at = Long.parseLong(reset.trim()) * 1000L;
+                if (at > now) return at;
+            }
+        } catch (Exception ignored) {}
+        return now + 15L * 60 * 1000; // sensible default
     }
 
     // ---------- Dialogs ----------
@@ -183,13 +261,45 @@ public final class UpdateManager {
         return box;
     }
 
-    private static void errorDialog(Activity act, String errorKey, Runnable retry) {
-        Ui.dialog(act)
+    private static void errorDialog(Activity act, String errorKey,
+                                    Runnable retry) {
+        errorDialog(act, errorKey, 0, retry);
+    }
+
+    private static void errorDialog(Activity act, String errorKey,
+                                    long retryAtMs, Runnable retry) {
+        String message;
+        boolean rateLimited = "update_rate_limited".equals(errorKey);
+        if (rateLimited && retryAtMs > System.currentTimeMillis()) {
+            long mins = Math.max(1, Math.round(
+                    (retryAtMs - System.currentTimeMillis())
+                            / 60000.0));
+            message = String.format(java.util.Locale.US,
+                    Lang.t("update_rate_retry"), mins);
+        } else {
+            message = Lang.t(errorKey);
+        }
+        Ui.DialogBuilder b = Ui.dialog(act)
                 .setTitle(Lang.t("check_updates"))
-                .setMessage(Lang.t(errorKey))
+                .setMessage(message)
                 .setPositiveButton(Lang.t("retry"), (d, w) -> retry.run())
-                .setNegativeButton(Lang.t("cancel"), null)
-                .show();
+                .setNegativeButton(Lang.t("cancel"), null);
+        if (rateLimited) {
+            // Fallback that always works: the releases web page.
+            b.setNeutralButton(Lang.t("open_releases_page"),
+                    (d, w) -> {
+                        try {
+                            act.startActivity(new Intent(
+                                    Intent.ACTION_VIEW,
+                                    Uri.parse(RELEASES_URL)));
+                        } catch (Exception e) {
+                            Toast.makeText(act,
+                                    Lang.t("update_check_failed"),
+                                    Toast.LENGTH_SHORT).show();
+                        }
+                    });
+        }
+        b.show();
     }
 
     private static void showUpdateDialog(final Activity act,

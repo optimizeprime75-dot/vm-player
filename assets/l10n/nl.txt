@@ -757,3 +757,9 @@ Opmaak is verwijderd; alleen de tekst wordt getoond.
 HEVC-video — wordt afgespeeld met de ingebouwde decoder
 Documenten
 Video, muziek en documenten in één app
+Blijf vasthouden om de ondertitel te verplaatsen…
+Sleep de ondertitel om hem te verplaatsen
+Ondertitelpositie resetten
+GitHub beperkt updatecontroles nu. Probeer het over ongeveer %d minuten opnieuw, of open de releasepagina.
+Releasepagina openen
+Houd de ondertitel 3 seconden ingedrukt in de speler om hem overal naartoe te slepen

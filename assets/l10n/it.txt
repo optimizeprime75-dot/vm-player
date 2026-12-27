@@ -757,3 +757,9 @@ La formattazione è stata rimossa; viene mostrato solo il testo.
 Video HEVC — riproduzione con il decoder integrato
 Documenti
 Video, musica e documenti in un'unica app
+Continua a tenere premuto per spostare il sottotitolo…
+Trascina il sottotitolo per spostarlo
+Ripristina posizione sottotitolo
+GitHub sta limitando i controlli degli aggiornamenti. Riprova tra circa %d minuti o apri la pagina delle versioni.
+Apri pagina delle versioni
+Tieni premuto il sottotitolo per 3 secondi nel lettore per trascinarlo ovunque

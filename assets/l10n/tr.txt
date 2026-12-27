@@ -757,3 +757,9 @@ Biçimlendirme kaldırıldı; yalnızca metin gösteriliyor.
 HEVC video — yerleşik kod çözücüyle oynatılıyor
 Belgeler
 Tek uygulamada video, müzik ve belgeler
+Altyazıyı taşımak için basılı tutmaya devam edin…
+Altyazıyı sürükleyerek taşıyın
+Altyazı konumunu sıfırla
+GitHub şu anda güncelleme kontrollerini sınırlıyor. Yaklaşık %d dakika sonra tekrar deneyin veya sürümler sayfasını açın.
+Sürümler sayfasını aç
+Oynatıcıda altyazıyı 3 saniye basılı tutarak istediğiniz yere sürükleyin

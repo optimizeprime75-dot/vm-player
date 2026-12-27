@@ -122,6 +122,7 @@ public class PowerPlayerActivity extends Activity {
     // VLC spu is switched off, and the same pill TextView as
     // Built-in draws cues at the exact sp size, live.
     private TextView subtitleView;
+    private SubtitleDrag subtitleDrag; // v4.0.9
     private boolean overlayActive = false;
     private int overlayOrdinal = -1;
     private int overlaySpuId = -1;
@@ -1012,6 +1013,11 @@ public class PowerPlayerActivity extends Activity {
         } else {
             subtitleView.setText(t);
             if (!isInPip()) subtitleView.setVisibility(View.VISIBLE);
+            // v4.0.9: keep dragged centre when cue width changes.
+            if (subtitleDrag == null || !subtitleDrag.isDragMode()) {
+                subtitleView.post(
+                        () -> SubtitleDrag.applyPosition(subtitleView));
+            }
         }
     }
 
@@ -1030,6 +1036,9 @@ public class PowerPlayerActivity extends Activity {
         else if ("green".equals(color)) c = Color.parseColor("#7CFC00");
         else if ("cyan".equals(color)) c = Color.CYAN;
         subtitleView.setTextColor(c);
+        // v4.0.9: dragged position wins over top/bottom.
+        if ((subtitleDrag == null || !subtitleDrag.isDragMode())
+                && SubtitleDrag.applyPosition(subtitleView)) return;
         boolean top = "top".equals(p.getString("subPos", "bottom"));
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-2, -2,
                 (top ? Gravity.TOP : Gravity.BOTTOM)
@@ -1479,6 +1488,16 @@ public class PowerPlayerActivity extends Activity {
         root.addView(subtitleView, new FrameLayout.LayoutParams(-2, -2,
                 Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL));
         applySubtitleStyle();
+        // v4.0.9: hold subtitle 3s, then drag it anywhere.
+        subtitleDrag = new SubtitleDrag(this, subtitleView,
+                this::showGestureLabel,
+                () -> {
+                    if (!locked) {
+                        setControlsVisible(!controlsVisible);
+                        if (controlsVisible) scheduleHide();
+                    }
+                },
+                () -> locked);
 
         buffering = new ProgressBar(this);
         buffering.setVisibility(View.GONE);
@@ -1919,11 +1938,13 @@ public class PowerPlayerActivity extends Activity {
                 + (cues.isEmpty() ? "" : " (" + cues.size() + ")"));
         labels.add(Lang.tr("Subtitle delay বদলান"));
         labels.add(Lang.tr("Subtitle size/রঙ/অবস্থান"));
+        labels.add(Lang.t("subtitle_reset_position"));
         final MediaPlayer.TrackDescription[] ftracks = tracks;
-        final int fileIdx = labels.size() - 4;
-        final int linesIdx = labels.size() - 3;
-        final int delayIdx = labels.size() - 2;
-        final int sizeIdx = labels.size() - 1;
+        final int fileIdx = labels.size() - 5;
+        final int linesIdx = labels.size() - 4;
+        final int delayIdx = labels.size() - 3;
+        final int sizeIdx = labels.size() - 2;
+        final int resetIdx = labels.size() - 1;
         int checkedSub = -1;
         if (subOffChosen) checkedSub = 0;
         else if (overlayActive && externalSubUri == null
@@ -1953,6 +1974,13 @@ public class PowerPlayerActivity extends Activity {
                         showDelayDialog(false);
                     } else if (which == sizeIdx) {
                         showSubSizeChoice();
+                    } else if (which == resetIdx) {
+                        // v4.0.9: clear dragged position.
+                        SubtitleDrag.reset(this);
+                        applySubtitleStyle();
+                        Toast.makeText(this,
+                                Lang.t("subtitle_reset_position"),
+                                Toast.LENGTH_SHORT).show();
                     } else if (ids.get(which) < 0) {
                         selectSubtitleOff();
                         TrackChoice.Saved off = new TrackChoice.Saved();
@@ -2625,6 +2653,13 @@ public class PowerPlayerActivity extends Activity {
     }
 
     // ---------- Controls / lock / PiP ----------
+    @Override
+    public void onBackPressed() {
+        // v4.0.9: Back exits subtitle drag mode first.
+        if (subtitleDrag != null && subtitleDrag.handleBack()) return;
+        super.onBackPressed();
+    }
+
     private void setControlsVisible(boolean visible) {
         controlsVisible = visible;
         controls.setVisibility(visible && !locked ? View.VISIBLE : View.GONE);
@@ -2973,6 +3008,11 @@ public class PowerPlayerActivity extends Activity {
         @Override
         public boolean onTouch(View v, MotionEvent e) {
             if (locked) return true;
+            // v4.0.9: touches starting on the subtitle text
+            // belong to hold-to-drag, not the other gestures.
+            if (subtitleDrag != null && subtitleDrag.handleTouch(e)) {
+                return true;
+            }
             scaleDetector.onTouchEvent(e);
             if (e.getPointerCount() > 1) return true;
             detector.onTouchEvent(e);
