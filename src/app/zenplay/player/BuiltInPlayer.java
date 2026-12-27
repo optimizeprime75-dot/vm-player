@@ -160,6 +160,22 @@ public class BuiltInPlayer {
                             String mimeType, boolean requiresSecureDecoder,
                             boolean requiresTunnelingDecoder)
                             throws MediaCodecUtil.DecoderQueryException {
+                        // v4.0.1: HEVC belongs to our own software
+                        // renderer (first in the renderer list).
+                        // Reporting no MediaCodec HEVC decoder makes
+                        // the MediaCodec renderer unsupported for
+                        // HEVC, so track selection can never pick
+                        // the chip decoder that black-screens /
+                        // prepare-times-out on this phone class.
+                        // Explicit Hardware choice in Settings
+                        // restores the chip path. HEVC above the
+                        // software cap then fails fast and Auto
+                        // falls back to Power instead of hanging.
+                        if (MimeTypes.VIDEO_H265.equals(mimeType)
+                                && !"hardware".equals(decoderPref)
+                                && HevcNative.isAvailable()) {
+                            return new ArrayList<>();
+                        }
                         List<MediaCodecInfo> infos = new ArrayList<>(
                                 MediaCodecUtil.getDecoderInfos(mimeType,
                                         requiresSecureDecoder, requiresTunnelingDecoder));
@@ -446,6 +462,13 @@ public class BuiltInPlayer {
         Boolean hw = decoderHwByName.get(videoDecoderName);
         if (hw != null) return hw;
         return !PerfCore.looksSoftwareDecoder(videoDecoderName);
+    }
+
+    /** HEVC diagnostics for Video info / Report a problem. */
+    public String hevcDiagnostic() {
+        return "decoder=" + videoDecoderName
+                + ", firstFrame=" + firstFrameRendered
+                + ", " + HevcDecoder.diagnostic();
     }
 
     public void setSpeed(float speed) { exo.setPlaybackSpeed(speed); }

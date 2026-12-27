@@ -6,9 +6,21 @@ links/streams — in a single app, with no forced ads and no tracking.
 একটাই app-এ ফোনের ভিডিও, গান আর অনলাইন link/stream চালানোর player।
 কোনো জোর করে বিজ্ঞাপন নেই, কোনো tracking নেই, offline-friendly।
 
-**Latest release: v4.0** (versionCode 25) · Android 7.0 (API 24) or newer ·
+**Latest release: v4.0.1** (versionCode 26) · Android 7.0 (API 24) or newer ·
 APK size ~49 MB · SHA-256 of `VMPlayer.apk`:
-`9276a87b71063c13aa209a0ab13f480c9db7b7d63770a54e932ed7286ebd9d17`
+`1d151fe790ec80b25d41e529bb1bc6c00112adf855d964e07056f2efbd95fa2a`
+
+## What's new in v4.0.1
+
+- **HEVC prepare-timeout hotfix:** on some phones v4.0 Built-in
+  HEVC never reached the first frame and fell back to Power
+  after 8s. The native decoder now uses the FFmpeg HEVC
+  parser, retains packets across send-EAGAIN, queues decoded
+  frames, and extradata/samples are normalised to Annex B.
+  The own software renderer is always selected for HEVC
+  (unless Hardware is chosen in Settings). Fail-fast
+  watchdogs (4s prepare / 3.5s no-frame) switch Auto to Power
+  instead of hanging, and Video info shows HEVC diagnostics.
 
 ## What's new in v4.0
 

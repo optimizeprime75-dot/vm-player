@@ -6,6 +6,7 @@ import androidx.media3.decoder.DecoderInputBuffer;
 import androidx.media3.decoder.SimpleDecoder;
 import androidx.media3.decoder.VideoDecoderOutputBuffer;
 
+import java.io.ByteArrayOutputStream;
 import java.nio.ByteBuffer;
 import java.util.List;
 
@@ -16,6 +17,19 @@ import java.util.List;
  * Surface by HevcRenderer. Frame threading inside FFmpeg keeps
  * 1080p HEVC smooth on multi-core phones; late frames are
  * dropped by DecoderVideoRenderer, never queued up into lag.
+ *
+ * v4.0.1 (prepare-timeout fix): the v4.0 path could sit in
+ * STATE_BUFFERING forever on the user's phone - no first frame,
+ * no error, prepare watchdog fired at 8s and Auto fell back to
+ * Power. Hardening here + in native code:
+ *  - extradata is normalised to Annex B whether the extractor
+ *    handed us Annex-B csd entries or a raw hvcC box;
+ *  - samples are normalised to Annex B when they arrive
+ *    length-prefixed (MP4-style) instead of start-code style;
+ *  - more input/output buffers and fewer frame threads, so
+ *    decoder delay can never starve the renderer queue;
+ *  - every input/frame/error is counted for Video info and
+ *    Report a problem diagnostics.
  */
 final class HevcDecoder extends SimpleDecoder<DecoderInputBuffer,
         VideoDecoderOutputBuffer, DecoderException> {
@@ -28,41 +42,217 @@ final class HevcDecoder extends SimpleDecoder<DecoderInputBuffer,
         OutputBuffer(Owner<VideoDecoderOutputBuffer> owner) {
             super(owner);
         }
+    }
 
-        @Override
-        public void release() {
-            super.release();
-        }
+    // Diagnostics (read by Video info / crash log). Static so the
+    // last decoder's numbers survive an engine switch to Power.
+    static volatile long diagInputs = 0;
+    static volatile long diagFrames = 0;
+    static volatile long diagSkipped = 0;
+    static volatile long diagErrors = 0;
+    static volatile String diagLastError = null;
+    static volatile String diagFormat = null;
+    static volatile int diagCsdBytes = -1;
+    static volatile String diagCsdHead = null;
+    static volatile String diagFirstSampleHead = null;
+
+    static String diagnostic() {
+        return HevcNative.diagnostic()
+                + ", format=" + diagFormat
+                + ", csdBytes=" + diagCsdBytes
+                + ", csdHead=" + diagCsdHead
+                + ", sampleHead=" + diagFirstSampleHead
+                + ", inputs=" + diagInputs
+                + ", frames=" + diagFrames
+                + ", skipped=" + diagSkipped
+                + ", errors=" + diagErrors
+                + (diagLastError != null
+                        ? ", lastError=" + diagLastError : "");
     }
 
     private long handle = 0;
     private final long[] meta = new long[3];
     private boolean eosSent = false;
+    private ByteBuffer convertBuf = null;
 
     HevcDecoder(Format format) throws DecoderException {
-        super(new DecoderInputBuffer[8], new VideoDecoderOutputBuffer[6]);
+        super(new DecoderInputBuffer[16], new VideoDecoderOutputBuffer[8]);
         setInitialInputBufferSize(1024 * 1024);
         if (!HevcNative.ensureLoaded()) {
-            throw new DecoderException("HEVC software decoder unavailable");
+            diagLastError = "native load: " + HevcNative.loadError;
+            throw new DecoderException(
+                    "HEVC software decoder unavailable: "
+                            + HevcNative.loadError);
         }
-        byte[] csd = null;
-        List<byte[]> init = format.initializationData;
-        if (init != null && !init.isEmpty()) {
-            int total = 0;
-            for (byte[] b : init) total += b.length;
-            csd = new byte[total];
-            int off = 0;
-            for (byte[] b : init) {
-                System.arraycopy(b, 0, csd, off, b.length);
-                off += b.length;
-            }
-        }
+        byte[] csd = normalizeCsd(format.initializationData);
+        diagFormat = format.sampleMimeType + " " + format.width + "x"
+                + format.height + " codecs=" + format.codecs;
+        diagCsdBytes = csd == null ? 0 : csd.length;
+        diagCsdHead = hexHead(csd, 0, csd == null ? 0 : csd.length);
+        diagFirstSampleHead = null;
+        diagInputs = 0;
+        diagFrames = 0;
+        diagSkipped = 0;
+        diagErrors = 0;
+        diagLastError = null;
         int cores = Runtime.getRuntime().availableProcessors();
-        int threads = Math.max(2, Math.min(6, cores));
+        // Frame-threading delay grows with thread count; 4 is
+        // plenty for 1080p and keeps first-frame latency low.
+        int threads = Math.max(2, Math.min(4, cores));
         handle = HevcNative.create(csd, threads);
         if (handle == 0) {
+            diagLastError = "native create returned 0";
             throw new DecoderException("HEVC software decoder init failed");
         }
+    }
+
+    static String hexHead(byte[] b, int off, int len) {
+        if (b == null || len <= 0) return "none";
+        StringBuilder sb = new StringBuilder();
+        int n = Math.min(8, len);
+        for (int i = 0; i < n; i++) {
+            sb.append(String.format("%02x", b[off + i] & 0xFF));
+        }
+        return sb.toString();
+    }
+
+    static String hexHead(ByteBuffer buf, int len) {
+        if (buf == null || len <= 0) return "none";
+        StringBuilder sb = new StringBuilder();
+        int n = Math.min(8, len);
+        int base = buf.position();
+        for (int i = 0; i < n; i++) {
+            sb.append(String.format("%02x", buf.get(base + i) & 0xFF));
+        }
+        return sb.toString();
+    }
+
+    // ---- Annex B normalisation (pure logic, desktop-testable) ----
+
+    static boolean isAnnexB(byte[] b, int off, int len) {
+        if (b == null || len < 3 || off < 0 || off + len > b.length) {
+            return false;
+        }
+        if (b[off] == 0 && b[off + 1] == 0 && b[off + 2] == 1) return true;
+        return len >= 4 && b[off] == 0 && b[off + 1] == 0
+                && b[off + 2] == 0 && b[off + 3] == 1;
+    }
+
+    /**
+     * Extractor csd -> Annex B VPS/SPS/PPS. Media3's Matroska and
+     * MP4 extractors already give Annex-B entries; a raw hvcC box
+     * (some containers) is converted here. Null when no csd.
+     */
+    static byte[] normalizeCsd(List<byte[]> init) {
+        if (init == null || init.isEmpty()) return null;
+        // Single raw hvcC box?
+        if (init.size() == 1) {
+            byte[] only = init.get(0);
+            if (only != null && only.length > 23
+                    && !isAnnexB(only, 0, only.length)) {
+                byte[] converted = hvcCToAnnexB(only);
+                if (converted != null) return converted;
+            }
+        }
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        for (byte[] b : init) {
+            if (b == null || b.length == 0) continue;
+            if (!isAnnexB(b, 0, b.length)) {
+                out.write(0); out.write(0); out.write(0); out.write(1);
+            }
+            out.write(b, 0, b.length);
+        }
+        byte[] r = out.toByteArray();
+        return r.length == 0 ? null : r;
+    }
+
+    /** hvcC box -> Annex B parameter sets, null when unparsable. */
+    static byte[] hvcCToAnnexB(byte[] hvcc) {
+        try {
+            if (hvcc == null || hvcc.length < 23) return null;
+            int numArrays = hvcc[22] & 0xFF;
+            int pos = 23;
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            for (int a = 0; a < numArrays; a++) {
+                if (pos + 3 > hvcc.length) return null;
+                pos += 1; // array_completeness + NAL type
+                int numNalus = ((hvcc[pos] & 0xFF) << 8)
+                        | (hvcc[pos + 1] & 0xFF);
+                pos += 2;
+                for (int n = 0; n < numNalus; n++) {
+                    if (pos + 2 > hvcc.length) return null;
+                    int len = ((hvcc[pos] & 0xFF) << 8)
+                            | (hvcc[pos + 1] & 0xFF);
+                    pos += 2;
+                    if (len <= 0 || pos + len > hvcc.length) return null;
+                    out.write(0); out.write(0); out.write(0); out.write(1);
+                    out.write(hvcc, pos, len);
+                    pos += len;
+                }
+            }
+            byte[] r = out.toByteArray();
+            return r.length == 0 ? null : r;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /**
+     * True when the sample is 4-byte length-prefixed NAL units
+     * (MP4 style) rather than Annex B start codes. Validates the
+     * whole sample walks exactly, so Annex B data (whose first
+     * bytes could look like a length) is never misconverted.
+     */
+    static boolean isLengthPrefixed(ByteBuffer buf, int len) {
+        if (buf == null || len < 5) return false;
+        int base = buf.position();
+        if (buf.get(base) == 0 && buf.get(base + 1) == 0
+                && (buf.get(base + 2) == 1
+                        || (buf.get(base + 2) == 0
+                                && buf.get(base + 3) == 1))) {
+            return false; // Annex B
+        }
+        int pos = 0;
+        int units = 0;
+        while (pos + 4 <= len) {
+            long n = ((buf.get(base + pos) & 0xFFL) << 24)
+                    | ((buf.get(base + pos + 1) & 0xFFL) << 16)
+                    | ((buf.get(base + pos + 2) & 0xFFL) << 8)
+                    | (buf.get(base + pos + 3) & 0xFFL);
+            if (n <= 0 || pos + 4 + n > len) return false;
+            pos += 4 + (int) n;
+            units++;
+        }
+        return units > 0 && pos == len;
+    }
+
+    /** Length-prefixed sample -> Annex B in a reusable direct buffer. */
+    private ByteBuffer toAnnexB(ByteBuffer in, int inLen) {
+        int need = inLen + 64;
+        if (convertBuf == null || convertBuf.capacity() < need) {
+            convertBuf = ByteBuffer.allocateDirect(
+                    Math.max(need, 1024 * 1024));
+        }
+        convertBuf.clear();
+        int base = in.position();
+        int pos = 0;
+        while (pos + 4 <= inLen) {
+            int n = ((in.get(base + pos) & 0xFF) << 24)
+                    | ((in.get(base + pos + 1) & 0xFF) << 16)
+                    | ((in.get(base + pos + 2) & 0xFF) << 8)
+                    | (in.get(base + pos + 3) & 0xFF);
+            pos += 4;
+            if (n <= 0 || pos + n > inLen) break;
+            convertBuf.put((byte) 0).put((byte) 0)
+                    .put((byte) 0).put((byte) 1);
+            ByteBuffer slice = in.duplicate();
+            slice.position(base + pos);
+            slice.limit(base + pos + n);
+            convertBuf.put(slice);
+            pos += n;
+        }
+        convertBuf.flip();
+        return convertBuf;
     }
 
     @Override
@@ -83,6 +273,7 @@ final class HevcDecoder extends SimpleDecoder<DecoderInputBuffer,
 
     @Override
     protected DecoderException createUnexpectedDecodeException(Throwable t) {
+        diagLastError = String.valueOf(t);
         return new DecoderException("HEVC decode failed", t);
     }
 
@@ -99,8 +290,6 @@ final class HevcDecoder extends SimpleDecoder<DecoderInputBuffer,
             if (out.rgba == null) {
                 out.rgba = ByteBuffer.allocateDirect(1920 * 1088 * 4);
             }
-            ByteBuffer in = null;
-            int inLen = 0;
             long ptsUs = input.timeUs;
             if (input.isEndOfStream()) {
                 if (eosSent) {
@@ -108,7 +297,6 @@ final class HevcDecoder extends SimpleDecoder<DecoderInputBuffer,
                     return null;
                 }
                 eosSent = true;
-                // Drain one delayed frame if available, else EOS.
                 int r = HevcNative.decode(handle, null, 0, ptsUs,
                         out.rgba, out.rgba.capacity(), meta);
                 if (r == 1) {
@@ -118,17 +306,26 @@ final class HevcDecoder extends SimpleDecoder<DecoderInputBuffer,
                 }
                 return null;
             }
+            ByteBuffer in = null;
+            int inLen = 0;
             if (input.data != null) {
-                in = input.data.position() == 0
-                        ? input.data : input.data.slice();
+                in = input.data;
                 inLen = in.remaining();
+                if (inLen > 0 && isLengthPrefixed(in, inLen)) {
+                    in = toAnnexB(in, inLen);
+                    inLen = in.remaining();
+                } else if (in.position() != 0) {
+                    in = in.slice();
+                    inLen = in.remaining();
+                }
             }
+            if (diagFirstSampleHead == null && in != null && inLen > 0) {
+                diagFirstSampleHead = hexHead(in, inLen);
+            }
+            diagInputs++;
             int r = HevcNative.decode(handle, in, inLen, ptsUs,
                     out.rgba, out.rgba.capacity(), meta);
             if (r == -2) {
-                // Frame bigger than the preallocated buffer (e.g.
-                // 1440p): grow once and retry with no input (the
-                // frame is held natively until taken).
                 long need = meta[0] * meta[1] * 4L;
                 if (need > out.rgba.capacity() && need < 64L * 1024 * 1024) {
                     out.rgba = ByteBuffer.allocateDirect((int) need);
@@ -137,14 +334,35 @@ final class HevcDecoder extends SimpleDecoder<DecoderInputBuffer,
                 }
             }
             if (r == 1) {
+                diagFrames++;
                 fillOutput(out);
             } else if (r == 0) {
+                diagSkipped++;
+                // Fail fast instead of skipping forever: a healthy
+                // stream produces its first frame within ~8
+                // packets (frame-threading delay). 48 inputs with
+                // zero frames means csd/sample format mismatch or
+                // missing parameter sets (host-harness proven) -
+                // surface an error so Auto switches to Power in
+                // well under the prepare watchdog.
+                if (diagFrames == 0 && diagInputs >= 48) {
+                    diagLastError = "no frames after " + diagInputs
+                            + " inputs, csdHead=" + diagCsdHead
+                            + ", sampleHead=" + diagFirstSampleHead;
+                    return new DecoderException(
+                            "HEVC decoder produced no frames: "
+                                    + diagLastError);
+                }
                 out.shouldBeSkipped = true;
             } else {
+                diagErrors++;
+                diagLastError = "native decode returned " + r
+                        + " after " + diagInputs + " inputs";
                 return new DecoderException("HEVC decode error " + r);
             }
             return null;
         } catch (Throwable t) {
+            diagErrors++;
             return createUnexpectedDecodeException(t);
         }
     }

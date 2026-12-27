@@ -1,5 +1,24 @@
 # Changelog
 
+## v4.0.1 — 2026-12-27
+- HEVC prepare-timeout hotfix. On the user's phone v4.0
+  Built-in HEVC never reached first frame (8s prepare
+  watchdog, then Power fallback). Native decoder now feeds
+  samples through the FFmpeg HEVC parser, retains packets
+  across send-EAGAIN instead of dropping them, queues decoded
+  frames (bounded), uses frame threading only (max 4) and a
+  microsecond packet timebase. Java side normalises extradata
+  (Annex B or raw hvcC) and length-prefixed samples to Annex B,
+  and uses larger decoder buffer pools. The MediaCodec
+  selector reports no HEVC decoder (unless Hardware is chosen
+  explicitly in Settings) so the own software renderer is
+  always the one selected for HEVC. Fail-fast: HEVC prepare
+  watchdog 4s, no-frame watchdog 3.5s on the software path,
+  then Auto switches to Power - never a stuck spinner.
+  Diagnostics (native lib load state/error, format, csd size,
+  input/frame/skip/error counters) in Video info and in
+  Report-a-problem log notes.
+
 ## v4.0 — 2026-12-27
 - Own HEVC software decoder in Built-in engine: FFmpeg 6.1.2
   HEVC decoder + swscale (LGPL-2.1-or-later config, no GPL/

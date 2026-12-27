@@ -817,14 +817,23 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         }
         // Prepared watchdog: never hang on a spinner forever. Local
         // files get 8s, network streams 15s, then Auto switches to
-        // Power instead of showing an error (v3.2).
+        // Power instead of showing an error (v3.2). v4.0.1: HEVC
+        // files fail fast at 4s - the software decoder either
+        // produces frames almost immediately or something is
+        // wrong, and the user must not stare at a spinner (the
+        // v4.0 device log showed repeated 8s prepare timeouts).
         final BuiltInPlayer mpRef = player;
+        boolean hevcHint = item != null
+                && HevcRoute.nameHintsHevc(itemName(item));
         ui.postDelayed(() -> {
             if (player == mpRef && !prepared && !isFinishing()) {
                 buffering.setVisibility(View.GONE);
-                problemDetected("prepare timeout");
+                CrashLog.note(this, "prepare timeout diag: "
+                        + mpRef.hevcDiagnostic());
+                problemDetected(hevcHint
+                        ? "hevc prepare timeout" : "prepare timeout");
             }
-        }, network0 ? 15000 : 8000);
+        }, network0 ? 15000 : (hevcHint ? 4000 : 8000));
         ui.removeCallbacks(ticker);
         ui.post(ticker);
     }
@@ -1382,7 +1391,8 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
     private void problemDetected(String why) {
         if (isFinishing() || isDestroyed()) return;
         CrashLog.note(this, "builtin problem (" + why + ") engine=" + engineMode
-                + " autoSwitchDone=" + autoSwitchDone);
+                + " autoSwitchDone=" + autoSwitchDone
+                + (player != null ? " diag: " + player.hevcDiagnostic() : ""));
         if ("auto".equals(engineMode) && !autoSwitchDone && !safeModeLaunch) {
             autoSwitchDone = true;
             if (switchToPower()) {
@@ -1823,9 +1833,14 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
             } else if (playingSinceMs == 0) {
                 playingSinceMs = nowMs;
             }
+            // v4.0.1: 3.5s on the HEVC software path (frames or
+            // fail fast to Power), 6s elsewhere as before.
+            long noFrameLimitMs = HevcRenderer.NAME.equals(
+                    player.videoDecoderName) ? 3500 : 6000;
             if (playingNow && !bufferingNow && hasVideo && prepared
                     && player.hasVideoTrack() && !player.firstFrameRendered
-                    && playingSinceMs > 0 && nowMs - playingSinceMs > 6000
+                    && playingSinceMs > 0
+                    && nowMs - playingSinceMs > noFrameLimitMs
                     && pos > 1000) {
                 playingSinceMs = nowMs;
                 problemDetected("hevc/no video frames rendered");
@@ -2401,6 +2416,11 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                 }
                 head.append(Lang.t("dropped_frames")).append(": ")
                         .append(player.droppedFrames).append("\n");
+                // v4.0.1 diagnostics: native lib state, HEVC
+                // input/frame/error counters - a screenshot of
+                // this plus Report a problem pinpoints failures.
+                head.append("HEVC diag: ")
+                        .append(player.hevcDiagnostic()).append("\n");
                 head.append(Lang.t("buffered")).append(": ")
                         .append(Ui.fmtTime(player.getBufferedPosition())).append("\n");
             }
