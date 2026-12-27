@@ -1,5 +1,18 @@
 # Changelog
 
+## v4.0.5 — 2026-12-27
+- Power subtitle own overlay: VLC freetype size stayed
+  small on the user's phone while Built-in grew. Embedded
+  text cues are now extracted from the container (MKV
+  S_TEXT/UTF8/ASS/SSA/WebVTT, MP4 tx3g) and drawn by the
+  app at the exact sp size, live, no engine restart.
+- External files same overlay; delay/colour/position and
+  per-video choice kept; embedded dialogue list in Power.
+- PGS/VobSub, network streams and extraction failures
+  fall back to VLC rendering with diagnostics.
+- Parser host tests 19/19. APK 50,914,559 bytes,
+  SHA-256 `4e1b18d636cc5fa701b27343447701b6e1bf4ad90553032b60daca1350b60d4a`.
+
 ## v4.0.4 — 2026-12-27
 - Subtitle size still small at 26; device diag showed
   subSize=18 reaching Power start. Single source of truth
