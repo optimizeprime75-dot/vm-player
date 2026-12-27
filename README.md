@@ -6,9 +6,22 @@ links/streams — in a single app, with no forced ads and no tracking.
 একটাই app-এ ফোনের ভিডিও, গান আর অনলাইন link/stream চালানোর player।
 কোনো জোর করে বিজ্ঞাপন নেই, কোনো tracking নেই, offline-friendly।
 
-**Latest release: v4.0.6** (versionCode 31) · Android 7.0 (API 24) or newer ·
+**Latest release: v4.0.7** (versionCode 32) · Android 7.0 (API 24) or newer ·
 APK size ~49 MB · SHA-256 of `VMPlayer.apk`:
-`d7f269dd17050cf7038f825e37916cb024a8cae796f8b5231061c7b35de23db1`
+`e7d1b2af5b02121c8cafddd3e50fac35c76f6363aadbb87ed56bc65bcb215476`
+
+## What's new in v4.0.7
+
+- Power black screen fix: v4.0.6 hid VLC's subtitle
+  surface (GONE) when the big-subtitle overlay engaged;
+  destroying that surface tore down video rendering on
+  some phones — black picture with audio and subtitles
+  still running. The surface now stays visible and
+  transparent with VLC subtitles off, and the app's own
+  subtitle text draws above it. Big subtitles, no
+  background, picture stays.
+- Surface lifecycle is logged for problem reports.
+- APK size 50,914,559 bytes, SHA-256 e7d1b2af5b02121c8cafddd3e50fac35c76f6363aadbb87ed56bc65bcb215476.
 
 ## What's new in v4.0.6
 

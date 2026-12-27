@@ -1,5 +1,17 @@
 # Changelog
 
+## v4.0.7 — 2026-12-27
+- Power black screen fix. User: subtitles finally right,
+  but Power picture went black. Root cause: v4.0.6 set
+  VLC's subtitle SurfaceView GONE when the own-overlay
+  engaged; destroying that surface tears down libVLC
+  vout on the device (black video, audio/subtitle fine).
+  Now subSurface is never GONE — visible, translucent,
+  spu off — own subtitle TextView draws above it;
+  video surface re-asserted on engage; surface
+  lifecycle diag logged. Compile x2, dex 0 missing
+  (8931 types). APK 50,914,559 bytes, SHA-256 e7d1b2af5b02121c8cafddd3e50fac35c76f6363aadbb87ed56bc65bcb215476.
+
 ## v4.0.6 — 2026-12-27
 - Power subtitle overlay trigger fix. Device log v4.0.5
   had no overlay/fallback line at all: adoption ran once

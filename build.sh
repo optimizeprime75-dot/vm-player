@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build VMPlayer.apk manually (renamed from ZenPlay in v2.8; no Gradle/AndroidX): aapt2 + javac + d8 (multidex)
-# + zipalign + apksigner. Toolchain from $VM_TOOLS (JDK + Android SDK).
+# + zipalign + apksigner. Toolchain: JDK + Android SDK 34 (VM_TOOLS).
 # v2.0 adds libVLC (Power engine) from libs/libvlc-all-3.7.8.aar
 # (fetch/verify with libs/fetch-libvlc.sh). Only arm64-v8a + armeabi-v7a
 # native libs are packaged; x86/x86_64 are stripped to keep the APK smaller.
@@ -12,7 +12,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-TOOLS="${VM_TOOLS:-$HOME/workspace/vm-tools}"
+TOOLS="${VM_TOOLS:-$HOME/vm-tools}"
 export JAVA_HOME="$TOOLS/jdk"
 export PATH="$JAVA_HOME/bin:$PATH"
 SDK="$TOOLS/android-sdk"
@@ -92,7 +92,7 @@ done
   --java "$BUILD/gen" \
   --extra-packages androidx.media3.exoplayer:androidx.core:androidx.lifecycle.runtime \
   --min-sdk-version 24 --target-sdk-version 34 \
-  --version-code 31 --version-name 4.0.6 \
+  --version-code 32 --version-name 4.0.7 \
   "$BUILD/compiled/res.zip" \
   "$BUILD/compiled/media3-exoplayer-res.zip" \
   "$BUILD/compiled/core-res.zip" \

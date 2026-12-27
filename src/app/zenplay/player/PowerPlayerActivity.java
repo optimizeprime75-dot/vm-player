@@ -366,8 +366,8 @@ public class PowerPlayerActivity extends Activity {
                     measuredUri = item == null ? null : item.uri;
                     ui.post(() -> {
                         videoSurface.setVisibility(View.VISIBLE);
-                        subSurface.setVisibility(overlayActive
-                                ? View.GONE : View.VISIBLE);
+                        // v4.0.7: never GONE subSurface (black video)
+                        subSurface.setVisibility(View.VISIBLE);
                         if (!isInPip()) applyOrientation(width, height);
                         adjustSurfaceSize();
                     });
@@ -506,8 +506,7 @@ public class PowerPlayerActivity extends Activity {
         titleView.setText(item.title);
         buffering.setVisibility(View.VISIBLE);
         videoSurface.setVisibility(View.VISIBLE);
-        subSurface.setVisibility(overlayActive
-                ? View.GONE : View.VISIBLE);
+        subSurface.setVisibility(View.VISIBLE);
         resetZoom();
         updatePlayIcon(true);
 
@@ -684,7 +683,7 @@ public class PowerPlayerActivity extends Activity {
                     try { player.setSpuTrack(-1); }
                     catch (Exception ignored) {}
                     if (subSurface != null)
-                        subSurface.setVisibility(View.GONE);
+                        subSurface.setVisibility(View.VISIBLE);
                 } else {
                     adoptVlcSubtitle();
                 }
@@ -969,9 +968,23 @@ public class PowerPlayerActivity extends Activity {
         if (player != null) {
             try { player.setSpuTrack(-1); } catch (Exception ignored) {}
         }
-        // Our pill must sit above VLC's subtitle surface; hide
-        // that surface entirely while the overlay draws.
-        if (subSurface != null) subSurface.setVisibility(View.GONE);
+        // v4.0.7 BLACK SCREEN FIX: do NOT hide subSurface.
+        // v4.0.6 set it GONE here; destroying VLC's subtitles
+        // surface tears down vout on this device - picture went
+        // black while audio/subtitle kept going. Keep it
+        // VISIBLE + TRANSLUCENT with spu off (draws nothing),
+        // our TextView sits above it. Also re-assert video
+        // surface visibility/layout after engage.
+        if (subSurface != null) subSurface.setVisibility(View.VISIBLE);
+        if (videoSurface != null) {
+            videoSurface.setVisibility(View.VISIBLE);
+            videoSurface.post(this::adjustSurfaceSize);
+        }
+        CrashLog.note(this, "power surface: overlay engage"
+                + " videoVis=" + (videoSurface == null ? -1
+                    : videoSurface.getVisibility())
+                + " subVis=" + (subSurface == null ? -1
+                    : subSurface.getVisibility()));
         if (subtitleView != null) {
             subtitleView.bringToFront();
             if (Build.VERSION.SDK_INT >= 21)
@@ -1419,6 +1432,25 @@ public class PowerPlayerActivity extends Activity {
         subSurface.setBackgroundColor(Color.TRANSPARENT);
         subSurface.getHolder().setFormat(PixelFormat.TRANSLUCENT);
         root.addView(subSurface, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
+        // v4.0.7 diag: surface lifecycle in problem log.
+        android.view.SurfaceHolder.Callback surfCb =
+                new android.view.SurfaceHolder.Callback() {
+            public void surfaceCreated(android.view.SurfaceHolder h) {
+                CrashLog.note(PowerPlayerActivity.this,
+                        "power surface created overlay=" + overlayActive);
+            }
+            public void surfaceChanged(android.view.SurfaceHolder h,
+                    int f, int w, int ht) {
+                CrashLog.note(PowerPlayerActivity.this,
+                        "power surface changed " + w + "x" + ht
+                                + " overlay=" + overlayActive);
+            }
+            public void surfaceDestroyed(android.view.SurfaceHolder h) {
+                CrashLog.note(PowerPlayerActivity.this,
+                        "power surface destroyed overlay=" + overlayActive);
+            }
+        };
+        videoSurface.getHolder().addCallback(surfCb);
 
 
         View gestureView = new View(this);
