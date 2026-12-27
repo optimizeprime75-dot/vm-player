@@ -639,7 +639,19 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         lastShownPosSec = -1;
         lastShownPlaying = null;
         lastShownSub = null;
-        player = new BuiltInPlayer(this, surface, network0);
+        // Defensive (v3.3.1): engine init must never crash the app.
+        // v3.3 shipped a class-less androidx.collection metadata jar,
+        // so ExoPlayer died with NoClassDefFoundError (an Error, not
+        // an Exception) on the first video. Catch Throwable here and
+        // let Auto switch to Power instead of exiting to home.
+        try {
+            player = new BuiltInPlayer(this, surface, network0);
+        } catch (Throwable t) {
+            buffering.setVisibility(View.GONE);
+            CrashLog.note(this, "builtin init failed: " + t);
+            problemDetected("builtin init: " + t);
+            return;
+        }
         final BuiltInPlayer playerRef = player;
         player.setListener(new BuiltInPlayer.Listener() {
             @Override public void onPrepared() {
@@ -754,8 +766,9 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         try {
             player.setDataSource(Uri.parse(item.uri));
             player.prepareAsync();
-        } catch (Exception e) {
+        } catch (Throwable e) {
             buffering.setVisibility(View.GONE);
+            CrashLog.note(this, "builtin setDataSource failed: " + e);
             problemDetected("setDataSource: " + e);
         }
         // Prepared watchdog: never hang on a spinner forever. Local

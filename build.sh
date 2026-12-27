@@ -22,11 +22,15 @@ ANDROID_JAR="$SDK/platforms/android-34/android.jar"
 BUILD="$PWD/build"
 VLC_AAR="$PWD/libs/libvlc-all-3.7.8.aar"
 TAG_JAR="$PWD/libs/jaudiotagger-3.0.1.jar"
-# AndroidX annotation+collection: libVLC classes reference these
-# (RendererDiscoverer uses androidx.collection.LongSparseArray); without
-# them Cast discovery crashes with NoClassDefFoundError (v2.2 fix).
-ANN_JAR="$PWD/libs/annotation-1.9.1.jar"
-COL_JAR="$PWD/libs/collection-1.4.5.jar"
+# AndroidX annotation+collection: libVLC and Media3 classes reference
+# these (RendererDiscoverer: LongSparseArray; Media3 async codec
+# callback: CircularIntArray). MUST be the real class jars at the
+# versions Media3 1.4.1's POM requires (annotation 1.3.0, collection
+# 1.2.0). v3.3 shipped annotation-1.9.1/collection-1.4.5, which are
+# Kotlin-multiplatform metadata jars containing ZERO classes, so
+# every video crashed with NoClassDefFoundError (v3.3.1 hotfix).
+ANN_JAR="$PWD/libs/annotation-1.3.0.jar"
+COL_JAR="$PWD/libs/collection-1.2.0.jar"
 
 if [ ! -f "$VLC_AAR" ]; then
   echo "Missing $VLC_AAR - run libs/fetch-libvlc.sh first" >&2
@@ -39,8 +43,8 @@ fi
 for j in "$ANN_JAR" "$COL_JAR"; do
   if [ ! -f "$j" ]; then echo "Missing $j" >&2; exit 1; fi
 done
-MEDIA3_AARS="media3-exoplayer-1.4.1 media3-common-1.4.1 media3-container-1.4.1 media3-datasource-1.4.1 media3-decoder-1.4.1 media3-extractor-1.4.1 media3-database-1.4.1 media3-exoplayer-hls-1.4.1 core-1.8.0 exifinterface-1.3.6 lifecycle-runtime-2.3.1 versionedparcelable-1.1.1 annotation-experimental-1.3.1"
-MEDIA3_JARS="lifecycle-common-2.3.1 concurrent-futures-1.0.0 guava-33.0.0-android failureaccess-1.0.2 jsr305-3.0.2 checker-qual-3.41.0 error_prone_annotations-2.23.0 j2objc-annotations-2.8 annotations-13.0"
+MEDIA3_AARS="media3-exoplayer-1.4.1 media3-common-1.4.1 media3-container-1.4.1 media3-datasource-1.4.1 media3-decoder-1.4.1 media3-extractor-1.4.1 media3-database-1.4.1 media3-exoplayer-hls-1.4.1 core-1.8.0 exifinterface-1.3.6 lifecycle-runtime-2.3.1 lifecycle-livedata-core-2.3.1 core-runtime-2.1.0 versionedparcelable-1.1.1 annotation-experimental-1.3.1"
+MEDIA3_JARS="lifecycle-common-2.3.1 core-common-2.1.0 concurrent-futures-1.0.0 guava-33.0.0-android failureaccess-1.0.2 jsr305-3.0.2 checker-qual-3.41.0 error_prone_annotations-2.23.0 j2objc-annotations-2.8 annotations-13.0"
 for a in $MEDIA3_AARS; do
   if [ ! -f "$PWD/libs/$a.aar" ]; then
     echo "Missing libs/$a.aar - run libs/fetch-media3.sh first" >&2; exit 1
@@ -89,7 +93,7 @@ done
   --java "$BUILD/gen" \
   --extra-packages androidx.media3.exoplayer:androidx.core:androidx.lifecycle.runtime \
   --min-sdk-version 24 --target-sdk-version 34 \
-  --version-code 16 --version-name 3.3 \
+  --version-code 17 --version-name 3.3.1 \
   "$BUILD/compiled/res.zip" \
   "$BUILD/compiled/media3-exoplayer-res.zip" \
   "$BUILD/compiled/core-res.zip" \
@@ -104,6 +108,9 @@ javac -encoding UTF-8 -source 8 -target 8 -classpath "$ANDROID_JAR:$VLC_JAR:$TAG
 "$BT/d8" --lib "$ANDROID_JAR" --min-api 24 --output "$BUILD/dex" \
   $(find "$BUILD/classes" -name '*.class') "$VLC_JAR" "$TAG_JAR" "$ANN_JAR" "$COL_JAR" $MEDIA3_DEX
 ls "$BUILD/dex"
+# Fail here, not on the phone, if a referenced class is missing
+# (v3.3.1: class-less collection metadata jar crash).
+python3 libs/check-dex.py "$BUILD"/dex/classes*.dex
 
 # 4. Package dex files, native libs (arm64 + armv7 only), VLC assets
 cp "$BUILD/app-unsigned.apk" "$BUILD/app-with-dex.apk"

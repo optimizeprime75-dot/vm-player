@@ -48,8 +48,21 @@ fetch guava-33.0.0-android.jar "$M/com/google/guava/guava/33.0.0-android/guava-3
   640535014a304c50221abad19d6b22a096f13119c7c447a655cc1e009a32208d
 fetch failureaccess-1.0.2.jar "$M/com/google/guava/failureaccess/1.0.2/failureaccess-1.0.2.jar" \
   8a8f81cf9b359e3f6dfa691a1e776985c061ef2f223c9b2c80753e1b458e8064
-fetch.jar "$M/com/google/guava/listenablefuture/1.0/listenablefuture-1.0.jar" \
-  e4ad7607e5c0477c6f890ef26a49cb8d1bb4dffb650bab4502afee64644e3069
+# NOTE: no listenablefuture artifact needed; guava-android bundles it.
+# annotation/collection MUST be the real class jars Media3's POM
+# requires. Newer annotation/collection main jars are Kotlin-
+# multiplatform metadata with zero classes (v3.3 crash, fixed v3.3.1).
+fetch annotation-1.3.0.jar "$G/androidx/annotation/annotation/1.3.0/annotation-1.3.0.jar" \
+  97dc45afefe3a1e421da42b8b6e9f90491477c45fc6178203e3a5e8a05ee8553
+fetch collection-1.2.0.jar "$G/androidx/collection/collection/1.2.0/collection-1.2.0.jar" \
+  16d77e8c443fa55fe9a6074d00445d520ca5c9f913cefdbf4828356255214e42
+# lifecycle-runtime transitive deps (arch core + livedata-core)
+fetch core-common-2.1.0.jar "$G/androidx/arch/core/core-common/2.1.0/core-common-2.1.0.jar" \
+  fe1237bf029d063e7f29fe39aeaf73ef74c8b0a3658486fc29d3c54326653889
+fetch core-runtime-2.1.0.aar "$G/androidx/arch/core/core-runtime/2.1.0/core-runtime-2.1.0.aar" \
+  dd77615bd3dd275afb11b62df25bae46b10b4a117cd37943af45bdcbf8755852
+fetch lifecycle-livedata-core-2.3.1.aar "$G/androidx/lifecycle/lifecycle-livedata-core/2.3.1/lifecycle-livedata-core-2.3.1.aar" \
+  e55d38c372460f0a03997ddc950c67227511340fd74f8634d99d29653cd81ab1
 fetch jsr305-3.0.2.jar "$M/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar" \
   766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7
 fetch checker-qual-3.41.0.jar "$M/org/checkerframework/checker-qual/3.41.0/checker-qual-3.41.0.jar" \

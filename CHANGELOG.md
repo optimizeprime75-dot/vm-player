@@ -1,5 +1,17 @@
 # Changelog
 
+## v3.3.1 — 2026-12-27
+- Hotfix: v3.3 crashed on every video start
+  (NoClassDefFoundError: androidx/collection/CircularIntArray).
+  The bundled annotation/collection jars were Kotlin-multiplatform
+  metadata jars containing no classes. Now the exact versions
+  Media3 1.4.1 requires (annotation 1.3.0, collection 1.2.0) plus
+  the missing lifecycle transitive dependencies are included, and
+  the build itself audits the dex for missing classes.
+- Defensive fallback: if the Built-in engine fails to initialise,
+  the app switches to the Power (VLC) engine with a notice instead
+  of crashing.
+
 ## v3.3 — 2026-12-27
 - Built-in player big upgrade for lag-free 4K: the engine internals
   are now AndroidX Media3 ExoPlayer with hardware-decoder-first
