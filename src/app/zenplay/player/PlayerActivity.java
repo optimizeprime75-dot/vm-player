@@ -104,6 +104,10 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
     private Boolean lastShownPlaying = null;
     private String lastShownSub = null;
     private long lastAdvanceAtMs = 0;
+    // v4.2.0: rendered-frame progress for the buffering watchdog
+    // (frames rendering = not stuck, however ExoPlayer labels it).
+    private long lastRenderedCount = 0;
+    private long lastRenderedAtMs = 0;
     // v3.6.2 no-frame watchdog: when playing started (pushed
     // forward while paused/buffering) for the HEVC black-screen
     // fallback.
@@ -1939,11 +1943,27 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                 problemDetected("frozen playback");
                 return;
             }
+            // v4.2.0: while frames are actually rendering at a
+            // watchable rate, "buffering" is not a failure - the
+            // software HEVC path drops late frames and keeps
+            // playing (VLC behaviour) instead of switching away.
+            if (HevcDecoder.diagRendered != lastRenderedCount) {
+                lastRenderedCount = HevcDecoder.diagRendered;
+                lastRenderedAtMs = nowMs;
+            }
+            boolean hevcSoftware = HevcRenderer.NAME.equals(
+                    player.videoDecoderName);
             if (bufferingNow && bufferingSinceMs > 0
                     && nowMs - bufferingSinceMs > 20000) {
+                boolean framesMoving = hevcSoftware
+                        && lastRenderedAtMs > 0
+                        && nowMs - lastRenderedAtMs < 8000
+                        && HevcDecoder.recentRenderedFps() >= 12.0;
                 bufferingSinceMs = nowMs;
-                problemDetected("buffering too long");
-                return;
+                if (!framesMoving) {
+                    problemDetected("buffering too long");
+                    return;
+                }
             }
             // v3.3: software-decoding high-res video, or sustained
             // heavy frame dropping, means this chip cannot keep up in
@@ -1960,7 +1980,9 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                             ? player.videoFormat.bitrate : 0;
                     if (hw != null) {
                         software4kChecked = true;
-                        if (!hw && PerfCore.isHighRes(videoW, videoH, br)) {
+                        if (!hw && !HevcRenderer.NAME.equals(
+                                        player.videoDecoderName)
+                                && PerfCore.isHighRes(videoW, videoH, br)) {
                             problemDetected("software decoder for high-res video");
                             return;
                         }
@@ -1974,9 +1996,20 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                     long window = nowMs - dropWindowStartMs;
                     dropWindowStartMs = nowMs;
                     dropWindowStartCount = player.droppedFrames;
-                    if (PerfCore.heavyDropping(dropped, window, player.getFps())) {
+                    // v4.2.0: dropping late frames while still
+                    // rendering watchably is by design on the
+                    // software HEVC path; only truly low rendered
+                    // fps sustained over the window switches.
+                    boolean hevcLowFps = hevcSoftware
+                            && HevcPerf.shouldSwitchForLowFps(
+                                    HevcDecoder.recentRenderedFps(),
+                                    window);
+                    if (hevcSoftware ? hevcLowFps
+                            : PerfCore.heavyDropping(dropped, window,
+                                    player.getFps())) {
                         problemDetected("heavy frame dropping " + dropped
-                                + " in " + window + "ms");
+                                + " in " + window + "ms renderedFps="
+                                + HevcDecoder.recentRenderedFps());
                         return;
                     }
                 }

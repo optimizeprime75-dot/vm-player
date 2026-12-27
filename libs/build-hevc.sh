@@ -48,7 +48,8 @@ build_abi() {
       --disable-programs --disable-doc --disable-network \
       --disable-iconv --disable-zlib --disable-bzlib --disable-lzma \
       --enable-pic --enable-static --disable-shared \
-      --extra-cflags="-O3 -fPIC -ffunction-sections -fdata-sections" \
+      --extra-cflags="-O3 -fPIC -ffunction-sections -fdata-sections -fno-math-errno" \
+      --enable-neon \
       --extra-ldflags="-Wl,--gc-sections"
     make -j"$(nproc)"
     make install

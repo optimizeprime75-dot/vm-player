@@ -6,9 +6,30 @@ links/streams — in a single app, with no forced ads and no tracking.
 একটাই app-এ ফোনের ভিডিও, গান আর অনলাইন link/stream চালানোর player।
 কোনো জোর করে বিজ্ঞাপন নেই, কোনো tracking নেই, offline-friendly।
 
-**Latest release: v4.1.0** (versionCode 35) · Android 7.0 (API 24) or newer ·
+**Latest release: v4.2.0** (versionCode 36) · Android 7.0 (API 24) or newer ·
 APK size ~49 MB · SHA-256 of `VMPlayer.apk`:
-`fa50994275a13a1793ce7a93646dea04286144c79890223fde49f8ed5c018a54`
+`188812efba731e7a70b000a6029342c6d1777b211b87ae87f9e196da383db74d`
+
+## What's new in v4.2.0
+
+- Built-in HEVC performance: GPU rendering. The software
+  decoder now outputs NV12 and the GPU converts YUV to RGB
+  in a shader, instead of CPU RGBA conversion plus a
+  full-frame copy every frame.
+- Late frames are dropped before conversion and
+  non-reference frames are skipped while behind, so
+  playback keeps moving instead of buffering. Loop filter
+  stays on: the picture does not break up.
+- Adaptive by chip tier, not one phone: thread count,
+  buffer depth and the software resolution cap scale with
+  cores/RAM; higher-tier devices with a capable hardware
+  HEVC decoder (incl. Main10) try hardware first in Auto,
+  weak phones keep the proven software/GPU path.
+- Video info HEVC diag now shows decoder path, tier,
+  threads, rendered fps and late-dropped count.
+- Honest limit: 1080p 10-bit HEVC software decoding is
+  still heavy on weak chips; if rendered fps stays truly
+  low, Auto still switches to Power so the movie plays.
 
 ## What's new in v4.1.0
 

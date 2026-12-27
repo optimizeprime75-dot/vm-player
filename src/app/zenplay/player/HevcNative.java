@@ -55,17 +55,26 @@ final class HevcNative {
     /** Flush all buffered frames (seek). */
     static native void flush(long handle);
 
+    static final int OUT_NV12 = 0;
+    static final int OUT_RGBA = 1;
+
     /**
      * Feed one Annex B access unit and try to take one decoded
-     * frame out as packed RGBA into outRgba (direct buffer).
-     * meta is long[3]: width, height, ptsUs.
-     * Returns 1 = frame written, 0 = need more input,
-     * -1 = decode error, -2 = output buffer too small.
-     * in may be null/empty to drain after EOS.
+     * frame out into outBuf (direct buffer): NV12 for GPU
+     * conversion (v4.2.0 default) or packed RGBA fallback.
+     * meta is long[4]: width, height, ptsUs, lateDroppedTotal.
+     * Queued frames older than dropBeforePtsUs are discarded
+     * before conversion (late-frame drop). Returns 1 = frame
+     * written, 0 = need more input, -1 = decode error,
+     * -2 = output buffer too small. in may be null to drain.
      */
     static native int decode(long handle, ByteBuffer in, int inLen,
-                             long ptsUs, ByteBuffer outRgba,
-                             int outCapacity, long[] meta);
+                             long ptsUs, ByteBuffer outBuf,
+                             int outCapacity, long[] meta,
+                             int outFormat, long dropBeforePtsUs);
+
+    /** Skip non-reference frames while behind (no breakup). */
+    static native void setSkipNonRef(long handle, boolean enable);
 
     /**
      * Native counters into out[6]: packets fed, frames decoded,
@@ -74,7 +83,7 @@ final class HevcNative {
      */
     static native void stats(long handle, long[] out);
 
-    /** Blit packed RGBA to a Surface. Returns false if surface gone. */
+    /** Blit packed RGBA to a Surface (fallback path). Returns false if surface gone. */
     static native boolean blit(ByteBuffer rgba, int width, int height,
                                Surface surface);
 }

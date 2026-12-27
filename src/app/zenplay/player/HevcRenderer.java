@@ -16,18 +16,29 @@ import androidx.media3.exoplayer.video.DecoderVideoRenderer;
 import androidx.media3.exoplayer.video.VideoRendererEventListener;
 
 /**
- * Built-in HEVC software renderer (v4.0). Claims HEVC up to
- * 1440p so it plays inside the Built-in engine on phones whose
- * chip cannot decode it; larger HEVC stays with the hardware
- * decoder / Power fallback, where software decoding would lag.
- * Placed before the MediaCodec renderer for HEVC only; every
- * other codec keeps the hardware-first path untouched.
+ * Built-in HEVC software renderer (v4.0, performance v4.2.0).
+ * Claims HEVC up to the tier's software cap so it plays inside
+ * the Built-in engine on phones whose chip cannot decode it.
+ * On higher-tier devices with a capable hardware HEVC decoder,
+ * Auto lets MediaCodec take HEVC first and this renderer only
+ * claims what the chip cannot do (see HevcPerf).
+ *
+ * v4.2.0 rendering: NV12 frames converted to RGB on the GPU
+ * (HevcGlRenderer), late frames dropped before conversion,
+ * non-reference frames skipped inside the decoder while behind.
+ * RGBA CPU blit remains only as a GL-failure fallback.
  */
 final class HevcRenderer extends DecoderVideoRenderer {
     static final String NAME = "VMHevcSoftwareDecoder";
-    private static final long MAX_PIXELS = 2560L * 1440L;
     private HevcDecoder decoder;
+    private final HevcGlRenderer gl = new HevcGlRenderer();
+    private boolean glFailed = false;
     private int consecutiveBlitFailures = 0;
+    private int colorSpace = 1; // BT709 default for HD
+    private boolean fullRange = false;
+    private int dropStreak = 0;
+    private long dropWindowStartMs = 0;
+    private long lastRenderOkMs = 0;
 
     HevcRenderer(long allowedJoiningTimeMs, Handler handler,
                  VideoRendererEventListener listener,
@@ -46,14 +57,18 @@ final class HevcRenderer extends DecoderVideoRenderer {
         if (!MimeTypes.VIDEO_H265.equals(format.sampleMimeType)) {
             return RendererCapabilities.create(C.FORMAT_UNSUPPORTED_TYPE);
         }
-        // Main and Main10 (hvc1.2.x, 10-bit) are both accepted:
-        // profile/level/colorInfo are deliberately NOT gated -
-        // FFmpeg decodes Main10 and swscale converts 10-bit YUV
-        // to 8-bit RGBA for the surface. Only the pixel cap
-        // below limits software decoding (above it, fail fast
-        // and Auto falls back to Power).
         if (format.cryptoType != C.CRYPTO_TYPE_NONE) {
             return RendererCapabilities.create(C.FORMAT_UNSUPPORTED_DRM);
+        }
+        // Higher-tier chip can decode this HEVC: let the
+        // MediaCodec renderer (next in list) take it hardware-
+        // first. Weak phones keep the software path that is
+        // proven on them.
+        if (HevcPerf.useHardwareFirst(format.width, format.height,
+                format.codecs)) {
+            HevcPerf.diagPath = "hardware-first (" + HevcPerf.hwName + ")";
+            return RendererCapabilities.create(
+                    C.FORMAT_UNSUPPORTED_SUBTYPE);
         }
         if (!HevcNative.isAvailable()) {
             return RendererCapabilities.create(
@@ -61,10 +76,13 @@ final class HevcRenderer extends DecoderVideoRenderer {
         }
         long pixels = (long) Math.max(0, format.width)
                 * Math.max(0, format.height);
-        if (pixels > MAX_PIXELS) {
+        if (pixels > HevcPerf.maxSoftwarePixels(HevcPerf.ramMb,
+                HevcPerf.cores)) {
             return RendererCapabilities.create(
                     C.FORMAT_EXCEEDS_CAPABILITIES);
         }
+        HevcPerf.diagPath = glFailed
+                ? "software-RGBA-fallback" : "software-GPU-NV12";
         return RendererCapabilities.create(
                 C.FORMAT_HANDLED,
                 RendererCapabilities.ADAPTIVE_NOT_SEAMLESS,
@@ -83,30 +101,115 @@ final class HevcRenderer extends DecoderVideoRenderer {
             ? extends DecoderException> createDecoder(
             Format format, CryptoConfig cryptoConfig)
             throws DecoderException {
+        if (format.colorInfo != null) {
+            int cs = format.colorInfo.colorSpace;
+            colorSpace = cs == C.COLOR_SPACE_BT2020 ? 2
+                    : cs == C.COLOR_SPACE_BT601 ? 0 : 1;
+            fullRange = format.colorInfo.colorRange == C.COLOR_RANGE_FULL;
+        } else {
+            colorSpace = format.width >= 1280 ? 1 : 0;
+            fullRange = false;
+        }
         decoder = new HevcDecoder(format);
+        if (glFailed) decoder.outputFormat = HevcNative.OUT_RGBA;
         return decoder;
+    }
+
+    @Override
+    protected boolean shouldDropOutputBuffer(long earlyUs,
+                                             long elapsedRealtimeUs) {
+        boolean drop = super.shouldDropOutputBuffer(earlyUs,
+                elapsedRealtimeUs);
+        if (drop) noteDropped();
+        return drop;
+    }
+
+    @Override
+    protected void dropOutputBuffer(VideoDecoderOutputBuffer buffer) {
+        noteDropped();
+        super.dropOutputBuffer(buffer);
+    }
+
+    @Override
+    protected void skipOutputBuffer(VideoDecoderOutputBuffer buffer) {
+        noteDropped();
+        super.skipOutputBuffer(buffer);
+    }
+
+    /**
+     * Behind schedule: tell the decoder to drop everything
+     * already passed before converting it, and skip
+     * non-reference frames until rendering is smooth again.
+     */
+    private void noteDropped() {
+        HevcDecoder.diagLateDropped++;
+        long now = System.currentTimeMillis();
+        if (dropWindowStartMs == 0 || now - dropWindowStartMs > 2000) {
+            dropWindowStartMs = now;
+            dropStreak = 0;
+        }
+        if (++dropStreak >= 3 && decoder != null) {
+            decoder.setSkipNonRef(true);
+        }
+    }
+
+    @Override
+    protected void onPositionReset(long positionUs, boolean joining)
+            throws androidx.media3.exoplayer.ExoPlaybackException {
+        HevcDecoder.dropBeforePtsUs = 0;
+        dropStreak = 0;
+        if (decoder != null) decoder.setSkipNonRef(false);
+        super.onPositionReset(positionUs, joining);
     }
 
     @Override
     protected void renderOutputBufferToSurface(
             VideoDecoderOutputBuffer outputBuffer, Surface surface)
             throws DecoderException {
-        HevcDecoder.OutputBuffer out = (HevcDecoder.OutputBuffer) outputBuffer;
-        if (out.rgba == null || surface == null || !surface.isValid()) {
-            // Transient (rotate/PiP/surface swap): drop this frame
-            // quietly; the next one renders to the new surface.
-            return;
+        HevcDecoder.OutputBuffer out =
+                (HevcDecoder.OutputBuffer) outputBuffer;
+        if (out.frameBuf == null || surface == null
+                || !surface.isValid()) {
+            return; // transient surface swap; next frame renders
         }
-        if (HevcNative.blit(out.rgba, out.rgbaWidth,
-                out.rgbaHeight, surface)) {
-            HevcDecoder.diagRendered++;
+        boolean ok;
+        if (!glFailed
+                && out.frameFormat == HevcNative.OUT_NV12) {
+            ok = gl.render(out.frameBuf, out.frameWidth,
+                    out.frameHeight, surface, out.timeUs,
+                    colorSpace, fullRange);
+            if (!ok) {
+                // GL unavailable on this device: future frames
+                // come out as RGBA for the CPU blit fallback.
+                glFailed = true;
+                HevcPerf.diagPath = "software-RGBA-fallback (GL: "
+                        + gl.lastError + ")";
+                if (decoder != null) {
+                    decoder.outputFormat = HevcNative.OUT_RGBA;
+                }
+                return; // drop this NV12 frame quietly
+            }
+        } else {
+            ok = HevcNative.blit(out.frameBuf, out.frameWidth,
+                    out.frameHeight, surface);
+        }
+        if (ok) {
+            HevcDecoder.noteRendered();
             consecutiveBlitFailures = 0;
+            // Everything up to this frame is now in the past:
+            // queued older frames drop before conversion.
+            HevcDecoder.dropBeforePtsUs = out.timeUs + 1;
+            long now = System.currentTimeMillis();
+            if (lastRenderOkMs == 0) lastRenderOkMs = now;
+            // Smooth for a while: stop skipping non-ref frames.
+            if (decoder != null && HevcDecoder.diagSkipNonRef
+                    && now - dropWindowStartMs > 5000) {
+                decoder.setSkipNonRef(false);
+                dropStreak = 0;
+            }
+            lastRenderOkMs = now;
         } else {
             HevcDecoder.diagBlitFailures++;
-            // A valid surface that refuses every blit is a real
-            // render failure, not a transient: surface it so
-            // Auto falls back to Power instead of black-screening
-            // while frames decode (the v4.0.1 device symptom).
             if (++consecutiveBlitFailures >= 30) {
                 HevcDecoder.diagLastError =
                         "surface blit failed x" + consecutiveBlitFailures;
@@ -117,11 +220,13 @@ final class HevcRenderer extends DecoderVideoRenderer {
     }
 
     @Override
+    protected void onDisabled() {
+        gl.release();
+        super.onDisabled();
+    }
+
+    @Override
     protected void setDecoderOutputMode(int mode) {
-        // v4.0.2: this was a no-op, and the decoder never set
-        // outputBuffer.mode - every decoded frame was dropped
-        // by DecoderVideoRenderer as a mode mismatch. Forward
-        // the mode so fillOutput() stamps it on each frame.
         if (decoder != null) decoder.setOutputMode(mode);
     }
 }

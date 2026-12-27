@@ -106,6 +106,7 @@ public class BuiltInPlayer {
         final boolean tunneling = p.getBoolean("tunneling", false);
         final String perfMode = p.getString("perf4k", "auto");
         final boolean boost = !"off".equals(perfMode);
+        configureHevcPerf(ctx, decoderPref);
 
         boostGain.setTargetGain(VolumeBoost.gainLinear(VolumeBoost.extra(ctx)));
         DefaultRenderersFactory renderers = new DefaultRenderersFactory(ctx) {
@@ -173,6 +174,8 @@ public class BuiltInPlayer {
                         // falls back to Power instead of hanging.
                         if (MimeTypes.VIDEO_H265.equals(mimeType)
                                 && !"hardware".equals(decoderPref)
+                                && !HevcPerf.hardwareFirst(HevcPerf.ramMb,
+                                        HevcPerf.hwHevc, true, false)
                                 && HevcNative.isAvailable()) {
                             return new ArrayList<>();
                         }
@@ -343,6 +346,81 @@ public class BuiltInPlayer {
                 droppedFrames += count;
             }
         });
+    }
+
+    /**
+     * v4.2.0 adaptive HEVC: profile the chip once per player -
+     * cores, RAM tier, hardware HEVC decoder + Main10 support -
+     * so weak phones use the optimized software/GPU path and
+     * higher chips try hardware first. Never hardcode a device.
+     */
+    private static void configureHevcPerf(Context ctx, String decoderPref) {
+        try {
+            long ramMb = 4096;
+            android.app.ActivityManager am = (android.app.ActivityManager)
+                    ctx.getSystemService(Context.ACTIVITY_SERVICE);
+            if (am != null) {
+                android.app.ActivityManager.MemoryInfo mi =
+                        new android.app.ActivityManager.MemoryInfo();
+                am.getMemoryInfo(mi);
+                if (mi.totalMem > 0) ramMb = mi.totalMem / (1024 * 1024);
+            }
+            HevcPerf.configure(
+                    Runtime.getRuntime().availableProcessors(),
+                    ramMb, decoderPref);
+            HevcPerf.hwHevc = false;
+            HevcPerf.hwMain10 = false;
+            HevcPerf.hwName = null;
+            HevcPerf.hwMaxWidth = 0;
+            HevcPerf.hwMaxHeight = 0;
+            for (android.media.MediaCodecInfo info
+                    : new android.media.MediaCodecList(
+                            android.media.MediaCodecList.REGULAR_CODECS)
+                            .getCodecInfos()) {
+                if (info.isEncoder()) continue;
+                boolean hw = android.os.Build.VERSION.SDK_INT >= 29
+                        ? info.isHardwareAccelerated()
+                        : !PerfCore.looksSoftwareDecoder(info.getName());
+                if (!hw) continue;
+                boolean hevc = false;
+                for (String t : info.getSupportedTypes()) {
+                    if ("video/hevc".equalsIgnoreCase(t)) hevc = true;
+                }
+                if (!hevc) continue;
+                android.media.MediaCodecInfo.CodecCapabilities caps =
+                        info.getCapabilitiesForType("video/hevc");
+                boolean main10 = false;
+                if (caps != null && caps.profileLevels != null) {
+                    for (android.media.MediaCodecInfo.CodecProfileLevel pl
+                            : caps.profileLevels) {
+                        if (pl.profile == android.media.MediaCodecInfo
+                                .CodecProfileLevel.HEVCProfileMain10) {
+                            main10 = true;
+                        }
+                    }
+                }
+                int maxW = 0, maxH = 0;
+                if (caps != null
+                        && caps.getVideoCapabilities() != null) {
+                    android.util.Range<Integer> widths = caps
+                            .getVideoCapabilities().getSupportedWidths();
+                    android.util.Range<Integer> heights = caps
+                            .getVideoCapabilities().getSupportedHeights();
+                    if (widths != null) maxW = widths.getUpper();
+                    if (heights != null) maxH = heights.getUpper();
+                }
+                // Prefer a Main10-capable decoder as the probe.
+                if (!HevcPerf.hwHevc || (main10 && !HevcPerf.hwMain10)) {
+                    HevcPerf.hwHevc = true;
+                    HevcPerf.hwMain10 = main10;
+                    HevcPerf.hwName = info.getName();
+                    HevcPerf.hwMaxWidth = maxW;
+                    HevcPerf.hwMaxHeight = maxH;
+                }
+            }
+        } catch (Throwable ignored) {
+            // Probe failure keeps the software path defaults.
+        }
     }
 
     private void rebuildTracks(Tracks t) {

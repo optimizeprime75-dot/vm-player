@@ -1,5 +1,22 @@
 # Changelog
 
+## v4.2.0 — 2026-12-27
+- Built-in HEVC performance (user plan: GPU rendering,
+  optimized decoder, silently drop late frames). NV12
+  output + OpenGL ES YUV->RGB shader replaces CPU RGBA
+  swscale + memcpy blit (host Main10 1920x808 bench:
+  decode+RGBA 73-75fps, decode+NV12 91fps, decode-only
+  112fps); RGBA blit kept as GL-failure fallback.
+  Late frames dropped pre-conversion, skip-nonref while
+  behind (loop filter kept), watchdog switches only on
+  truly low rendered fps sustained.
+- Adaptive tiers: threads/buffers/software cap scale
+  with cores/RAM; hardware HEVC first in Auto on
+  higher-tier (6GB+) Main10-capable chips, weak phones
+  keep software/GPU path. Native rebuilt -O3/NEON.
+- HevcPerf logic tests 15/15. Compile x2, dex 0 missing
+  (8955 types). APK 50,935,039 bytes, SHA-256 188812efba731e7a70b000a6029342c6d1777b211b87ae87f9e196da383db74d.
+
 ## v4.1.0 — 2026-12-27
 - Fullscreen correct aspect, no stretch: Auto default
   Fit (width=screen width landscape, centred, equal
