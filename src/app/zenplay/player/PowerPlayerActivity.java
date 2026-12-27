@@ -981,6 +981,72 @@ public class PowerPlayerActivity extends Activity {
 
     // ---------- v4.0.5 own subtitle overlay (Power) ----------
 
+    // v4.2.8: persistent disk cue cache. Extraction from a
+    // 2.9GB MKV took 20-49s and the memory cache died with
+    // the app, so every reopen showed VLC small text while
+    // size/drag did nothing. Disk cache engages in <1s.
+    private java.io.File cueCacheFile(String key) {
+        try {
+            java.security.MessageDigest md =
+                    java.security.MessageDigest.getInstance("SHA-256");
+            byte[] h = md.digest(key.getBytes("UTF-8"));
+            StringBuilder sb = new StringBuilder();
+            for (byte b : h) sb.append(String.format("%02x", b));
+            java.io.File dir = new java.io.File(getCacheDir(), "subcues");
+            if (!dir.exists()) dir.mkdirs();
+            return new java.io.File(dir, sb.toString() + ".txt");
+        } catch (Exception e) { return null; }
+    }
+    private ArrayList<Subtitles.Cue> loadDiskCues(String key) {
+        java.io.File f = cueCacheFile(key);
+        if (f == null || !f.isFile() || f.length() == 0) return null;
+        try {
+            java.io.BufferedReader br = new java.io.BufferedReader(
+                    new java.io.InputStreamReader(
+                            new java.io.FileInputStream(f), "UTF-8"));
+            ArrayList<Subtitles.Cue> out = new ArrayList<>();
+            String line;
+            while ((line = br.readLine()) != null) {
+                String[] parts = line.split("\t", 3);
+                if (parts.length < 3) continue;
+                out.add(new Subtitles.Cue(
+                        Long.parseLong(parts[0]),
+                        Long.parseLong(parts[1]),
+                        parts[2].replace("\\n", "\n")
+                                .replace("\\t", "\t")));
+            }
+            br.close();
+            return out.isEmpty() ? null : out;
+        } catch (Exception e) { return null; }
+    }
+    private void saveDiskCues(String key,
+                              ArrayList<Subtitles.Cue> cuesToSave) {
+        if (cuesToSave == null || cuesToSave.isEmpty()) return;
+        final ArrayList<Subtitles.Cue> copy =
+                new ArrayList<>(cuesToSave);
+        new Thread(() -> {
+            java.io.File f = cueCacheFile(key);
+            if (f == null) return;
+            try {
+                java.io.BufferedWriter bw = new java.io.BufferedWriter(
+                        new java.io.OutputStreamWriter(
+                                new java.io.FileOutputStream(f), "UTF-8"));
+                for (Subtitles.Cue c : copy) {
+                    bw.write(c.start + "\t" + c.end + "\t"
+                            + c.text.replace("\t", "\\t")
+                                    .replace("\n", "\\n"));
+                    bw.newLine();
+                }
+                bw.close();
+                CrashLog.note(getApplicationContext(),
+                        "subtitle cue cache saved cues=" + copy.size());
+            } catch (Exception ignored) {}
+        }, "sub-cue-cache-save").start();
+    }
+    private String cueKey(String uri, long size, int ordinal) {
+        return uri + "|" + size + "|" + ordinal;
+    }
+
     /** Draw cues ourselves; VLC spu off so no double/small text. */
     private void activateOverlay(ArrayList<Subtitles.Cue> newCues,
                                  String source) {
@@ -1148,6 +1214,15 @@ public class PowerPlayerActivity extends Activity {
                 return;
             }
         }
+        ArrayList<Subtitles.Cue> diskHit = loadDiskCues(cacheKey);
+        if (diskHit != null) {
+            synchronized (CUE_CACHE) {
+                CUE_CACHE.put(cacheKey, new ArrayList<>(diskHit));
+            }
+            subGen++;
+            activateOverlay(diskHit, "embedded-disk-cache");
+            return;
+        }
         final int gen = ++subGen;
         // Keep VLC showing it (small) while we extract.
         if (player != null && spuId >= 0) {
@@ -1178,6 +1253,9 @@ public class PowerPlayerActivity extends Activity {
                         CUE_CACHE.put(cacheKey,
                                 new ArrayList<>(fres.cues));
                     }
+                    saveDiskCues(cueKey(forUri, forItem.sizeBytes,
+                            fusedOrdinal >= 0 ? fusedOrdinal : ordinal),
+                            fres.cues);
                     if (fusedOrdinal >= 0)
                         overlayOrdinal = fusedOrdinal;
                     activateOverlay(fres.cues,
@@ -1318,7 +1396,7 @@ public class PowerPlayerActivity extends Activity {
             Object[] opened = null;
             java.io.Closeable closer = null;
             try {
-                opened = openSubtitleSourceMode(forItem, mode == 1);
+                opened = openSubtitleSourceMode(forItem, mode == 0); // v4.2.8 raw path first (bypasses FUSE), content fd fallback
                 if (opened == null) {
                     error = "no local source: " + lastSourceError;
                     CrashLog.note(getApplicationContext(),
@@ -1357,7 +1435,7 @@ public class PowerPlayerActivity extends Activity {
                             + res.cues.size()
                             + " error=" + res.error);
                     if (!res.cues.isEmpty()) {
-                        return new Object[]{res, "", ordinal};
+                        return new Object[]{res, "", res.usedOrdinal >= 0 ? res.usedOrdinal : ordinal};
                     }
                     // Ordinal mismatch / empty track: try every
                     // other text track in the same container.
@@ -1411,6 +1489,20 @@ public class PowerPlayerActivity extends Activity {
                 && !"file".equals(scheme)) return;
         TrackChoice.Saved saved = store.savedSubtitleChoice(item);
         if (saved.off) { selectSubtitleOff(); return; }
+        // v4.2.8: disk cache first - instant overlay on reopen.
+        for (int ord = 0; ord < 4; ord++) {
+            String k = cueKey(item.uri, item.sizeBytes, ord);
+            ArrayList<Subtitles.Cue> hit = loadDiskCues(k);
+            if (hit != null) {
+                overlayOrdinal = ord;
+                synchronized (CUE_CACHE) {
+                    CUE_CACHE.put(k, new ArrayList<>(hit));
+                }
+                subGen++;
+                activateOverlay(hit, "embedded-disk-cache");
+                return;
+            }
+        }
         probeAttempts++;
         lastProbeMs = System.currentTimeMillis();
         extractionInFlight = true;
@@ -1526,8 +1618,10 @@ public class PowerPlayerActivity extends Activity {
                         CUE_CACHE.put(cacheKey,
                                 new ArrayList<>(fres.cues));
                     }
+                    saveDiskCues(cacheKey, fres.cues);
                     activateOverlay(fres.cues,
-                            "probe-" + fres.container);
+                            "probe-" + fres.container
+                            + "-" + fres.method);
                 } else {
                     vlcSubFallback = true;
                     fallbackRetries++;
@@ -2166,7 +2260,10 @@ public class PowerPlayerActivity extends Activity {
                         }
                     }
                     if (!overlayActive && !subOffChosen
-                            && externalSubUri == null) {
+                            && externalSubUri == null
+                            && !extractionInFlight) {
+                        // v4.2.8: size change never restarts an
+                        // in-flight extraction (single job).
                         // Overlay not engaged (VLC small text):
                         // size change retries engagement first;
                         // freetype instance recreate is only a
@@ -3208,13 +3305,11 @@ public class PowerPlayerActivity extends Activity {
         // extraction (>20s) is reset so it cannot deadlock
         // engagement forever.
         long nowMs = System.currentTimeMillis();
-        if (extractionInFlight && extractionStartedMs > 0
-                && nowMs - extractionStartedMs > 20000) {
-            CrashLog.note(this, "subtitle overlay extraction"
-                    + " stuck >20s, resetting for retry");
-            extractionInFlight = false;
-            subGen++;
-        }
+        // v4.2.8: single extraction job per file/track. The
+        // old stuck>20s reset spawned duplicate extractions
+        // competing for storage (log: many restarts, cues at
+        // 22:48 after starting 22:44). Never reset in-flight;
+        // it finishes and engages the overlay automatically.
         if (everPlayed && !overlayActive
                 && !subOffChosen && externalSubUri == null
                 && !extractionInFlight) {

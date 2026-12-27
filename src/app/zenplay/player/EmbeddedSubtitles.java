@@ -68,6 +68,8 @@ public class EmbeddedSubtitles {
         public ArrayList<Subtitles.Cue> cues = new ArrayList<>();
         public String error = "";
         public String container = "";   // "mkv", "webm", "mp4" or "mov"
+        public int usedOrdinal = -1;    // subtitle ordinal extracted
+        public String method = "";      // cues-index / cluster-scan / mp4
     }
 
     static final int MAX_CUES = 20000;
@@ -163,7 +165,7 @@ public class EmbeddedSubtitles {
         final Source src;
         final long length;
         long pos;
-        private final byte[] buf = new byte[1024];
+        private final byte[] buf = new byte[1 << 20]; // v4.2.8: large sequential buffer; small positional reads through MediaStore FUSE took 20-49s on a 2.9GB MKV
         private long bufStart = -1;
         private int bufLen;
 
@@ -233,18 +235,48 @@ public class EmbeddedSubtitles {
         byte[] peek(long at, int n) throws IOException {
             if (n <= 0 || at >= length) return new byte[0];
             n = (int) Math.min(n, length - at);
+            // v4.2.8: serve from the large sequential buffer,
+            // refilling in one big read. Block-header scanning
+            // is sequential, so one 1MB read covers thousands
+            // of headers instead of one tiny positional read
+            // (through FUSE) per block.
+            if (at < bufStart || at + n > bufStart + bufLen) {
+                if (n > buf.length) {
+                    byte[] out = new byte[n];
+                    int done = 0;
+                    while (done < n) {
+                        int got = src.readAt(at + done, out, done, n - done);
+                        if (got <= 0) break;
+                        done += got;
+                    }
+                    if (done < n) {
+                        byte[] t = new byte[done];
+                        System.arraycopy(out, 0, t, 0, done);
+                        return t;
+                    }
+                    return out;
+                }
+                // Sequential scan: big refill. Far jump (Cues
+                // index): small refill so 1835 subtitle jumps
+                // do not each pull 1MB.
+                boolean sequential = bufStart < 0
+                        || (at >= bufStart
+                            && at <= bufStart + bufLen + 4096);
+                int refillCap = sequential ? buf.length : 8192;
+                bufStart = at;
+                bufLen = 0;
+                while (bufLen < refillCap && bufStart + bufLen < length) {
+                    int want = (int) Math.min(refillCap - bufLen,
+                            length - bufStart - bufLen);
+                    int got = src.readAt(bufStart + bufLen, buf, bufLen, want);
+                    if (got <= 0) break;
+                    bufLen += got;
+                }
+                if (bufLen == 0) return new byte[0];
+                n = Math.min(n, bufLen);
+            }
             byte[] out = new byte[n];
-            int done = 0;
-            while (done < n) {
-                int got = src.readAt(at + done, out, done, n - done);
-                if (got <= 0) break;
-                done += got;
-            }
-            if (done < n) {
-                byte[] trimmed = new byte[done];
-                System.arraycopy(out, 0, trimmed, 0, done);
-                return trimmed;
-            }
+            System.arraycopy(buf, (int) (at - bufStart), out, 0, n);
             return out;
         }
     }
@@ -327,11 +359,24 @@ public class EmbeddedSubtitles {
             res.error = "No embedded subtitle tracks found";
             return null;
         }
-        if (ordinal < 0 || ordinal >= res.subtitleTracks.size()) {
+        if (ordinal < 0) {
+            // v4.2.8: probe mode (ordinal -1) = first text track,
+            // not an error (log: "track index out of range: -1").
+            for (int i = 0; i < res.subtitleTracks.size(); i++) {
+                if (res.subtitleTracks.get(i).textLike()) {
+                    res.usedOrdinal = i;
+                    return res.subtitleTracks.get(i);
+                }
+            }
+            res.error = "No text subtitle tracks found";
+            return null;
+        }
+        if (ordinal >= res.subtitleTracks.size()) {
             res.error = "Subtitle track index out of range: " + ordinal
                     + " (subtitle tracks: " + res.subtitleTracks.size() + ")";
             return null;
         }
+        res.usedOrdinal = ordinal;
         Track t = res.subtitleTracks.get(ordinal);
         if (!t.textLike()) {
             res.error = isImageCodec(t.codec)
@@ -436,6 +481,11 @@ public class EmbeddedSubtitles {
         final List<MkvTrack> tracks = new ArrayList<>();
         final List<long[]> clusters = new ArrayList<>(); // {contentStart, end}
         String docType = "";
+        long segmentContentStart = 0;
+        long absBlockTicks = -1; // Cues CueTime override
+        // v4.2.8 Cues index: trackNumber -> {clusterPos, relPos, cueTime, duration}
+        final java.util.Map<Integer, List<long[]>> cueIndex =
+                new java.util.HashMap<>();
         String warning = "";
     }
 
@@ -633,12 +683,17 @@ public class EmbeddedSubtitles {
             }
             return;
         }
-        MkvTrack sel = subs.get(ordinal);
+        MkvTrack sel = subs.get(res.usedOrdinal >= 0 ? res.usedOrdinal : ordinal);
         prepareAssFields(sel);
         try {
-            for (long[] cluster : ctx.clusters) {
-                if (res.cues.size() >= MAX_CUES) break;
-                parseCluster(r, ctx, sel, cluster[0], cluster[1], res);
+            boolean viaCues = parseViaCues(r, ctx, sel, res);
+            res.method = viaCues ? "cues-index" : "cluster-scan";
+            if (!viaCues) {
+                res.cues.clear();
+                for (long[] cluster : ctx.clusters) {
+                    if (res.cues.size() >= MAX_CUES) break;
+                    parseCluster(r, ctx, sel, cluster[0], cluster[1], res);
+                }
             }
         } catch (ParseException e) {
             if (ctx.warning.isEmpty()) ctx.warning = e.getMessage();
@@ -687,6 +742,7 @@ public class EmbeddedSubtitles {
 
     private static void scanSegment(Reader r, MkvCtx ctx, long segEnd)
             throws IOException, ParseException {
+        ctx.segmentContentStart = r.pos;
         Elem e;
         while ((e = peekElem(r, segEnd, 12)) != null) {
             if (e.id == ID_INFO) {
@@ -704,8 +760,11 @@ public class EmbeddedSubtitles {
                 }
                 ctx.clusters.add(new long[]{e.contentStart, clusterEnd});
                 r.seek(clusterEnd);
+            } else if (e.id == 0x1C53BB6BL && e.size >= 0) { // Cues
+                parseCues(r, ctx, e.end);
+                r.seek(e.end);
             } else {
-                // SeekHead, Cues, Tags, Chapters, Attachments, Void,
+                // SeekHead, Tags, Chapters, Attachments, Void,
                 // CRC-32, ...: skip by size.
                 if (e.size < 0) {
                     if (ctx.warning.isEmpty()) {
@@ -768,6 +827,111 @@ public class EmbeddedSubtitles {
         }
         return parentEnd;
     }
+
+    /** v4.2.8: parse Cues index (subtitle block positions). */
+    private static void parseCues(Reader r, MkvCtx ctx, long end)
+            throws IOException, ParseException {
+        Elem cp;
+        while ((cp = peekElem(r, end, 12)) != null) {
+            if (cp.id != 0xBBL || cp.size < 0) { // CuePoint
+                if (cp.size < 0) break;
+                r.seek(cp.end); continue;
+            }
+            long cueTime = 0;
+            r.seek(cp.contentStart);
+            Elem e;
+            while ((e = peekElem(r, cp.end, 12)) != null) {
+                if (e.id == 0xB3L) { // CueTime
+                    cueTime = readUintPeek(r, e);
+                } else if (e.id == 0xB7L && e.size >= 0) { // CueTrackPositions
+                    long track = -1, clusterPos = -1, relPos = -1, dur = -1;
+                    r.seek(e.contentStart);
+                    Elem f;
+                    while ((f = peekElem(r, e.end, 12)) != null) {
+                        if (f.id == 0xF7L) track = readUintPeek(r, f);
+                        else if (f.id == 0xF1L) clusterPos = readUintPeek(r, f);
+                        else if (f.id == 0xF0L) relPos = readUintPeek(r, f);
+                        else if (f.id == 0xB2L) dur = readUintPeek(r, f);
+                        if (f.size < 0) break;
+                        r.seek(f.end);
+                    }
+                    if (track >= 0 && clusterPos >= 0 && relPos >= 0) {
+                        List<long[]> list = ctx.cueIndex.get((int) track);
+                        if (list == null) {
+                            list = new ArrayList<>();
+                            ctx.cueIndex.put((int) track, list);
+                        }
+                        if (list.size() < MAX_CUES)
+                            list.add(new long[]{clusterPos, relPos, cueTime, dur});
+                    }
+                }
+                if (e.size < 0) break;
+                r.seek(e.end);
+            }
+            r.seek(cp.end);
+        }
+    }
+
+    /**
+     * v4.2.8: jump straight to subtitle blocks via the Cues
+     * index. Returns false (caller falls back to cluster scan)
+     * when the index has no usable entries for this track.
+     */
+    private static boolean parseViaCues(Reader r, MkvCtx ctx,
+                                        MkvTrack sel, Result res)
+            throws IOException, ParseException {
+        List<long[]> entries = ctx.cueIndex.get(sel.number);
+        if (entries == null || entries.size() < 2) return false;
+        clusterContent.clear();
+        java.util.Set<Long> seen = new java.util.HashSet<>();
+        long lastClusterAbs = -1, lastClusterTs = 0;
+        for (long[] en : entries) {
+            if (res.cues.size() >= MAX_CUES) break;
+            long clusterAbs = ctx.segmentContentStart + en[0];
+            if (clusterAbs < 0 || clusterAbs >= r.length) continue;
+            if (clusterAbs != lastClusterAbs) {
+                r.seek(clusterAbs);
+                Elem cl = peekElem(r, r.length, 12);
+                if (cl == null || cl.id != ID_CLUSTER) continue;
+                lastClusterAbs = clusterAbs;
+                lastClusterTs = 0;
+                // Cluster Timestamp is normally the first child.
+                r.seek(cl.contentStart);
+                Elem first = peekElem(r, cl.end, 12);
+                if (first != null && first.id == ID_CLUSTER_TIMESTAMP)
+                    lastClusterTs = readUintPeek(r, first);
+                // relPos counts from cluster content start.
+                en = new long[]{en[0], en[1], en[2], en[3]};
+                // stash content start in a map via lastClusterAbs key
+                clusterContent.put(clusterAbs, cl.contentStart);
+            }
+            Long content = clusterContent.get(clusterAbs);
+            if (content == null) continue;
+            long blockAbs = content + en[1];
+            if (!seen.add(blockAbs)) continue;
+            if (blockAbs < 0 || blockAbs >= r.length) continue;
+            r.seek(blockAbs);
+            Elem e = peekElem(r, r.length, 24);
+            if (e == null) continue;
+            if (e.id == ID_SIMPLE_BLOCK
+                    && peekBlockTrack(e) == sel.number) {
+                ctx.absBlockTicks = en[2];
+                parseBlock(r, ctx, sel, e, lastClusterTs,
+                        en[3] > 0 ? en[3] : -1, res);
+                ctx.absBlockTicks = -1;
+            } else if (e.id == ID_BLOCK_GROUP) {
+                long groupEnd = e.size < 0
+                        ? scanUnknownBlockGroup(r, r.length) : e.end;
+                ctx.absBlockTicks = en[2];
+                parseBlockGroup(r, ctx, sel, e.contentStart, groupEnd,
+                        lastClusterTs, res);
+                ctx.absBlockTicks = -1;
+            }
+        }
+        return res.cues.size() >= 2;
+    }
+    private static final java.util.Map<Long, Long> clusterContent =
+            new java.util.HashMap<>();
 
     private static void parseInfo(Reader r, MkvCtx ctx, long end)
             throws IOException, ParseException {
@@ -1071,7 +1235,7 @@ public class EmbeddedSubtitles {
             laceSizes = new int[]{(int) dataLen};
         }
 
-        long startMs = ticksToMs(clusterTs + relTs, ctx.timestampScale);
+        long startMs = ticksToMs(ctx.absBlockTicks >= 0 ? ctx.absBlockTicks : clusterTs + relTs, ctx.timestampScale);
         long durMs = durationTicks > 0
                 ? ticksToMs(durationTicks, ctx.timestampScale) : -1;
         long laceStepMs = sel.defaultDurationNs > 0

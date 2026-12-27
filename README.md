@@ -6,9 +6,24 @@ links/streams — in a single app, with no forced ads and no tracking.
 একটাই app-এ ফোনের ভিডিও, গান আর অনলাইন link/stream চালানোর player।
 কোনো জোর করে বিজ্ঞাপন নেই, কোনো tracking নেই, offline-friendly।
 
-**Latest release: v4.2.7** (versionCode 43) · Android 7.0 (API 24) or newer ·
+**Latest release: v4.2.8** (versionCode 44) · Android 7.0 (API 24) or newer ·
 APK size ~49 MB · SHA-256 of `VMPlayer.apk`:
-`467d998bdb69ef68482c346f0ab748fc6ad8db3a82be7a02dcb0fbe34a9c58b3`
+`651aeb57fd33eb74c93c573e26a500641cb0c13481c511c56027c66cc6d0c02f`
+
+## What's new in v4.2.8
+
+- Power subtitle extraction is fast and cached: embedded
+  ASS extraction from a 2.9GB MKV took 20-49 seconds, so
+  VLC's small subtitle stayed and size/drag did nothing.
+  Now the MKV Cues index jumps straight to subtitle
+  blocks, scanning uses a large sequential buffer, the
+  raw path is tried before the content descriptor, and
+  extracted cues are kept in a persistent disk cache so
+  reopening engages the big overlay in under a second.
+  One extraction job per file/track (size changes never
+  restart it), probe track-index bug fixed. No subtitle
+  background, fullscreen correct aspect and Auto HEVC
+  to Power unchanged.
 
 ## What's new in v4.2.7
 

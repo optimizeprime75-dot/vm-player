@@ -1,5 +1,20 @@
 # Changelog
 
+## v4.2.8 — 2026-12-27
+- Power subtitle extraction slow (user log v4.2.7):
+  embedded ASS from 2.9GB MKV took 20-49s with duplicate
+  restarts (stuck>20s reset) and probe track index -1
+  error; overlay late, size/drag dead; memory cache lost
+  on restart. Fix: MKV Cues index jump (CueTime absolute,
+  cluster-scan fallback), 1MB sequential buffer with
+  small far-jump refill, raw path before content fd,
+  persistent disk cue cache (uri|size|ordinal, <1s
+  reopen), single extraction job, probe -1 = first text
+  track. Host synthetic MKV ASS test: cues-index, correct
+  timestamps, 83 reads. Compile x2, dex 0 missing (8961
+  types), versionCode 44, APK 50,935,039 bytes,
+  SHA-256 651aeb57fd33eb74c93c573e26a500641cb0c13481c511c56027c66cc6d0c02f.
+
 ## v4.2.7 — 2026-12-27
 - Power subtitle size+drag broken again (Auto HEVC->Power):
   own overlay depended on VLC spu enumeration and
