@@ -1,5 +1,21 @@
 # Changelog
 
+## v4.2.7 — 2026-12-27
+- Power subtitle size+drag broken again (Auto HEVC->Power):
+  own overlay depended on VLC spu enumeration and
+  vlcSubFallback was terminal (size change only recreated
+  freetype, which does not enlarge on the user's phone;
+  VLC-drawn text cannot drag); controls overlay could
+  steal hold touch. Fix: container probe at start
+  independent of VLC tracks, extract retries (content
+  fd/raw path/other text ordinal), retryable fallback,
+  stuck-extraction reset, size change always live exact-sp
+  preview + re-engage probe (freetype recreate last
+  resort), root dispatchTouchEvent drag priority both
+  engines, subtitle non-clickable/front, grab pad 28dp.
+  Compile x2, dex 0 missing (8960 types), versionCode 43,
+  APK 50,930,943 bytes, SHA-256 467d998bdb69ef68482c346f0ab748fc6ad8db3a82be7a02dcb0fbe34a9c58b3.
+
 ## v4.2.6 — 2026-12-27
 - Auto HEVC straight to Power (user choice): HEVC/x265
   name hint any container pre-routes to Power with toast,

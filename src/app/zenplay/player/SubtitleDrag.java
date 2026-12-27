@@ -206,7 +206,7 @@ public final class SubtitleDrag {
                 || view.getWidth() <= 0 || view.getHeight() <= 0) {
             return false;
         }
-        int pad = Ui.dp(act, 14);
+        int pad = Ui.dp(act, 28); // v4.2.7 easier grab
         return x >= view.getLeft() - pad
                 && x <= view.getRight() + pad
                 && y >= view.getTop() - pad

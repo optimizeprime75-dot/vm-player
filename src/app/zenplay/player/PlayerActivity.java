@@ -354,7 +354,19 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
 
     // ---------- UI ----------
     private void buildUi() {
-        FrameLayout root = new FrameLayout(this);
+        // v4.2.7: subtitle hold-to-drag touch priority at root
+        // (same as Power; controls overlay cannot steal it).
+        FrameLayout root = new FrameLayout(this) {
+            @Override
+            public boolean dispatchTouchEvent(
+                    android.view.MotionEvent e) {
+                if (subtitleDrag != null
+                        && subtitleDrag.handleTouch(e)) {
+                    return true;
+                }
+                return super.dispatchTouchEvent(e);
+            }
+        };
         root.setBackgroundColor(Color.BLACK);
         // v2.4 PiP fix: whenever the window itself resizes (enter/leave
         // PiP, rotate, multi-window), recompute the surface size from the
@@ -391,6 +403,8 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         subtitleView.setShadowLayer(Ui.dp(this, 2), 0,
                 Ui.dp(this, 1), 0xB3000000);
         subtitleView.setPadding(0, 0, 0, 0);
+        subtitleView.setClickable(false);
+        subtitleView.setFocusable(false);
         subtitleView.setVisibility(View.GONE);
         root.addView(subtitleView, new FrameLayout.LayoutParams(-2, -2,
                 Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL));
@@ -2828,11 +2842,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         @Override
         public boolean onTouch(View v, MotionEvent e) {
             if (locked) return true;
-            // v4.0.9: touches starting on the subtitle text
-            // belong to hold-to-drag, not the other gestures.
-            if (subtitleDrag != null && subtitleDrag.handleTouch(e)) {
-                return true;
-            }
+            // v4.2.7: drag claimed in root dispatch.
             scaleDetector.onTouchEvent(e);
             if (e.getPointerCount() > 1) return true;
             detector.onTouchEvent(e);

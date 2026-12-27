@@ -137,6 +137,14 @@ public class PowerPlayerActivity extends Activity {
     // once on the first Playing event, before VLC had
     // enumerated/selected the subtitle track, and never again.
     private boolean extractionInFlight = false;
+    // v4.2.7: overlay engagement must be guaranteed, not
+    // one-shot. Fallback is retryable, extraction has a
+    // stuck timeout, and a container probe (independent of
+    // VLC track enumeration) can engage the overlay.
+    private long extractionStartedMs = 0;
+    private long lastProbeMs = 0;
+    private int probeAttempts = 0;
+    private int fallbackRetries = 0;
     private boolean savedAudioApplied = false;
     private long lastAdoptCheckMs = 0;
     private long playbackStartedMs = 0;
@@ -482,6 +490,9 @@ public class PowerPlayerActivity extends Activity {
                 overlaySource = "";
                 subDiagState = "not started";
                 subDiagDetail = "";
+                probeAttempts = 0;
+                fallbackRetries = 0;
+                lastProbeMs = 0;
                 subGen++;
                 setSubtitleText("");
             }
@@ -581,6 +592,18 @@ public class PowerPlayerActivity extends Activity {
                 resumeApplied = true;
             }
             player.setMedia(media);
+            // v4.2.7: probe the container directly for embedded
+            // text subtitles shortly after start, without
+            // waiting for VLC to enumerate/select a spu track
+            // (that dependency left VLC's small rendering in
+            // place: size select did nothing, drag impossible).
+            final String probeUri = item.uri;
+            ui.postDelayed(() -> {
+                if (!isFinishing() && item != null
+                        && probeUri.equals(item.uri)) {
+                    probeEmbeddedSubtitles("start");
+                }
+            }, 900);
             CrashLog.note(this, "vlc media set: plain=" + plainMode
                     + " startPos=" + startPosOverride);
             requestFocus();
@@ -1014,6 +1037,7 @@ public class PowerPlayerActivity extends Activity {
         } else {
             subtitleView.setText(t);
             if (!isInPip()) subtitleView.setVisibility(View.VISIBLE);
+            subtitleView.bringToFront();
             // v4.0.9: keep dragged centre when cue width changes.
             if (subtitleDrag == null || !subtitleDrag.isDragMode()) {
                 subtitleView.post(
@@ -1105,6 +1129,7 @@ public class PowerPlayerActivity extends Activity {
         final String cacheKey = forUri + "|" + item.sizeBytes
                 + "|" + ordinal;
         extractionInFlight = true;
+        extractionStartedMs = System.currentTimeMillis();
         subDiagState = "extracting";
         subDiagDetail = "ordinal=" + ordinal + " label=" + overlayLabel;
         CrashLog.note(this, "subtitle overlay extraction start:"
@@ -1130,66 +1155,31 @@ public class PowerPlayerActivity extends Activity {
         }
         final MediaItem forItem = item;
         new Thread(() -> {
-            EmbeddedSubtitles.Result res = null;
-            String error = "";
-            java.io.Closeable closer = null;
-            try {
-                Object[] opened = openSubtitleSource(forItem);
-                if (opened == null) {
-                    error = "no local source: " + lastSourceError;
-                    CrashLog.note(getApplicationContext(),
-                            "subtitle overlay extraction: source open"
-                            + " failed: " + lastSourceError);
-                } else {
-                    CrashLog.note(getApplicationContext(),
-                            "subtitle overlay extraction: source open"
-                            + " ok, parsing container");
-                    closer = (java.io.Closeable) opened[1];
-                    String hint = forItem.displayName != null
-                            && !forItem.displayName.isEmpty()
-                            ? forItem.displayName
-                            : (forItem.path != null
-                                    && !forItem.path.isEmpty()
-                                    ? forItem.path : forItem.uri);
-                    res = EmbeddedSubtitles.extract(
-                            (EmbeddedSubtitles.Source) opened[0],
-                            hint, ordinal);
-                    if (res != null) {
-                        error = res.error;
-                        StringBuilder tb = new StringBuilder();
-                        for (EmbeddedSubtitles.Track t
-                                : res.subtitleTracks) {
-                            if (tb.length() > 0) tb.append("; ");
-                            tb.append(t.number).append(":")
-                                    .append(t.codec).append("/")
-                                    .append(t.language).append("/")
-                                    .append(t.name);
-                        }
-                        CrashLog.note(getApplicationContext(),
-                                "subtitle overlay extraction: container="
-                                + res.container + " tracks=["
-                                + tb + "] cues=" + res.cues.size()
-                                + " error=" + res.error);
-                    }
-                }
-            } catch (Throwable t) {
-                error = String.valueOf(t);
-            } finally {
-                if (closer != null) {
-                    try { closer.close(); } catch (Exception ignored) {}
-                }
+            Object[] got = extractWithRetries(forItem, ordinal);
+            EmbeddedSubtitles.Result res =
+                    (EmbeddedSubtitles.Result) got[0];
+            String error = (String) got[1];
+            int usedOrdinal = (Integer) got[2];
+            if (usedOrdinal >= 0 && usedOrdinal != ordinal) {
+                CrashLog.note(getApplicationContext(),
+                        "subtitle overlay extraction: ordinal remap "
+                        + ordinal + " -> " + usedOrdinal);
             }
             final EmbeddedSubtitles.Result fres = res;
             final String ferror = error;
+            final int fusedOrdinal = usedOrdinal;
             ui.post(() -> {
                 if (gen != subGen || isFinishing() || isDestroyed()) return;
                 if (item == null || !item.uri.equals(forUri)) return;
-                if (overlayOrdinal != ordinal) return;
+                // gen check above already drops superseded work;
+                // ordinal may legitimately remap (see helper).
                 if (fres != null && !fres.cues.isEmpty()) {
                     synchronized (CUE_CACHE) {
                         CUE_CACHE.put(cacheKey,
                                 new ArrayList<>(fres.cues));
                     }
+                    if (fusedOrdinal >= 0)
+                        overlayOrdinal = fusedOrdinal;
                     activateOverlay(fres.cues,
                             "embedded-" + fres.container);
                 } else {
@@ -1219,10 +1209,20 @@ public class PowerPlayerActivity extends Activity {
 
     /** Seekable source for container parsing; null = network. */
     private Object[] openSubtitleSource(MediaItem it) {
+        return openSubtitleSourceMode(it, false);
+    }
+
+    private Object[] openSubtitleSourceMode(MediaItem it,
+                                            boolean preferPath) {
         lastSourceError = "";
         try {
             Uri uri = Uri.parse(it.uri);
             String scheme = uri.getScheme();
+            if (preferPath && it.path != null
+                    && !it.path.isEmpty()
+                    && new File(it.path).canRead()) {
+                scheme = "file";
+            }
             final java.nio.channels.FileChannel channel;
             final java.io.Closeable closer;
             if ("content".equals(scheme)) {
@@ -1301,6 +1301,247 @@ public class PowerPlayerActivity extends Activity {
             lastSourceError = String.valueOf(t);
             return null;
         }
+    }
+
+    /**
+     * v4.2.7: extract cues trying every route until one
+     * works: content fd, then raw path; requested ordinal,
+     * then any other text track (VLC track order can differ
+     * from container order). Returns {Result, error,
+     * usedOrdinal}. Runs on a background thread.
+     */
+    private Object[] extractWithRetries(MediaItem forItem,
+                                        int ordinal) {
+        String error = "";
+        EmbeddedSubtitles.Result best = null;
+        for (int mode = 0; mode < 2; mode++) {
+            Object[] opened = null;
+            java.io.Closeable closer = null;
+            try {
+                opened = openSubtitleSourceMode(forItem, mode == 1);
+                if (opened == null) {
+                    error = "no local source: " + lastSourceError;
+                    CrashLog.note(getApplicationContext(),
+                            "subtitle overlay extraction: source"
+                            + " open failed mode=" + mode + ": "
+                            + lastSourceError);
+                    continue;
+                }
+                closer = (java.io.Closeable) opened[1];
+                String hint = forItem.displayName != null
+                        && !forItem.displayName.isEmpty()
+                        ? forItem.displayName
+                        : (forItem.path != null
+                                && !forItem.path.isEmpty()
+                                ? forItem.path : forItem.uri);
+                EmbeddedSubtitles.Source src =
+                        (EmbeddedSubtitles.Source) opened[0];
+                EmbeddedSubtitles.Result res =
+                        EmbeddedSubtitles.extract(src, hint, ordinal);
+                if (res != null) {
+                    best = res;
+                    error = res.error;
+                    StringBuilder tb = new StringBuilder();
+                    for (EmbeddedSubtitles.Track t
+                            : res.subtitleTracks) {
+                        if (tb.length() > 0) tb.append("; ");
+                        tb.append(t.number).append(":")
+                                .append(t.codec).append("/")
+                                .append(t.language).append("/")
+                                .append(t.name);
+                    }
+                    CrashLog.note(getApplicationContext(),
+                            "subtitle overlay extraction: mode="
+                            + mode + " container=" + res.container
+                            + " tracks=[" + tb + "] cues="
+                            + res.cues.size()
+                            + " error=" + res.error);
+                    if (!res.cues.isEmpty()) {
+                        return new Object[]{res, "", ordinal};
+                    }
+                    // Ordinal mismatch / empty track: try every
+                    // other text track in the same container.
+                    for (int i = 0;
+                            i < res.subtitleTracks.size(); i++) {
+                        if (i == ordinal) continue;
+                        if (!res.subtitleTracks.get(i).textLike())
+                            continue;
+                        EmbeddedSubtitles.Result alt =
+                                EmbeddedSubtitles.extract(
+                                        src, hint, i);
+                        if (alt != null && !alt.cues.isEmpty()) {
+                            CrashLog.note(
+                                    getApplicationContext(),
+                                    "subtitle overlay extraction:"
+                                    + " alternate ordinal " + i
+                                    + " cues=" + alt.cues.size());
+                            return new Object[]{alt, "", i};
+                        }
+                    }
+                }
+            } catch (Throwable t) {
+                error = String.valueOf(t);
+            } finally {
+                if (closer != null) {
+                    try { closer.close(); }
+                    catch (Exception ignored) {}
+                }
+            }
+            // Same source both modes (file uri): do not repeat.
+            if (forItem.path == null || forItem.path.isEmpty())
+                break;
+        }
+        return new Object[]{best, error, -1};
+    }
+
+    /**
+     * v4.2.7: engage the overlay by probing the container
+     * directly - no dependency on VLC enumerating or
+     * auto-selecting a subtitle track. Saved Off respected;
+     * saved choice / default language / first text track
+     * wins. Failure leaves VLC rendering but is RETRYABLE
+     * (ticker + size change), never terminal.
+     */
+    private void probeEmbeddedSubtitles(String reason) {
+        if (item == null || overlayActive || subOffChosen
+                || externalSubUri != null || extractionInFlight
+                || isFinishing()) return;
+        String scheme = Uri.parse(item.uri).getScheme();
+        if (scheme != null && !"content".equals(scheme)
+                && !"file".equals(scheme)) return;
+        TrackChoice.Saved saved = store.savedSubtitleChoice(item);
+        if (saved.off) { selectSubtitleOff(); return; }
+        probeAttempts++;
+        lastProbeMs = System.currentTimeMillis();
+        extractionInFlight = true;
+        extractionStartedMs = lastProbeMs;
+        subDiagState = "extracting";
+        subDiagDetail = "probe " + reason
+                + " attempt=" + probeAttempts;
+        CrashLog.note(this, "subtitle overlay probe: reason="
+                + reason + " attempt=" + probeAttempts
+                + " subSize=" + SubSize.get(this));
+        final MediaItem forItem = item;
+        final String forUri = item.uri;
+        final int gen = ++subGen;
+        new Thread(() -> {
+            // List tracks first (ordinal -1), choose, extract.
+            Object[] listed = extractWithRetries(forItem, -1);
+            EmbeddedSubtitles.Result listRes =
+                    (EmbeddedSubtitles.Result) listed[0];
+            int chosen = -1;
+            String label = "";
+            if (listRes != null
+                    && !listRes.subtitleTracks.isEmpty()) {
+                ArrayList<TrackChoice.Cand> cands =
+                        new ArrayList<>();
+                for (EmbeddedSubtitles.Track t
+                        : listRes.subtitleTracks) {
+                    cands.add(new TrackChoice.Cand(
+                            t.language, t.name));
+                }
+                int si = TrackChoice.match(cands, saved);
+                if (si >= 0) chosen = si;
+                if (chosen < 0) {
+                    String defSub = getSharedPreferences(
+                            "settings", MODE_PRIVATE)
+                            .getString("defSubLang", "none");
+                    if (defSub != null
+                            && !"none".equals(defSub)) {
+                        for (int i = 0; i < cands.size(); i++) {
+                            String nm = (cands.get(i).lang + " "
+                                    + cands.get(i).label)
+                                    .toLowerCase(Locale.US);
+                            if (nm.contains(defSub)) {
+                                chosen = i; break;
+                            }
+                        }
+                    }
+                }
+                if (chosen < 0) {
+                    for (int i = 0;
+                            i < listRes.subtitleTracks.size();
+                            i++) {
+                        if (listRes.subtitleTracks.get(i)
+                                .textLike()) { chosen = i; break; }
+                    }
+                }
+                if (chosen < 0) chosen = 0;
+                EmbeddedSubtitles.Track ct =
+                        listRes.subtitleTracks.get(chosen);
+                label = ct.name == null || ct.name.isEmpty()
+                        ? ct.language : ct.name;
+            }
+            Object[] got;
+            if (listRes != null && !listRes.cues.isEmpty()
+                    && ((Integer) listed[2] == chosen
+                        || saved.isEmpty())) {
+                got = listed; // already extracted, no re-parse
+                if ((Integer) listed[2] >= 0)
+                    chosen = (Integer) listed[2];
+            } else {
+                got = chosen >= 0
+                        ? extractWithRetries(forItem, chosen)
+                        : listed;
+            }
+            final EmbeddedSubtitles.Result fres =
+                    (EmbeddedSubtitles.Result) got[0];
+            final String ferror = (String) got[1];
+            final int fused = (Integer) got[2];
+            final int fchosen = chosen;
+            final String flabel = label;
+            ui.post(() -> {
+                if (gen != subGen || isFinishing()
+                        || isDestroyed()) return;
+                if (item == null || !item.uri.equals(forUri))
+                    return;
+                extractionInFlight = false;
+                if (fres != null && !fres.cues.isEmpty()) {
+                    overlayOrdinal = fused >= 0
+                            ? fused : fchosen;
+                    overlayLabel = flabel == null
+                            ? "" : flabel;
+                    // VLC spu id for this ordinal, if known.
+                    overlaySpuId = -1;
+                    try {
+                        MediaPlayer.TrackDescription[] sp =
+                                player == null ? null
+                                        : player.getSpuTracks();
+                        int ord = -1;
+                        if (sp != null) {
+                            for (MediaPlayer.TrackDescription t
+                                    : sp) {
+                                if (t.id < 0) continue;
+                                ord++;
+                                if (ord == overlayOrdinal) {
+                                    overlaySpuId = t.id; break;
+                                }
+                            }
+                        }
+                    } catch (Exception ignored) {}
+                    String cacheKey = forUri + "|"
+                            + forItem.sizeBytes + "|"
+                            + overlayOrdinal;
+                    synchronized (CUE_CACHE) {
+                        CUE_CACHE.put(cacheKey,
+                                new ArrayList<>(fres.cues));
+                    }
+                    activateOverlay(fres.cues,
+                            "probe-" + fres.container);
+                } else {
+                    vlcSubFallback = true;
+                    fallbackRetries++;
+                    subDiagState = "VLC fallback";
+                    subDiagDetail = ferror
+                            + " retries=" + fallbackRetries;
+                    CrashLog.note(this,
+                            "subtitle overlay fallback: probe"
+                            + " error=" + ferror
+                            + " retries=" + fallbackRetries
+                            + " subSize=" + SubSize.get(this));
+                }
+            });
+        }, "embedded-sub-probe").start();
     }
 
     /**
@@ -1421,7 +1662,20 @@ public class PowerPlayerActivity extends Activity {
 
     // ---------- UI ----------
     private void buildUi() {
-        FrameLayout root = new FrameLayout(this);
+        // v4.2.7: subtitle hold-to-drag gets touch priority at
+        // the root, before controls/gesture layers can steal
+        // it (full-screen controls overlay sat above the
+        // subtitle; holding it did nothing in Power).
+        FrameLayout root = new FrameLayout(this) {
+            @Override
+            public boolean dispatchTouchEvent(MotionEvent e) {
+                if (subtitleDrag != null
+                        && subtitleDrag.handleTouch(e)) {
+                    return true;
+                }
+                return super.dispatchTouchEvent(e);
+            }
+        };
         root.setBackgroundColor(Color.BLACK);
         // v2.4 PiP fix: whenever the window itself resizes (enter/leave
         // PiP, rotate, multi-window), recompute the surface size from the
@@ -1485,6 +1739,8 @@ public class PowerPlayerActivity extends Activity {
         subtitleView.setShadowLayer(Ui.dp(this, 2), 0,
                 Ui.dp(this, 1), 0xB3000000);
         subtitleView.setPadding(0, 0, 0, 0);
+        subtitleView.setClickable(false);
+        subtitleView.setFocusable(false);
         subtitleView.setVisibility(View.GONE);
         root.addView(subtitleView, new FrameLayout.LayoutParams(-2, -2,
                 Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL));
@@ -1877,36 +2133,22 @@ public class PowerPlayerActivity extends Activity {
                     boolean wasApplied = saved != appliedSubSize;
                     appliedSubSize = saved;
                     applySubtitleStyle();
-                    if (overlayActive) {
-                        lastOverlayText = null;
-                        updateOverlay(safeTime());
-                        if (subtitleView.getVisibility() != View.VISIBLE) {
-                            setSubtitleText("Subtitle " + saved);
-                            ui.postDelayed(() -> {
-                                if (("Subtitle " + saved).equals(
-                                        String.valueOf(
-                                                subtitleView.getText()))) {
-                                    lastOverlayText = null;
-                                    updateOverlay(safeTime());
-                                }
-                            }, 1500);
+                    // v4.2.7: ALWAYS show the new size live on
+                    // our overlay text (exact sp), whatever the
+                    // engagement state - selecting 40 must
+                    // visibly enlarge immediately.
+                    if (subtitleView != null) {
+                        subtitleView.bringToFront();
+                        boolean hadCue = subtitleView
+                                .getVisibility() == View.VISIBLE
+                                && subtitleView.getText() != null
+                                && subtitleView.getText().length() > 0
+                                && overlayActive;
+                        if (overlayActive) {
+                            lastOverlayText = null;
+                            updateOverlay(safeTime());
                         }
-                    } else if (vlcSubFallback) {
-                        if (wasApplied)
-                            recreateEngineForSubtitleSize();
-                    } else if (!subOffChosen
-                            && externalSubUri == null) {
-                        // v4.0.6: overlay never engaged (the
-                        // v4.0.5 device log) - size change must
-                        // trigger extraction, not do nothing.
-                        CrashLog.note(this, "subtitle overlay"
-                                + " trigger: size change subSize="
-                                + saved);
-                        adoptAttempts = 0;
-                        playbackStartedMs = 0;
-                        adoptVlcSubtitle();
-                        if (!overlayActive && !extractionInFlight
-                                && subtitleView != null) {
+                        if (!hadCue) {
                             setSubtitleText("Subtitle " + saved);
                             ui.postDelayed(() -> {
                                 if (("Subtitle " + saved).equals(
@@ -1914,9 +2156,38 @@ public class PowerPlayerActivity extends Activity {
                                                 subtitleView
                                                         .getText()))) {
                                     lastOverlayText = null;
-                                    updateOverlay(safeTime());
+                                    if (overlayActive) {
+                                        updateOverlay(safeTime());
+                                    } else {
+                                        setSubtitleText("");
+                                    }
                                 }
-                            }, 1500);
+                            }, 1800);
+                        }
+                    }
+                    if (!overlayActive && !subOffChosen
+                            && externalSubUri == null) {
+                        // Overlay not engaged (VLC small text):
+                        // size change retries engagement first;
+                        // freetype instance recreate is only a
+                        // last resort if probing still fails.
+                        CrashLog.note(this, "subtitle overlay"
+                                + " trigger: size change subSize="
+                                + saved + " fallback="
+                                + vlcSubFallback);
+                        fallbackRetries = 0;
+                        vlcSubFallback = false;
+                        adoptAttempts = 0;
+                        playbackStartedMs = 0;
+                        probeEmbeddedSubtitles("size-change");
+                        if (wasApplied) {
+                            ui.postDelayed(() -> {
+                                if (!overlayActive
+                                        && vlcSubFallback
+                                        && !isFinishing()) {
+                                    recreateEngineForSubtitleSize();
+                                }
+                            }, 6000);
                         }
                     }
                     scheduleHide();
@@ -2654,6 +2925,12 @@ public class PowerPlayerActivity extends Activity {
         controlsVisible = visible;
         controls.setVisibility(visible && !locked ? View.VISIBLE : View.GONE);
         if (visible) immersive();
+        // v4.2.7: subtitle stays above controls so it is
+        // visible and hold-to-drag can reach it.
+        if (subtitleView != null
+                && subtitleView.getVisibility() == View.VISIBLE) {
+            subtitleView.bringToFront();
+        }
     }
 
     private void scheduleHide() {
@@ -2925,16 +3202,39 @@ public class PowerPlayerActivity extends Activity {
         }
         updatePlayIcon(safePlaying());
         updateOverlay(pos);
-        // v4.0.6: keep trying to engage the overlay until it
-        // settles (tracks enumerate late on weak phones).
-        if (everPlayed && !overlayActive && !vlcSubFallback
+        // v4.0.6/v4.2.7: keep trying to engage the overlay
+        // until it settles. Fallback is NOT terminal: probe
+        // the container again (bounded), and a stuck
+        // extraction (>20s) is reset so it cannot deadlock
+        // engagement forever.
+        long nowMs = System.currentTimeMillis();
+        if (extractionInFlight && extractionStartedMs > 0
+                && nowMs - extractionStartedMs > 20000) {
+            CrashLog.note(this, "subtitle overlay extraction"
+                    + " stuck >20s, resetting for retry");
+            extractionInFlight = false;
+            subGen++;
+        }
+        if (everPlayed && !overlayActive
                 && !subOffChosen && externalSubUri == null
                 && !extractionInFlight) {
-            long now = System.currentTimeMillis();
-            if (now - lastAdoptCheckMs >= 1000) {
-                lastAdoptCheckMs = now;
+            if (nowMs - lastAdoptCheckMs >= 1000) {
+                lastAdoptCheckMs = nowMs;
                 applySavedTracks();
-                adoptVlcSubtitle();
+                if (vlcSubFallback) {
+                    if (fallbackRetries < 4
+                            && nowMs - lastProbeMs >= 4000) {
+                        vlcSubFallback = false;
+                        probeEmbeddedSubtitles("fallback-retry");
+                    }
+                } else {
+                    adoptVlcSubtitle();
+                    if (!overlayActive && !extractionInFlight
+                            && adoptAttempts >= 3
+                            && nowMs - lastProbeMs >= 4000) {
+                        probeEmbeddedSubtitles("no-vlc-track");
+                    }
+                }
             }
         }
         saveCounter++;
@@ -2998,11 +3298,8 @@ public class PowerPlayerActivity extends Activity {
         @Override
         public boolean onTouch(View v, MotionEvent e) {
             if (locked) return true;
-            // v4.0.9: touches starting on the subtitle text
-            // belong to hold-to-drag, not the other gestures.
-            if (subtitleDrag != null && subtitleDrag.handleTouch(e)) {
-                return true;
-            }
+            // v4.2.7: subtitle hold-to-drag is claimed earlier
+            // in root dispatchTouchEvent (touch priority).
             scaleDetector.onTouchEvent(e);
             if (e.getPointerCount() > 1) return true;
             detector.onTouchEvent(e);
