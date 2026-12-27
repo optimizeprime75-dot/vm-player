@@ -26,6 +26,8 @@ import androidx.media3.exoplayer.video.VideoRendererEventListener;
 final class HevcRenderer extends DecoderVideoRenderer {
     static final String NAME = "VMHevcSoftwareDecoder";
     private static final long MAX_PIXELS = 2560L * 1440L;
+    private HevcDecoder decoder;
+    private int consecutiveBlitFailures = 0;
 
     HevcRenderer(long allowedJoiningTimeMs, Handler handler,
                  VideoRendererEventListener listener,
@@ -44,6 +46,12 @@ final class HevcRenderer extends DecoderVideoRenderer {
         if (!MimeTypes.VIDEO_H265.equals(format.sampleMimeType)) {
             return RendererCapabilities.create(C.FORMAT_UNSUPPORTED_TYPE);
         }
+        // Main and Main10 (hvc1.2.x, 10-bit) are both accepted:
+        // profile/level/colorInfo are deliberately NOT gated -
+        // FFmpeg decodes Main10 and swscale converts 10-bit YUV
+        // to 8-bit RGBA for the surface. Only the pixel cap
+        // below limits software decoding (above it, fail fast
+        // and Auto falls back to Power).
         if (format.cryptoType != C.CRYPTO_TYPE_NONE) {
             return RendererCapabilities.create(C.FORMAT_UNSUPPORTED_DRM);
         }
@@ -75,7 +83,8 @@ final class HevcRenderer extends DecoderVideoRenderer {
             ? extends DecoderException> createDecoder(
             Format format, CryptoConfig cryptoConfig)
             throws DecoderException {
-        return new HevcDecoder(format);
+        decoder = new HevcDecoder(format);
+        return decoder;
     }
 
     @Override
@@ -84,13 +93,35 @@ final class HevcRenderer extends DecoderVideoRenderer {
             throws DecoderException {
         HevcDecoder.OutputBuffer out = (HevcDecoder.OutputBuffer) outputBuffer;
         if (out.rgba == null || surface == null || !surface.isValid()) {
+            // Transient (rotate/PiP/surface swap): drop this frame
+            // quietly; the next one renders to the new surface.
             return;
         }
-        HevcNative.blit(out.rgba, out.rgbaWidth, out.rgbaHeight, surface);
+        if (HevcNative.blit(out.rgba, out.rgbaWidth,
+                out.rgbaHeight, surface)) {
+            HevcDecoder.diagRendered++;
+            consecutiveBlitFailures = 0;
+        } else {
+            HevcDecoder.diagBlitFailures++;
+            // A valid surface that refuses every blit is a real
+            // render failure, not a transient: surface it so
+            // Auto falls back to Power instead of black-screening
+            // while frames decode (the v4.0.1 device symptom).
+            if (++consecutiveBlitFailures >= 30) {
+                HevcDecoder.diagLastError =
+                        "surface blit failed x" + consecutiveBlitFailures;
+                throw new DecoderException(
+                        "HEVC surface blit failed repeatedly");
+            }
+        }
     }
 
     @Override
     protected void setDecoderOutputMode(int mode) {
-        // Frames are always RGBA in the output buffer; no mode switch.
+        // v4.0.2: this was a no-op, and the decoder never set
+        // outputBuffer.mode - every decoded frame was dropped
+        // by DecoderVideoRenderer as a mode mismatch. Forward
+        // the mode so fillOutput() stamps it on each frame.
+        if (decoder != null) decoder.setOutputMode(mode);
     }
 }

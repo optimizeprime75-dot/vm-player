@@ -130,6 +130,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
     private String cuesForItemUri = null;
     private boolean startPaused = false;  // engine switch kept pause (v3.0)
     private String pendingAudioLang = null, pendingSubLang = null;
+    private boolean savedTracksApplied = false; // v4.0.2 per-video choice
 
     private AudioManager audioManager;
     private Store store;
@@ -668,6 +669,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         resetZoom();
         selectedAudioTrack = -1;
         selectedSubTrack = -1;
+        savedTracksApplied = false;
 
         // v3.3 Built-in engine: Media3 ExoPlayer, hardware decoder
         // first, direct SurfaceView, buffers tuned local vs network.
@@ -709,6 +711,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                 totalTime.setText(Ui.fmtTime(dur));
                 scanTracks(playerRef);
                 applyDefaultTracks(playerRef);
+                applySavedTracks(playerRef);
                 if (!historyRecordedFor) {
                     historyRecordedFor = true;
                     store.addHistory(item);
@@ -804,7 +807,12 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
             }
 
             @Override public void onTracksChanged() {
-                if (player == playerRef && prepared) scanTracks(playerRef);
+                if (player == playerRef && prepared) {
+                    scanTracks(playerRef);
+                    // Tracks can enumerate after prepare; apply the
+                    // saved per-video choice once they exist.
+                    applySavedTracks(playerRef);
+                }
             }
         });
         try {
@@ -830,8 +838,18 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                 buffering.setVisibility(View.GONE);
                 CrashLog.note(this, "prepare timeout diag: "
                         + mpRef.hevcDiagnostic());
-                problemDetected(hevcHint
-                        ? "hevc prepare timeout" : "prepare timeout");
+                // v4.0.2: frames decoded but none rendered is a
+                // render/presentation bug, not a decoder failure -
+                // name it precisely in log/dialog (Auto still
+                // fail-fasts to Power so the user is never stuck).
+                boolean decodedNotRendered = hevcHint
+                        && HevcDecoder.diagFrames > 0
+                        && HevcDecoder.diagRendered == 0
+                        && !mpRef.firstFrameRendered;
+                problemDetected(decodedNotRendered
+                        ? "hevc frames decoded but not rendered"
+                        : hevcHint ? "hevc prepare timeout"
+                        : "prepare timeout");
             }
         }, network0 ? 15000 : (hevcHint ? 4000 : 8000));
         ui.removeCallbacks(ticker);
@@ -1000,6 +1018,9 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                     try {
                         player.selectTrack(track);
                         selectedAudioTrack = track;
+                        // v4.0.2: remember per video across restarts.
+                        store.saveAudioChoice(item, TrackChoice.capture(
+                                audioCands(), which));
                         Toast.makeText(this, Lang.tr("অডিও বদল হলো: ") + labels[which],
                                 Toast.LENGTH_SHORT).show();
                     } catch (Exception e) {
@@ -1031,11 +1052,17 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                             catch (Exception ignored) {}
                             selectedSubTrack = -1;
                         }
+                        TrackChoice.Saved off = new TrackChoice.Saved();
+                        off.off = true;
+                        store.saveSubtitleChoice(item, off);
                     } else if (which <= subTrackIdx.size()) {
                         int track = subTrackIdx.get(which - 1);
                         try {
                             player.selectTrack(track);
                             selectedSubTrack = track;
+                            store.saveSubtitleChoice(item,
+                                    TrackChoice.capture(subCands(),
+                                            which - 1));
                             subEnabled = true;
                             externalSub = false;
                             Toast.makeText(this, Lang.tr("Subtitle চালু: ") + subTrackLabels.get(which - 1),
@@ -1403,7 +1430,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                 return;
             }
         }
-        showError();
+        showError(why);
     }
 
     /**
@@ -1499,6 +1526,40 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                                 .findDecoderForFormat(f) != null;
                     } catch (Exception ignored) {}
                     if (!hasDecoder) {
+                        // v4.0.2: HEVC in Built-in via the own
+                        // decoder stays in Built-in even when its
+                        // AC3/EAC3/DTS audio has no phone decoder
+                        // (dual-audio MKV) - pick a supported
+                        // audio track, else silent video + notice.
+                        // Unsupported audio never blocks the video
+                        // or shows the error dialog. Non-HEVC
+                        // keeps Auto-to-Power so sound is kept.
+                        boolean videoIsHevc = player != null
+                                && ((player.videoFormat != null
+                                        && "video/hevc".equalsIgnoreCase(
+                                                player.videoFormat.sampleMimeType))
+                                || HevcRenderer.NAME.equals(
+                                        player.videoDecoderName)
+                                || HevcRoute.nameHintsHevc(itemName(item)));
+                        if (HevcRoute.keepBuiltinForUnsupportedAudio(
+                                videoIsHevc, HevcNative.isAvailable())) {
+                            ui.post(() -> {
+                                if (item == null || !uriFor.equals(item.uri)
+                                        || player == null) return;
+                                if (!player.selectFirstSupportedAudio()) {
+                                    player.disableAudio();
+                                    Toast.makeText(this, Lang.tr(
+                                            "এই অডিও track চালানো গেল না"),
+                                            Toast.LENGTH_LONG).show();
+                                }
+                                CrashLog.note(this,
+                                        "unsupported audio " + mime
+                                        + " kept in builtin (hevc), "
+                                        + "supportedAudio="
+                                        + player.hasSupportedAudio());
+                            });
+                            return;
+                        }
                         ui.post(() -> {
                             if (item != null && uriFor.equals(item.uri)) {
                                 problemDetected("unsupported audio " + mime);
@@ -1634,15 +1695,30 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         } catch (Exception ignored) {}
     }
 
-    private void showError() {
+    private void showError(String why) {
         if (isFinishing()) return;
+        // v4.0.2: explicit Built-in failures carry the exact
+        // reason + HEVC diagnostics in the dialog itself, so a
+        // screenshot is enough to diagnose (v4.0.1 screenshot
+        // showed only the generic text).
+        String diag = "";
+        if (player != null && (HevcRenderer.NAME.equals(
+                        player.videoDecoderName)
+                || (item != null
+                        && HevcRoute.nameHintsHevc(itemName(item))))) {
+            diag = "\n\n" + why + "\nHEVC diag: "
+                    + player.hevcDiagnostic();
+        } else if (why != null && !why.isEmpty()) {
+            diag = "\n\n" + why;
+        }
         Ui.dialog(this)
                 .setTitle(Lang.tr("চালানো গেল না "))
                 .setMessage(Lang.tr("এই ফাইল/link এই ফোনে চলছে না। কারণ হতে পারে:\n")
                         + Lang.tr("• ভিডিওর codec (যেমন কিছু MKV / AC3-DTS অডিও) ফোনে সমর্থিত নয়\n")
                         + Lang.tr("• অনলাইন link ভুল, মেয়াদ শেষ, বা সরাসরি media link নয়\n")
                         + Lang.tr("• ইন্টারনেট সংযোগ নেই\n\n")
-                        + Lang.tr("অন্য ফাইল বা সঠিক সরাসরি link দিয়ে চেষ্টা করুন।"))
+                        + Lang.tr("অন্য ফাইল বা সঠিক সরাসরি link দিয়ে চেষ্টা করুন।")
+                        + diag)
                 .setPositiveButton(Lang.tr("আবার চেষ্টা"), (d, w) -> startPlayback(0))
                 .setNeutralButton("Power", (d, w) -> switchToPower())
                 .setNegativeButton(Lang.tr("পেছনে যান"), (d, w) -> finish())
@@ -1923,6 +1999,62 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         }
     }
 
+    private ArrayList<TrackChoice.Cand> audioCands() {
+        ArrayList<TrackChoice.Cand> out = new ArrayList<>();
+        for (int i = 0; i < audioTrackIdx.size(); i++) {
+            out.add(new TrackChoice.Cand(
+                    i < audioTrackLangs.size() ? audioTrackLangs.get(i) : "",
+                    i < audioTrackLabels.size() ? audioTrackLabels.get(i) : ""));
+        }
+        return out;
+    }
+
+    private ArrayList<TrackChoice.Cand> subCands() {
+        ArrayList<TrackChoice.Cand> out = new ArrayList<>();
+        for (int i = 0; i < subTrackIdx.size(); i++) {
+            out.add(new TrackChoice.Cand(
+                    i < subTrackLangs.size() ? subTrackLangs.get(i) : "",
+                    i < subTrackLabels.size() ? subTrackLabels.get(i) : ""));
+        }
+        return out;
+    }
+
+    /**
+     * v4.0.2: re-apply this video's saved audio/subtitle choice
+     * (wins over the global default language). Once per open;
+     * missing track falls back to whatever is already selected.
+     */
+    private void applySavedTracks(BuiltInPlayer mp) {
+        if (savedTracksApplied || item == null) return;
+        if (audioTrackIdx.isEmpty() && subTrackIdx.isEmpty()) return;
+        savedTracksApplied = true;
+        try {
+            int ai = TrackChoice.match(audioCands(),
+                    store.savedAudioChoice(item));
+            if (ai >= 0 && ai < audioTrackIdx.size()) {
+                mp.selectTrack(audioTrackIdx.get(ai));
+                selectedAudioTrack = audioTrackIdx.get(ai);
+            }
+            TrackChoice.Saved sub = store.savedSubtitleChoice(item);
+            if (sub.off) {
+                if (selectedSubTrack >= 0) {
+                    try { mp.deselectTrack(selectedSubTrack); }
+                    catch (Exception ignored) {}
+                    selectedSubTrack = -1;
+                }
+                subEnabled = false;
+            } else {
+                int si = TrackChoice.match(subCands(), sub);
+                if (si >= 0 && si < subTrackIdx.size()) {
+                    mp.selectTrack(subTrackIdx.get(si));
+                    selectedSubTrack = subTrackIdx.get(si);
+                    subEnabled = true;
+                    externalSub = false;
+                }
+            }
+        } catch (Exception ignored) {}
+    }
+
     private void applyDefaultTracks(BuiltInPlayer mp) {
         SharedPreferences p = getSharedPreferences("settings", MODE_PRIVATE);
         String defAudio = p.getString("defAudioLang", "none");
@@ -1968,7 +2100,14 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
 
     private void applySubtitleStyle() {
         SharedPreferences p = getSharedPreferences("settings", MODE_PRIVATE);
-        subtitleView.setTextSize(p.getInt("subSize", 18));
+        // v4.0.2: explicit SP unit + live relayout; sizes now go
+        // to 40sp so max is clearly bigger (was capped at 28 and
+        // the change was barely visible). Embedded cues and
+        // external files both render through this same view.
+        subtitleView.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP,
+                p.getInt("subSize", 18));
+        subtitleView.requestLayout();
+        subtitleView.invalidate();
         String color = p.getString("subColor", "white");
         int c = Color.WHITE;
         if ("yellow".equals(color)) c = Color.YELLOW;
@@ -2009,13 +2148,24 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         Ui.showSideChoice(this, Lang.tr("Subtitle style"), R.drawable.ic_subtitles,
                         labels, -1, which -> {
                     if (which == 0) {
-                        int[] sizes = {14, 16, 18, 20, 24, 28};
+                        int[] sizes = TrackChoice.SUB_SIZES;
                         int cur = p.getInt("subSize", 18);
-                        int idx = 2;
-                        for (int i = 0; i < sizes.length; i++) if (sizes[i] == cur) idx = i;
+                        int idx = TrackChoice.subSizeIndex(cur);
                         int next = sizes[(idx + 1) % sizes.length];
                         p.edit().putInt("subSize", next).apply();
                         Toast.makeText(this, Lang.tr("Subtitle size: ") + next, Toast.LENGTH_SHORT).show();
+                        // Live preview so the change is visible
+                        // even between cues.
+                        applySubtitleStyle();
+                        setSubtitleText("Subtitle " + next);
+                        ui.postDelayed(() -> {
+                            if (subtitleView != null
+                                    && ("Subtitle " + next).equals(
+                                            subtitleView.getText()
+                                                    .toString())) {
+                                setSubtitleText("");
+                            }
+                        }, 1500);
                     } else if (which == 1) {
                         String[] colors = {"white", "yellow", "green", "cyan"};
                         String cur = p.getString("subColor", "white");

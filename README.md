@@ -6,9 +6,33 @@ links/streams — in a single app, with no forced ads and no tracking.
 একটাই app-এ ফোনের ভিডিও, গান আর অনলাইন link/stream চালানোর player।
 কোনো জোর করে বিজ্ঞাপন নেই, কোনো tracking নেই, offline-friendly।
 
-**Latest release: v4.0.1** (versionCode 26) · Android 7.0 (API 24) or newer ·
+**Latest release: v4.0.2** (versionCode 27) · Android 7.0 (API 24) or newer ·
 APK size ~49 MB · SHA-256 of `VMPlayer.apk`:
-`1d151fe790ec80b25d41e529bb1bc6c00112adf855d964e07056f2efbd95fa2a`
+`5302d18a58a99433459b085e3cf62bbb55898333ae3c7ad74e8acc0fbb2f965e`
+
+## What's new in v4.0.2
+
+- **HEVC picture fix (root cause):** v4.0/v4.0.1 decoded frames
+  (device diag: 92 frames) but rendered none — the decoder
+  never set `VideoDecoderOutputBuffer.mode`, so
+  DecoderVideoRenderer dropped every frame as a mode mismatch
+  (buffer mode 0 vs Surface output mode 1;
+  `initForPrivateFrame` sets only width/height). Frames now
+  carry the surface mode, rendered/blit-failure counters are
+  in Video info, and repeated blit failure fails fast to
+  Power. Main10 10-bit HEVC plays in Built-in; unsupported
+  AC3/EAC3/DTS audio no longer blocks the video (supported
+  audio track is chosen, else silent video with a notice).
+- **Per-video track memory:** the selected audio track (and
+  subtitle track, including Off) is remembered per file and
+  re-applied on reopen in both engines, across app restarts,
+  matching by language first, then label, then ordinal, with
+  a size/duration identity guard.
+- **Subtitle fixes:** selecting a subtitle no longer blacks
+  out the video (translucent subtitles surface in Power;
+  render-mode fix in Built-in); subtitle size now goes to
+  40sp, applies live in Built-in with preview, and works in
+  Power via VLC `--sub-text-scale`.
 
 ## What's new in v4.0.1
 

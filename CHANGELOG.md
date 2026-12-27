@@ -1,5 +1,21 @@
 # Changelog
 
+## v4.0.2 — 2026-12-27
+- HEVC render root-cause fix: decoded frames were all dropped
+  because output buffer mode was never set (0 vs Surface 1).
+  Rendered/blit counters in diagnostics; blit failure fails
+  fast to Power; error dialog carries HEVC diag; prepare
+  timeout distinguishes decoded-but-not-rendered. Main10
+  accepted, 10-bit converted to RGBA, larger keyframe input
+  buffers. Unsupported AC3/EAC3/DTS audio keeps HEVC video in
+  Built-in (supported track or silent + notice).
+- Per-video audio/subtitle track choice persists across app
+  restarts and engines (language/label/ordinal matching,
+  size/duration identity guard, subtitle Off remembered).
+- Subtitle black-screen and size fixes in both engines;
+  sizes to 40sp, live in Built-in, VLC sub-text-scale in
+  Power with in-player size option.
+
 ## v4.0.1 — 2026-12-27
 - HEVC prepare-timeout hotfix. On the user's phone v4.0
   Built-in HEVC never reached first frame (8s prepare

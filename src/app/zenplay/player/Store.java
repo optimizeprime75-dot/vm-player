@@ -175,6 +175,101 @@ public class Store {
         } catch (Exception e) { return 0; }
     }
 
+    // ---------- Per-video track choice (v4.0.2) ----------
+    // Selected audio/subtitle track remembered per file, so
+    // reopening a dual-audio video keeps English/Hindi as the
+    // user left it, in both engines, across app restarts.
+    private static String trackKey(MediaItem item) {
+        if (item == null) return "";
+        if (item.path != null && !item.path.isEmpty()) {
+            return "path:" + item.path;
+        }
+        return item.uri == null ? "" : item.uri;
+    }
+
+    private JSONObject trackChoiceEntry(MediaItem item) {
+        try {
+            JSONObject all = new JSONObject(
+                    p.getString("trackChoice", "{}"));
+            JSONObject o = all.optJSONObject(trackKey(item));
+            if (o == null && item != null && item.uri != null) {
+                o = all.optJSONObject(item.uri);
+            }
+            if (o == null) return null;
+            if (!TrackChoice.identityMatches(o.optLong("size"),
+                    item.sizeBytes, o.optLong("dur"),
+                    item.durationMs)) {
+                return null;
+            }
+            return o;
+        } catch (Exception e) { return null; }
+    }
+
+    private static TrackChoice.Saved savedFrom(JSONObject o,
+                                               String prefix) {
+        TrackChoice.Saved s = new TrackChoice.Saved();
+        if (o == null) return s;
+        s.lang = o.optString(prefix + "Lang", "");
+        s.label = o.optString(prefix + "Label", "");
+        s.ordinal = o.optInt(prefix + "Ord", -1);
+        s.langOrdinal = o.optInt(prefix + "LangOrd", -1);
+        s.off = o.optBoolean(prefix + "Off", false);
+        return s;
+    }
+
+    public TrackChoice.Saved savedAudioChoice(MediaItem item) {
+        return savedFrom(trackChoiceEntry(item), "a");
+    }
+
+    public TrackChoice.Saved savedSubtitleChoice(MediaItem item) {
+        return savedFrom(trackChoiceEntry(item), "s");
+    }
+
+    public void saveAudioChoice(MediaItem item, TrackChoice.Saved s) {
+        saveTrackChoice(item, "a", s);
+    }
+
+    public void saveSubtitleChoice(MediaItem item, TrackChoice.Saved s) {
+        saveTrackChoice(item, "s", s);
+    }
+
+    private void saveTrackChoice(MediaItem item, String prefix,
+                                 TrackChoice.Saved s) {
+        if (item == null || s == null) return;
+        String key = trackKey(item);
+        if (key.isEmpty()) return;
+        try {
+            JSONObject all = new JSONObject(
+                    p.getString("trackChoice", "{}"));
+            JSONObject o = all.optJSONObject(key);
+            if (o == null) o = new JSONObject();
+            o.put("size", item.sizeBytes);
+            o.put("dur", item.durationMs);
+            o.put(prefix + "Lang", s.lang);
+            o.put(prefix + "Label", s.label);
+            o.put(prefix + "Ord", s.ordinal);
+            o.put(prefix + "LangOrd", s.langOrdinal);
+            o.put(prefix + "Off", s.off);
+            o.put("time", System.currentTimeMillis());
+            all.put(key, o);
+            // Keep the table bounded: drop oldest past 500 files.
+            while (all.length() > 500) {
+                String oldestKey = null;
+                long oldest = Long.MAX_VALUE;
+                Iterator<String> it = all.keys();
+                while (it.hasNext()) {
+                    String k = it.next();
+                    long t = all.optJSONObject(k) == null ? 0
+                            : all.optJSONObject(k).optLong("time");
+                    if (t < oldest) { oldest = t; oldestKey = k; }
+                }
+                if (oldestKey == null) break;
+                all.remove(oldestKey);
+            }
+            p.edit().putString("trackChoice", all.toString()).apply();
+        } catch (Exception ignored) {}
+    }
+
     public static class ResumeEntry {
         public MediaItem item;
         public int pos;

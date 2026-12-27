@@ -496,6 +496,40 @@ public class BuiltInPlayer {
         trackSelector.setParameters(builder.build());
     }
 
+    /**
+     * v4.0.2: unsupported audio (AC3/EAC3/DTS with no phone
+     * decoder) must never block the video. Pick the first
+     * supported audio track; returns false when none is playable
+     * (caller then disables audio and the video plays silent
+     * with a notice, instead of an error dialog).
+     */
+    public boolean selectFirstSupportedAudio() {
+        for (Track track : tracks) {
+            if (track.type == C.TRACK_TYPE_AUDIO && track.supported) {
+                if (!track.selected) selectTrack(track.index);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean hasSupportedAudio() {
+        for (Track track : tracks) {
+            if (track.type == C.TRACK_TYPE_AUDIO && track.supported) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** No playable audio track: silence, video keeps playing. */
+    public void disableAudio() {
+        DefaultTrackSelector.Parameters.Builder builder =
+                trackSelector.getParameters().buildUpon();
+        builder.setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, true);
+        trackSelector.setParameters(builder.build());
+    }
+
     public void deselectTrack(int index) {
         if (index < 0 || index >= tracks.size()) return;
         Track track = tracks.get(index);

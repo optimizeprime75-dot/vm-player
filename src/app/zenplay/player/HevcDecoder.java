@@ -48,6 +48,9 @@ final class HevcDecoder extends SimpleDecoder<DecoderInputBuffer,
     // last decoder's numbers survive an engine switch to Power.
     static volatile long diagInputs = 0;
     static volatile long diagFrames = 0;
+    static volatile long diagRendered = 0;
+    static volatile long diagBlitFailures = 0;
+    static volatile int diagOutputMode = -99;
     static volatile long diagSkipped = 0;
     static volatile long diagErrors = 0;
     static volatile String diagLastError = null;
@@ -64,12 +67,21 @@ final class HevcDecoder extends SimpleDecoder<DecoderInputBuffer,
                 + ", sampleHead=" + diagFirstSampleHead
                 + ", inputs=" + diagInputs
                 + ", frames=" + diagFrames
+                + ", rendered=" + diagRendered
+                + ", blitFailures=" + diagBlitFailures
+                + ", outputMode=" + diagOutputMode
                 + ", skipped=" + diagSkipped
                 + ", errors=" + diagErrors
                 + (diagLastError != null
                         ? ", lastError=" + diagLastError : "");
     }
 
+    // DecoderVideoRenderer output modes (Media3 1.4.1):
+    // 0 = VideoDecoderOutputBufferRenderer (GL/YUV), 1 = Surface.
+    // This app always renders to a SurfaceView, so default to 1;
+    // HevcRenderer forwards setDecoderOutputMode() here.
+    static final int OUTPUT_MODE_SURFACE = 1;
+    private volatile int outputMode = OUTPUT_MODE_SURFACE;
     private long handle = 0;
     private final long[] meta = new long[3];
     private boolean eosSent = false;
@@ -77,7 +89,13 @@ final class HevcDecoder extends SimpleDecoder<DecoderInputBuffer,
 
     HevcDecoder(Format format) throws DecoderException {
         super(new DecoderInputBuffer[16], new VideoDecoderOutputBuffer[8]);
-        setInitialInputBufferSize(1024 * 1024);
+        // Keyframes at 1080p Main10 can exceed 1MB; size the
+        // initial input buffer from the picture (SimpleDecoder
+        // still grows on demand, this just avoids realloc churn).
+        long px = (long) Math.max(0, format.width)
+                * Math.max(0, format.height);
+        setInitialInputBufferSize((int) Math.max(1024 * 1024,
+                Math.min(4 * 1024 * 1024, px / 2)));
         if (!HevcNative.ensureLoaded()) {
             diagLastError = "native load: " + HevcNative.loadError;
             throw new DecoderException(
@@ -92,6 +110,9 @@ final class HevcDecoder extends SimpleDecoder<DecoderInputBuffer,
         diagFirstSampleHead = null;
         diagInputs = 0;
         diagFrames = 0;
+        diagRendered = 0;
+        diagBlitFailures = 0;
+        diagOutputMode = outputMode;
         diagSkipped = 0;
         diagErrors = 0;
         diagLastError = null;
@@ -367,11 +388,29 @@ final class HevcDecoder extends SimpleDecoder<DecoderInputBuffer,
         }
     }
 
+    void setOutputMode(int mode) {
+        // Only Surface output is supported (RGBA blit); a GL/YUV
+        // renderer output (mode 0) would need yuvPlanes, which
+        // this decoder does not produce. Keep surface mode so
+        // frames are never silently dropped for a mode mismatch.
+        outputMode = OUTPUT_MODE_SURFACE;
+        diagOutputMode = outputMode;
+    }
+
     private void fillOutput(OutputBuffer out) {
         out.rgbaWidth = (int) meta[0];
         out.rgbaHeight = (int) meta[1];
+        // ROOT CAUSE of v4.0/v4.0.1 "decodes but never renders"
+        // (device diag: inputs=99, frames=92, firstFrame=false):
+        // initForPrivateFrame() sets ONLY width/height - it does
+        // not set VideoDecoderOutputBuffer.mode. Mode stayed at
+        // its default 0 (GL/YUV renderer output), while the app
+        // renders to a Surface (output mode 1), so
+        // DecoderVideoRenderer.renderOutputBuffer() took the
+        // dropOutputBuffer() branch for every single frame.
+        // init(timeUs, mode, supplemental) is what sets mode.
+        out.init(meta[2], outputMode, null);
         out.initForPrivateFrame(out.rgbaWidth, out.rgbaHeight);
-        out.timeUs = meta[2];
         out.data = out.rgba;
     }
 

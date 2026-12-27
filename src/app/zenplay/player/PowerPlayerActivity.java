@@ -100,6 +100,7 @@ public class PowerPlayerActivity extends Activity {
     private String pendingSubtitleUri = null;
     private String pendingAudioName = null, pendingSubName = null;
     private boolean switchStateApplied = false;
+    private boolean savedTracksApplied = false; // v4.0.2 per-video choice
 
     private ArrayList<MediaItem> queue = new ArrayList<>();
     private int index = 0;
@@ -338,6 +339,7 @@ public class PowerPlayerActivity extends Activity {
         everPlayed = false;
         historyRecorded = false;
         resumeApplied = false;
+        savedTracksApplied = false;
         pendingStartPos = startPosOverride;
         titleView.setText(item.title);
         buffering.setVisibility(View.VISIBLE);
@@ -366,6 +368,12 @@ public class PowerPlayerActivity extends Activity {
             // v3.6.2: local files need almost no cache - start fast.
             media.addOption(local2 ? ":file-caching=300"
                     : ":network-caching=2000");
+            // v4.0.2: subtitle size for VLC-rendered subtitles
+            // (embedded + external), from the shared setting.
+            int subSize = getSharedPreferences("settings", MODE_PRIVATE)
+                    .getInt("subSize", 18);
+            media.addOption(":sub-text-scale="
+                    + TrackChoice.subTextScale(subSize));
             // Switch/resume position goes in as start-time so VLC
             // begins there directly instead of play-then-seek.
             if (startPosOverride > 0) {
@@ -464,6 +472,7 @@ public class PowerPlayerActivity extends Activity {
                 }
                 applyDefaultTracks();
                 applySwitchState();
+                applySavedTracks();
                         if (startPaused) {
                     startPaused = false;
                     try { player.pause(); } catch (Exception ignored) {}
@@ -718,7 +727,14 @@ public class PowerPlayerActivity extends Activity {
         videoSurface = new SurfaceView(this);
         root.addView(videoSurface, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
         subSurface = new SurfaceView(this);
+        // v4.0.2 subtitle-black fix: the subtitles surface sits
+        // over the whole video; it must be truly translucent or
+        // selecting a subtitle track paints an opaque black
+        // sheet over the picture. Media-overlay z-order (above
+        // video, below controls) + TRANSLUCENT holder format set
+        // before attach + transparent view background.
         subSurface.setZOrderMediaOverlay(true);
+        subSurface.setBackgroundColor(Color.TRANSPARENT);
         subSurface.getHolder().setFormat(PixelFormat.TRANSLUCENT);
         root.addView(subSurface, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
 
@@ -1069,6 +1085,11 @@ public class PowerPlayerActivity extends Activity {
                     if (which == ft.length) { showDelayDialog(true); return; }
                     boolean ok = false;
                     try { ok = player.setAudioTrack(ft[which].id); } catch (Exception ignored) {}
+                    if (ok) {
+                        // v4.0.2: remember per video across restarts.
+                        store.saveAudioChoice(item, TrackChoice.capture(
+                                trackCands(ft), which));
+                    }
                     Toast.makeText(this, ok ? Lang.tr("অডিও বদল হলো: ") + ft[which].name
                             : Lang.tr("এই অডিও track চালানো গেল না"), Toast.LENGTH_SHORT).show();
                     scheduleHide();
@@ -1094,9 +1115,12 @@ public class PowerPlayerActivity extends Activity {
         labels.add(Lang.t("subtitle_lines")
                 + (cues.isEmpty() ? "" : " (" + cues.size() + ")"));
         labels.add(Lang.tr("Subtitle delay বদলান"));
-        final int fileIdx = labels.size() - 3;
-        final int linesIdx = labels.size() - 2;
-        final int delayIdx = labels.size() - 1;
+        labels.add(Lang.tr("Subtitle size/রঙ/অবস্থান"));
+        final MediaPlayer.TrackDescription[] ftracks = tracks;
+        final int fileIdx = labels.size() - 4;
+        final int linesIdx = labels.size() - 3;
+        final int delayIdx = labels.size() - 2;
+        final int sizeIdx = labels.size() - 1;
         Ui.showSideChoice(this, Lang.t("subtitles"), R.drawable.ic_subtitles,
                 labels.toArray(new String[0]), -1, which -> {
                     if (which == fileIdx) {
@@ -1112,11 +1136,52 @@ public class PowerPlayerActivity extends Activity {
                         showSubtitleLines();
                     } else if (which == delayIdx) {
                         showDelayDialog(false);
+                    } else if (which == sizeIdx) {
+                        // v4.0.2: cycle size, persist, restart at
+                        // the same position so VLC re-renders
+                        // subtitles at the new scale immediately;
+                        // saved audio/subtitle choices re-apply.
+                        android.content.SharedPreferences p =
+                                getSharedPreferences("settings",
+                                        MODE_PRIVATE);
+                        int cur = p.getInt("subSize", 18);
+                        int idx = TrackChoice.subSizeIndex(cur);
+                        int next = TrackChoice.SUB_SIZES[
+                                (idx + 1) % TrackChoice.SUB_SIZES.length];
+                        p.edit().putInt("subSize", next).apply();
+                        Toast.makeText(this, Lang.tr("Subtitle size: ")
+                                + next, Toast.LENGTH_SHORT).show();
+                        startPlayback((int) Math.max(0, safeTime()));
                     } else {
                         boolean ok = false;
                         externalSubUri = null;
                         try { ok = player.setSpuTrack(ids.get(which)); }
                         catch (Exception ignored) {}
+                        if (ok) {
+                            if (ids.get(which) < 0) {
+                                TrackChoice.Saved off =
+                                        new TrackChoice.Saved();
+                                off.off = true;
+                                store.saveSubtitleChoice(item, off);
+                            } else {
+                                // ids[0] is the Off entry; real
+                                // subtitle ordinal is which-1 among
+                                // id>=0 tracks.
+                                ArrayList<TrackChoice.Cand> cands =
+                                        new ArrayList<>();
+                                if (ftracks != null) {
+                                    for (MediaPlayer.TrackDescription t
+                                            : ftracks) {
+                                        if (t.id >= 0) cands.add(
+                                                new TrackChoice.Cand(
+                                                        "", t.name));
+                                    }
+                                }
+                                store.saveSubtitleChoice(item,
+                                        TrackChoice.capture(cands,
+                                                which - 1));
+                            }
+                        }
                         Toast.makeText(this, ok ? labels.get(which)
                                 : Lang.tr("এই subtitle চালানো গেল না"), Toast.LENGTH_SHORT).show();
                     }
@@ -1159,6 +1224,64 @@ public class PowerPlayerActivity extends Activity {
                             : Lang.tr("Delay বসানো গেল না"), Toast.LENGTH_SHORT).show();
                     scheduleHide();
                 });
+    }
+
+    private static ArrayList<TrackChoice.Cand> trackCands(
+            MediaPlayer.TrackDescription[] tracks) {
+        ArrayList<TrackChoice.Cand> out = new ArrayList<>();
+        if (tracks != null) {
+            for (MediaPlayer.TrackDescription t : tracks) {
+                out.add(new TrackChoice.Cand("", t.name));
+            }
+        }
+        return out;
+    }
+
+    /**
+     * v4.0.2: re-apply this video's saved audio/subtitle choice
+     * (wins over global default + engine-switch state). VLC
+     * track names carry the language ("Hindi - ..."), matched
+     * by TrackChoice against Built-in's ISO codes too, so a
+     * choice saved in one engine applies in the other.
+     */
+    private void applySavedTracks() {
+        if (savedTracksApplied || player == null || item == null) return;
+        try {
+            MediaPlayer.TrackDescription[] at = player.getAudioTracks();
+            MediaPlayer.TrackDescription[] sp = player.getSpuTracks();
+            boolean hasAudio = at != null && at.length > 0;
+            boolean hasSub = false;
+            if (sp != null) {
+                for (MediaPlayer.TrackDescription t : sp) {
+                    if (t.id >= 0) { hasSub = true; break; }
+                }
+            }
+            if (!hasAudio && !hasSub) return; // retry on next Playing
+            savedTracksApplied = true;
+            if (hasAudio) {
+                int ai = TrackChoice.match(trackCands(at),
+                        store.savedAudioChoice(item));
+                if (ai >= 0 && ai < at.length) {
+                    player.setAudioTrack(at[ai].id);
+                }
+            }
+            TrackChoice.Saved sub = store.savedSubtitleChoice(item);
+            if (sub.off) {
+                if (externalSubUri == null) player.setSpuTrack(-1);
+            } else if (hasSub && externalSubUri == null) {
+                ArrayList<MediaPlayer.TrackDescription> real =
+                        new ArrayList<>();
+                for (MediaPlayer.TrackDescription t : sp) {
+                    if (t.id >= 0) real.add(t);
+                }
+                int si = TrackChoice.match(trackCands(
+                        real.toArray(new MediaPlayer.TrackDescription[0])),
+                        sub);
+                if (si >= 0 && si < real.size()) {
+                    player.setSpuTrack(real.get(si).id);
+                }
+            }
+        } catch (Exception ignored) {}
     }
 
     private void applyDefaultTracks() {

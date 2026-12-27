@@ -101,4 +101,20 @@ public final class HevcRoute {
         if (!isMp4Family(extension(name))) return true;
         return !hasDecoderForFormat;
     }
+
+    /**
+     * v4.0.2 unsupported-audio decision (AC3/EAC3/DTS with no
+     * phone decoder, common in dual-audio HEVC MKV): when the
+     * video is HEVC playing in Built-in through the own software
+     * decoder, unsupported audio must not push the whole video
+     * to Power or an error dialog - keep Built-in, select a
+     * supported audio track if one exists, else play silent
+     * with a notice. Non-HEVC keeps the v3.2 Auto-to-Power
+     * behaviour so AC3 sound is preserved there.
+     * Returns true = keep Built-in (handle audio in place).
+     */
+    public static boolean keepBuiltinForUnsupportedAudio(
+            boolean videoIsHevc, boolean ownHevcDecoder) {
+        return videoIsHevc && ownHevcDecoder;
+    }
 }

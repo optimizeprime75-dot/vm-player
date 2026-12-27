@@ -377,7 +377,7 @@ public class SettingsActivity extends Activity {
         // Subtitles
         section("Subtitles");
         LinearLayout subs = card();
-        final int[] sizes = {14, 16, 18, 20, 24, 28};
+        final int[] sizes = TrackChoice.SUB_SIZES;
         LinearLayout sizeRow = rowBase(subs, R.drawable.ic_subtitles,
                 "Subtitle text size", String.valueOf(p.getInt("subSize", 18)));
         ImageView sizeCh = new ImageView(this);
@@ -386,10 +386,9 @@ public class SettingsActivity extends Activity {
         sizeRow.addView(sizeCh, new LinearLayout.LayoutParams(Ui.dp(this, 20), Ui.dp(this, 20)));
         sizeRow.setOnClickListener(v -> {
             String[] labels = new String[sizes.length];
-            int checked = 2;
+            int checked = TrackChoice.subSizeIndex(p.getInt("subSize", 18));
             for (int i = 0; i < sizes.length; i++) {
                 labels[i] = String.valueOf(sizes[i]);
-                if (sizes[i] == p.getInt("subSize", 18)) checked = i;
             }
             Ui.showSideChoice(this, Lang.tr("Subtitle text size"),
                     R.drawable.ic_subtitles, labels, checked, which -> {
