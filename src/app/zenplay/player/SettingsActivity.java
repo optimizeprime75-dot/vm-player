@@ -403,7 +403,9 @@ public class SettingsActivity extends Activity {
         subPreview.setGravity(android.view.Gravity.CENTER);
         subPreview.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP,
                 SubSize.get(this));
-        subPreview.setBackground(Ui.rounded(0x99000000, 10, this));
+        subPreview.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+        subPreview.setShadowLayer(Ui.dp(this, 6), 0,
+                Ui.dp(this, 2), android.graphics.Color.BLACK);
         subPreview.setPadding(Ui.dp(this, 12), Ui.dp(this, 6),
                 Ui.dp(this, 12), Ui.dp(this, 6));
         LinearLayout.LayoutParams prevLp = new LinearLayout.LayoutParams(-1, -2);

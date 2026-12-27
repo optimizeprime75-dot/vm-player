@@ -1,5 +1,27 @@
 # Changelog
 
+## v4.0.6 — 2026-12-27
+- Power subtitle overlay trigger fix. Device log v4.0.5
+  had no overlay/fallback line at all: adoption ran once
+  on first Playing before VLC enumerated/selected the
+  subtitle track and never retried; saved-track flag
+  burned when audio enumerated first; size change was a
+  no-op when neither overlay nor fallback had engaged;
+  freetypeFontPx=0 (videoH unknown at media-set time).
+  Now: ticker retries adoption every 1s (saved -> VLC
+  selection -> default language -> first track after
+  grace, saved Off respected), extraction start/source/
+  tracks/cues always logged, size change triggers
+  extraction, absolute freetype size always set, overlay
+  hides VLC subtitle surface, Video info subtitle diag.
+- No background behind subtitles (user): pill removed in
+  both engines + Settings preview, transparent + shadow;
+  VLC fallback background-opacity=0 with outline/shadow.
+- Host extraction test via FileChannel fd on HEVC MKV
+  dual-audio + dual-subtitle sample PASS. Compile x2,
+  dex 0 missing (8930 types). APK 50,914,559 bytes,
+  SHA-256 `d7f269dd17050cf7038f825e37916cb024a8cae796f8b5231061c7b35de23db1`.
+
 ## v4.0.5 — 2026-12-27
 - Power subtitle own overlay: VLC freetype size stayed
   small on the user's phone while Built-in grew. Embedded

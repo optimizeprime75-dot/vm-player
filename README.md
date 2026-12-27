@@ -6,9 +6,27 @@ links/streams — in a single app, with no forced ads and no tracking.
 একটাই app-এ ফোনের ভিডিও, গান আর অনলাইন link/stream চালানোর player।
 কোনো জোর করে বিজ্ঞাপন নেই, কোনো tracking নেই, offline-friendly।
 
-**Latest release: v4.0.5** (versionCode 30) · Android 7.0 (API 24) or newer ·
+**Latest release: v4.0.6** (versionCode 31) · Android 7.0 (API 24) or newer ·
 APK size ~49 MB · SHA-256 of `VMPlayer.apk`:
-`4e1b18d636cc5fa701b27343447701b6e1bf4ad90553032b60daca1350b60d4a`
+`d7f269dd17050cf7038f825e37916cb024a8cae796f8b5231061c7b35de23db1`
+
+## What's new in v4.0.6
+
+- Power subtitle overlay now actually engages: v4.0.5
+  tried adoption once on the first Playing event, before
+  VLC had enumerated/selected the subtitle track, so
+  extraction never started and VLC's small rendering
+  stayed. Adoption now retries every second until the
+  overlay or fallback settles (saved choice, VLC
+  selection, default language, then first track), and a
+  size change triggers extraction too.
+- No background behind subtitles in either engine: the
+  dark pill is gone, text uses shadow/outline only; VLC
+  fallback rendering is transparent-background too.
+- Video info shows subtitle state (overlay / VLC
+  fallback + reason + cues + size); extraction stages
+  are logged for problem reports.
+- APK size 50,914,559 bytes, SHA-256 `d7f269dd17050cf7038f825e37916cb024a8cae796f8b5231061c7b35de23db1`.
 
 ## What's new in v4.0.5
 

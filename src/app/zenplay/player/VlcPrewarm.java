@@ -47,6 +47,11 @@ public final class VlcPrewarm {
                     + TrackChoice.freetypeRelFontSize(subSize));
             options.add("--sub-text-scale="
                     + TrackChoice.subTextScale(subSize));
+            // v4.0.6: no background behind subtitles (user);
+            // outline/shadow only, also for VLC fallback.
+            options.add("--freetype-background-opacity=0");
+            options.add("--freetype-outline-thickness=4");
+            options.add("--freetype-shadow-opacity=255");
         }
         String aout = ctx.getSharedPreferences("settings", Context.MODE_PRIVATE)
                 .getString("aout", "auto");

@@ -365,7 +365,11 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         // Empty text must be GONE - a padded empty view with a dark
         // background showed as a small black rectangle above the
         // seekbar in every video (user screenshot).
-        subtitleView.setBackground(Ui.rounded(0x99000000, 10, this));
+        subtitleView.setBackgroundColor(Color.TRANSPARENT);
+        // v4.0.6: no background behind subtitles (user);
+        // readability from a strong shadow/outline only.
+        subtitleView.setShadowLayer(Ui.dp(this, 6), 0,
+                Ui.dp(this, 2), Color.BLACK);
         subtitleView.setPadding(Ui.dp(this, 12), Ui.dp(this, 4), Ui.dp(this, 12), Ui.dp(this, 4));
         subtitleView.setVisibility(View.GONE);
         root.addView(subtitleView, new FrameLayout.LayoutParams(-2, -2,
