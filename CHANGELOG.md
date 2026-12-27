@@ -1,5 +1,21 @@
 # Changelog
 
+## v4.2.3 — 2026-12-27
+- Built-in HEVC skip-starvation fix (device diag v4.2.2:
+  inputs=1213, frames=7, rendered=1, skipped=1206,
+  skipNonRef=true, path=software-RGBA-weak-tier).
+  AVDISCARD_NONREF discarded ~99% of packets; removed
+  entirely (renderer/decoder/native JNI, .so rebuilt both
+  ABI, skip_frame always AVDISCARD_NONE, diag
+  skipNonRef=false, skipped ~0). Late drop only at render
+  queue, latest frame always rendered. Explicit Built-in
+  watchdog patience (dialog after 20s no frame / 60s
+  buffering no progress); Auto recovery->Power unchanged.
+  Weak threads stay 4 (host 4t 77fps vs 6t 70fps,
+  288 packets -> 288 frames). Compile x2, dex 0 missing
+  (8954 types), versionCode 39, APK 50,935,039 bytes,
+  SHA-256 0330c887fff10209140ddda251399b67124e72d36a8239039d3a21d7c4b6874e.
+
 ## v4.2.2 — 2026-12-27
 - Built-in HEVC GL stall decisive fix (device diag: rendered=8,
   lastFrameAgeMs=15334, inputs starved, skipNonRef=true,

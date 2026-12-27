@@ -60,7 +60,6 @@ final class HevcDecoder extends SimpleDecoder<DecoderInputBuffer,
     static volatile String diagCsdHead = null;
     static volatile String diagFirstSampleHead = null;
     static volatile long diagLateDropped = 0;
-    static volatile boolean diagSkipNonRef = false;
     // Rendered-frame timestamps (ring) for live fps diag +
     // watchdog decisions. Written on playback thread.
     private static final long[] renderTimes = new long[180];
@@ -112,7 +111,7 @@ final class HevcDecoder extends SimpleDecoder<DecoderInputBuffer,
                 + ", lastFrameAgeMs=" + (diagLastRenderAtMs > 0
                         ? System.currentTimeMillis() - diagLastRenderAtMs
                         : -1)
-                + ", skipNonRef=" + diagSkipNonRef
+                + ", skipNonRef=false" // removed v4.2.3, see below
                 + ", " + HevcPerf.diagnostic()
                 + ", skipped=" + diagSkipped
                 + ", errors=" + diagErrors
@@ -167,7 +166,6 @@ final class HevcDecoder extends SimpleDecoder<DecoderInputBuffer,
         diagErrors = 0;
         diagLastError = null;
         diagLateDropped = 0;
-        diagSkipNonRef = false;
         diagLastRenderAtMs = 0;
         HevcPerf.diagRecovery = "none";
         dropBeforePtsUs = 0;
@@ -359,15 +357,12 @@ final class HevcDecoder extends SimpleDecoder<DecoderInputBuffer,
     protected DecoderException decode(DecoderInputBuffer input,
                                       VideoDecoderOutputBuffer output,
                                       boolean reset) {
-        // v4.2.2: skipNonRef must never stay on and starve the
-        // picture (device diag showed skipNonRef=true with a
-        // frozen frame). Hard cap 3s, checked on the decode
-        // thread so it expires even when nothing renders.
-        if (diagSkipNonRef && skipNonRefSinceMs > 0
-                && System.currentTimeMillis() - skipNonRefSinceMs
-                        > 3000) {
-            setSkipNonRef(false);
-        }
+        // v4.2.3: no packet skipping in the decoder, ever.
+        // v4.2.2 device diag: inputs=1213, frames=7,
+        // skipped=1206 - AVDISCARD_NONREF discarded ~99% of
+        // packets and starved the picture (rendered=1).
+        // Every packet is decoded; late frames drop only at
+        // the render queue (HevcRenderer), latest kept.
         try {
             if (reset) {
                 HevcNative.flush(handle);
@@ -471,18 +466,6 @@ final class HevcDecoder extends SimpleDecoder<DecoderInputBuffer,
         // frames are never silently dropped for a mode mismatch.
         outputMode = OUTPUT_MODE_SURFACE;
         diagOutputMode = outputMode;
-    }
-
-    private volatile long skipNonRefSinceMs = 0;
-
-    void setSkipNonRef(boolean enable) {
-        if (enable && !diagSkipNonRef) {
-            skipNonRefSinceMs = System.currentTimeMillis();
-        }
-        if (handle != 0 && diagSkipNonRef != enable) {
-            diagSkipNonRef = enable;
-            HevcNative.setSkipNonRef(handle, enable);
-        }
     }
 
     private void fillOutput(OutputBuffer out) {

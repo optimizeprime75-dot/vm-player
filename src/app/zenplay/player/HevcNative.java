@@ -73,8 +73,11 @@ final class HevcNative {
                              int outCapacity, long[] meta,
                              int outFormat, long dropBeforePtsUs);
 
-    /** Skip non-reference frames while behind (no breakup). */
-    static native void setSkipNonRef(long handle, boolean enable);
+    // v4.2.3: NO skip-non-reference API. Device diag v4.2.2
+    // (inputs=1213, frames=7, skipped=1206) proved FFmpeg
+    // AVDISCARD_NONREF discards ~99% of packets on this
+    // stream and starves the decoder. Late frames are dropped
+    // only at the render queue, never inside the decoder.
 
     /**
      * Native counters into out[6]: packets fed, frames decoded,

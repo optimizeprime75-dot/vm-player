@@ -6,9 +6,28 @@ links/streams — in a single app, with no forced ads and no tracking.
 একটাই app-এ ফোনের ভিডিও, গান আর অনলাইন link/stream চালানোর player।
 কোনো জোর করে বিজ্ঞাপন নেই, কোনো tracking নেই, offline-friendly।
 
-**Latest release: v4.2.2** (versionCode 38) · Android 7.0 (API 24) or newer ·
+**Latest release: v4.2.3** (versionCode 39) · Android 7.0 (API 24) or newer ·
 APK size ~49 MB · SHA-256 of `VMPlayer.apk`:
-`7afef82b7c97ed9ea156fb20d708bdbf4911a8da638636e2fdc5f5bc813826c5`
+`0330c887fff10209140ddda251399b67124e72d36a8239039d3a21d7c4b6874e`
+
+## What's new in v4.2.3
+
+- Built-in HEVC skip-starvation fix: device diag showed
+  inputs=1213, frames=7, skipped=1206, rendered=1 -
+  FFmpeg AVDISCARD_NONREF was discarding ~99% of packets
+  on this Main10 stream and starving the decoder.
+  Skip-non-reference is removed entirely (Java + native);
+  every packet is decoded, diag skipped stays ~0,
+  skipNonRef always false.
+- Late frames drop only at the render queue, latest frame
+  always rendered - picture keeps moving at low fps
+  instead of freezing.
+- Explicit Built-in keeps trying: dialog only after 20s
+  with no rendered frame / 60s buffering without frame
+  progress. Auto still recovers, then switches to Power.
+- Weak-tier threads stay 4 (host bench 1920x808 Main10
+  decode+RGBA: 4 threads 77fps vs 6 threads 70fps;
+  288 packets -> 288 frames without skipping).
 
 ## What's new in v4.2.2
 

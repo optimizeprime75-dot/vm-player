@@ -24,9 +24,10 @@ import androidx.media3.exoplayer.video.VideoRendererEventListener;
  * claims what the chip cannot do (see HevcPerf).
  *
  * v4.2.0 rendering: NV12 frames converted to RGB on the GPU
- * (HevcGlRenderer), late frames dropped before conversion,
- * non-reference frames skipped inside the decoder while behind.
- * RGBA CPU blit remains only as a GL-failure fallback.
+ * (HevcGlRenderer), late frames dropped at the render queue.
+ * v4.2.3: NO skipping inside the decoder - device diag
+ * inputs=1213/frames=7/skipped=1206 proved AVDISCARD_NONREF
+ * starves it. Weak tier renders RGBA blit (v4.2.2).
  */
 final class HevcRenderer extends DecoderVideoRenderer {
     static final String NAME = "VMHevcSoftwareDecoder";
@@ -45,10 +46,7 @@ final class HevcRenderer extends DecoderVideoRenderer {
     private int consecutiveBlitFailures = 0;
     private int colorSpace = 1; // BT709 default for HD
     private boolean fullRange = false;
-    private int dropStreak = 0;
-    private long dropWindowStartMs = 0;
     private long lastRenderOkMs = 0;
-    private long skipNonRefSinceMs = 0;
 
     HevcRenderer(long allowedJoiningTimeMs, Handler handler,
                  VideoRendererEventListener listener,
@@ -165,29 +163,21 @@ final class HevcRenderer extends DecoderVideoRenderer {
     }
 
     /**
-     * Behind schedule: tell the decoder to drop everything
-     * already passed before converting it, and skip
-     * non-reference frames until rendering is smooth again.
+     * v4.2.3: late-frame drop happens ONLY here at the render
+     * queue (Media3 shouldDropOutputBuffer + native queue
+     * dropBeforePtsUs, which always keeps the latest frame).
+     * The decoder itself never skips packets: v4.2.2 diag
+     * inputs=1213, frames=7, skipped=1206 was skip-nonref
+     * starvation, not a slow decoder.
      */
     private void noteDropped() {
         HevcDecoder.diagLateDropped++;
-        long now = System.currentTimeMillis();
-        if (dropWindowStartMs == 0 || now - dropWindowStartMs > 2000) {
-            dropWindowStartMs = now;
-            dropStreak = 0;
-        }
-        if (++dropStreak >= 3 && decoder != null) {
-            decoder.setSkipNonRef(true);
-            skipNonRefSinceMs = now;
-        }
     }
 
     @Override
     protected void onPositionReset(long positionUs, boolean joining)
             throws androidx.media3.exoplayer.ExoPlaybackException {
         HevcDecoder.dropBeforePtsUs = 0;
-        dropStreak = 0;
-        if (decoder != null) decoder.setSkipNonRef(false);
         super.onPositionReset(positionUs, joining);
     }
 
@@ -213,14 +203,12 @@ final class HevcRenderer extends DecoderVideoRenderer {
                 gl.release();
                 if (decoder != null) {
                     decoder.outputFormat = HevcNative.OUT_RGBA;
-                    decoder.setSkipNonRef(false);
                 }
                 HevcPerf.diagPath = "software-RGBA-recovery";
                 HevcPerf.diagRecovery = "GL->RGBA stall watchdog";
                 return; // drop this NV12 frame; next are RGBA
             }
             HevcPerf.diagRecovery = "already-RGBA stall watchdog";
-            if (decoder != null) decoder.setSkipNonRef(false);
         }
         boolean ok;
         if (!glFailed
@@ -237,7 +225,6 @@ final class HevcRenderer extends DecoderVideoRenderer {
                 gl.release();
                 if (decoder != null) {
                     decoder.outputFormat = HevcNative.OUT_RGBA;
-                    decoder.setSkipNonRef(false);
                 }
                 HevcPerf.diagPath = "software-RGBA-recovery";
                 HevcPerf.diagRecovery =
@@ -265,18 +252,7 @@ final class HevcRenderer extends DecoderVideoRenderer {
             // Everything up to this frame is now in the past:
             // queued older frames drop before conversion.
             HevcDecoder.dropBeforePtsUs = out.timeUs + 1;
-            long now = System.currentTimeMillis();
-            if (lastRenderOkMs == 0) lastRenderOkMs = now;
-            // Smooth for a while: stop skipping non-ref frames.
-            // v4.2.1: also cap skip at 3s - left on, only
-            // reference frames render and picture looks stuck.
-            if (decoder != null && HevcDecoder.diagSkipNonRef
-                    && (now - dropWindowStartMs > 5000
-                        || now - skipNonRefSinceMs > 3000)) {
-                decoder.setSkipNonRef(false);
-                dropStreak = 0;
-            }
-            lastRenderOkMs = now;
+            lastRenderOkMs = System.currentTimeMillis();
         } else {
             HevcDecoder.diagBlitFailures++;
             if (++consecutiveBlitFailures >= 30) {

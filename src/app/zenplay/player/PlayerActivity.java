@@ -111,6 +111,10 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
     // v4.2.2: one internal render-path recovery (GL->RGBA)
     // before Power/dialog on a stuck HEVC picture.
     private boolean hevcRecoveryTried = false;
+    // v4.2.3: explicit Built-in keeps trying at low fps
+    // instead of a quick dialog; only a long sustained
+    // no-frame stretch (20s) surfaces the dialog.
+    private long hevcStuckSinceMs = 0;
     // v3.6.2 no-frame watchdog: when playing started (pushed
     // forward while paused/buffering) for the HEVC black-screen
     // fallback.
@@ -1961,20 +1965,28 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
             }
             boolean hevcSoftware = HevcRenderer.NAME.equals(
                     player.videoDecoderName);
-            // v4.2.1 stuck-picture watchdog, v4.2.2 recovery:
-            // first frame rendered, audio/position advancing, but
-            // no new frame for 2.5s = video frozen with audio
-            // playing. First recover internally once (render path
-            // GL->RGBA, skipNonRef reset, position untouched) -
-            // explicit Built-in must not get the dialog first.
-            // Only if still stuck after that: Auto switches to
-            // Power, explicit Built-in gets the dialog.
+            // v4.2.1 stuck-picture watchdog, v4.2.2 recovery,
+            // v4.2.3 explicit patience: first frame rendered,
+            // audio/position advancing, but no new frame for
+            // 2.5s = video frozen with audio playing. First
+            // recover internally once (render path GL->RGBA,
+            // position untouched). Auto then switches to
+            // Power; explicit Built-in keeps trying (low fps
+            // is the user's choice) and only gets the dialog
+            // after 20s with no rendered frame at all.
+            if (hevcSoftware && lastRenderedAtMs > 0
+                    && nowMs - lastRenderedAtMs <= 2500) {
+                hevcStuckSinceMs = 0;
+            }
             if (hevcSoftware && playingNow && !bufferingNow
                     && !seeking && hasVideo && prepared
                     && player.firstFrameRendered
                     && lastRenderedAtMs > 0
                     && nowMs - lastRenderedAtMs > 2500
                     && (dur <= 0 || pos < dur - 2000)) {
+                if (hevcStuckSinceMs == 0) {
+                    hevcStuckSinceMs = lastRenderedAtMs;
+                }
                 lastRenderedAtMs = nowMs;
                 if (!hevcRecoveryTried) {
                     hevcRecoveryTried = true;
@@ -1984,15 +1996,30 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                             + " diag: " + player.hevcDiagnostic());
                     return;
                 }
-                problemDetected("hevc video stuck, audio playing");
-                return;
+                boolean explicitBuiltin =
+                        !"auto".equals(engineMode) || autoSwitchDone
+                                || safeModeLaunch;
+                if (!explicitBuiltin
+                        || nowMs - hevcStuckSinceMs > 20000) {
+                    hevcStuckSinceMs = 0;
+                    problemDetected("hevc video stuck, audio playing");
+                    return;
+                }
+                // Explicit Built-in: keep trying, no dialog yet.
             }
+            // Buffering: Auto gives up at 20s unless rendering
+            // watchably; explicit Built-in HEVC keeps trying
+            // while any frame rendered recently, dialog only
+            // after 60s of buffering with no frame progress.
+            long bufferingLimitMs = hevcSoftware
+                    && !"auto".equals(engineMode) ? 60000 : 20000;
             if (bufferingNow && bufferingSinceMs > 0
-                    && nowMs - bufferingSinceMs > 20000) {
+                    && nowMs - bufferingSinceMs > bufferingLimitMs) {
                 boolean framesMoving = hevcSoftware
                         && lastRenderedAtMs > 0
                         && nowMs - lastRenderedAtMs < 8000
-                        && HevcDecoder.recentRenderedFps() >= 12.0;
+                        && (HevcDecoder.recentRenderedFps() >= 12.0
+                                || !"auto".equals(engineMode));
                 bufferingSinceMs = nowMs;
                 if (!framesMoving) {
                     problemDetected("buffering too long");

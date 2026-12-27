@@ -213,6 +213,8 @@ Java_app_zenplay_player_HevcNative_create(JNIEnv *env, jclass cls,
      * dropped whole by the renderer instead. */
     d->ctx->skip_loop_filter = AVDISCARD_NONE;
     d->ctx->skip_idct = AVDISCARD_NONE;
+    /* Never AVDISCARD_NONREF (v4.2.3): it starved the decoder
+     * on device (1206 of 1213 packets discarded). */
     d->ctx->skip_frame = AVDISCARD_NONE;
     d->ctx->pkt_timebase = (AVRational) {1, 1000000};
     if (csd) {
@@ -387,19 +389,13 @@ Java_app_zenplay_player_HevcNative_decode(JNIEnv *env, jclass cls,
     return r;
 }
 
-/* v4.2.0: when the renderer falls behind, skip non-reference
- * frames inside the decoder (graceful: reference chain and loop
- * filter stay intact, picture does not break up). Toggled by
- * HevcRenderer from its drop rate; off again when smooth. */
-JNIEXPORT void JNICALL
-Java_app_zenplay_player_HevcNative_setSkipNonRef(JNIEnv *env, jclass cls,
-                                                 jlong handle,
-                                                 jboolean enable) {
-    (void) env; (void) cls;
-    HevcDec *d = (HevcDec *) (intptr_t) handle;
-    if (!d || !d->ctx) return;
-    d->ctx->skip_frame = enable ? AVDISCARD_NONREF : AVDISCARD_NONE;
-}
+/* v4.2.3: skip-non-reference REMOVED. Device diag v4.2.2
+ * (inputs=1213, frames=7, skipped=1206, skipNonRef=true)
+ * proved AVDISCARD_NONREF discards ~99% of packets on the
+ * user's Main10 stream - decoder starved, rendered=1, then
+ * "buffering too long". skip_frame stays AVDISCARD_NONE for
+ * the life of the decoder; late frames are dropped only at
+ * the render queue (dropBeforePtsUs above, latest kept). */
 
 JNIEXPORT void JNICALL
 Java_app_zenplay_player_HevcNative_stats(JNIEnv *env, jclass cls,

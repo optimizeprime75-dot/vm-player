@@ -44,7 +44,9 @@ final class HevcPerf {
         if (ramMbIn < 3072) t = Math.min(t, 4);
         // v4.2.2: weak tier renders via CPU RGBA conversion+blit;
         // leave cores for that + audio instead of 6 decode threads
-        // contending on 8xA55 (A04s class).
+        // contending on 8xA55 (A04s class). v4.2.3 host bench
+        // (1920x808 Main10, decode+RGBA): 4 threads 77fps vs
+        // 6 threads 70fps, 288 packets -> 288 frames - 4 stays.
         if (ramMbIn < 6144) t = Math.min(t, 4);
         return Math.max(2, t);
     }
