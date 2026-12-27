@@ -682,3 +682,9 @@ Excluir toda a mídia desta pasta
 Vídeos
 Músicas
 Permissão negada, o nome não foi alterado
+Amplificação de volume
+Até 200%
+Até 150%
+Desligado (máximo 100%)
+O volume pode passar de 100% até 200%. Vídeos e músicas baixos ficam mais altos.
+Acima de 100%, o som é amplificado. As partes altas podem distorcer um pouco.

@@ -682,3 +682,9 @@ Smazat všechna média v této složce
 Videa
 Písně
 Přístup odepřen, název nebyl změněn
+Zesílení hlasitosti
+Až 200 %
+Až 150 %
+Vypnuto (maximálně 100 %)
+Hlasitost může překročit 100 % až na 200 %. Tichá videa a písně budou hlasitější.
+Nad 100 % je zvuk zesílen. Hlasité části mohou být mírně zkreslené.

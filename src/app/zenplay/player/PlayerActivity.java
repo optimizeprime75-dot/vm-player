@@ -1278,7 +1278,9 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
             other.setAlpha(0f);
             other.setVisibility(View.GONE);
         }
-        bar.setValue(frac, icon, label);
+        if (brightness) bar.setValue(frac, icon, label);
+        else bar.setVolumeValue(Math.round(frac * 100f),
+                VolumeBoost.maxPercent(this), icon, label);
         bar.animate().cancel();
         if (bar.getVisibility() != View.VISIBLE) {
             bar.setAlpha(0f);
@@ -2501,15 +2503,19 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         showSideBar(true, cur, R.drawable.ic_brightness, Lang.t("brightness"));
     }
 
+    /** Volume 0-200% (v3.6): system volume to 100%, software
+     *  boost above it. Gesture and hardware keys share this path. */
     private void adjustVolume(int delta) {
         if (audioManager == null) return;
-        int max = audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
-        int cur = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC);
-        int next = Math.max(0, Math.min(max, cur + delta));
-        audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, next, 0);
-        float frac = next / (float) Math.max(1, max);
-        showSideBar(false, frac, next == 0 ? R.drawable.ic_volume_mute
-                : R.drawable.ic_volume, Lang.t("volume"));
+        int percent = VolumeBoost.adjust(this, delta);
+        if (player != null) player.applyVolumeBoost();
+        showSideBar(false, percent / 100f,
+                percent == 0 ? R.drawable.ic_volume_mute : R.drawable.ic_volume,
+                Lang.t(percent > 100 ? "volume_boost" : "volume"));
+        if (VolumeBoost.consumeWarning(this, percent)) {
+            Toast.makeText(this, Lang.t("volume_boost_warning"),
+                    Toast.LENGTH_LONG).show();
+        }
     }
 
     // ---------- Audio focus ----------

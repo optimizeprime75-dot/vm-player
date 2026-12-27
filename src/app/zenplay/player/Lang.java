@@ -93,6 +93,13 @@ public class Lang {
         put("speed_pitch", "গতি / পিচ", "Speed/Pitch");
         put("brightness", "উজ্জ্বলতা", "Brightness");
         put("volume", "শব্দ", "Volume");
+        // Sound boost (v3.6): volume past 100%, up to 200%.
+        put("volume_boost", "শব্দ বুস্ট", "Volume boost");
+        put("volume_boost_upto200", "200% পর্যন্ত", "Up to 200%");
+        put("volume_boost_upto150", "150% পর্যন্ত", "Up to 150%");
+        put("volume_boost_off", "বন্ধ (সর্বোচ্চ 100%)", "Off (maximum 100%)");
+        put("volume_boost_summary", "শব্দ 100% পেরিয়ে 200% পর্যন্ত যাবে। আস্তে শোনা ভিডিও আর গান জোরে শোনা যাবে।", "Volume can go past 100% up to 200%. Quiet videos and songs get louder.");
+        put("volume_boost_warning", "100%-এর ওপরে শব্দ বুস্ট হচ্ছে। জোরে অংশে একটু বিকৃতি আসতে পারে।", "Above 100% the sound is boosted. Loud parts may distort a little.");
         put("lock", "লক", "Lock");
         put("unlock", "আনলক", "Unlock");
         put("more", "আরো", "More");

@@ -87,6 +87,8 @@ public class PlaybackService extends Service {
     private Equalizer equalizer;
     private BassBoost bassBoost;
     private Virtualizer virtualizer;
+    // Sound boost (v3.6): gain+limiter beside EQ/bass/virtualizer.
+    private final VolumeBoost.Effect boostEffect = new VolumeBoost.Effect();
     private final Handler sleepHandler = new Handler(Looper.getMainLooper());
     private Runnable sleepRunnable;
     private long sleepAtMs = 0;
@@ -322,6 +324,8 @@ public class PlaybackService extends Service {
             if (bassBoost.getStrengthSupported()) bassBoost.setStrength((short) strength);
             bassBoost.setEnabled(strength > 0);
         } catch (Exception ignored) { bassBoost = null; }
+        boostEffect.attach(sessionId);
+        boostEffect.setExtra(VolumeBoost.extra(this));
         try {
             virtualizer = new Virtualizer(0, sessionId);
             int strength = p.getInt("virtStrength", 0);
@@ -330,7 +334,13 @@ public class PlaybackService extends Service {
         } catch (Exception ignored) { virtualizer = null; }
     }
 
+    /** Apply the shared boost level (v3.6) to the music session. */
+    public void applyVolumeBoost() {
+        boostEffect.setExtra(VolumeBoost.extra(this));
+    }
+
     private void releaseEffects() {
+        boostEffect.release();
         try { if (equalizer != null) equalizer.release(); } catch (Exception ignored) {}
         try { if (bassBoost != null) bassBoost.release(); } catch (Exception ignored) {}
         try { if (virtualizer != null) virtualizer.release(); } catch (Exception ignored) {}

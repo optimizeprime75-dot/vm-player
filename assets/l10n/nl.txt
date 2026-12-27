@@ -682,3 +682,9 @@ Alle media in deze map verwijderen
 Video's
 Nummers
 Toestemming geweigerd, naam is niet gewijzigd
+Volumeboost
+Tot 200%
+Tot 150%
+Uit (maximaal 100%)
+Het volume kan boven 100% tot 200% gaan. Stille video's en liedjes worden luider.
+Boven 100% wordt het geluid versterkt. Harde delen kunnen een beetje vervormen.

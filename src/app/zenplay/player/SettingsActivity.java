@@ -318,6 +318,34 @@ public class SettingsActivity extends Activity {
         divider(playback);
         choiceRow(playback, R.drawable.ic_subtitles, "Default subtitle language",
                 langs, "defSubLang", "none");
+        divider(playback);
+        // Sound boost (v3.6): cap for volume past 100%.
+        final String[] volBoostVals = {"200", "150", "100"};
+        final String[] volBoostLabels = {Lang.t("volume_boost_upto200"),
+                Lang.t("volume_boost_upto150"), Lang.t("volume_boost_off")};
+        String curVolBoost = p.getString("volBoostMax", "200");
+        int volBoostChecked = 0;
+        for (int i = 0; i < volBoostVals.length; i++) {
+            if (volBoostVals[i].equals(curVolBoost)) volBoostChecked = i;
+        }
+        LinearLayout volBoostRow = rowBase(playback, R.drawable.ic_volume,
+                Lang.t("volume_boost"), volBoostLabels[volBoostChecked]);
+        ImageView volBoostCh = new ImageView(this);
+        volBoostCh.setImageResource(R.drawable.ic_chevron);
+        volBoostCh.setColorFilter(Ui.MUTED);
+        volBoostRow.addView(volBoostCh, new LinearLayout.LayoutParams(
+                Ui.dp(this, 20), Ui.dp(this, 20)));
+        final int fVolBoostChecked = volBoostChecked;
+        volBoostRow.setOnClickListener(v -> Ui.showSideChoice(this,
+                Lang.t("volume_boost"), R.drawable.ic_volume,
+                volBoostLabels, fVolBoostChecked, which -> {
+                    p.edit().putString("volBoostMax", volBoostVals[which]).apply();
+                    VolumeBoost.enforceCap(this);
+                    PlaybackService svc = PlaybackService.get();
+                    if (svc != null) svc.applyVolumeBoost();
+                    build();
+                }));
+        note(playback, Lang.t("volume_boost_summary"));
 
         // Music
         section("Music");

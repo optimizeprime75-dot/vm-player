@@ -682,3 +682,9 @@ Az összes média törlése ebben a mappában
 Videók
 Dalok
 Engedély megtagadva, a név nem változott
+Hangerősítés
+Akár 200%
+Akár 150%
+Ki (legfeljebb 100%)
+A hangerő 100% fölé, akár 200%-ig is mehet. A halk videók és dalok hangosabbak lesznek.
+100% felett a hang erősítve van. A hangos részek kissé torzulhatnak.

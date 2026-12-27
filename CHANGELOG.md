@@ -1,5 +1,20 @@
 # Changelog
 
+## v3.6 — 2026-12-27
+- Sound boost: volume 0-200%. System volume to 100%, software
+  gain above it (150% = +3.52 dB, 200% = +6.02 dB) with a limiter
+  and a gentle ramp. Side volume bar: white tick at 100%, orange
+  boost zone, real percent. Gesture + hardware keys in both video
+  engines (Built-in LoudnessEnhancer/limiter on the audio session,
+  Power libVLC setVolume 100-200) and music; level carries across
+  engine switch, PiP and background. Settings cap 200/150/off;
+  one-time distortion note past 100%.
+- Selection tick marks: accent check badge on selected items,
+  empty ring on unselected, in video/music list+grid, folder and
+  downloads. Folder and Downloads gained multi-select with
+  select-all and batch delete.
+- 6 new strings translated in all 44 languages.
+
 ## v3.5 — 2026-12-27
 - File management: delete your own videos and songs from inside
   the app. Long-press starts multi-select (select all, count bar),

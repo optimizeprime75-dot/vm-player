@@ -105,6 +105,53 @@ public class Ui {
         return Math.round(v * c.getResources().getDisplayMetrics().density);
     }
 
+    /**
+     * Selection tick badge (v3.6): accent circle with a check when
+     * selected, empty ring when not. Placed at the top-end corner
+     * of a thumbnail/card by the caller (FrameLayout gravity
+     * TOP|END, so RTL mirrors the corner correctly).
+     */
+    public static ImageView selectionBadge(Context c) {
+        ImageView iv = new ImageView(c);
+        iv.setImageResource(R.drawable.ic_check);
+        iv.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        iv.setPadding(dp(c, 5), dp(c, 5), dp(c, 5), dp(c, 5));
+        iv.setVisibility(View.GONE);
+        return iv;
+    }
+
+    /** Show/hide + style a selection badge; pops subtly on select. */
+    public static void updateSelectionBadge(ImageView badge, boolean inSelectionMode,
+                                            boolean selected) {
+        if (badge == null) return;
+        if (!inSelectionMode) {
+            badge.setVisibility(View.GONE);
+            badge.setTag(null);
+            return;
+        }
+        badge.setVisibility(View.VISIBLE);
+        GradientDrawable d = new GradientDrawable();
+        d.setShape(GradientDrawable.OVAL);
+        if (selected) {
+            d.setColor(ACCENT);
+            d.setStroke(Math.max(1, dp(badge.getContext(), 2)), Color.WHITE);
+            badge.setColorFilter(ON_ACCENT);
+        } else {
+            d.setColor(0x55000000);
+            d.setStroke(Math.max(1, dp(badge.getContext(), 2)), Color.WHITE);
+            badge.setColorFilter(Color.TRANSPARENT);
+        }
+        badge.setBackground(d);
+        badge.setContentDescription(Lang.t(selected ? "selected" : "select"));
+        Object prev = badge.getTag();
+        badge.setTag(selected);
+        if (selected && !Boolean.TRUE.equals(prev)) {
+            badge.setScaleX(0.6f);
+            badge.setScaleY(0.6f);
+            badge.animate().scaleX(1f).scaleY(1f).setDuration(140).start();
+        }
+    }
+
     public static GradientDrawable rounded(int color, float radiusDp, Context c) {
         GradientDrawable d = new GradientDrawable();
         d.setColor(color);

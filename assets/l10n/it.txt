@@ -682,3 +682,9 @@ Elimina tutti i media in questa cartella
 Video
 Brani
 Autorizzazione negata, il nome non è stato modificato
+Amplificazione volume
+Fino al 200%
+Fino al 150%
+Disattivato (massimo 100%)
+Il volume può superare il 100% fino al 200%. Video e canzoni tranquilli diventano più forti.
+Sopra il 100% il suono viene amplificato. Le parti forti possono distorcersi un po'.

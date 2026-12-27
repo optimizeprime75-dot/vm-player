@@ -2236,11 +2236,14 @@ public class MainActivity extends Activity {
         @Override
         public View getView(int pos, View convert, ViewGroup parent) {
             LinearLayout row;
-            ImageView thumb;
+            ImageView thumb, badge;
+            FrameLayout thumbWrap;
             TextView title, sub;
             if (convert instanceof LinearLayout) {
                 row = (LinearLayout) convert;
-                thumb = (ImageView) row.getChildAt(0);
+                thumbWrap = (FrameLayout) row.getChildAt(0);
+                thumb = (ImageView) thumbWrap.getChildAt(0);
+                badge = (ImageView) thumbWrap.getChildAt(1);
                 LinearLayout texts = (LinearLayout) row.getChildAt(1);
                 title = (TextView) texts.getChildAt(0);
                 sub = (TextView) texts.getChildAt(1);
@@ -2257,7 +2260,16 @@ public class MainActivity extends Activity {
                 thumb = new ImageView(MainActivity.this);
                 thumb.setScaleType(ImageView.ScaleType.CENTER_CROP);
                 thumb.setBackground(Ui.rounded(Ui.SURFACE2, 10, MainActivity.this));
-                row.addView(thumb, new LinearLayout.LayoutParams(
+                thumbWrap = new FrameLayout(MainActivity.this);
+                thumbWrap.addView(thumb, new FrameLayout.LayoutParams(-1, -1));
+                badge = Ui.selectionBadge(MainActivity.this);
+                FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(
+                        Ui.dp(MainActivity.this, 26), Ui.dp(MainActivity.this, 26),
+                        Gravity.TOP | Gravity.END);
+                blp.topMargin = Ui.dp(MainActivity.this, 4);
+                blp.setMarginEnd(Ui.dp(MainActivity.this, 4));
+                thumbWrap.addView(badge, blp);
+                row.addView(thumbWrap, new LinearLayout.LayoutParams(
                         Ui.dp(MainActivity.this, 104), Ui.dp(MainActivity.this, 58)));
                 LinearLayout texts = new LinearLayout(MainActivity.this);
                 texts.setOrientation(LinearLayout.VERTICAL);
@@ -2271,12 +2283,13 @@ public class MainActivity extends Activity {
                 row.addView(texts, new LinearLayout.LayoutParams(0, -2, 1));
             }
             boolean video = isVideoTab();
-            LinearLayout.LayoutParams tlp = (LinearLayout.LayoutParams) thumb.getLayoutParams();
+            LinearLayout.LayoutParams tlp = (LinearLayout.LayoutParams) thumbWrap.getLayoutParams();
             tlp.width = Ui.dp(MainActivity.this, video ? 104 : 56);
             tlp.height = Ui.dp(MainActivity.this, video ? 58 : 56);
-            thumb.setLayoutParams(tlp);
+            thumbWrap.setLayoutParams(tlp);
 
             if (groupMode) {
+                Ui.updateSelectionBadge(badge, false, false);
                 row.setBackground(Ui.card(MainActivity.this, Ui.SURFACE, 14));
                 if (pos >= groups.size()) return row;
                 Group g = groups.get(pos);
@@ -2290,6 +2303,7 @@ public class MainActivity extends Activity {
             if (pos >= display.size()) return row;
             MediaItem item = display.get(pos);
             boolean selected = selectionMode && selectedUris.contains(item.uri);
+            Ui.updateSelectionBadge(badge, selectionMode, selected);
             row.setBackground(Ui.card(MainActivity.this,
                     selected ? Ui.tint(Ui.ACCENT, 44) : Ui.SURFACE, 14));
             boolean fav = store.isFavorite(item.uri);
@@ -2319,11 +2333,13 @@ public class MainActivity extends Activity {
         @Override
         public View getView(int pos, View convert, ViewGroup parent) {
             LinearLayout cell;
-            ImageView thumb;
+            ImageView thumb, badge;
             TextView title;
             if (convert instanceof LinearLayout) {
                 cell = (LinearLayout) convert;
-                thumb = (ImageView) cell.getChildAt(0);
+                FrameLayout wrap = (FrameLayout) cell.getChildAt(0);
+                thumb = (ImageView) wrap.getChildAt(0);
+                badge = (ImageView) wrap.getChildAt(1);
                 title = (TextView) cell.getChildAt(1);
             } else {
                 cell = new LinearLayout(MainActivity.this);
@@ -2331,7 +2347,16 @@ public class MainActivity extends Activity {
                 thumb = new ImageView(MainActivity.this);
                 thumb.setScaleType(ImageView.ScaleType.CENTER_CROP);
                 thumb.setBackground(Ui.rounded(Ui.SURFACE2, 10, MainActivity.this));
-                cell.addView(thumb, new LinearLayout.LayoutParams(-1, Ui.dp(MainActivity.this, 72)));
+                FrameLayout wrap = new FrameLayout(MainActivity.this);
+                wrap.addView(thumb, new FrameLayout.LayoutParams(-1, -1));
+                badge = Ui.selectionBadge(MainActivity.this);
+                FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(
+                        Ui.dp(MainActivity.this, 26), Ui.dp(MainActivity.this, 26),
+                        Gravity.TOP | Gravity.END);
+                blp.topMargin = Ui.dp(MainActivity.this, 4);
+                blp.setMarginEnd(Ui.dp(MainActivity.this, 4));
+                wrap.addView(badge, blp);
+                cell.addView(wrap, new LinearLayout.LayoutParams(-1, Ui.dp(MainActivity.this, 72)));
                 title = Ui.text(MainActivity.this, "", 12, Ui.TEXT, false);
                 title.setMaxLines(1);
                 title.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -2341,6 +2366,7 @@ public class MainActivity extends Activity {
             if (pos < display.size()) {
                 MediaItem item = display.get(pos);
                 boolean selected = selectionMode && selectedUris.contains(item.uri);
+                Ui.updateSelectionBadge(badge, selectionMode, selected);
                 cell.setBackground(selected
                         ? Ui.rounded(Ui.tint(Ui.ACCENT, 44), 12, MainActivity.this)
                         : null);

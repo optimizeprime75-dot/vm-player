@@ -18,6 +18,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -62,6 +63,11 @@ public class FolderActivity extends Activity {
     private ListView list;
     private final ArrayList<Object> rows = new ArrayList<>(); // FolderRow|MediaItem
     private BaseAdapter adapter;
+    // Multi-select (v3.6): tick badges + selection bar like Main.
+    private boolean selectionMode = false;
+    private final java.util.HashSet<String> selectedUris = new java.util.HashSet<>();
+    private LinearLayout selBar;
+    private TextView selCount;
 
     private static class FolderRow {
         String name;
@@ -126,6 +132,8 @@ public class FolderActivity extends Activity {
         pillRow.setPadding(0, Ui.dp(this, 6), 0, Ui.dp(this, 6));
         root.addView(pillRow);
         buildPills();
+        selBar = buildSelectionBar();
+        root.addView(selBar);
 
         emptyView = Ui.text(this, Lang.t("empty_folder"), 15, Ui.MUTED, false);
         emptyView.setGravity(Gravity.CENTER);
@@ -150,6 +158,89 @@ public class FolderActivity extends Activity {
     protected void onResume() {
         super.onResume();
         Ui.init(this);
+    }
+
+    private LinearLayout buildSelectionBar() {
+        LinearLayout bar = new LinearLayout(this);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        bar.setPadding(Ui.dp(this, 8), Ui.dp(this, 4), Ui.dp(this, 8), Ui.dp(this, 4));
+        bar.setBackground(Ui.card(this, Ui.tint(Ui.ACCENT, 30), 16));
+        android.widget.ImageButton close = Ui.iconButton(this,
+                R.drawable.ic_close, Lang.t("cancel"));
+        close.setOnClickListener(v -> exitSelection());
+        bar.addView(close, new LinearLayout.LayoutParams(
+                Ui.dp(this, 48), Ui.dp(this, 48)));
+        selCount = Ui.text(this, "", 15, Ui.TEXT, true);
+        selCount.setPadding(Ui.dp(this, 8), 0, 0, 0);
+        bar.addView(selCount, new LinearLayout.LayoutParams(0, -2, 1));
+        android.widget.ImageButton all = Ui.iconButton(this,
+                R.drawable.ic_select, Lang.t("select_all"));
+        all.setOnClickListener(v -> {
+            for (Object r : rows)
+                if (r instanceof MediaItem) selectedUris.add(((MediaItem) r).uri);
+            updateSelectionBar();
+            adapter.notifyDataSetChanged();
+        });
+        bar.addView(all, new LinearLayout.LayoutParams(
+                Ui.dp(this, 48), Ui.dp(this, 48)));
+        android.widget.ImageButton more = Ui.iconButton(this,
+                R.drawable.ic_more, Lang.t("more"));
+        more.setOnClickListener(v -> {
+            ArrayList<MediaItem> sel = selectedItems();
+            if (sel.size() == 1) showMediaMenu(sel.get(0));
+            else Toast.makeText(this, Lang.t("select"), Toast.LENGTH_SHORT).show();
+        });
+        bar.addView(more, new LinearLayout.LayoutParams(
+                Ui.dp(this, 48), Ui.dp(this, 48)));
+        android.widget.ImageButton del = Ui.iconButton(this,
+                R.drawable.ic_delete, Lang.t("delete"));
+        del.setColorFilter(android.graphics.Color.parseColor("#E53935"));
+        del.setOnClickListener(v -> {
+            ArrayList<MediaItem> sel = selectedItems();
+            if (!sel.isEmpty())
+                FileOps.confirmDelete(this, sel, (deleted, failed) -> {
+                    exitSelection();
+                    loadMedia();
+                });
+        });
+        bar.addView(del, new LinearLayout.LayoutParams(
+                Ui.dp(this, 48), Ui.dp(this, 48)));
+        bar.setVisibility(View.GONE);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+        lp.bottomMargin = Ui.dp(this, 6);
+        bar.setLayoutParams(lp);
+        return bar;
+    }
+
+    private ArrayList<MediaItem> selectedItems() {
+        ArrayList<MediaItem> out = new ArrayList<>();
+        for (Object r : rows)
+            if (r instanceof MediaItem
+                    && selectedUris.contains(((MediaItem) r).uri))
+                out.add((MediaItem) r);
+        return out;
+    }
+
+    private void updateSelectionBar() {
+        if (selBar != null)
+            selBar.setVisibility(selectionMode ? View.VISIBLE : View.GONE);
+        if (selCount != null)
+            selCount.setText(selectedUris.size() + " " + Lang.t("selected"));
+    }
+
+    private void exitSelection() {
+        selectionMode = false;
+        selectedUris.clear();
+        updateSelectionBar();
+        if (adapter != null) adapter.notifyDataSetChanged();
+    }
+
+    private void toggleSelect(MediaItem item) {
+        if (!selectedUris.remove(item.uri)) selectedUris.add(item.uri);
+        if (selectedUris.isEmpty()) { exitSelection(); return; }
+        updateSelectionBar();
+        adapter.notifyDataSetChanged();
     }
 
     private void buildPills() {
@@ -589,6 +680,11 @@ public class FolderActivity extends Activity {
     private void onRowClick(int pos) {
         if (pos < 0 || pos >= rows.size()) return;
         Object row = rows.get(pos);
+        if (selectionMode && row instanceof MediaItem) {
+            toggleSelect((MediaItem) row);
+            return;
+        }
+        if (selectionMode) exitSelection();
         if (row instanceof FolderRow) {
             FolderRow fr = (FolderRow) row;
             if ("choose".equals(fr.special)) {
@@ -667,6 +763,18 @@ public class FolderActivity extends Activity {
             return;
         }
         final MediaItem item = (MediaItem) row;
+        if (!selectionMode) {
+            selectionMode = true;
+            selectedUris.clear();
+            selectedUris.add(item.uri);
+            updateSelectionBar();
+            adapter.notifyDataSetChanged();
+        } else {
+            toggleSelect(item);
+        }
+    }
+
+    private void showMediaMenu(final MediaItem item) {
         ArrayList<String> labels = new ArrayList<>();
         ArrayList<Runnable> actions = new ArrayList<>();
         labels.add(Lang.t("play"));
@@ -674,6 +782,14 @@ public class FolderActivity extends Activity {
         labels.add(Lang.t("rename"));
         actions.add(() -> FileOps.showRename(this, item,
                 (ok, name, path, uri) -> { if (ok) loadMedia(); }));
+        labels.add(Lang.t("select"));
+        actions.add(() -> {
+            selectionMode = true;
+            selectedUris.clear();
+            selectedUris.add(item.uri);
+            updateSelectionBar();
+            adapter.notifyDataSetChanged();
+        });
         labels.add(Lang.t("delete"));
         actions.add(() -> {
             ArrayList<MediaItem> one = new ArrayList<>();
@@ -690,6 +806,7 @@ public class FolderActivity extends Activity {
 
     @Override
     public void onBackPressed() {
+        if (selectionMode) { exitSelection(); return; }
         if (safTree != null) {
             if (safStack.size() > 1) {
                 safStack.remove(safStack.size() - 1);
@@ -743,11 +860,13 @@ public class FolderActivity extends Activity {
         @Override
         public View getView(int pos, View convert, ViewGroup parent) {
             LinearLayout row;
-            ImageView icon;
+            ImageView icon, badge;
             TextView title, sub;
             if (convert instanceof LinearLayout) {
                 row = (LinearLayout) convert;
-                icon = (ImageView) row.getChildAt(0);
+                FrameLayout wrap = (FrameLayout) row.getChildAt(0);
+                icon = (ImageView) wrap.getChildAt(0);
+                badge = (ImageView) wrap.getChildAt(1);
                 LinearLayout texts = (LinearLayout) row.getChildAt(1);
                 title = (TextView) texts.getChildAt(0);
                 sub = (TextView) texts.getChildAt(1);
@@ -765,7 +884,16 @@ public class FolderActivity extends Activity {
                 row.setLayoutParams(rlp);
                 icon = new ImageView(FolderActivity.this);
                 icon.setScaleType(ImageView.ScaleType.CENTER_CROP);
-                row.addView(icon, new LinearLayout.LayoutParams(
+                FrameLayout wrap = new FrameLayout(FolderActivity.this);
+                wrap.addView(icon, new FrameLayout.LayoutParams(-1, -1));
+                badge = Ui.selectionBadge(FolderActivity.this);
+                FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(
+                        Ui.dp(FolderActivity.this, 24), Ui.dp(FolderActivity.this, 24),
+                        Gravity.TOP | Gravity.END);
+                blp.topMargin = Ui.dp(FolderActivity.this, 3);
+                blp.setMarginEnd(Ui.dp(FolderActivity.this, 3));
+                wrap.addView(badge, blp);
+                row.addView(wrap, new LinearLayout.LayoutParams(
                         Ui.dp(FolderActivity.this, 56),
                         Ui.dp(FolderActivity.this, 56)));
                 LinearLayout texts = new LinearLayout(FolderActivity.this);
@@ -784,8 +912,13 @@ public class FolderActivity extends Activity {
             boolean highlighted = r instanceof MediaItem
                     && highlightUri != null
                     && highlightUri.equals(((MediaItem) r).uri);
+            boolean selected = r instanceof MediaItem && selectionMode
+                    && selectedUris.contains(((MediaItem) r).uri);
+            Ui.updateSelectionBadge(badge,
+                    selectionMode && r instanceof MediaItem, selected);
             row.setBackground(Ui.card(FolderActivity.this,
-                    highlighted ? Ui.tint(Ui.ACCENT, 40) : Ui.SURFACE, 14));
+                    selected || highlighted ? Ui.tint(Ui.ACCENT, 40)
+                            : Ui.SURFACE, 14));
             if (r instanceof FolderRow) {
                 FolderRow fr = (FolderRow) r;
                 icon.setImageResource("choose".equals(fr.special)

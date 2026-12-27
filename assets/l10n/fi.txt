@@ -682,3 +682,9 @@ Poista kaikki media tästä kansiosta
 Videot
 Kappaleet
 Käyttöoikeus evätty, nimeä ei muutettu
+Äänenvahvistus
+Enintään 200 %
+Enintään 150 %
+Pois (enintään 100 %)
+Äänenvoimakkuus voi nousta yli 100 % aina 200 %:iin. Hiljaiset videot ja kappaleet kuuluvat kovempina.
+Yli 100 %:ssa ääntä vahvistetaan. Kovat kohdat voivat säröytyä hieman.

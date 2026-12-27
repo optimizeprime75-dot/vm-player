@@ -74,6 +74,8 @@ public class BuiltInPlayer {
     private final ExoPlayer exo;
     private final DefaultTrackSelector trackSelector;
     private Listener listener;
+    // Sound boost (v3.6): gain+limiter on the ExoPlayer audio session.
+    private final VolumeBoost.Effect boostEffect = new VolumeBoost.Effect();
     private boolean preparedFired = false;
     private boolean released = false;
     private int videoW = 0, videoH = 0;
@@ -259,6 +261,12 @@ public class BuiltInPlayer {
                 audioFormat = format;
             }
 
+            @Override public void onAudioSessionIdChanged(
+                    EventTime eventTime, int audioSessionId) {
+                boostEffect.attach(audioSessionId);
+                applyVolumeBoost();
+            }
+
             @Override public void onDroppedVideoFrames(
                     EventTime eventTime, int count, long elapsedMs) {
                 droppedFrames += count;
@@ -380,6 +388,12 @@ public class BuiltInPlayer {
     public void setSpeed(float speed) { exo.setPlaybackSpeed(speed); }
     public void setVolume(float volume) { exo.setVolume(volume); }
 
+    /** Apply the shared boost level (v3.6). Ramped inside the
+     *  effect, so restoring a boosted level never blasts. */
+    public void applyVolumeBoost() {
+        boostEffect.setExtra(VolumeBoost.extra(ctx));
+    }
+
     public List<Track> getTracks() { return tracks; }
 
     public void selectTrack(int index) {
@@ -418,6 +432,7 @@ public class BuiltInPlayer {
     public void release() {
         if (released) return;
         released = true;
+        boostEffect.release();
         try { exo.release(); } catch (Exception ignored) {}
     }
 }

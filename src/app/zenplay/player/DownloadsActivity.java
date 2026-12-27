@@ -36,6 +36,11 @@ public class DownloadsActivity extends Activity {
     private TextView emptyView;
     private BaseAdapter adapter;
     private final ArrayList<Object> rows = new ArrayList<>(); // Task | DownloadRecord
+    // Multi-select (v3.6): tick badges on completed downloads.
+    private boolean selectionMode = false;
+    private final java.util.HashSet<String> selectedUris = new java.util.HashSet<>();
+    private LinearLayout selBar;
+    private TextView selCount;
 
     private final Runnable ticker = new Runnable() {
         @Override
@@ -90,6 +95,9 @@ public class DownloadsActivity extends Activity {
         emptyView.setPadding(Ui.dp(this, 16), Ui.dp(this, 40), Ui.dp(this, 16), 0);
         root.addView(emptyView);
 
+        selBar = buildSelectionBar();
+        root.addView(selBar);
+
         list = new ListView(this);
         list.setDivider(null);
         adapter = new BaseAdapter() {
@@ -105,17 +113,120 @@ public class DownloadsActivity extends Activity {
         list.setAdapter(adapter);
         list.setOnItemClickListener((parent, view, pos, id) -> {
             Object row = rows.get(pos);
+            if (selectionMode && row instanceof Store.DownloadRecord) {
+                toggleSelect((Store.DownloadRecord) row);
+                return;
+            }
             if (row instanceof Store.DownloadRecord) {
                 playRecord((Store.DownloadRecord) row);
             }
         });
         list.setOnItemLongClickListener((parent, view, pos, id) -> {
-            showRowMenu(rows.get(pos));
+            Object row = rows.get(pos);
+            if (row instanceof Store.DownloadRecord) {
+                Store.DownloadRecord r = (Store.DownloadRecord) row;
+                if (!selectionMode) {
+                    selectionMode = true;
+                    selectedUris.clear();
+                    selectedUris.add(r.uri);
+                    updateSelectionBar();
+                    adapter.notifyDataSetChanged();
+                } else {
+                    toggleSelect(r);
+                }
+            } else {
+                showRowMenu(row);
+            }
             return true;
         });
         root.addView(list, new LinearLayout.LayoutParams(-1, 0, 1));
         setContentView(root);
         refresh();
+    }
+
+    private LinearLayout buildSelectionBar() {
+        LinearLayout bar = new LinearLayout(this);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        bar.setPadding(Ui.dp(this, 8), Ui.dp(this, 4), Ui.dp(this, 8), Ui.dp(this, 4));
+        bar.setBackground(Ui.card(this, Ui.tint(Ui.ACCENT, 30), 16));
+        android.widget.ImageButton close = Ui.iconButton(this,
+                R.drawable.ic_close, Lang.t("cancel"));
+        close.setOnClickListener(v -> exitSelection());
+        bar.addView(close, new LinearLayout.LayoutParams(
+                Ui.dp(this, 48), Ui.dp(this, 48)));
+        selCount = Ui.text(this, "", 15, Ui.TEXT, true);
+        selCount.setPadding(Ui.dp(this, 8), 0, 0, 0);
+        bar.addView(selCount, new LinearLayout.LayoutParams(0, -2, 1));
+        android.widget.ImageButton all = Ui.iconButton(this,
+                R.drawable.ic_select, Lang.t("select_all"));
+        all.setOnClickListener(v -> {
+            for (Object r : rows)
+                if (r instanceof Store.DownloadRecord)
+                    selectedUris.add(((Store.DownloadRecord) r).uri);
+            updateSelectionBar();
+            adapter.notifyDataSetChanged();
+        });
+        bar.addView(all, new LinearLayout.LayoutParams(
+                Ui.dp(this, 48), Ui.dp(this, 48)));
+        android.widget.ImageButton del = Ui.iconButton(this,
+                R.drawable.ic_delete, Lang.t("delete"));
+        del.setColorFilter(android.graphics.Color.parseColor("#E53935"));
+        del.setOnClickListener(v -> confirmDeleteSelected());
+        bar.addView(del, new LinearLayout.LayoutParams(
+                Ui.dp(this, 48), Ui.dp(this, 48)));
+        bar.setVisibility(View.GONE);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+        lp.bottomMargin = Ui.dp(this, 6);
+        bar.setLayoutParams(lp);
+        return bar;
+    }
+
+    private void updateSelectionBar() {
+        if (selBar != null)
+            selBar.setVisibility(selectionMode ? View.VISIBLE : View.GONE);
+        if (selCount != null)
+            selCount.setText(selectedUris.size() + " " + Lang.t("selected"));
+    }
+
+    private void exitSelection() {
+        selectionMode = false;
+        selectedUris.clear();
+        updateSelectionBar();
+        if (adapter != null) adapter.notifyDataSetChanged();
+    }
+
+    private void toggleSelect(Store.DownloadRecord r) {
+        if (!selectedUris.remove(r.uri)) selectedUris.add(r.uri);
+        if (selectedUris.isEmpty()) { exitSelection(); return; }
+        updateSelectionBar();
+        adapter.notifyDataSetChanged();
+    }
+
+    private void confirmDeleteSelected() {
+        ArrayList<Store.DownloadRecord> sel = new ArrayList<>();
+        for (Object r : rows)
+            if (r instanceof Store.DownloadRecord
+                    && selectedUris.contains(((Store.DownloadRecord) r).uri))
+                sel.add((Store.DownloadRecord) r);
+        if (sel.isEmpty()) return;
+        Ui.dialog(this)
+                .setTitle(Lang.t("delete_files_title"))
+                .setMessage(sel.size() + " " + Lang.t("selected_files") + "\n"
+                        + Lang.t("will_be_deleted"))
+                .setPositiveButton(Lang.t("delete"), (d, w) -> {
+                    for (Store.DownloadRecord r : sel) deleteRecord(r);
+                    exitSelection();
+                    refresh();
+                })
+                .setNegativeButton(Lang.t("cancel"), null)
+                .show();
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (selectionMode) { exitSelection(); return; }
+        super.onBackPressed();
     }
 
     private void refresh() {
@@ -179,6 +290,20 @@ public class DownloadsActivity extends Activity {
                     + "  " + Lang.t("tap_to_play");
         }
 
+        if (row instanceof Store.DownloadRecord) {
+            Store.DownloadRecord r = (Store.DownloadRecord) row;
+            boolean selected = selectionMode && selectedUris.contains(r.uri);
+            if (selected) box.setBackground(Ui.card(this, Ui.tint(Ui.ACCENT, 44), 14));
+            android.widget.ImageView badge = Ui.selectionBadge(this);
+            Ui.updateSelectionBadge(badge, selectionMode, selected);
+            badge.animate().cancel();
+            badge.setScaleX(1f);
+            badge.setScaleY(1f);
+            LinearLayout.LayoutParams badgeLp = new LinearLayout.LayoutParams(
+                    Ui.dp(this, 26), Ui.dp(this, 26));
+            badgeLp.setMarginEnd(Ui.dp(this, 10));
+            line.addView(badge, badgeLp);
+        }
         LinearLayout texts = new LinearLayout(this);
         texts.setOrientation(LinearLayout.VERTICAL);
         TextView title = Ui.text(this, name, 15, Ui.TEXT, true);
@@ -279,6 +404,14 @@ public class DownloadsActivity extends Activity {
                         m.path = r.path == null ? "" : r.path;
                         m.folder = "VM Player";
                         FileOps.openFolder(this, m);
+                    }));
+            items.add(new Ui.PanelItem(R.drawable.ic_select, Lang.t("select"),
+                    () -> {
+                        selectionMode = true;
+                        selectedUris.clear();
+                        selectedUris.add(r.uri);
+                        updateSelectionBar();
+                        adapter.notifyDataSetChanged();
                     }));
             items.add(new Ui.PanelItem(R.drawable.ic_delete, Lang.t("delete"),
                     () -> confirmDelete(r)));

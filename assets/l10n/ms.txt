@@ -682,3 +682,9 @@ Padam semua media dalam folder ini
 Video
 Lagu
 Kebenaran ditolak, nama tidak diubah
+Penguat kelantangan
+Sehingga 200%
+Sehingga 150%
+Mati (maksimum 100%)
+Kelantangan boleh melebihi 100% sehingga 200%. Video dan lagu yang perlahan menjadi lebih kuat.
+Melebihi 100% bunyi dikuatkan. Bahagian kuat mungkin sedikit herot.

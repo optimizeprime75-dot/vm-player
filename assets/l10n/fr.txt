@@ -682,3 +682,9 @@ Supprimer tous les médias de ce dossier
 Vidéos
 Chansons
 Autorisation refusée, le nom n'a pas été modifié
+Amplification du volume
+Jusqu'à 200 %
+Jusqu'à 150 %
+Désactivé (maximum 100 %)
+Le volume peut dépasser 100 % jusqu'à 200 %. Les vidéos et chansons calmes deviennent plus fortes.
+Au-dessus de 100 %, le son est amplifié. Les passages forts peuvent être légèrement déformés.

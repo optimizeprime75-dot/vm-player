@@ -682,3 +682,9 @@ Alle Medien in diesem Ordner löschen
 Videos
 Songs
 Berechtigung verweigert, Name wurde nicht geändert
+Lautstärke-Booster
+Bis 200 %
+Bis 150 %
+Aus (maximal 100 %)
+Die Lautstärke kann über 100 % bis 200 % gehen. Leise Videos und Songs werden lauter.
+Über 100 % wird der Ton verstärkt. Laute Stellen können leicht verzerren.

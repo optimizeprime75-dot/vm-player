@@ -682,3 +682,9 @@ Eliminar todo el contenido multimedia de esta carpeta
 Videos
 Canciones
 Permiso denegado, el nombre no se cambió
+Amplificación de volumen
+Hasta 200 %
+Hasta 150 %
+Desactivado (máximo 100 %)
+El volumen puede pasar del 100 % hasta el 200 %. Los videos y canciones suaves se escuchan más fuerte.
+Por encima del 100 % el sonido se amplifica. Las partes fuertes pueden distorsionarse un poco.

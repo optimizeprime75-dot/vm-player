@@ -12,6 +12,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.Gravity;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
@@ -61,6 +62,29 @@ public class MusicActivity extends Activity {
             ui.postDelayed(this, 500);
         }
     };
+
+    /** Hardware volume keys go past 100% into boost (v3.6),
+     *  same shared level as the video players. */
+    @Override
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        if (keyCode == KeyEvent.KEYCODE_VOLUME_UP
+                || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
+            int percent = VolumeBoost.adjust(this,
+                    keyCode == KeyEvent.KEYCODE_VOLUME_UP ? 1 : -1);
+            PlaybackService svc = PlaybackService.get();
+            if (svc != null) svc.applyVolumeBoost();
+            Toast.makeText(this,
+                    Lang.t(percent > 100 ? "volume_boost" : "volume")
+                            + " " + percent + "%",
+                    Toast.LENGTH_SHORT).show();
+            if (VolumeBoost.consumeWarning(this, percent)) {
+                Toast.makeText(this, Lang.t("volume_boost_warning"),
+                        Toast.LENGTH_LONG).show();
+            }
+            return true;
+        }
+        return super.onKeyDown(keyCode, event);
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

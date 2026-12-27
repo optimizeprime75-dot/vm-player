@@ -682,3 +682,9 @@ Delete all media in this folder
 Videos
 Songs
 Permission denied, name was not changed
+Volume boost
+Up to 200%
+Up to 150%
+Off (maximum 100%)
+Volume can go past 100% up to 200%. Quiet videos and songs get louder.
+Above 100% the sound is boosted. Loud parts may distort a little.

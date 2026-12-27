@@ -682,3 +682,9 @@ Slet alle medier i denne mappe
 Videoer
 Sange
 Tilladelse nægtet, navnet blev ikke ændret
+Lydforstærkning
+Op til 200 %
+Op til 150 %
+Fra (maks. 100 %)
+Lyden kan gå over 100 % op til 200 %. Stille videoer og sange bliver højere.
+Over 100 % forstærkes lyden. Høje dele kan blive lidt forvrængede.

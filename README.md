@@ -6,9 +6,24 @@ links/streams — in a single app, with no forced ads and no tracking.
 একটাই app-এ ফোনের ভিডিও, গান আর অনলাইন link/stream চালানোর player।
 কোনো জোর করে বিজ্ঞাপন নেই, কোনো tracking নেই, offline-friendly।
 
-**Latest release: v3.5** (versionCode 20) · Android 7.0 (API 24) or newer ·
+**Latest release: v3.6** (versionCode 21) · Android 7.0 (API 24) or newer ·
 APK size ~47 MB · SHA-256 of `VMPlayer.apk`:
-`8ec482994a4d521dce45ecef8cc3a528d5705806239b29dd282e49e96952b94d`
+`9c3944f991f03bb2d240e5560dd1e3d36da34775263e3eb5c4e23fcf0dd17f12`
+
+## What's new in v3.6
+
+- **Sound boost up to 200%** — volume now goes 0-200%: system
+  volume up to 100%, software boost above it (like MX/VLC), with a
+  limiter to soften distortion and a gentle ramp so it never
+  blasts suddenly. The side volume bar shows a white tick at 100%
+  and the boost zone in orange with the real percent. Works with
+  swipe gestures and hardware keys in both video engines and in
+  music; Settings > Playback > Volume boost caps it at 200%,
+  150%, or off.
+- **Selection tick marks** — in multi-select, every selected item
+  shows an accent tick badge on its thumbnail/card corner and
+  unselected items show an empty ring. Folder and Downloads lists
+  gained full multi-select (select all + delete together).
 
 ## Download / Install
 

@@ -92,7 +92,7 @@ done
   --java "$BUILD/gen" \
   --extra-packages androidx.media3.exoplayer:androidx.core:androidx.lifecycle.runtime \
   --min-sdk-version 24 --target-sdk-version 34 \
-  --version-code 20 --version-name 3.5 \
+  --version-code 21 --version-name 3.6 \
   "$BUILD/compiled/res.zip" \
   "$BUILD/compiled/media3-exoplayer-res.zip" \
   "$BUILD/compiled/core-res.zip" \

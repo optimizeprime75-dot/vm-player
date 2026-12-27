@@ -26,6 +26,11 @@ public class SideIndicator extends View {
     private int iconRes = 0;
     private Drawable icon;
     private String percent = "";
+    // Volume boost (v3.6): tickFraction marks 100% on the track;
+    // fill above it is the software boost zone, drawn in boost color.
+    private float tickFraction = -1f;
+    private final Paint boostPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint tickPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     public SideIndicator(Context c) {
         super(c);
@@ -35,6 +40,8 @@ public class SideIndicator extends View {
         textPaint.setColor(Color.WHITE);
         textPaint.setTextAlign(Paint.Align.CENTER);
         textPaint.setFakeBoldText(true);
+        boostPaint.setColor(0xFFFF7043);
+        tickPaint.setColor(Color.WHITE);
         setVisibility(GONE);
         setAlpha(0f);
         setClickable(false);
@@ -45,6 +52,30 @@ public class SideIndicator extends View {
     public void setValue(float frac, int iconResId, String label) {
         fraction = Math.max(0f, Math.min(1f, frac));
         percent = Math.round(fraction * 100) + "%";
+        tickFraction = -1f;
+        if (iconResId != iconRes) {
+            iconRes = iconResId;
+            icon = getContext().getDrawable(iconResId);
+            if (icon != null) icon = icon.mutate();
+        }
+        setContentDescription(label + " " + percent);
+        fillPaint.setColor(Ui.ACCENT);
+        invalidate();
+    }
+
+    /**
+     * Volume with boost (v3.6): percent 0..200 scaled to the
+     * configured cap; a white tick marks 100% and fill above it
+     * uses the boost color. Label already carries the localized
+     * "Volume"/"Volume boost" wording from the caller.
+     */
+    public void setVolumeValue(int percentValue, int maxPercent,
+                               int iconResId, String label) {
+        int max = Math.max(100, Math.min(200, maxPercent));
+        int p = Math.max(0, Math.min(max, percentValue));
+        fraction = p / (float) max;
+        percent = p + "%";
+        tickFraction = max > 100 ? 100f / max : -1f;
         if (iconResId != iconRes) {
             iconRes = iconResId;
             icon = getContext().getDrawable(iconResId);
@@ -84,9 +115,24 @@ public class SideIndicator extends View {
                 if (trackBottom - fillTop < trackW) fillTop = trackBottom - trackW;
                 rect.set(trackLeft, fillTop, trackLeft + trackW, trackBottom);
                 canvas.drawRoundRect(rect, trackW / 2f, trackW / 2f, fillPaint);
+                // Boost zone above the 100% tick in boost color.
+                if (tickFraction > 0 && fraction > tickFraction) {
+                    float tickY = trackBottom
+                            - (trackBottom - trackTop) * tickFraction;
+                    rect.set(trackLeft, fillTop, trackLeft + trackW, tickY);
+                    canvas.drawRoundRect(rect, trackW / 2f, trackW / 2f, boostPaint);
+                }
+            }
+            // White tick at 100% so the boost zone reads clearly.
+            if (tickFraction > 0) {
+                float tickY = trackBottom
+                        - (trackBottom - trackTop) * tickFraction;
+                rect.set(trackLeft - 3 * d, tickY - 1 * d,
+                        trackLeft + trackW + 3 * d, tickY + 1 * d);
+                canvas.drawRoundRect(rect, 1 * d, 1 * d, tickPaint);
             }
         }
-        textPaint.setTextSize(textSize);
+        textPaint.setTextSize(percent.length() > 4 ? 10.5f * d : textSize);
         canvas.drawText(percent, w / 2f, textBaseline, textPaint);
         if (icon != null) {
             int left = Math.round((w - iconSize) / 2f);
