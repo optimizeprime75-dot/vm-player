@@ -689,3 +689,71 @@ Oprit (maximum 100%)
 Volumul poate depăși 100% până la 200%. Videoclipurile și melodiile liniștite devin mai puternice.
 Peste 100%, sunetul este amplificat. Părțile puternice se pot distorsiona puțin.
 Video HEVC — redare în motorul Power (VLC)
+Documente
+Caută documente…
+Deschide un fișier
+PDF
+HTML
+Text
+Se încarcă documentele…
+documente
+Nu s-au găsit documente.
+Fișierele PDF, HTML și text de pe acest telefon vor apărea aici. Poți deschide și singur un fișier cu butonul +.
+Niciun document deschis recent.
+Niciun document nu corespunde căutării tale.
+Nume (de la A la Z)
+Nume (de la Z la A)
+Cele mai noi primele
+Cele mai vechi primele
+Cele mai mari primele
+Cele mai mici primele
+Acest tip de fișier nu este acceptat.
+Nu s-a putut deschide acest fișier.
+Folderul acestui fișier nu este cunoscut.
+Distribuie
+Nu s-a putut distribui acest fișier.
+Deschide cu
+Elimină din recente
+Șterge lista de recente
+Lista de recente a fost ștearsă
+Pagină
+Mergi la pagina
+Numărul paginii
+Introdu un număr de pagină valid.
+Pagina anterioară
+Pagina următoare
+Miniaturi ale paginilor
+Mod de noapte
+Adaugă semn de carte la această pagină
+Elimină semnul de carte
+Pagina a fost marcată
+Semnul de carte a fost eliminat
+Semne de carte
+Niciun semn de carte în acest document.
+Imprimă
+Nu s-a putut porni imprimarea.
+Acest PDF este protejat cu parolă. VM Player nu poate deschide încă PDF-uri protejate cu parolă.
+Acest PDF nu a putut fi citit. Este posibil să fie deteriorat.
+Acest PDF nu are pagini.
+Găsește
+Găsește în pagină
+Rezultatul anterior
+Rezultatul următor
+Nu s-au găsit rezultate
+Mod întunecat
+JavaScript
+Dezactivat este mai sigur pentru paginile salvate
+Activat: scripturile paginii vor rula
+Mărește
+Micșorează
+Această pagină nu a putut fi încărcată.
+Acest fișier HTML este prea mare pentru a fi deschis aici.
+Text mai mic
+Text mai mare
+Încadrare pe rânduri
+Acest fișier este mare, așa că este afișată doar prima parte.
+Acest fișier este gol.
+Formatarea a fost eliminată; este afișat doar textul.
+Video HEVC — redare cu decodorul încorporat
+Documente
+Video, muzică și documente într-o singură aplicație

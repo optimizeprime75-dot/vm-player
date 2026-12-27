@@ -64,6 +64,17 @@ public final class HevcRoute {
      * in Built-in first (hardware decoder commonly present).
      */
     public static boolean powerUpFrontByName(String name) {
+        return powerUpFrontByName(name, false);
+    }
+
+    /**
+     * v4.0: with VM Player's own HEVC software decoder inside
+     * Built-in, HEVC no longer needs Power up front at all.
+     * Power stays the fallback for errors / heavy frame drops.
+     */
+    public static boolean powerUpFrontByName(String name,
+                                             boolean ownHevcDecoder) {
+        if (ownHevcDecoder) return false;
         return nameHintsHevc(name) && !isMp4Family(extension(name));
     }
 
@@ -76,6 +87,13 @@ public final class HevcRoute {
      */
     public static boolean powerAfterProbe(String videoMime, String name,
                                           boolean hasDecoderForFormat) {
+        return powerAfterProbe(videoMime, name, hasDecoderForFormat, false);
+    }
+
+    public static boolean powerAfterProbe(String videoMime, String name,
+                                          boolean hasDecoderForFormat,
+                                          boolean ownHevcDecoder) {
+        if (ownHevcDecoder) return false;
         if (videoMime == null
                 || !"video/hevc".equalsIgnoreCase(videoMime.trim())) {
             return false;

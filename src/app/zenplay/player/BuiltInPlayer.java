@@ -27,6 +27,7 @@ import androidx.media3.exoplayer.DefaultRenderersFactory;
 import androidx.media3.exoplayer.audio.AudioSink;
 import androidx.media3.exoplayer.audio.DefaultAudioSink;
 import androidx.media3.exoplayer.ExoPlayer;
+import androidx.media3.exoplayer.Renderer;
 import androidx.media3.exoplayer.analytics.AnalyticsListener;
 import androidx.media3.exoplayer.mediacodec.MediaCodecInfo;
 import androidx.media3.exoplayer.mediacodec.MediaCodecSelector;
@@ -108,6 +109,35 @@ public class BuiltInPlayer {
 
         boostGain.setTargetGain(VolumeBoost.gainLinear(VolumeBoost.extra(ctx)));
         DefaultRenderersFactory renderers = new DefaultRenderersFactory(ctx) {
+                    @Override
+                    protected void buildVideoRenderers(
+                            android.content.Context context,
+                            int extensionRendererMode,
+                            MediaCodecSelector selector,
+                            boolean enableDecoderFallback,
+                            android.os.Handler eventHandler,
+                            androidx.media3.exoplayer.video.VideoRendererEventListener eventListener,
+                            long allowedVideoJoiningTimeMs,
+                            ArrayList<Renderer> out) {
+                        // v4.0: own HEVC software decoder first for
+                        // HEVC only (claims nothing else), so HEVC
+                        // plays in Built-in even when the chip
+                        // cannot decode it. Explicit Hardware
+                        // decoder choice in Settings still wins.
+                        if (!"hardware".equals(decoderPref)) {
+                            out.add(new HevcRenderer(
+                                    allowedVideoJoiningTimeMs,
+                                    eventHandler, eventListener,
+                                    DefaultRenderersFactory
+                                            .MAX_DROPPED_VIDEO_FRAME_COUNT_TO_NOTIFY));
+                        }
+                        super.buildVideoRenderers(context,
+                                extensionRendererMode, selector,
+                                enableDecoderFallback, eventHandler,
+                                eventListener, allowedVideoJoiningTimeMs,
+                                out);
+                    }
+
                     @Override
                     protected AudioSink buildAudioSink(Context context,
                             boolean enableFloatOutput,

@@ -689,3 +689,71 @@ Vypnuto (maximálně 100 %)
 Hlasitost může překročit 100 % až na 200 %. Tichá videa a písně budou hlasitější.
 Nad 100 % je zvuk zesílen. Hlasité části mohou být mírně zkreslené.
 Video HEVC — přehrává se v enginu Power (VLC)
+Dokumenty
+Hledat dokumenty…
+Otevřít soubor
+PDF
+HTML
+Text
+Načítání dokumentů…
+dokumentů
+Nebyly nalezeny žádné dokumenty.
+Soubory PDF, HTML a textové soubory v tomto telefonu se zobrazí zde. Soubor můžete otevřít také sami tlačítkem +.
+Žádné nedávno otevřené dokumenty.
+Žádné dokumenty neodpovídají vašemu hledání.
+Název (A až Z)
+Název (Z až A)
+Nejnovější jako první
+Nejstarší jako první
+Největší jako první
+Nejmenší jako první
+Tento typ souboru není podporován.
+Tento soubor se nepodařilo otevřít.
+Složka tohoto souboru není známa.
+Sdílet
+Tento soubor se nepodařilo sdílet.
+Otevřít v aplikaci
+Odebrat z nedávných
+Vymazat seznam nedávných
+Seznam nedávných byl vymazán
+Stránka
+Přejít na stránku
+Číslo stránky
+Zadejte platné číslo stránky.
+Předchozí stránka
+Další stránka
+Miniatury stránek
+Noční režim
+Přidat záložku na tuto stránku
+Odebrat záložku
+Stránka byla označena záložkou
+Záložka byla odebrána
+Záložky
+V tomto dokumentu nejsou žádné záložky.
+Tisk
+Tisk se nepodařilo spustit.
+Tento soubor PDF je chráněn heslem. VM Player zatím neumí otevírat soubory PDF chráněné heslem.
+Tento soubor PDF se nepodařilo přečíst. Může být poškozený.
+Tento soubor PDF nemá žádné stránky.
+Najít
+Najít na stránce
+Předchozí výskyt
+Další výskyt
+Nebyly nalezeny žádné výskyty
+Tmavý režim
+JavaScript
+Vypnuto je bezpečnější pro uložené stránky
+Zapnuto: skripty stránky se spustí
+Přiblížit
+Oddálit
+Tuto stránku se nepodařilo načíst.
+Tento soubor HTML je příliš velký na otevření zde.
+Menší text
+Větší text
+Zalamování řádků
+Tento soubor je velký, zobrazuje se proto jen první část.
+Tento soubor je prázdný.
+Formátování bylo odstraněno; zobrazuje se pouze text.
+Video HEVC — přehrávání vestavěným dekodérem
+Dokumenty
+Video, hudba a dokumenty v jedné aplikaci

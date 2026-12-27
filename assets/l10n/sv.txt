@@ -689,3 +689,71 @@ Av (max 100%)
 Volymen kan gå över 100% upp till 200%. Tysta videor och låtar blir högre.
 Över 100% förstärks ljudet. Höga delar kan förvrängas lite.
 HEVC-video — spelas upp i Power-motorn (VLC)
+Dokument
+Sök dokument…
+Öppna en fil
+PDF
+HTML
+Text
+Läser in dokument…
+dokument
+Inga dokument hittades.
+PDF-, HTML- och textfiler på den här telefonen visas här. Du kan också öppna en fil själv med +-knappen.
+Inga nyligen öppnade dokument.
+Inga dokument matchar din sökning.
+Namn (A till Z)
+Namn (Z till A)
+Nyaste först
+Äldsta först
+Största först
+Minsta först
+Den här filtypen stöds inte.
+Det gick inte att öppna filen.
+Mappen för den här filen är okänd.
+Dela
+Det gick inte att dela filen.
+Öppna med
+Ta bort från senaste
+Rensa listan över senaste
+Listan över senaste har rensats
+Sida
+Gå till sida
+Sidnummer
+Ange ett giltigt sidnummer.
+Föregående sida
+Nästa sida
+Sidminiatyrer
+Nattläge
+Bokmärk den här sidan
+Ta bort bokmärke
+Sidan har bokmärkts
+Bokmärket har tagits bort
+Bokmärken
+Inga bokmärken i det här dokumentet.
+Skriv ut
+Det gick inte att starta utskriften.
+Den här PDF-filen är lösenordsskyddad. VM Player kan ännu inte öppna lösenordsskyddade PDF-filer.
+Det gick inte att läsa den här PDF-filen. Den kan vara skadad.
+Den här PDF-filen har inga sidor.
+Sök
+Sök på sidan
+Föregående träff
+Nästa träff
+Inga träffar hittades
+Mörkt läge
+JavaScript
+Av är säkrare för sparade sidor
+På: sidans skript körs
+Zooma in
+Zooma ut
+Det gick inte att läsa in den här sidan.
+Den här HTML-filen är för stor för att öppnas här.
+Mindre text
+Större text
+Radbrytning
+Den här filen är stor, så bara den första delen visas.
+Den här filen är tom.
+Formateringen har tagits bort; bara texten visas.
+HEVC-video — spelas upp med den inbyggda avkodaren
+Dokument
+Video, musik och dokument i en app

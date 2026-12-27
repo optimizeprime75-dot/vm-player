@@ -689,3 +689,71 @@ Desligado (máximo 100%)
 O volume pode passar de 100% até 200%. Vídeos e músicas baixos ficam mais altos.
 Acima de 100%, o som é amplificado. As partes altas podem distorcer um pouco.
 Vídeo HEVC — a reproduzir no motor Power (VLC)
+Documentos
+Pesquisar documentos…
+Abrir um ficheiro
+PDF
+HTML
+Texto
+A carregar documentos…
+documentos
+Nenhum documento encontrado.
+Os ficheiros PDF, HTML e de texto neste telemóvel aparecerão aqui. Também pode abrir um ficheiro com o botão +.
+Nenhum documento aberto recentemente.
+Nenhum documento corresponde à sua pesquisa.
+Nome (de A a Z)
+Nome (de Z a A)
+Mais recentes primeiro
+Mais antigos primeiro
+Maiores primeiro
+Menores primeiro
+Este tipo de ficheiro não é suportado.
+Não foi possível abrir este ficheiro.
+A pasta deste ficheiro é desconhecida.
+Partilhar
+Não foi possível partilhar este ficheiro.
+Abrir com
+Remover dos recentes
+Limpar lista de recentes
+Lista de recentes limpa
+Página
+Ir para a página
+Número da página
+Introduza um número de página válido.
+Página anterior
+Página seguinte
+Miniaturas das páginas
+Modo noturno
+Marcar esta página
+Remover marcador
+Página marcada
+Marcador removido
+Marcadores
+Sem marcadores neste documento.
+Imprimir
+Não foi possível iniciar a impressão.
+Este PDF está protegido por palavra-passe. O VM Player ainda não consegue abrir PDFs protegidos por palavra-passe.
+Não foi possível ler este PDF. Pode estar danificado.
+Este PDF não tem páginas.
+Localizar
+Localizar na página
+Correspondência anterior
+Correspondência seguinte
+Nenhuma correspondência encontrada
+Modo escuro
+JavaScript
+Desligado é mais seguro para páginas guardadas
+Ligado: os scripts da página serão executados
+Ampliar
+Reduzir
+Não foi possível carregar esta página.
+Este ficheiro HTML é demasiado grande para abrir aqui.
+Texto mais pequeno
+Texto maior
+Quebra de linha
+Este ficheiro é grande, por isso só a primeira parte é mostrada.
+Este ficheiro está vazio.
+A formatação foi removida; só o texto é mostrado.
+Vídeo HEVC — a reproduzir com o descodificador incorporado
+Documentos
+Vídeo, música e documentos numa só aplicação

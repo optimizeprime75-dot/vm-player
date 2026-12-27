@@ -14,12 +14,24 @@ import java.nio.ByteOrder;
  * effects can be ignored/attenuated, and the limiter beside it
  * squashed the rest. Processing the PCM here cannot be ignored:
  * samples are multiplied by the boost gain (150% = +6 dB,
- * 200% = +12 dB) with soft clipping, before the AudioTrack.
+ * 200% = +12 dB) before the AudioTrack.
  *
- * Gain changes ramp per-sample (~50 ms time constant) so crossing
- * 100% or restoring a boosted level never blasts. At gain 1.0 the
- * samples pass through byte-identical. Unknown encodings are
- * copied unchanged rather than failing playback.
+ * v4.0 smoothing: multiply-then-soft-clip crackled lightly at
+ * 200% because every loud peak was waveshaped flat. Frames now
+ * go through VolumeBoost.Limiter (DC removal, linked soft-knee
+ * peak limiting with attack/release envelope smoothing, soft
+ * clip only as a transient safety net), so quiet and mid-level
+ * parts keep the boost and peaks turn down smoothly instead of
+ * distorting.
+ *
+ * Gain changes ramp per frame (~50 ms time constant, same gain
+ * for every channel of the frame) and snap to the target, so
+ * crossing 100% or restoring a boosted level never blasts or
+ * zippers, and returning to 100% reaches true passthrough. At
+ * gain 1.0 the samples pass through byte-identical (only the
+ * limiter's DC estimate keeps tracking, so raising the boost
+ * later does not thump). Unknown encodings are copied unchanged
+ * rather than failing playback.
  */
 public final class BoostGainProcessor extends BaseAudioProcessor {
     private volatile float targetGain = 1f;
@@ -29,6 +41,16 @@ public final class BoostGainProcessor extends BaseAudioProcessor {
     // fall back to passthrough because of call ordering.
     private volatile int encoding = C.ENCODING_PCM_16BIT;
     private volatile int sampleRate = 48000;
+    private volatile int channelCount = 2;
+    private final VolumeBoost.Limiter limiter =
+            new VolumeBoost.Limiter();
+    private float[] frame = new float[2];
+    private short[] frameShorts = new short[2];
+
+    public BoostGainProcessor() {
+        // Sane defaults until onConfigure reports the real format.
+        limiter.configure(sampleRate, channelCount);
+    }
 
     /** Set from any thread (UI); applied smoothly in queueInput. */
     public void setTargetGain(float gain) {
@@ -41,12 +63,26 @@ public final class BoostGainProcessor extends BaseAudioProcessor {
     protected AudioFormat onConfigure(AudioFormat input) {
         encoding = input.encoding;
         sampleRate = input.sampleRate;
+        channelCount = Math.max(1, input.channelCount);
+        limiter.configure(sampleRate, channelCount);
+        if (frame.length != channelCount) {
+            frame = new float[channelCount];
+            frameShorts = new short[channelCount];
+        }
         return input; // same format out; gain only
     }
 
     @Override
     public boolean isActive() {
         return true; // always in chain; passthrough at gain 1
+    }
+
+    /** One frame of user-gain ramp; snaps so 1.0 is reachable. */
+    private float rampGain(float gain, float target, float coeff) {
+        if (gain == target) return gain;
+        gain += (target - gain) * coeff;
+        if (Math.abs(target - gain) < 0.0005f) gain = target;
+        return gain;
     }
 
     @Override
@@ -57,34 +93,55 @@ public final class BoostGainProcessor extends BaseAudioProcessor {
         output.order(ByteOrder.LITTLE_ENDIAN);
         input.order(ByteOrder.LITTLE_ENDIAN);
         int encoding = this.encoding;
+        int channels = channelCount;
+        float[] frame = this.frame;
         float gain = currentGain;
         float target = targetGain;
-        // Per-sample smoothing coefficient (~50 ms at any rate).
+        // Per-frame smoothing coefficient (~50 ms at any rate).
         float coeff = 1f - (float) Math.exp(
                 -1.0 / (0.05 * Math.max(8000, sampleRate)));
         if (encoding == C.ENCODING_PCM_16BIT) {
-            while (input.remaining() >= 2) {
-                short s = input.getShort();
+            int frameBytes = 2 * channels;
+            while (input.remaining() >= frameBytes) {
+                for (int ch = 0; ch < channels; ch++) {
+                    short s = input.getShort();
+                    frameShorts[ch] = s;
+                    frame[ch] = s / 32768f;
+                }
                 if (gain == 1f && target == 1f) {
-                    output.putShort(s);
+                    limiter.observePassthrough(frame, channels);
+                    for (int ch = 0; ch < channels; ch++) {
+                        output.putShort(frameShorts[ch]);
+                    }
                 } else {
-                    gain += (target - gain) * coeff;
-                    float v = VolumeBoost.softClip(s / 32768f * gain);
-                    int out = Math.round(v * 32767f);
-                    if (out > 32767) out = 32767;
-                    if (out < -32768) out = -32768;
-                    output.putShort((short) out);
+                    gain = rampGain(gain, target, coeff);
+                    limiter.process(frame, channels, gain);
+                    for (int ch = 0; ch < channels; ch++) {
+                        int out = Math.round(frame[ch] * 32767f);
+                        if (out > 32767) out = 32767;
+                        if (out < -32768) out = -32768;
+                        output.putShort((short) out);
+                    }
                 }
             }
             while (input.hasRemaining()) output.put(input.get());
         } else if (encoding == C.ENCODING_PCM_FLOAT) {
-            while (input.remaining() >= 4) {
-                float s = input.getFloat();
+            int frameBytes = 4 * channels;
+            while (input.remaining() >= frameBytes) {
+                for (int ch = 0; ch < channels; ch++) {
+                    frame[ch] = input.getFloat();
+                }
                 if (gain == 1f && target == 1f) {
-                    output.putFloat(s);
+                    limiter.observePassthrough(frame, channels);
+                    for (int ch = 0; ch < channels; ch++) {
+                        output.putFloat(frame[ch]);
+                    }
                 } else {
-                    gain += (target - gain) * coeff;
-                    output.putFloat(VolumeBoost.softClip(s * gain));
+                    gain = rampGain(gain, target, coeff);
+                    limiter.process(frame, channels, gain);
+                    for (int ch = 0; ch < channels; ch++) {
+                        output.putFloat(frame[ch]);
+                    }
                 }
             }
             while (input.hasRemaining()) output.put(input.get());
@@ -98,11 +155,13 @@ public final class BoostGainProcessor extends BaseAudioProcessor {
 
     @Override
     protected void onFlush() {
-        // Keep currentGain: a seek must not restart the ramp/blast.
+        // Keep currentGain and limiter state: a seek must not
+        // restart the ramp/blast.
     }
 
     @Override
     protected void onReset() {
         currentGain = targetGain;
+        limiter.reset();
     }
 }

@@ -689,3 +689,71 @@ Av (maks. 100 %)
 Lyden kan gå over 100 % opptil 200 %. Stille videoer og sanger blir høyere.
 Over 100 % forsterkes lyden. Høye deler kan bli litt forvrengt.
 HEVC-video — spilles av i Power-motoren (VLC)
+Dokumenter
+Søk i dokumenter…
+Åpne en fil
+PDF
+HTML
+Tekst
+Laster dokumenter…
+dokumenter
+Ingen dokumenter funnet.
+PDF-, HTML- og tekstfiler på denne telefonen vises her. Du kan også åpne en fil selv med +-knappen.
+Ingen nylig åpnede dokumenter.
+Ingen dokumenter samsvarer med søket ditt.
+Navn (A til Z)
+Navn (Z til A)
+Nyeste først
+Eldste først
+Største først
+Minste først
+Denne filtypen støttes ikke.
+Kunne ikke åpne denne filen.
+Mappen til denne filen er ikke kjent.
+Del
+Kunne ikke dele denne filen.
+Åpne med
+Fjern fra nylige
+Tøm listen over nylige
+Listen over nylige er tømt
+Side
+Gå til side
+Sidenummer
+Skriv inn et gyldig sidenummer.
+Forrige side
+Neste side
+Sideminiatyrer
+Nattmodus
+Bokmerk denne siden
+Fjern bokmerke
+Siden er bokmerket
+Bokmerke fjernet
+Bokmerker
+Ingen bokmerker i dette dokumentet.
+Skriv ut
+Kunne ikke starte utskrift.
+Denne PDF-en er passordbeskyttet. VM Player kan ennå ikke åpne passordbeskyttede PDF-er.
+Denne PDF-en kunne ikke leses. Den kan være skadet.
+Denne PDF-en har ingen sider.
+Finn
+Finn på siden
+Forrige treff
+Neste treff
+Ingen treff funnet
+Mørk modus
+JavaScript
+Av er tryggere for lagrede sider
+På: sideskript kjøres
+Zoom inn
+Zoom ut
+Denne siden kunne ikke lastes.
+Denne HTML-filen er for stor til å åpnes her.
+Mindre tekst
+Større tekst
+Linjeskift
+Denne filen er stor, så bare den første delen vises.
+Denne filen er tom.
+Formatering er fjernet; bare teksten vises.
+HEVC-video — spilles av med den innebygde dekoderen
+Dokumenter
+Video, musikk og dokumenter i én app

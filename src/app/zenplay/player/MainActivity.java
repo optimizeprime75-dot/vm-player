@@ -92,9 +92,9 @@ public class MainActivity extends Activity {
     private boolean gridVideo = false;
 
     private LinearLayout videoPage, musicPage, onlinePage, permPage;
-    private LinearLayout navVideo, navMusic, navOnline;
-    private android.widget.ImageView navVideoIcon, navMusicIcon, navOnlineIcon;
-    private TextView navVideoLabel, navMusicLabel, navOnlineLabel;
+    private LinearLayout navVideo, navMusic, navOnline, navDocs;
+    private android.widget.ImageView navVideoIcon, navMusicIcon, navOnlineIcon, navDocsIcon;
+    private TextView navVideoLabel, navMusicLabel, navOnlineLabel, navDocsLabel;
     private ListView videoList, musicList, historyList;
     private GridView videoGrid;
     private TextView videoCount, musicCount, videoEmpty, musicEmpty;
@@ -338,15 +338,19 @@ public class MainActivity extends Activity {
         navVideo = navButton(R.drawable.ic_video, Lang.t("video"), 0);
         navMusic = navButton(R.drawable.ic_music, Lang.t("music"), 1);
         navOnline = navButton(R.drawable.ic_online, Lang.t("online"), 2);
+        navDocs = navButton(R.drawable.ic_documents, Lang.t("documents"), 3);
         navVideoIcon = (android.widget.ImageView) navVideo.getChildAt(0);
         navVideoLabel = (TextView) navVideo.getChildAt(1);
         navMusicIcon = (android.widget.ImageView) navMusic.getChildAt(0);
         navMusicLabel = (TextView) navMusic.getChildAt(1);
         navOnlineIcon = (android.widget.ImageView) navOnline.getChildAt(0);
         navOnlineLabel = (TextView) navOnline.getChildAt(1);
+        navDocsIcon = (android.widget.ImageView) navDocs.getChildAt(0);
+        navDocsLabel = (TextView) navDocs.getChildAt(1);
         nav.addView(navVideo, new LinearLayout.LayoutParams(0, -2, 1));
         nav.addView(navMusic, new LinearLayout.LayoutParams(0, -2, 1));
         nav.addView(navOnline, new LinearLayout.LayoutParams(0, -2, 1));
+        nav.addView(navDocs, new LinearLayout.LayoutParams(0, -2, 1));
         root.addView(nav);
 
         setContentView(root);
@@ -372,6 +376,12 @@ public class MainActivity extends Activity {
     }
 
     private void selectTab(int index) {
+        if (index == 3) {
+            // v4.0 Documents tab: its own screen (PDF/HTML/text),
+            // back returns here with the previous tab untouched.
+            startActivity(new Intent(this, DocumentsActivity.class));
+            return;
+        }
         tab = index;
         getSharedPreferences("settings", MODE_PRIVATE).edit()
                 .putInt("lastTab", index).apply();
@@ -385,6 +395,7 @@ public class MainActivity extends Activity {
         styleNav(navVideo, navVideoIcon, navVideoLabel, index == 0);
         styleNav(navMusic, navMusicIcon, navMusicLabel, index == 1);
         styleNav(navOnline, navOnlineIcon, navOnlineLabel, index == 2);
+        styleNav(navDocs, navDocsIcon, navDocsLabel, false);
         if (index != 2) refreshDisplay();
         updateSelectionBar();
     }

@@ -28,11 +28,26 @@ import android.os.Looper;
  *   volBoostWarned distortion note shown once
  *
  * Built-in (ExoPlayer) applies gain in its own audio-sink
- * processor with soft clipping. Music (MediaPlayer) uses a
- * LoudnessEnhancer on its audio session at the same stronger
- * curve, no limiter. Power (libVLC) takes setVolume(100..200)
- * directly (VLC's own ceiling) and re-applies after Playing so a
- * system-volume sync cannot silently reset it.
+ * processor. Music (MediaPlayer) uses a LoudnessEnhancer on its
+ * audio session at the same stronger curve, no limiter. Power
+ * (libVLC) takes setVolume(100..200) directly (VLC's own
+ * ceiling) and re-applies after Playing so a system-volume sync
+ * cannot silently reset it.
+ *
+ * v4.0 smoothing: 200% was clearly louder but crackled lightly.
+ * The old chain multiplied then soft-clipped every sample, so at
+ * x3.98 every loud peak was waveshaped flat each cycle (a
+ * full-scale sine measured ~34% THD). Now a lookahead-free peak
+ * limiter (Limiter below) does the work by turning the gain
+ * down smoothly instead of bending the waveform: quiet parts
+ * keep the full +6/+12 dB, mid-level parts keep most of it, and
+ * only peaks near full scale are held at the ceiling. Soft
+ * clipping remains only as a safety net for the first fraction
+ * of a millisecond of a sudden transient. The music
+ * LoudnessEnhancer keeps the same +12 dB mapping (it has its own
+ * internal limiter; lowering it would make music quieter than
+ * video at the same percent) but its gain now ramps in small
+ * eased steps instead of 1.2 dB jumps, which could zipper.
  */
 public final class VolumeBoost {
     private VolumeBoost() {}
@@ -94,14 +109,157 @@ public final class VolumeBoost {
         return (int) Math.round(gainDb(extraPercent) * 100.0);
     }
 
-    /** Soft clipping for boosted samples: linear to 0.8, then a
-     *  smooth knee approaching 1.0, so loud parts saturate gently
-     *  instead of hard-clipping. Only used when gain > 1. */
+    /**
+     * Safety soft clipping for boosted samples (v4.0): linear to
+     * 0.88, then a tanh knee approaching 0.99, never full scale.
+     * The slope at the knee is exactly 1 (tanh derivative), so
+     * there is no kink. The knee sits just under the limiter
+     * ceiling (0.92) on purpose: the limiter holds steady peaks
+     * there, so this curve only rounds the brief overshoot while
+     * the limiter attack catches a transient, instead of bending
+     * every loud cycle the way the old 0.8 knee did. Only used
+     * when gain > 1.
+     */
     public static float softClip(float x) {
         float a = Math.abs(x);
-        if (a <= 0.8f) return x;
-        float y = 0.8f + 0.2f * (float) Math.tanh((a - 0.8f) / 0.2f);
+        if (a <= 0.88f) return x;
+        float y = 0.88f + 0.11f * (float) Math.tanh((a - 0.88f) / 0.11f);
         return x < 0 ? -y : y;
+    }
+
+    /**
+     * Lookahead-free peak limiter for the Built-in boost path
+     * (v4.0), pure math so it is desktop-tested. One linked gain
+     * for all channels of a frame, so the stereo image never
+     * wobbles. Per frame:
+     *   1. remove a slow DC estimate per channel (6 Hz one-pole;
+     *      a DC offset boosted x4 clips one-sided and crackles),
+     *   2. apply the user boost gain,
+     *   3. peak-detect with instant attack, 5 ms hold and a
+     *      90 ms release decay, so the detector follows the
+     *      envelope, not the waveform inside a cycle,
+     *   4. soft-knee (6 dB) gain reduction toward a 0.92 ceiling
+     *      (-0.7 dBFS): reduction starts gradually at a boosted
+     *      peak of ~0.65 and is full above ~1.30,
+     *   5. smooth the limiter gain itself (0.15 ms attack,
+     *      90 ms release) so gain changes never step or follow
+     *      the waveform, then the softClip safety net.
+     * Quiet material (boosted peak under ~0.65) passes at exactly
+     * the user gain: 150% = +6 dB, 200% = +12 dB. Already-loud
+     * peaks stay near their original level instead of distorting;
+     * that is the honest trade for removing the crackle.
+     * Not thread-safe: one instance per audio processor, driven
+     * from the audio thread after configure().
+     */
+    public static final class Limiter {
+        private static final float CEILING = 0.92f;
+        private static final double KNEE_DB = 6.0;
+        // Boosted peak where gain reduction starts (soft knee).
+        private static final float KNEE_START =
+                (float) (CEILING * Math.pow(10.0, -KNEE_DB / 40.0));
+
+        private int sampleRate = 0;
+        private float[] dc = new float[0];
+        private float dcAlpha;
+        private float attackCoeff;
+        private float releaseCoeff;
+        private float envDecay;
+        private int holdFrames;
+        private float env = 0f;
+        private float gain = 1f;
+        private int holdLeft = 0;
+
+        /** (Re)configure; state survives an unchanged format. */
+        public void configure(int sampleRate, int channelCount) {
+            int sr = sampleRate > 0 ? sampleRate : 48000;
+            int ch = Math.max(1, Math.min(32, channelCount));
+            boolean changed = sr != this.sampleRate || ch != dc.length;
+            this.sampleRate = sr;
+            if (ch != dc.length) dc = new float[ch];
+            dcAlpha = 1f - (float) Math.exp(-2.0 * Math.PI * 6.0 / sr);
+            attackCoeff = 1f - (float) Math.exp(-1.0 / (0.00015 * sr));
+            releaseCoeff = 1f - (float) Math.exp(-1.0 / (0.090 * sr));
+            envDecay = (float) Math.exp(-1.0 / (0.090 * sr));
+            holdFrames = Math.max(1, Math.round(0.005f * sr));
+            if (changed) reset();
+        }
+
+        public void reset() {
+            env = 0f;
+            gain = 1f;
+            holdLeft = 0;
+            java.util.Arrays.fill(dc, 0f);
+        }
+
+        /** Current limiter gain (1 = no reduction); for tests. */
+        float currentGain() { return gain; }
+
+        private float updateDc(int channel, float x) {
+            float clamped = Math.max(-1f, Math.min(1f, x));
+            float estimate = dc[channel]
+                    + dcAlpha * (clamped - dc[channel]);
+            dc[channel] = estimate;
+            return x - estimate;
+        }
+
+        /**
+         * Passthrough bookkeeping at gain 1: keep the DC estimate
+         * converged (so raising the boost never thumps) and let
+         * any limiter reduction relax back to unity. The samples
+         * themselves are not touched.
+         */
+        public void observePassthrough(float[] frame, int channels) {
+            int ch = Math.min(channels,
+                    Math.min(frame.length, dc.length));
+            for (int i = 0; i < ch; i++) {
+                if (Float.isFinite(frame[i])) updateDc(i, frame[i]);
+            }
+            env *= envDecay;
+            if (gain < 1f) {
+                gain += (1f - gain) * releaseCoeff;
+                if (gain > 0.9995f) gain = 1f;
+            }
+        }
+
+        /** Process one frame in place at the given user gain. */
+        public void process(float[] frame, int channels,
+                            float userGain) {
+            int ch = Math.min(channels,
+                    Math.min(frame.length, dc.length));
+            float peak = 0f;
+            for (int i = 0; i < ch; i++) {
+                float x = frame[i];
+                if (!Float.isFinite(x)) x = 0f; // never poison env
+                float v = updateDc(i, x) * userGain;
+                frame[i] = v;
+                float a = Math.abs(v);
+                if (a > peak) peak = a;
+            }
+            if (peak >= env) {
+                env = peak;
+                holdLeft = holdFrames;
+            } else if (holdLeft > 0) {
+                holdLeft--;
+            } else {
+                env = Math.max(peak, env * envDecay);
+            }
+            float desired = 1f;
+            if (env > KNEE_START) {
+                double overDb = 20.0 * Math.log10(env / CEILING);
+                double reductionDb = overDb >= KNEE_DB / 2.0
+                        ? overDb
+                        : (overDb + KNEE_DB / 2.0)
+                                * (overDb + KNEE_DB / 2.0)
+                                / (2.0 * KNEE_DB);
+                desired = (float) Math.pow(10.0, -reductionDb / 20.0);
+            }
+            float coeff = desired < gain ? attackCoeff : releaseCoeff;
+            gain += (desired - gain) * coeff;
+            if (Math.abs(desired - gain) < 0.00001f) gain = desired;
+            for (int i = 0; i < ch; i++) {
+                frame[i] = softClip(frame[i] * gain);
+            }
+        }
     }
 
     // ---------- Shared state ----------
@@ -192,13 +350,21 @@ public final class VolumeBoost {
     /**
      * LoudnessEnhancer gain on one audio session (music route;
      * Built-in uses BoostGainProcessor instead). No limiter since
-     * v3.6.1 -- the v3.6 limiter cancelled the boost. Gain ramps
-     * over ~300ms so crossing 100% never blasts suddenly.
+     * v3.6.1 -- the v3.6 limiter cancelled the boost, and the
+     * enhancer has its own internal limiter. Same +12 dB mapping
+     * as video (v4.0 keeps it; see class comment). What changed
+     * in v4.0 is the ramp: gain moves in 15 ms eased steps over
+     * 200-600 ms (longer for bigger jumps) instead of 30 ms
+     * linear steps of up to 1.2 dB, and a fresh session ramps up
+     * from 0 instead of starting at full boost, so crossing 100%,
+     * pressing volume keys or starting a track never blasts or
+     * zippers.
      */
     public static final class Effect {
         private LoudnessEnhancer enhancer;
         private int sessionId = 0;
         private int currentMb = 0;
+        private int targetMb = 0;
         private final Handler handler = new Handler(Looper.getMainLooper());
         private Runnable ramp;
 
@@ -208,28 +374,44 @@ public final class VolumeBoost {
             sessionId = audioSessionId;
             try {
                 enhancer = new LoudnessEnhancer(audioSessionId);
-                enhancer.setTargetGain(currentMb);
-                enhancer.setEnabled(currentMb > 0);
+                currentMb = 0;
+                applyMb(0);
+                rampTo(targetMb);
             } catch (Throwable t) {
                 enhancer = null;
+                currentMb = targetMb;
             }
         }
 
         /** Apply an extra percent (0..100), ramped. */
         public void setExtra(int extraPercent) {
-            final int targetMb = gainMillibels(extraPercent);
+            targetMb = gainMillibels(extraPercent);
+            rampTo(targetMb);
+        }
+
+        private void rampTo(final int target) {
             if (ramp != null) handler.removeCallbacks(ramp);
-            if (enhancer == null) { currentMb = targetMb; return; }
+            ramp = null;
+            if (enhancer == null) { currentMb = target; return; }
             final int fromMb = currentMb;
-            if (fromMb == targetMb) { applyMb(targetMb); return; }
-            final long start = System.currentTimeMillis();
+            if (fromMb == target) { applyMb(target); return; }
+            final float durationMs = 200f + 400f * Math.min(1f,
+                    Math.abs(target - fromMb) / 1200f);
+            // Step-count based, not wall-clock: if the main thread
+            // is busy and a step fires late, the ramp just takes
+            // longer instead of jumping further in one step.
+            final int totalSteps = Math.max(1,
+                    Math.round(durationMs / 15f));
             ramp = new Runnable() {
+                private int step = 0;
                 @Override public void run() {
-                    float f = Math.min(1f,
-                            (System.currentTimeMillis() - start) / 300f);
-                    int mb = Math.round(fromMb + (targetMb - fromMb) * f);
-                    applyMb(mb);
-                    if (f < 1f) handler.postDelayed(this, 30);
+                    step++;
+                    float f = Math.min(1f, step / (float) totalSteps);
+                    // Smoothstep: no abrupt start or stop.
+                    float eased = f * f * (3f - 2f * f);
+                    applyMb(Math.round(
+                            fromMb + (target - fromMb) * eased));
+                    if (f < 1f) handler.postDelayed(this, 15);
                 }
             };
             handler.post(ramp);
@@ -251,6 +433,7 @@ public final class VolumeBoost {
             try { if (enhancer != null) enhancer.release(); } catch (Throwable ignored) {}
             enhancer = null;
             sessionId = 0;
+            currentMb = 0; // targetMb kept: next attach ramps to it
         }
     }
 }

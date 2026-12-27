@@ -689,3 +689,71 @@ Mati (maksimum 100%)
 Kelantangan boleh melebihi 100% sehingga 200%. Video dan lagu yang perlahan menjadi lebih kuat.
 Melebihi 100% bunyi dikuatkan. Bahagian kuat mungkin sedikit herot.
 Video HEVC — dimainkan dalam enjin Power (VLC)
+Dokumen
+Cari dokumen…
+Buka fail
+PDF
+HTML
+Teks
+Memuatkan dokumen…
+dokumen
+Tiada dokumen dijumpai.
+Fail PDF, HTML dan teks pada telefon ini akan muncul di sini. Anda juga boleh membuka fail sendiri dengan butang +.
+Tiada dokumen yang baru dibuka.
+Tiada dokumen sepadan dengan carian anda.
+Nama (A hingga Z)
+Nama (Z hingga A)
+Terbaharu dahulu
+Terlama dahulu
+Terbesar dahulu
+Terkecil dahulu
+Jenis fail ini tidak disokong.
+Tidak dapat membuka fail ini.
+Folder fail ini tidak diketahui.
+Kongsi
+Tidak dapat berkongsi fail ini.
+Buka dengan
+Alih keluar daripada terkini
+Kosongkan senarai terkini
+Senarai terkini dikosongkan
+Halaman
+Pergi ke halaman
+Nombor halaman
+Masukkan nombor halaman yang sah.
+Halaman sebelumnya
+Halaman seterusnya
+Lakaran kecil halaman
+Mod malam
+Tanda halaman ini
+Alih keluar penanda
+Halaman ditanda
+Penanda dialih keluar
+Penanda
+Tiada penanda dalam dokumen ini.
+Cetak
+Tidak dapat memulakan pencetakan.
+PDF ini dilindungi kata laluan. VM Player belum dapat membuka PDF yang dilindungi kata laluan.
+PDF ini tidak dapat dibaca. Ia mungkin rosak.
+PDF ini tiada halaman.
+Cari
+Cari dalam halaman
+Padanan sebelumnya
+Padanan seterusnya
+Tiada padanan dijumpai
+Mod gelap
+JavaScript
+Mati lebih selamat untuk halaman tersimpan
+Hidup: skrip halaman akan berjalan
+Zum masuk
+Zum keluar
+Halaman ini tidak dapat dimuatkan.
+Fail HTML ini terlalu besar untuk dibuka di sini.
+Teks lebih kecil
+Teks lebih besar
+Pembalut baris
+Fail ini besar, jadi hanya bahagian pertama ditunjukkan.
+Fail ini kosong.
+Pemformatan dialih keluar; hanya teks ditunjukkan.
+Video HEVC — dimainkan dengan penyahkod terbina dalam
+Dokumen
+Video, muzik dan dokumen dalam satu aplikasi

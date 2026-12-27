@@ -689,3 +689,71 @@ Désactivé (maximum 100 %)
 Le volume peut dépasser 100 % jusqu'à 200 %. Les vidéos et chansons calmes deviennent plus fortes.
 Au-dessus de 100 %, le son est amplifié. Les passages forts peuvent être légèrement déformés.
 Vidéo HEVC — lecture dans le moteur Power (VLC)
+Documents
+Rechercher des documents…
+Ouvrir un fichier
+PDF
+HTML
+Texte
+Chargement des documents…
+documents
+Aucun document trouvé.
+Les fichiers PDF, HTML et texte de ce téléphone apparaîtront ici. Vous pouvez aussi ouvrir un fichier vous-même avec le bouton +.
+Aucun document ouvert récemment.
+Aucun document ne correspond à votre recherche.
+Nom (de A à Z)
+Nom (de Z à A)
+Plus récents d'abord
+Plus anciens d'abord
+Plus grands d'abord
+Plus petits d'abord
+Ce type de fichier n'est pas pris en charge.
+Impossible d'ouvrir ce fichier.
+Le dossier de ce fichier n'est pas connu.
+Partager
+Impossible de partager ce fichier.
+Ouvrir avec
+Retirer des récents
+Effacer la liste des récents
+Liste des récents effacée
+Page
+Aller à la page
+Numéro de page
+Saisissez un numéro de page valide.
+Page précédente
+Page suivante
+Miniatures des pages
+Mode nuit
+Ajouter un signet à cette page
+Retirer le signet
+Page marquée d'un signet
+Signet retiré
+Signets
+Aucun signet dans ce document.
+Imprimer
+Impossible de démarrer l'impression.
+Ce PDF est protégé par mot de passe. VM Player ne peut pas encore ouvrir les PDF protégés par mot de passe.
+Ce PDF n'a pas pu être lu. Il est peut-être endommagé.
+Ce PDF n'a aucune page.
+Rechercher
+Rechercher dans la page
+Résultat précédent
+Résultat suivant
+Aucun résultat trouvé
+Mode sombre
+JavaScript
+Désactivé est plus sûr pour les pages enregistrées
+Activé : les scripts de la page s'exécuteront
+Zoomer
+Dézoomer
+Cette page n'a pas pu être chargée.
+Ce fichier HTML est trop volumineux pour être ouvert ici.
+Texte plus petit
+Texte plus grand
+Retour à la ligne automatique
+Ce fichier est volumineux, seule la première partie est donc affichée.
+Ce fichier est vide.
+La mise en forme a été supprimée ; seul le texte est affiché.
+Vidéo HEVC — lecture avec le décodeur intégré
+Documents
+Vidéo, musique et documents dans une seule application

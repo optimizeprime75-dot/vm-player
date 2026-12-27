@@ -689,3 +689,71 @@ Kapalı (en fazla 100%)
 Ses, 100%'ün üzerine çıkarak 200%'e kadar ulaşabilir. Sessiz videolar ve şarkılar daha yüksek sesli olur.
 100%'ün üzerinde ses yükseltilir. Yüksek sesli kısımlar biraz bozulabilir.
 HEVC video — Power motorunda (VLC) oynatılıyor
+Belgeler
+Belgelerde ara…
+Dosya aç
+PDF
+HTML
+Metin
+Belgeler yükleniyor…
+belge
+Belge bulunamadı.
+Bu telefondaki PDF, HTML ve metin dosyaları burada görünecek. + düğmesiyle kendiniz de dosya açabilirsiniz.
+Son açılan belge yok.
+Aramanızla eşleşen belge yok.
+Ad (A'dan Z'ye)
+Ad (Z'den A'ya)
+Önce en yeni
+Önce en eski
+Önce en büyük
+Önce en küçük
+Bu dosya türü desteklenmiyor.
+Bu dosya açılamadı.
+Bu dosyanın klasörü bilinmiyor.
+Paylaş
+Bu dosya paylaşılamadı.
+Birlikte aç
+Son kullanılanlardan kaldır
+Son kullanılanlar listesini temizle
+Son kullanılanlar listesi temizlendi
+Sayfa
+Sayfaya git
+Sayfa numarası
+Geçerli bir sayfa numarası girin.
+Önceki sayfa
+Sonraki sayfa
+Sayfa küçük resimleri
+Gece modu
+Bu sayfayı yer imlerine ekle
+Yer imini kaldır
+Sayfa yer imlerine eklendi
+Yer imi kaldırıldı
+Yer imleri
+Bu belgede yer imi yok.
+Yazdır
+Yazdırma başlatılamadı.
+Bu PDF parola korumalı. VM Player parola korumalı PDF'leri henüz açamıyor.
+Bu PDF okunamadı. Bozuk olabilir.
+Bu PDF'nin sayfası yok.
+Bul
+Sayfada bul
+Önceki eşleşme
+Sonraki eşleşme
+Eşleşme bulunamadı
+Koyu mod
+JavaScript
+Kaydedilmiş sayfalar için kapalı olması daha güvenli
+Açık: sayfa komut dosyaları çalışacak
+Yakınlaştır
+Uzaklaştır
+Bu sayfa yüklenemedi.
+Bu HTML dosyası burada açılamayacak kadar büyük.
+Daha küçük metin
+Daha büyük metin
+Satır kaydırma
+Bu dosya büyük, bu yüzden yalnızca ilk kısmı gösteriliyor.
+Bu dosya boş.
+Biçimlendirme kaldırıldı; yalnızca metin gösteriliyor.
+HEVC video — yerleşik kod çözücüyle oynatılıyor
+Belgeler
+Tek uygulamada video, müzik ve belgeler

@@ -689,3 +689,71 @@ Off (maximum 100%)
 Volume can go past 100% up to 200%. Quiet videos and songs get louder.
 Above 100% the sound is boosted. Loud parts may distort a little.
 HEVC video — playing in the Power engine (VLC)
+Documents
+Search documents…
+Open a file
+PDF
+HTML
+Text
+Loading documents…
+documents
+No documents found.
+PDF, HTML and text files on this phone will appear here. You can also open a file yourself with the + button.
+No recently opened documents.
+No documents match your search.
+Name (A to Z)
+Name (Z to A)
+Newest first
+Oldest first
+Largest first
+Smallest first
+This file type is not supported.
+Could not open this file.
+The folder of this file is not known.
+Share
+Could not share this file.
+Open with
+Remove from recent
+Clear recent list
+Recent list cleared
+Page
+Go to page
+Page number
+Enter a valid page number.
+Previous page
+Next page
+Page thumbnails
+Night mode
+Bookmark this page
+Remove bookmark
+Page bookmarked
+Bookmark removed
+Bookmarks
+No bookmarks in this document.
+Print
+Could not start printing.
+This PDF is password-protected. VM Player cannot open password-protected PDFs yet.
+This PDF could not be read. It may be damaged.
+This PDF has no pages.
+Find
+Find in page
+Previous match
+Next match
+No matches found
+Dark mode
+JavaScript
+Off is safer for saved pages
+On: page scripts will run
+Zoom in
+Zoom out
+This page could not be loaded.
+This HTML file is too large to open here.
+Smaller text
+Bigger text
+Line wrap
+This file is large, so only the first part is shown.
+This file is empty.
+Formatting was removed; only the text is shown.
+HEVC video — playing with the built-in decoder
+Documents
+Video, music and documents in one app

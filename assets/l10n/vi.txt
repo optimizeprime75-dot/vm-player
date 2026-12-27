@@ -689,3 +689,71 @@ Tắt (tối đa 100%)
 Âm lượng có thể vượt quá 100% lên đến 200%. Video và bài hát nhỏ sẽ to hơn.
 Trên 100%, âm thanh được tăng cường. Những đoạn lớn có thể bị méo một chút.
 Video HEVC — đang phát trong công cụ Power (VLC)
+Tài liệu
+Tìm tài liệu…
+Mở tệp
+PDF
+HTML
+Văn bản
+Đang tải tài liệu…
+tài liệu
+Không tìm thấy tài liệu nào.
+Các tệp PDF, HTML và văn bản trên điện thoại này sẽ xuất hiện ở đây. Bạn cũng có thể tự mở tệp bằng nút +.
+Không có tài liệu nào mở gần đây.
+Không có tài liệu nào khớp với tìm kiếm của bạn.
+Tên (A đến Z)
+Tên (Z đến A)
+Mới nhất trước
+Cũ nhất trước
+Lớn nhất trước
+Nhỏ nhất trước
+Loại tệp này không được hỗ trợ.
+Không mở được tệp này.
+Không biết thư mục của tệp này.
+Chia sẻ
+Không chia sẻ được tệp này.
+Mở bằng
+Xóa khỏi mục gần đây
+Xóa danh sách gần đây
+Đã xóa danh sách gần đây
+Trang
+Đến trang
+Số trang
+Nhập số trang hợp lệ.
+Trang trước
+Trang sau
+Hình thu nhỏ trang
+Chế độ ban đêm
+Đánh dấu trang này
+Xóa dấu trang
+Đã đánh dấu trang
+Đã xóa dấu trang
+Dấu trang
+Không có dấu trang trong tài liệu này.
+In
+Không bắt đầu in được.
+PDF này được bảo vệ bằng mật khẩu. VM Player chưa mở được PDF được bảo vệ bằng mật khẩu.
+Không đọc được PDF này. Tệp có thể bị hỏng.
+PDF này không có trang nào.
+Tìm
+Tìm trong trang
+Kết quả trước
+Kết quả tiếp theo
+Không tìm thấy kết quả
+Chế độ tối
+JavaScript
+Tắt an toàn hơn cho các trang đã lưu
+Bật: tập lệnh của trang sẽ chạy
+Phóng to
+Thu nhỏ
+Không tải được trang này.
+Tệp HTML này quá lớn để mở ở đây.
+Văn bản nhỏ hơn
+Văn bản lớn hơn
+Xuống dòng tự động
+Tệp này lớn nên chỉ hiển thị phần đầu tiên.
+Tệp này trống.
+Đã xóa định dạng; chỉ hiển thị văn bản.
+Video HEVC — đang phát bằng bộ giải mã tích hợp
+Tài liệu
+Video, nhạc và tài liệu trong một ứng dụng

@@ -46,5 +46,21 @@ licenses:
 - Source: https://github.com/androidx/media,
   https://github.com/androidx/androidx, https://github.com/google/guava
 
+## FFmpeg 6.1.2 (HEVC software decoder, libvmhevc.so)
+
+- Built from the official FFmpeg 6.1.2 release tarball
+  (https://ffmpeg.org/releases/ffmpeg-6.1.2.tar.xz) with
+  `libs/build-hevc.sh`: HEVC decoder + parser, libavcodec,
+  libavutil and libswscale only, static, per ABI
+  (arm64-v8a, armeabi-v7a), Android NDK r26.
+- License: GNU Lesser General Public License v2.1 or later
+  (`LGPL-2.1.txt` in this folder). The build enables no GPL
+  and no nonfree components, so FFmpeg stays LGPL in this
+  configuration. See https://ffmpeg.org/legal.html
+- Corresponding source: the unmodified FFmpeg 6.1.2 tarball
+  above plus `native/hevc/vmhevc.c` (the JNI bridge) and
+  `libs/build-hevc.sh` in this repository, which together
+  rebuild libvmhevc.so exactly.
+
 The in-app About screen (Settings → About VM Player) carries the same
 license notices.

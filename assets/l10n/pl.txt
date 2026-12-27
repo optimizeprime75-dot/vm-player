@@ -689,3 +689,71 @@ Wyłączone (maks. 100%)
 Głośność może przekraczać 100% aż do 200%. Ciche filmy i utwory będą głośniejsze.
 Powyżej 100% dźwięk jest wzmacniany. Głośne fragmenty mogą być lekko zniekształcone.
 Wideo HEVC — odtwarzanie w silniku Power (VLC)
+Dokumenty
+Szukaj dokumentów…
+Otwórz plik
+PDF
+HTML
+Tekst
+Wczytywanie dokumentów…
+dokumentów
+Nie znaleziono dokumentów.
+Pliki PDF, HTML i tekstowe z tego telefonu pojawią się tutaj. Możesz też samodzielnie otworzyć plik przyciskiem +.
+Brak ostatnio otwartych dokumentów.
+Żaden dokument nie pasuje do wyszukiwania.
+Nazwa (od A do Z)
+Nazwa (od Z do A)
+Najnowsze najpierw
+Najstarsze najpierw
+Największe najpierw
+Najmniejsze najpierw
+Ten typ pliku nie jest obsługiwany.
+Nie udało się otworzyć tego pliku.
+Folder tego pliku jest nieznany.
+Udostępnij
+Nie udało się udostępnić tego pliku.
+Otwórz w aplikacji
+Usuń z ostatnich
+Wyczyść listę ostatnich
+Lista ostatnich została wyczyszczona
+Strona
+Przejdź do strony
+Numer strony
+Wprowadź prawidłowy numer strony.
+Poprzednia strona
+Następna strona
+Miniatury stron
+Tryb nocny
+Dodaj zakładkę do tej strony
+Usuń zakładkę
+Strona oznaczona zakładką
+Zakładka usunięta
+Zakładki
+Brak zakładek w tym dokumencie.
+Drukuj
+Nie udało się rozpocząć drukowania.
+Ten plik PDF jest chroniony hasłem. VM Player nie może jeszcze otwierać plików PDF chronionych hasłem.
+Nie udało się odczytać tego pliku PDF. Może być uszkodzony.
+Ten plik PDF nie ma stron.
+Znajdź
+Znajdź na stronie
+Poprzednie dopasowanie
+Następne dopasowanie
+Nie znaleziono dopasowań
+Tryb ciemny
+JavaScript
+Wyłączone jest bezpieczniejsze dla zapisanych stron
+Włączone: skrypty strony będą działać
+Powiększ
+Pomniejsz
+Nie udało się wczytać tej strony.
+Ten plik HTML jest zbyt duży, aby otworzyć go tutaj.
+Mniejszy tekst
+Większy tekst
+Zawijanie wierszy
+Ten plik jest duży, więc pokazana jest tylko pierwsza część.
+Ten plik jest pusty.
+Formatowanie zostało usunięte; pokazany jest tylko tekst.
+Wideo HEVC — odtwarzanie wbudowanym dekoderem
+Dokumenty
+Wideo, muzyka i dokumenty w jednej aplikacji

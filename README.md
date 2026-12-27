@@ -6,9 +6,38 @@ links/streams — in a single app, with no forced ads and no tracking.
 একটাই app-এ ফোনের ভিডিও, গান আর অনলাইন link/stream চালানোর player।
 কোনো জোর করে বিজ্ঞাপন নেই, কোনো tracking নেই, offline-friendly।
 
-**Latest release: v3.6.3** (versionCode 24) · Android 7.0 (API 24) or newer ·
-APK size ~47 MB · SHA-256 of `VMPlayer.apk`:
-`2a29ea9b43be8cee93af5c1a2752473ce660b93b668c93992cffad43d1c86a22`
+**Latest release: v4.0** (versionCode 25) · Android 7.0 (API 24) or newer ·
+APK size ~49 MB · SHA-256 of `VMPlayer.apk`:
+`9276a87b71063c13aa209a0ab13f480c9db7b7d63770a54e932ed7286ebd9d17`
+
+## What's new in v4.0
+
+- **Own HEVC software decoder in the Built-in engine** (FFmpeg
+  6.1.2 HEVC decoder, LGPL, bundled as libvmhevc.so, built by
+  `libs/build-hevc.sh`). HEVC/x265 MKV and MP4 now play inside
+  Built-in even when the phone chip cannot decode HEVC — no
+  more automatic push to the Power engine. Frame threading for
+  smooth 1080p, loop filtering kept on so the picture does not
+  break up, late frames dropped instead of lagging. Dual audio,
+  subtitles, sound boost, speed and PiP all preserved. HEVC
+  above 1440p stays on the hardware/Power path; Auto still
+  falls back to Power on errors or heavy frame dropping.
+- **Smoother sound boost:** soft-knee peak limiter with
+  attack/release envelope smoothing removes the light crackle
+  at high boost; 200% stays clearly louder.
+- **Documents tab:** PDF, HTML and text files (TXT/MD/log/SRT/
+  VTT/JSON/XML/CSV/RTF) in one library with search, sort, tick
+  multi-select, delete, rename and recents. No image viewer.
+- **PDF viewer:** swipe, pinch zoom, page jump, thumbnails,
+  night mode, resume page, bookmarks, share, print.
+  Password-protected PDFs cannot be opened (Android
+  PdfRenderer limit) and say so clearly.
+- **HTML viewer:** local HTML with zoom, find in page, dark
+  mode, internal links and images; JavaScript off by default.
+- **Text reader:** Bangla/UTF-8 aware, font size, night mode,
+  find, resume position.
+- Open PDF/HTML/text from file managers with VM Player.
+  All new strings in all 44 languages.
 
 ## What's new in v3.6.3
 

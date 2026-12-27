@@ -689,3 +689,71 @@ Uit (maximaal 100%)
 Het volume kan boven 100% tot 200% gaan. Stille video's en liedjes worden luider.
 Boven 100% wordt het geluid versterkt. Harde delen kunnen een beetje vervormen.
 HEVC-video — afspelen in de Power-engine (VLC)
+Documenten
+Documenten zoeken…
+Een bestand openen
+PDF
+HTML
+Tekst
+Documenten laden…
+documenten
+Geen documenten gevonden.
+PDF-, HTML- en tekstbestanden op deze telefoon verschijnen hier. Je kunt ook zelf een bestand openen met de +-knop.
+Geen recent geopende documenten.
+Geen documenten komen overeen met je zoekopdracht.
+Naam (A tot Z)
+Naam (Z tot A)
+Nieuwste eerst
+Oudste eerst
+Grootste eerst
+Kleinste eerst
+Dit bestandstype wordt niet ondersteund.
+Kan dit bestand niet openen.
+De map van dit bestand is niet bekend.
+Delen
+Kan dit bestand niet delen.
+Openen met
+Verwijderen uit recent
+Recente lijst wissen
+Recente lijst gewist
+Pagina
+Naar pagina gaan
+Paginanummer
+Voer een geldig paginanummer in.
+Vorige pagina
+Volgende pagina
+Paginaminiaturen
+Nachtmodus
+Bladwijzer voor deze pagina
+Bladwijzer verwijderen
+Pagina gemarkeerd met bladwijzer
+Bladwijzer verwijderd
+Bladwijzers
+Geen bladwijzers in dit document.
+Afdrukken
+Kan afdrukken niet starten.
+Deze PDF is beveiligd met een wachtwoord. VM Player kan nog geen met wachtwoord beveiligde PDF's openen.
+Deze PDF kon niet worden gelezen. Het bestand is mogelijk beschadigd.
+Deze PDF heeft geen pagina's.
+Zoeken
+Zoeken op pagina
+Vorige overeenkomst
+Volgende overeenkomst
+Geen overeenkomsten gevonden
+Donkere modus
+JavaScript
+Uit is veiliger voor opgeslagen pagina's
+Aan: paginascripts worden uitgevoerd
+Inzoomen
+Uitzoomen
+Deze pagina kon niet worden geladen.
+Dit HTML-bestand is te groot om hier te openen.
+Kleinere tekst
+Grotere tekst
+Regelterugloop
+Dit bestand is groot, dus alleen het eerste deel wordt getoond.
+Dit bestand is leeg.
+Opmaak is verwijderd; alleen de tekst wordt getoond.
+HEVC-video — wordt afgespeeld met de ingebouwde decoder
+Documenten
+Video, muziek en documenten in één app

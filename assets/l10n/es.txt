@@ -689,3 +689,71 @@ Desactivado (máximo 100 %)
 El volumen puede pasar del 100 % hasta el 200 %. Los videos y canciones suaves se escuchan más fuerte.
 Por encima del 100 % el sonido se amplifica. Las partes fuertes pueden distorsionarse un poco.
 Vídeo HEVC — reproduciendo en el motor Power (VLC)
+Documentos
+Buscar documentos…
+Abrir un archivo
+PDF
+HTML
+Texto
+Cargando documentos…
+documentos
+No se encontraron documentos.
+Los archivos PDF, HTML y de texto de este teléfono aparecerán aquí. También puedes abrir un archivo tú mismo con el botón +.
+No hay documentos abiertos recientemente.
+Ningún documento coincide con tu búsqueda.
+Nombre (de la A a la Z)
+Nombre (de la Z a la A)
+Más recientes primero
+Más antiguos primero
+Más grandes primero
+Más pequeños primero
+Este tipo de archivo no es compatible.
+No se pudo abrir este archivo.
+No se conoce la carpeta de este archivo.
+Compartir
+No se pudo compartir este archivo.
+Abrir con
+Quitar de recientes
+Borrar lista de recientes
+Lista de recientes borrada
+Página
+Ir a la página
+Número de página
+Introduce un número de página válido.
+Página anterior
+Página siguiente
+Miniaturas de páginas
+Modo nocturno
+Marcar esta página
+Quitar marcador
+Página marcada
+Marcador eliminado
+Marcadores
+No hay marcadores en este documento.
+Imprimir
+No se pudo iniciar la impresión.
+Este PDF está protegido con contraseña. VM Player aún no puede abrir PDF protegidos con contraseña.
+No se pudo leer este PDF. Puede estar dañado.
+Este PDF no tiene páginas.
+Buscar
+Buscar en la página
+Coincidencia anterior
+Coincidencia siguiente
+No se encontraron coincidencias
+Modo oscuro
+JavaScript
+Desactivado es más seguro para páginas guardadas
+Activado: se ejecutarán los scripts de la página
+Acercar
+Alejar
+No se pudo cargar esta página.
+Este archivo HTML es demasiado grande para abrirlo aquí.
+Texto más pequeño
+Texto más grande
+Ajuste de línea
+Este archivo es grande, así que solo se muestra la primera parte.
+Este archivo está vacío.
+Se eliminó el formato; solo se muestra el texto.
+Vídeo HEVC — reproduciendo con el decodificador integrado
+Documentos
+Vídeo, música y documentos en una sola app

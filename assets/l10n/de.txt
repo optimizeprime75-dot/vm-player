@@ -689,3 +689,71 @@ Aus (maximal 100 %)
 Die Lautstärke kann über 100 % bis 200 % gehen. Leise Videos und Songs werden lauter.
 Über 100 % wird der Ton verstärkt. Laute Stellen können leicht verzerren.
 HEVC-Video — Wiedergabe in der Power-Engine (VLC)
+Dokumente
+Dokumente suchen…
+Datei öffnen
+PDF
+HTML
+Text
+Dokumente werden geladen…
+Dokumente
+Keine Dokumente gefunden.
+PDF-, HTML- und Textdateien auf diesem Telefon erscheinen hier. Sie können eine Datei auch selbst mit der Schaltfläche + öffnen.
+Keine zuletzt geöffneten Dokumente.
+Keine Dokumente entsprechen Ihrer Suche.
+Name (A bis Z)
+Name (Z bis A)
+Neueste zuerst
+Älteste zuerst
+Größte zuerst
+Kleinste zuerst
+Dieser Dateityp wird nicht unterstützt.
+Diese Datei konnte nicht geöffnet werden.
+Der Ordner dieser Datei ist nicht bekannt.
+Teilen
+Diese Datei konnte nicht geteilt werden.
+Öffnen mit
+Aus Zuletzt entfernen
+Liste der zuletzt geöffneten Dateien leeren
+Liste der zuletzt geöffneten Dateien geleert
+Seite
+Zu Seite gehen
+Seitenzahl
+Geben Sie eine gültige Seitenzahl ein.
+Vorherige Seite
+Nächste Seite
+Seitenminiaturen
+Nachtmodus
+Lesezeichen für diese Seite setzen
+Lesezeichen entfernen
+Seite mit Lesezeichen markiert
+Lesezeichen entfernt
+Lesezeichen
+Keine Lesezeichen in diesem Dokument.
+Drucken
+Drucken konnte nicht gestartet werden.
+Diese PDF ist passwortgeschützt. VM Player kann passwortgeschützte PDFs noch nicht öffnen.
+Diese PDF konnte nicht gelesen werden. Sie ist möglicherweise beschädigt.
+Diese PDF hat keine Seiten.
+Suchen
+Auf der Seite suchen
+Vorheriger Treffer
+Nächster Treffer
+Keine Treffer gefunden
+Dunkler Modus
+JavaScript
+Aus ist für gespeicherte Seiten sicherer
+Ein: Seitenskripte werden ausgeführt
+Vergrößern
+Verkleinern
+Diese Seite konnte nicht geladen werden.
+Diese HTML-Datei ist zu groß, um sie hier zu öffnen.
+Kleinere Schrift
+Größere Schrift
+Zeilenumbruch
+Diese Datei ist groß, daher wird nur der erste Teil angezeigt.
+Diese Datei ist leer.
+Die Formatierung wurde entfernt; nur der Text wird angezeigt.
+HEVC-Video — Wiedergabe mit dem integrierten Decoder
+Dokumente
+Video, Musik und Dokumente in einer App

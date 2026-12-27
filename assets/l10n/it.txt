@@ -689,3 +689,71 @@ Disattivato (massimo 100%)
 Il volume può superare il 100% fino al 200%. Video e canzoni tranquilli diventano più forti.
 Sopra il 100% il suono viene amplificato. Le parti forti possono distorcersi un po'.
 Video HEVC — riproduzione nel motore Power (VLC)
+Documenti
+Cerca documenti…
+Apri un file
+PDF
+HTML
+Testo
+Caricamento documenti…
+documenti
+Nessun documento trovato.
+I file PDF, HTML e di testo su questo telefono appariranno qui. Puoi anche aprire un file tu stesso con il pulsante +.
+Nessun documento aperto di recente.
+Nessun documento corrisponde alla ricerca.
+Nome (dalla A alla Z)
+Nome (dalla Z alla A)
+Più recenti prima
+Più vecchi prima
+Più grandi prima
+Più piccoli prima
+Questo tipo di file non è supportato.
+Impossibile aprire questo file.
+La cartella di questo file non è nota.
+Condividi
+Impossibile condividere questo file.
+Apri con
+Rimuovi dai recenti
+Cancella elenco recenti
+Elenco recenti cancellato
+Pagina
+Vai alla pagina
+Numero di pagina
+Inserisci un numero di pagina valido.
+Pagina precedente
+Pagina successiva
+Miniature delle pagine
+Modalità notte
+Aggiungi segnalibro a questa pagina
+Rimuovi segnalibro
+Pagina contrassegnata
+Segnalibro rimosso
+Segnalibri
+Nessun segnalibro in questo documento.
+Stampa
+Impossibile avviare la stampa.
+Questo PDF è protetto da password. VM Player non può ancora aprire i PDF protetti da password.
+Impossibile leggere questo PDF. Potrebbe essere danneggiato.
+Questo PDF non ha pagine.
+Trova
+Trova nella pagina
+Risultato precedente
+Risultato successivo
+Nessun risultato trovato
+Modalità scura
+JavaScript
+Disattivato è più sicuro per le pagine salvate
+Attivato: gli script della pagina verranno eseguiti
+Ingrandisci
+Riduci
+Impossibile caricare questa pagina.
+Questo file HTML è troppo grande per essere aperto qui.
+Testo più piccolo
+Testo più grande
+A capo automatico
+Questo file è grande, quindi viene mostrata solo la prima parte.
+Questo file è vuoto.
+La formattazione è stata rimossa; viene mostrato solo il testo.
+Video HEVC — riproduzione con il decoder integrato
+Documenti
+Video, musica e documenti in un'unica app

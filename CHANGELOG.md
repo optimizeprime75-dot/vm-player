@@ -1,5 +1,36 @@
 # Changelog
 
+## v4.0 — 2026-12-27
+- Own HEVC software decoder in Built-in engine: FFmpeg 6.1.2
+  HEVC decoder + swscale (LGPL-2.1-or-later config, no GPL/
+  nonfree), static-linked into libvmhevc.so per ABI
+  (arm64 1.7 MB, armv7 1.4 MB), built by libs/build-hevc.sh
+  with NDK r26. Media3 DecoderVideoRenderer + SimpleDecoder,
+  RGBA frames blitted to Surface, frame threading (2-6
+  threads), loop filter/IDCT never skipped (no breakup), late
+  frames dropped by renderer, colorspace-aware conversion
+  (BT.601/709/2020, limited/full range), corrupt packets
+  skipped instead of erroring out. Claims HEVC up to 1440p;
+  above that hardware/Power. Auto no longer pre-routes HEVC
+  to Power when the decoder loads; Power remains fallback on
+  error/no-frame/heavy dropping. Explicit Hardware decoder
+  setting still wins.
+- Sound boost smoothing: VolumeBoost.Limiter (DC removal,
+  linked soft-knee peak limiting, attack/release envelope),
+  tanh soft-clip knee moved to 0.88; 200% stays +12 dB.
+- Documents: DocLibrary scan (MediaStore.Files), Documents
+  tab + activity (search/sort/filter/recent/tick multi-select/
+  delete/rename/share/SAF open), PdfViewerActivity
+  (PdfRenderer, swipe/zoom/jump/thumbnails/night/resume/
+  bookmarks/share/print, password PDFs honest message),
+  HtmlViewerActivity (WebView, zoom/find/dark/links, JS off
+  by default), TextViewerActivity (encoding-aware incl.
+  Bangla UTF-8, font size/night/find/resume). Open-with
+  intent filters for PDF/HTML/text. No image viewer.
+- 68 new strings in all 44 languages (l10n 759 lines).
+- Compile x2, dex audit 0 missing, versionCode 25,
+  size 50,873,599 bytes, SHA-256 9276a87b71063c13aa209a0ab13f480c9db7b7d63770a54e932ed7286ebd9d17.
+
 ## v3.6.3 — 2026-12-27
 - UI correction (user screenshots): removed the top-right
   audio-track button + count badge added in v3.6.2 from both

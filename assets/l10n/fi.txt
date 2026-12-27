@@ -689,3 +689,71 @@ Pois (enintään 100 %)
 Äänenvoimakkuus voi nousta yli 100 % aina 200 %:iin. Hiljaiset videot ja kappaleet kuuluvat kovempina.
 Yli 100 %:ssa ääntä vahvistetaan. Kovat kohdat voivat säröytyä hieman.
 HEVC-video — toistetaan Power-moottorilla (VLC)
+Asiakirjat
+Hae asiakirjoja…
+Avaa tiedosto
+PDF
+HTML
+Teksti
+Ladataan asiakirjoja…
+asiakirjaa
+Asiakirjoja ei löytynyt.
+Tämän puhelimen PDF-, HTML- ja tekstitiedostot näkyvät täällä. Voit myös avata tiedoston itse +-painikkeella.
+Ei äskettäin avattuja asiakirjoja.
+Mikään asiakirja ei vastaa hakuasi.
+Nimi (A–Z)
+Nimi (Z–A)
+Uusimmat ensin
+Vanhimmat ensin
+Suurimmat ensin
+Pienimmät ensin
+Tätä tiedostotyyppiä ei tueta.
+Tiedostoa ei voitu avata.
+Tämän tiedoston kansiota ei tunneta.
+Jaa
+Tiedostoa ei voitu jakaa.
+Avaa sovelluksessa
+Poista viimeisimmistä
+Tyhjennä viimeisimpien luettelo
+Viimeisimpien luettelo tyhjennetty
+Sivu
+Siirry sivulle
+Sivunumero
+Anna kelvollinen sivunumero.
+Edellinen sivu
+Seuraava sivu
+Sivujen pienoiskuvat
+Yötila
+Lisää kirjanmerkki tälle sivulle
+Poista kirjanmerkki
+Sivulle lisättiin kirjanmerkki
+Kirjanmerkki poistettu
+Kirjanmerkit
+Tässä asiakirjassa ei ole kirjanmerkkejä.
+Tulosta
+Tulostusta ei voitu aloittaa.
+Tämä PDF on suojattu salasanalla. VM Player ei vielä voi avata salasanalla suojattuja PDF-tiedostoja.
+Tätä PDF-tiedostoa ei voitu lukea. Se voi olla vioittunut.
+Tässä PDF-tiedostossa ei ole sivuja.
+Etsi
+Etsi sivulta
+Edellinen osuma
+Seuraava osuma
+Osumia ei löytynyt
+Tumma tila
+JavaScript
+Pois päältä on turvallisempaa tallennetuille sivuille
+Päällä: sivun komentosarjat suoritetaan
+Lähennä
+Loitonna
+Sivua ei voitu ladata.
+Tämä HTML-tiedosto on liian suuri avattavaksi täällä.
+Pienempi teksti
+Suurempi teksti
+Rivinvaihto
+Tämä tiedosto on suuri, joten vain ensimmäinen osa näytetään.
+Tämä tiedosto on tyhjä.
+Muotoilu poistettiin; vain teksti näytetään.
+HEVC-video — toistetaan sisäänrakennetulla dekooderilla
+Asiakirjat
+Video, musiikki ja asiakirjat yhdessä sovelluksessa

@@ -689,3 +689,71 @@ Off (maximum 100%)
 Puwedeng lumampas ang volume sa 100% hanggang 200%. Lalakas ang mahihinang video at kanta.
 Lampas 100%, pinapalakas ang tunog. Maaaring bahagyang masira ang malalakas na bahagi.
 HEVC video — pinapatugtog sa Power engine (VLC)
+Mga Dokumento
+Maghanap ng mga dokumento…
+Magbukas ng file
+PDF
+HTML
+Teksto
+Nilo-load ang mga dokumento…
+dokumento
+Walang nahanap na dokumento.
+Lalabas dito ang mga PDF, HTML at text file sa teleponong ito. Maaari ka ring magbukas ng file gamit ang + na button.
+Walang kamakailang binuksang dokumento.
+Walang dokumentong tumutugma sa iyong paghahanap.
+Pangalan (A hanggang Z)
+Pangalan (Z hanggang A)
+Pinakabago muna
+Pinakaluma muna
+Pinakamalaki muna
+Pinakamaliit muna
+Hindi sinusuportahan ang uri ng file na ito.
+Hindi mabuksan ang file na ito.
+Hindi alam ang folder ng file na ito.
+Ibahagi
+Hindi maibahagi ang file na ito.
+Buksan gamit ang
+Alisin sa kamakailan
+I-clear ang listahan ng kamakailan
+Na-clear ang listahan ng kamakailan
+Pahina
+Pumunta sa pahina
+Numero ng pahina
+Maglagay ng wastong numero ng pahina.
+Nakaraang pahina
+Susunod na pahina
+Mga thumbnail ng pahina
+Night mode
+I-bookmark ang pahinang ito
+Alisin ang bookmark
+Na-bookmark ang pahina
+Naalis ang bookmark
+Mga bookmark
+Walang bookmark sa dokumentong ito.
+I-print
+Hindi masimulan ang pag-print.
+Protektado ng password ang PDF na ito. Hindi pa mabuksan ng VM Player ang mga PDF na protektado ng password.
+Hindi mabasa ang PDF na ito. Maaaring sira ito.
+Walang pahina ang PDF na ito.
+Hanapin
+Hanapin sa pahina
+Nakaraang tugma
+Susunod na tugma
+Walang nahanap na tugma
+Dark mode
+JavaScript
+Mas ligtas ang naka-off para sa mga naka-save na pahina
+Naka-on: tatakbo ang mga script ng pahina
+Mag-zoom in
+Mag-zoom out
+Hindi ma-load ang pahinang ito.
+Masyadong malaki ang HTML file na ito para buksan dito.
+Mas maliit na teksto
+Mas malaking teksto
+Line wrap
+Malaki ang file na ito, kaya unang bahagi lang ang ipinapakita.
+Walang laman ang file na ito.
+Inalis ang formatting; teksto lang ang ipinapakita.
+HEVC video — pinapatugtog gamit ang built-in na decoder
+Mga Dokumento
+Video, musika at mga dokumento sa isang app

@@ -67,6 +67,9 @@ public class AboutActivity extends Activity {
                 + Lang.tr("decoder দিয়ে 4K পর্যন্ত মসৃণ; এটাই ডিফল্ট, Auto mode-এ ")
                 + Lang.tr("সমস্যা হলে নিজে Power engine-এ যাবে।\n")
                 + Lang.tr("• গান: নিজস্ব foreground service — equalizer, lyrics, ")
+                + Lang.tr("• HEVC: Built-in engine-এর নিজস্ব software decoder ")
+                + Lang.tr("(FFmpeg) — ফোনের chip HEVC না পারলেও Built-in-এই চলবে।\n")
+                + Lang.tr("• Documents: PDF, HTML আর text file পড়া যাবে।\n")
                 + "crossfade/gapless, Android Auto, home-screen widget।", 14, false);
         add(root, Lang.tr("License notice"), 17, true);
         add(root, "• libVLC (VideoLAN) — GNU Lesser General Public License (LGPL) "
@@ -74,6 +77,8 @@ public class AboutActivity extends Activity {
                 + Lang.tr("এই license-এর অধীনে ব্যবহৃত।\n")
                 + Lang.tr("• JAudioTagger (গানের tag editing) — GNU Lesser General ")
                 + "Public License (LGPL)।\n"
+                + "• FFmpeg 6.1.2 (HEVC software decoder, libvmhevc) — GNU Lesser "
+                + "General Public License (LGPL) v2.1 or later.\n"
                 + "• AndroidX Media3 ExoPlayer, AndroidX Core, Guava — "
                 + "Apache License 2.0।\n"
                 + Lang.tr("• VM Player-এর নিজের code এই app-এর অংশ।\n\n")

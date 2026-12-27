@@ -689,3 +689,71 @@ Ki (legfeljebb 100%)
 A hangerő 100% fölé, akár 200%-ig is mehet. A halk videók és dalok hangosabbak lesznek.
 100% felett a hang erősítve van. A hangos részek kissé torzulhatnak.
 HEVC-videó — lejátszás a Power motorban (VLC)
+Dokumentumok
+Dokumentumok keresése…
+Fájl megnyitása
+PDF
+HTML
+Szöveg
+Dokumentumok betöltése…
+dokumentum
+Nem található dokumentum.
+Az ezen a telefonon lévő PDF-, HTML- és szövegfájlok itt jelennek meg. A + gombbal saját maga is megnyithat egy fájlt.
+Nincsenek nemrég megnyitott dokumentumok.
+Egyetlen dokumentum sem felel meg a keresésnek.
+Név (A-tól Z-ig)
+Név (Z-től A-ig)
+Legújabb elöl
+Legrégebbi elöl
+Legnagyobb elöl
+Legkisebb elöl
+Ez a fájltípus nem támogatott.
+Nem sikerült megnyitni ezt a fájlt.
+Ennek a fájlnak a mappája nem ismert.
+Megosztás
+Nem sikerült megosztani ezt a fájlt.
+Megnyitás ezzel
+Eltávolítás a legutóbbiak közül
+Legutóbbiak listájának törlése
+A legutóbbiak listája törölve
+Oldal
+Ugrás oldalra
+Oldalszám
+Adjon meg érvényes oldalszámot.
+Előző oldal
+Következő oldal
+Oldalminiatűrök
+Éjszakai mód
+Oldal könyvjelzőzése
+Könyvjelző eltávolítása
+Az oldal könyvjelzőzve
+Könyvjelző eltávolítva
+Könyvjelzők
+Nincsenek könyvjelzők ebben a dokumentumban.
+Nyomtatás
+Nem sikerült elindítani a nyomtatást.
+Ez a PDF jelszóval védett. A VM Player még nem tudja megnyitni a jelszóval védett PDF-eket.
+Ezt a PDF-et nem sikerült beolvasni. Lehet, hogy sérült.
+Ennek a PDF-nek nincsenek oldalai.
+Keresés
+Keresés az oldalon
+Előző találat
+Következő találat
+Nincs találat
+Sötét mód
+JavaScript
+Kikapcsolva biztonságosabb a mentett oldalakhoz
+Bekapcsolva: az oldal szkriptjei lefutnak
+Nagyítás
+Kicsinyítés
+Nem sikerült betölteni ezt az oldalt.
+Ez a HTML-fájl túl nagy az itteni megnyitáshoz.
+Kisebb szöveg
+Nagyobb szöveg
+Sortörés
+Ez a fájl nagy, ezért csak az első része jelenik meg.
+Ez a fájl üres.
+A formázás eltávolítva; csak a szöveg jelenik meg.
+HEVC-videó — lejátszás a beépített dekóderrel
+Dokumentumok
+Videó, zene és dokumentumok egy alkalmazásban

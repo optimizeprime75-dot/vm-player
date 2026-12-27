@@ -200,7 +200,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
             // v3.6.2: tell the user why an HEVC file opened in Power.
             MediaItem peek = peekItem();
             if ("auto".equals(engineMode) && peek != null
-                    && HevcRoute.powerUpFrontByName(itemName(peek))) {
+                    && HevcRoute.powerUpFrontByName(itemName(peek), HevcNative.isAvailable())) {
                 Toast.makeText(this, Lang.t("hevc_power"),
                         Toast.LENGTH_LONG).show();
             }
@@ -321,7 +321,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         // The real filename (displayName) carries the HEVC/x265
         // hint; the display title often has no extension at all,
         // which is why Black Panther HEVC MKV reached Built-in.
-        if (HevcRoute.powerUpFrontByName(name)) return true;
+        if (HevcRoute.powerUpFrontByName(name, HevcNative.isAvailable())) return true;
         int q = name.indexOf('?');
         if (q > 0) name = name.substring(0, q);
         int dot = name.lastIndexOf('.');
@@ -641,7 +641,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         if ("auto".equals(engineMode) && !autoSwitchDone && !safeModeLaunch
                 && item != null && needsPowerUpFront(item)) {
             autoSwitchDone = true;
-            if (HevcRoute.powerUpFrontByName(itemName(item))) {
+            if (HevcRoute.powerUpFrontByName(itemName(item), HevcNative.isAvailable())) {
                 Toast.makeText(this, Lang.t("hevc_power"),
                         Toast.LENGTH_LONG).show();
             }
@@ -1455,7 +1455,8 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                             } catch (Exception ignored) { hasDecoder = true; }
                         }
                         if (HevcRoute.powerAfterProbe(mime,
-                                itemName(item), hasDecoder)) {
+                                itemName(item), hasDecoder,
+                                HevcNative.isAvailable())) {
                             hevcSwitch = true;
                         }
                         break; // first video track decides

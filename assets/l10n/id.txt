@@ -689,3 +689,71 @@ Mati (maksimum 100%)
 Volume dapat melampaui 100% hingga 200%. Video dan lagu yang pelan jadi lebih keras.
 Di atas 100% suara diperkuat. Bagian yang keras mungkin sedikit terdistorsi.
 Video HEVC — diputar di mesin Power (VLC)
+Dokumen
+Cari dokumen…
+Buka file
+PDF
+HTML
+Teks
+Memuat dokumen…
+dokumen
+Tidak ada dokumen ditemukan.
+File PDF, HTML, dan teks di ponsel ini akan muncul di sini. Anda juga dapat membuka file sendiri dengan tombol +.
+Tidak ada dokumen yang baru dibuka.
+Tidak ada dokumen yang cocok dengan pencarian Anda.
+Nama (A sampai Z)
+Nama (Z sampai A)
+Terbaru dulu
+Terlama dulu
+Terbesar dulu
+Terkecil dulu
+Jenis file ini tidak didukung.
+Tidak dapat membuka file ini.
+Folder file ini tidak diketahui.
+Bagikan
+Tidak dapat membagikan file ini.
+Buka dengan
+Hapus dari terbaru
+Hapus daftar terbaru
+Daftar terbaru dihapus
+Halaman
+Ke halaman
+Nomor halaman
+Masukkan nomor halaman yang valid.
+Halaman sebelumnya
+Halaman berikutnya
+Thumbnail halaman
+Mode malam
+Tandai halaman ini
+Hapus penanda
+Halaman ditandai
+Penanda dihapus
+Penanda
+Tidak ada penanda dalam dokumen ini.
+Cetak
+Tidak dapat memulai pencetakan.
+PDF ini dilindungi kata sandi. VM Player belum dapat membuka PDF yang dilindungi kata sandi.
+PDF ini tidak dapat dibaca. Mungkin rusak.
+PDF ini tidak memiliki halaman.
+Temukan
+Temukan di halaman
+Hasil sebelumnya
+Hasil berikutnya
+Tidak ada hasil ditemukan
+Mode gelap
+JavaScript
+Mati lebih aman untuk halaman tersimpan
+Hidup: skrip halaman akan berjalan
+Perbesar
+Perkecil
+Halaman ini tidak dapat dimuat.
+File HTML ini terlalu besar untuk dibuka di sini.
+Teks lebih kecil
+Teks lebih besar
+Pembungkus baris
+File ini besar, jadi hanya bagian pertama yang ditampilkan.
+File ini kosong.
+Pemformatan dihapus; hanya teks yang ditampilkan.
+Video HEVC — diputar dengan dekoder bawaan
+Dokumen
+Video, musik, dan dokumen dalam satu aplikasi
