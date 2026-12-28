@@ -765,3 +765,8 @@ Buksan ang releases page
 Pindutin nang matagal ang subtitle nang 3 segundo sa player para i-drag ito kahit saan
 Auto (full screen)
 Auto — full screen sa landscape
+I-tap ang + o - (hawakan para mas mabilis), o mag-type ng value sa ibaba
+I-type sa segundo, halimbawa 2.5 o -1.25
+Ilapat
+I-reset (0s)
+Hindi wastong value, hindi nagbago ang delay

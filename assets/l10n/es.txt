@@ -765,3 +765,8 @@ Abrir página de versiones
 Mantén presionado el subtítulo durante 3 segundos en el reproductor para arrastrarlo a cualquier lugar
 Auto (pantalla completa)
 Auto — pantalla completa en horizontal
+Toca + o - (mantén para ir más rápido) o escribe un valor abajo
+Escribe en segundos, por ejemplo 2.5 o -1.25
+Aplicar
+Restablecer (0s)
+Valor no válido, retraso sin cambios

@@ -1,5 +1,17 @@
 # Changelog
 
+## v4.2.9 — 2026-12-28
+- Custom subtitle delay: preset lists removed (Built-in
+  -5..+5s, Power -2..+2s). Shared panel both engines:
+  tap -/+ for 0.1s steps, hold to repeat faster, type a
+  value in seconds (2.5, -1.25, 12) or ms (2500ms),
+  invalid input keeps previous value, reset (0s),
+  unified +/-60s range, persisted, live apply (Power
+  overlay + VLC fallback). 5 new strings, 44 languages.
+  Logic tests 18/18. Compile x2, dex 0 missing (8969
+  types), versionCode 45, APK 50,939,135 bytes,
+  SHA-256 0f266f4b70c1e2d05cd732052363a86a8e7c769a63f5c8918362ced811b78ff3.
+
 ## v4.2.8 — 2026-12-27
 - Power subtitle extraction slow (user log v4.2.7):
   embedded ASS from 2.9GB MKV took 20-49s with duplicate

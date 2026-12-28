@@ -765,3 +765,8 @@ Kiadások oldal megnyitása
 Tartsa nyomva a feliratot 3 másodpercig a lejátszóban, hogy bárhová húzhassa
 Auto (teljes képernyő)
 Auto — teljes képernyő fekvőben
+Koppintson a + vagy - gombra (tartsa nyomva a gyorsabbhoz), vagy írjon értéket alább
+Írja másodpercben, például 2.5 vagy -1.25
+Alkalmaz
+Visszaállítás (0s)
+Érvénytelen érték, a késleltetés változatlan

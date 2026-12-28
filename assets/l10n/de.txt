@@ -765,3 +765,8 @@ Release-Seite öffnen
 Halten Sie den Untertitel im Player 3 Sekunden lang gedrückt, um ihn überallhin zu ziehen
 Auto (Vollbild)
 Auto — Vollbild im Querformat
+Tippen Sie auf + oder - (halten für schneller), oder geben Sie unten einen Wert ein
+In Sekunden eingeben, z. B. 2.5 oder -1.25
+Anwenden
+Zurücksetzen (0s)
+Ungültiger Wert, Verzögerung unverändert

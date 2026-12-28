@@ -765,3 +765,8 @@ Otwórz stronę wydań
 Przytrzymaj napisy przez 3 sekundy w odtwarzaczu, aby przeciągnąć je w dowolne miejsce
 Auto (pełny ekran)
 Auto — pełny ekran w poziomie
+Dotknij + lub - (przytrzymaj, aby szybciej) albo wpisz wartość poniżej
+Wpisz w sekundach, na przykład 2.5 lub -1.25
+Zastosuj
+Resetuj (0s)
+Nieprawidłowa wartość, opóźnienie bez zmian

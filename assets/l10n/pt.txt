@@ -765,3 +765,8 @@ Abrir página de versões
 Pressione e segure a legenda por 3 segundos no player para arrastá-la para qualquer lugar
 Auto (tela cheia)
 Auto — tela cheia na horizontal
+Toque em + ou - (segure para mais rápido) ou digite um valor abaixo
+Digite em segundos, por exemplo 2.5 ou -1.25
+Aplicar
+Redefinir (0s)
+Valor inválido, atraso inalterado

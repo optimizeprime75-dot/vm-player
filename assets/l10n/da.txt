@@ -765,3 +765,8 @@ GitHub begrænser opdateringstjek lige nu. Prøv igen om cirka %d minutter, elle
 Tryk længe på underteksten i 3 sekunder i afspilleren for at trække den hvor som helst
 Auto (fuld skærm)
 Auto — fuld skærm i landskab
+Tryk på + eller - (hold for hurtigere), eller skriv en værdi nedenfor
+Skriv i sekunder, f.eks. 2.5 eller -1.25
+Anvend
+Nulstil (0s)
+Ugyldig værdi, forsinkelse uændret

@@ -265,6 +265,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         item = queue.get(index);
 
         // v3.0 engine switch: restore paused/speed/subtitle/delay.
+        subDelayMs = SubDelay.get(this);
         EngineSwitch.end();
         EngineSwitch.State sw = EngineSwitch.take();
         if (sw != null) {
@@ -2244,21 +2245,10 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
     }
 
     private void showSubDelayDialog() {
-        final long[] delays = {-5000, -3000, -2000, -1000, -500, 0, 500, 1000, 2000, 3000, 5000};
-        String[] labels = new String[delays.length];
-        int checked = 5;
-        for (int i = 0; i < delays.length; i++) {
-            labels[i] = (delays[i] > 0 ? "+" : "") + (delays[i] / 1000.0) + "s"
-                    + (delays[i] == 0 ? Lang.tr(" (স্বাভাবিক)") : "");
-            if (delays[i] == subDelayMs) checked = i;
-        }
-        Ui.showSideChoice(this, Lang.tr("Subtitle delay (subtitle দেরিতে/আগে দেখানো)"),
-                R.drawable.ic_timer, labels, checked, which -> {
-                    subDelayMs = delays[which];
-                    Toast.makeText(this, Lang.tr("Subtitle delay: ") + labels[which],
-                            Toast.LENGTH_SHORT).show();
-                    scheduleHide();
-                });
+        SubDelay.show(this, subDelayMs, ms -> {
+            subDelayMs = ms;
+            scheduleHide();
+        });
     }
 
     private void showSubStyleDialog() {

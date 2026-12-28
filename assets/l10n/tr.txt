@@ -765,3 +765,8 @@ Sürümler sayfasını aç
 Oynatıcıda altyazıyı 3 saniye basılı tutarak istediğiniz yere sürükleyin
 Otomatik (tam ekran)
 Otomatik — yatayda tam ekran
++ veya - düğmesine dokunun (daha hızlı için basılı tutun) ya da aşağıya bir değer yazın
+Saniye olarak yazın, örneğin 2.5 veya -1.25
+Uygula
+Sıfırla (0s)
+Geçersiz değer, gecikme değişmedi

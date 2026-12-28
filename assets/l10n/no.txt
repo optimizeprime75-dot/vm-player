@@ -765,3 +765,8 @@ GitHub begrenser oppdateringssjekker akkurat nå. Prøv igjen om cirka %d minutt
 Trykk lenge på underteksten i 3 sekunder i spilleren for å dra den hvor som helst
 Auto (fullskjerm)
 Auto — fullskjerm i liggende
+Trykk på + eller - (hold for raskere), eller skriv en verdi nedenfor
+Skriv i sekunder, for eksempel 2.5 eller -1.25
+Bruk
+Nullstill (0s)
+Ugyldig verdi, forsinkelse uendret

@@ -254,6 +254,7 @@ public class PowerPlayerActivity extends Activity {
         item = queue.get(index);
 
         hostInstance = this;
+        subDelayMs = SubDelay.get(this);
         EngineSwitch.end();
         EngineSwitch.State sw = EngineSwitch.take();
         if (sw != null) {
@@ -2396,7 +2397,17 @@ public class PowerPlayerActivity extends Activity {
     }
 
     private void showDelayDialog(boolean audio) {
-        long current = audio ? 0 : subDelayMs;
+        if (!audio) {
+            SubDelay.show(this, subDelayMs, ms -> {
+                subDelayMs = ms;
+                try { player.setSpuDelay(ms); } catch (Exception ignored) {}
+                lastOverlayText = null;
+                updateOverlay(safeTime());
+                scheduleHide();
+            });
+            return;
+        }
+        long current = 0;
         try { if (audio) current = player.getAudioDelay(); }
         catch (Exception ignored) {}
         final long[] steps = {-2000, -1000, -500, -250, -100, 0, 100, 250, 500, 1000, 2000};
@@ -2407,23 +2418,11 @@ public class PowerPlayerActivity extends Activity {
                     + (steps[i] == 0 ? Lang.tr(" (স্বাভাবিক)") : "");
             if (steps[i] == current) checked = i;
         }
-        Ui.showSideChoice(this, audio ? Lang.tr("অডিও sync delay (শব্দ আগে/পরে)")
-                        : Lang.tr("Subtitle delay (লেখা আগে/পরে)"),
+        Ui.showSideChoice(this, Lang.tr("অডিও sync delay (শব্দ আগে/পরে)"),
                 R.drawable.ic_timer, labels, checked, which -> {
                     boolean ok = false;
                     try {
-                        if (audio) {
-                            ok = player.setAudioDelay(steps[which]);
-                        } else {
-                            // Overlay delay is ours; also tell VLC
-                            // for the fallback rendering path.
-                            subDelayMs = steps[which];
-                            ok = true;
-                            try { player.setSpuDelay(steps[which]); }
-                            catch (Exception ignored) {}
-                            lastOverlayText = null;
-                            updateOverlay(safeTime());
-                        }
+                        ok = player.setAudioDelay(steps[which]);
                     } catch (Exception ignored) {}
                     Toast.makeText(this, ok ? Lang.tr("Delay: ") + labels[which]
                             : Lang.tr("Delay বসানো গেল না"), Toast.LENGTH_SHORT).show();

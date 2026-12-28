@@ -765,3 +765,8 @@ Avaa julkaisusivu
 Paina tekstitystä pitkään 3 sekuntia soittimessa vetääksesi sen minne tahansa
 Auto (koko näyttö)
 Auto — koko näyttö vaakatasossa
+Napauta + tai - (pidä pohjassa nopeammin) tai kirjoita arvo alle
+Kirjoita sekunteina, esimerkiksi 2.5 tai -1.25
+Käytä
+Nollaa (0s)
+Virheellinen arvo, viive ennallaan

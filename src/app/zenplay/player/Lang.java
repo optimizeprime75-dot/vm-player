@@ -290,6 +290,12 @@ public class Lang {
         put("subtitle_hold_to_move", "সাবটাইটেল সরাতে চেপে ধরে রাখুন…", "Keep holding to move the subtitle…");
         put("subtitle_drag_move", "সাবটাইটেল টেনে সরান", "Drag the subtitle to move it");
         put("subtitle_reset_position", "সাবটাইটেলের অবস্থান আগের মতো করুন", "Reset subtitle position");
+        // v4.2.9: custom subtitle delay (no presets).
+        put("subtitle_delay_hint", "+ বা - চাপুন (ধরে রাখলে দ্রুত), অথবা নিচে মান লিখুন", "Tap + or - (hold for faster), or type a value below");
+        put("subtitle_delay_type_hint", "সেকেন্ডে লিখুন, যেমন 2.5 বা -1.25", "Type in seconds, for example 2.5 or -1.25");
+        put("subtitle_delay_apply", "বসান", "Apply");
+        put("subtitle_delay_reset", "রিসেট (0s)", "Reset (0s)");
+        put("subtitle_delay_invalid", "ভুল মান, আগের delay-ই থাকল", "Invalid value, delay unchanged");
         put("update_rate_retry", "GitHub এখন আপডেট চেক সীমিত করেছে। প্রায় %d মিনিট পরে আবার চেষ্টা করুন, অথবা releases পেজ খুলুন।", "GitHub is limiting update checks right now. Try again in about %d minutes, or open the releases page.");
         put("open_releases_page", "Releases পেজ খুলুন", "Open releases page");
         put("update_check_failed", "আপডেট চেক করা গেল না। আবার চেষ্টা করুন।", "Could not check for updates. Please try again.");

@@ -765,3 +765,8 @@ Mở trang phát hành
 Nhấn giữ phụ đề 3 giây trong trình phát để kéo đến bất cứ đâu
 Tự động (toàn màn hình)
 Tự động — toàn màn hình khi ngang
+Chạm + hoặc - (giữ để nhanh hơn), hoặc nhập giá trị bên dưới
+Nhập theo giây, ví dụ 2.5 hoặc -1.25
+Áp dụng
+Đặt lại (0s)
+Giá trị không hợp lệ, độ trễ không đổi

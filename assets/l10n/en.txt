@@ -765,3 +765,8 @@ Open releases page
 Long-press the subtitle for 3 seconds in the player to drag it anywhere
 Auto (full screen)
 Auto — full screen in landscape
+Tap + or - (hold for faster), or type a value below
+Type in seconds, for example 2.5 or -1.25
+Apply
+Reset (0s)
+Invalid value, delay unchanged

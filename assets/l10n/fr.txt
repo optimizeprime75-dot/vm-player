@@ -765,3 +765,8 @@ Ouvrir la page des versions
 Appuyez longuement sur le sous-titre pendant 3 secondes dans le lecteur pour le déplacer n'importe où
 Auto (plein écran)
 Auto — plein écran en paysage
+Touchez + ou - (maintenez pour aller plus vite) ou saisissez une valeur ci-dessous
+Saisissez en secondes, par exemple 2.5 ou -1.25
+Appliquer
+Réinitialiser (0s)
+Valeur invalide, délai inchangé

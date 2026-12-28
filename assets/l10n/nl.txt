@@ -765,3 +765,8 @@ Releasepagina openen
 Houd de ondertitel 3 seconden ingedrukt in de speler om hem overal naartoe te slepen
 Auto (volledig scherm)
 Auto — volledig scherm in landschap
+Tik op + of - (houd vast voor sneller), of typ hieronder een waarde
+Typ in seconden, bijvoorbeeld 2.5 of -1.25
+Toepassen
+Resetten (0s)
+Ongeldige waarde, vertraging ongewijzigd

@@ -765,3 +765,8 @@ Apri pagina delle versioni
 Tieni premuto il sottotitolo per 3 secondi nel lettore per trascinarlo ovunque
 Auto (schermo intero)
 Auto — schermo intero in orizzontale
+Tocca + o - (tieni premuto per andare più veloce) o scrivi un valore sotto
+Scrivi in secondi, ad esempio 2.5 o -1.25
+Applica
+Reimposta (0s)
+Valore non valido, ritardo invariato

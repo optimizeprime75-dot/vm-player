@@ -765,3 +765,8 @@ GitHub begränsar uppdateringskontroller just nu. Försök igen om cirka %d minu
 Håll undertexten intryckt i 3 sekunder i spelaren för att dra den var som helst
 Auto (helskärm)
 Auto — helskärm i liggande
+Tryck på + eller - (håll för snabbare) eller skriv ett värde nedan
+Skriv i sekunder, till exempel 2.5 eller -1.25
+Tillämpa
+Återställ (0s)
+Ogiltigt värde, fördröjning oförändrad

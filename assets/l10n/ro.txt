@@ -765,3 +765,8 @@ Deschideți pagina de lansări
 Țineți apăsată subtitrarea 3 secunde în player pentru a o trage oriunde
 Auto (ecran complet)
 Auto — ecran complet în peisaj
+Atingeți + sau - (țineți apăsat pentru mai rapid) sau scrieți o valoare mai jos
+Scrieți în secunde, de exemplu 2.5 sau -1.25
+Aplică
+Resetează (0s)
+Valoare invalidă, întârzierea neschimbată

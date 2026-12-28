@@ -765,3 +765,8 @@ Buka halaman rilis
 Tekan lama subtitle selama 3 detik di pemutar untuk menyeretnya ke mana saja
 Otomatis (layar penuh)
 Otomatis — layar penuh di lanskap
+Ketuk + atau - (tahan untuk lebih cepat), atau ketik nilai di bawah
+Ketik dalam detik, misalnya 2.5 atau -1.25
+Terapkan
+Atur ulang (0s)
+Nilai tidak valid, penundaan tidak berubah

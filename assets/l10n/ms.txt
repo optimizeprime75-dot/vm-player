@@ -765,3 +765,8 @@ Buka halaman keluaran
 Tekan lama sari kata selama 3 saat dalam pemain untuk menyeretnya ke mana-mana
 Auto (skrin penuh)
 Auto — skrin penuh dalam landskap
+Ketik + atau - (tahan untuk lebih pantas), atau taip nilai di bawah
+Taip dalam saat, contohnya 2.5 atau -1.25
+Guna
+Set semula (0s)
+Nilai tidak sah, kelewatan tidak berubah

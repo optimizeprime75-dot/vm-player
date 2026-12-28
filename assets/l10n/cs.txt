@@ -765,3 +765,8 @@ Otevřít stránku vydání
 Dlouze stiskněte titulky na 3 sekundy v přehrávači a přetáhněte je kamkoli
 Auto (celá obrazovka)
 Auto — celá obrazovka na šířku
+Klepněte na + nebo - (podržte pro rychlejší), nebo napište hodnotu níže
+Zadejte v sekundách, například 2.5 nebo -1.25
+Použít
+Resetovat (0s)
+Neplatná hodnota, zpoždění beze změny
