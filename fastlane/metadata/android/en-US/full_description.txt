@@ -1,0 +1,33 @@
+VM Player (Video Music Player) is an all-in-one player for the videos and music on your phone, plus online links and streams. No forced ads, offline friendly, and highly customizable.
+
+Two playback engines:
+• Built-in engine (AndroidX Media3 ExoPlayer) with hardware decoding first, HDR and frame-rate matching, and a 4K performance mode. Lag-free 4K depends on your phone's chip.
+• Power engine (libVLC) for formats and codecs the built-in engine cannot handle, including HEVC. In Auto mode HEVC opens directly in the Power engine; other video starts in Built-in and switches to Power once if it cannot play.
+
+Video:
+• Dual audio tracks, remembered per video, so your chosen language comes back when you reopen a file
+• Subtitles in both engines: size 14–40 applied live, no background behind the text, long-press to drag the subtitle anywhere on screen, custom delay with -/+ buttons or a typed value
+• External subtitle files with a dialogue list — tap a line to seek to it
+• Speed control, aspect fit with no stretch, gestures for brightness and volume with side bars, double-tap seek, picture-in-picture, background play, sleep timer, bookmarks, resume
+• Sound boost up to 200%
+
+Music:
+• Library by folder, album, artist and genre, playlists, favorites, queue, shuffle and repeat
+• Equalizer, bass boost and virtualizer
+• Album art and tag editing, lyrics, lock-screen and notification controls, home-screen widget, Android Auto
+
+Documents:
+• A Documents tab for PDF, HTML and text files, with search and sort
+
+Library and files:
+• Video, music and documents in one app, with search, grid/list views, sorting and folder browsing
+• Delete, rename and open folder for your own files, with confirmation
+• Network streams and browsing (HTTP/HTTPS, SMB, FTP, DLNA) and downloads over HTTP/HTTPS, FTP and DLNA
+
+Customization:
+• 44 languages with a searchable picker, including full Bangla and right-to-left layout for Arabic, Urdu, Persian and Hebrew (translations are best effort)
+• 12 UI themes and 120 accent colors plus a custom color picker
+
+Privacy: no ads, no analytics, no tracking. Network access is only for streams, browsing, downloads and update checks that you start. See PRIVACY.md in the source repository.
+
+Honest limits: YouTube/Facebook page links and DRM content do not play directly — direct media or stream links are needed. SMB download is not supported (SMB streaming is). Password-protected PDFs do not open. There is no image viewer.

@@ -1,0 +1,1 @@
+Custom subtitle delay: preset lists removed. Tap -/+ for 0.1s steps, hold to repeat faster, or type a value in seconds or milliseconds. Reset to 0s. Same panel in both engines, range -60s to +60s, remembered and applied live.

@@ -976,3 +976,10 @@ AVI/FLV/AC3/DTS/SMB/Cast চলবে না।
 - আগের version-এর backup: `VMPlayer-v3.2.apk`, `VMPlayer-v3.1.apk`, `VMPlayer-v3.0.apk`, `VMPlayer-v2.9.apk`, `VMPlayer-v2.8.apk`, `ZenPlay-v2.7.apk`, `ZenPlay-v2.6.apk`, `ZenPlay-v2.5.apk`, `ZenPlay-v2.4.apk`, `ZenPlay-v2.3.apk`,
   `ZenPlay-v2.2.apk`, `ZenPlay-v2.1.apk`, `ZenPlay-v2.0.apk`,
   `ZenPlay-v1.1.apk` (হালকা, Power engine ছাড়া) ও `ZenPlay-v1.0.apk`
+
+## Licence
+
+VM Player is free software, licensed under the **GNU General
+Public License v3.0 or later (GPL-3.0-or-later)** — see
+[LICENSE](LICENSE). Third-party components keep their own
+licences; see `licenses/NOTICE.md`.
